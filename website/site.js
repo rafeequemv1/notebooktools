@@ -140,3 +140,12 @@
     if (kind === "other" && ghost) { ghost.href = "/tools/edit-notebooklm-slides"; ghost.textContent = t.tryEditor; }
   }
 })();
+
+/* Accounts (auth.js): sign-in state in the header, checkout tied to the account */
+(function () {
+  if (document.querySelector('script[src="/auth.js"]')) return;
+  var s = document.createElement("script");
+  s.src = "/auth.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();
