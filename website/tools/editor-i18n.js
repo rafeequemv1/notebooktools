@@ -39,6 +39,8 @@
       "Starting the translation…": "Iniciando la traducción…",
       "Waiting for the text on every slide to be read…": "Esperando a que se lea el texto de todas las diapositivas…",
       "There was no text to translate yet.": "Todavía no hay texto que traducir.",
+      "Download now": "Descargar ahora",
+      "Preparing…": "Preparando…",
       "Open": "Abrir", "Text": "Texto", "Shape": "Forma", "Picture": "Imagen", "Original": "Original", "Present": "Presentar",
       "Open another deck": "Abrir otra presentación", "Undo (Ctrl+Z)": "Deshacer (Ctrl+Z)", "Redo (Ctrl+Shift+Z)": "Rehacer (Ctrl+Mayús+Z)",
       "Add a text box": "Añadir un cuadro de texto", "Add a shape": "Añadir una forma", "Add a picture": "Añadir una imagen",
@@ -89,6 +91,8 @@
       "Starting the translation…": "Iniciando a tradução…",
       "Waiting for the text on every slide to be read…": "Aguardando a leitura do texto de todos os slides…",
       "There was no text to translate yet.": "Ainda não há texto para traduzir.",
+      "Download now": "Baixar agora",
+      "Preparing…": "Preparando…",
       "Open": "Abrir", "Text": "Texto", "Shape": "Forma", "Picture": "Imagem", "Original": "Original", "Present": "Apresentar",
       "Open another deck": "Abrir outra apresentação", "Undo (Ctrl+Z)": "Desfazer (Ctrl+Z)", "Redo (Ctrl+Shift+Z)": "Refazer (Ctrl+Shift+Z)",
       "Add a text box": "Adicionar caixa de texto", "Add a shape": "Adicionar forma", "Add a picture": "Adicionar imagem",
@@ -139,6 +143,8 @@
       "Starting the translation…": "正在開始翻譯…",
       "Waiting for the text on every slide to be read…": "正在等待讀取所有投影片的文字…",
       "There was no text to translate yet.": "目前還沒有可翻譯的文字。",
+      "Download now": "立即下載",
+      "Preparing…": "準備中…",
       "Open": "開啟", "Text": "文字", "Shape": "圖形", "Picture": "圖片", "Original": "原始", "Present": "播放",
       "Open another deck": "開啟其他簡報", "Undo (Ctrl+Z)": "復原 (Ctrl+Z)", "Redo (Ctrl+Shift+Z)": "重做 (Ctrl+Shift+Z)",
       "Add a text box": "新增文字方塊", "Add a shape": "新增圖形", "Add a picture": "新增圖片",
@@ -164,6 +170,9 @@
   // Messages with numbers in them
   const PATTERNS = {
     es: [
+      [/^Your (\w+) will download as soon as the text on every slide is read: (\d+) slides? to go\.$/, (m, w, n) => `Tu descarga empezará en cuanto se lea el texto de todas las diapositivas: faltan ${n}.`],
+      [/^Your (\w+) is already on its way\.$/, "Tu descarga ya está en camino."],
+      [/^(.*downloaded.*?) (\d+) slides? (?:was|were) still being read.*$/, (m, a, n) => `Descargado. ${n} diapositiva(s) aún se estaban leyendo y no tienen cuadros de texto; descarga de nuevo cuando termine la lectura.`],
       [/^Translating into (.+): slide (\d+) of (\d+)$/, "Traduciendo a $1: diapositiva $2 de $3"],
       [/^Downloading (.+) in Chrome…$/, "Descargando $1 en Chrome…"],
       [/^Downloading (.+) in Chrome · (\d+)%$/, "Descargando $1 en Chrome · $2%"],
@@ -183,6 +192,9 @@
       [/^(\d+) pictures? downloaded\.$/, "$1 imágenes descargadas."],
     ],
     pt: [
+      [/^Your (\w+) will download as soon as the text on every slide is read: (\d+) slides? to go\.$/, (m, w, n) => `O download começa assim que o texto de todos os slides for lido: faltam ${n}.`],
+      [/^Your (\w+) is already on its way\.$/, "Seu download já está a caminho."],
+      [/^(.*downloaded.*?) (\d+) slides? (?:was|were) still being read.*$/, (m, a, n) => `Baixado. ${n} slide(s) ainda estavam sendo lidos e não têm caixas de texto; baixe de novo quando a leitura terminar.`],
       [/^Translating into (.+): slide (\d+) of (\d+)$/, "Traduzindo para $1: slide $2 de $3"],
       [/^Downloading (.+) in Chrome…$/, "Baixando $1 no Chrome…"],
       [/^Downloading (.+) in Chrome · (\d+)%$/, "Baixando $1 no Chrome · $2%"],
@@ -202,6 +214,9 @@
       [/^(\d+) pictures? downloaded\.$/, "$1 imagens baixadas."],
     ],
     zh: [
+      [/^Your (\w+) will download as soon as the text on every slide is read: (\d+) slides? to go\.$/, (m, w, n) => `讀取完所有投影片的文字後就會開始下載：還剩 ${n} 張。`],
+      [/^Your (\w+) is already on its way\.$/, "下載已在進行中。"],
+      [/^(.*downloaded.*?) (\d+) slides? (?:was|were) still being read.*$/, (m, a, n) => `已下載。有 ${n} 張投影片還在讀取，尚未有文字方塊；讀取完成後再下載一次即可取得。`],
       [/^Translating into (.+): slide (\d+) of (\d+)$/, "正在翻譯成$1：第 $2 張，共 $3 張"],
       [/^Downloading (.+) in Chrome…$/, "正在 Chrome 中下載$1…"],
       [/^Downloading (.+) in Chrome · (\d+)%$/, "正在 Chrome 中下載$1 · $2%"],

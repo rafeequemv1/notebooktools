@@ -1588,3 +1588,5 @@
 .se-pop .se-tr-go { justify-content: center; margin: 6px 4px 8px; width: calc(100% - 8px); }
 .se-pop-note { color: var(--se-muted); font-size: 12px; line-height: 1.45; margin: 0 4px 2px; }
 .se-pop:has(.se-tr-go), .se-pop:has(.se-pop-note) { width: 280px; }
+/* Download button while a download is being prepared */
+.se-split.is-busy .se-btn.is-primary { cursor: progress; opacity: 0.78; }

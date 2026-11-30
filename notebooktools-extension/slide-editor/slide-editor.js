@@ -2296,25 +2296,79 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !$("#sePresent").hidden) endPresent(); else if (!$("#sePresent").hidden) showFrame(); });
 
   /* ---------- Export ---------- */
+  // One export at a time. Clicked while slides are still being read: say so,
+  // download as soon as they are, and offer to download right away instead
+  // (slides not read yet go in as pictures, without text boxes).
+  const EXPORT_NAME = { pptx: "PowerPoint", pdf: "PDF", png: "images", "png-one": "slide", pictures: "pictures" };
+  let exporting = null;
+  const unreadCount = () => deck.slides.filter((x) => x.status === "pending" || x.status === "working").length;
+  function exportBusy(on) {
+    const label = $("#seEditor .se-split .se-btn.is-primary:first-child span");
+    if (label) label.textContent = on ? "Preparing…" : "Download PowerPoint";
+    $("#seEditor .se-split")?.classList.toggle("is-busy", on);
+  }
+  function statusWithButton(msg, label, onClick) {
+    status(msg);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "se-status-btn";
+    b.textContent = label;
+    b.addEventListener("click", onClick);
+    $("#seStatus").append(" ", b);
+  }
   async function runExport(kind) {
     stopEditing();
-    await queue; // wait for OCR to finish
-    const prog = (i, n) => status(`Exporting slide ${Math.min(n, i + 1)} of ${n}…`);
-    const started = Date.now();
-    const done = () => track("Slide deck exported", { format: kind, slides: kind === "png-one" ? 1 : deck.slides.length, seconds: Math.round((Date.now() - started) / 1000) });
+    if (exporting) {
+      status(`Your ${EXPORT_NAME[exporting]} is already on its way.`);
+      return;
+    }
+    exporting = kind;
+    exportBusy(true);
+    const clicked = Date.now();
+    let skipped = 0;
+    let left = false;
+    const onHide = () => { if (document.visibilityState === "hidden" && !left) { left = true; track("Slide deck export abandoned", { format: kind, waited: Math.round((Date.now() - clicked) / 1000), unread: unreadCount() }); } };
     try {
-      if (kind === "pptx") await S.exportPptx(deck, `${deck.title} (editable).pptx`, prog);
-      else if (kind === "pdf") await S.exportPdf(deck, `${deck.title} (edited).pdf`, prog);
-      else if (kind === "png") await S.exportPngs(deck, deck.title, prog);
-      else if (kind === "png-one") await S.exportPngs({ slides: [slide()] }, `${deck.title} - slide ${cur + 1}`, prog);
-      else if (kind === "pictures") { const n = await S.exportPictures(deck, deck.title); status(`${n} picture${n === 1 ? "" : "s"} downloaded.`, "ok"); done(); return; }
+      if (unreadCount()) {
+        // Wait for the text to be read, or for "Download now"
+        let skipWait = () => {};
+        const skip = new Promise((resolve) => { skipWait = resolve; });
+        const say = () => {
+          const n = unreadCount();
+          if (n) statusWithButton(`Your ${EXPORT_NAME[kind]} will download as soon as the text on every slide is read: ${n} slide${n === 1 ? "" : "s"} to go.`, "Download now", () => skipWait("now"));
+        };
+        say();
+        const timer = setInterval(say, 1500);
+        document.addEventListener("visibilitychange", onHide);
+        const how = await Promise.race([queue.then(() => "read"), skip]);
+        clearInterval(timer);
+        document.removeEventListener("visibilitychange", onHide);
+        if (how === "now") skipped = unreadCount();
+      }
+      // Slides not read yet go in as their picture, without text boxes
+      const source = skipped
+        ? { ...deck, slides: deck.slides.map((x) => (x.status === "pending" || x.status === "working" ? { ...x, clean: null, elements: [], bgMode: "image" } : x)) }
+        : deck;
+      const prog = (i, n) => status(`Exporting slide ${Math.min(n, i + 1)} of ${n}…`);
+      const started = Date.now();
+      const done = () => track("Slide deck exported", { format: kind, slides: kind === "png-one" ? 1 : deck.slides.length, seconds: Math.round((Date.now() - started) / 1000), waited: Math.round((started - clicked) / 1000), unread: skipped });
+      if (kind === "pptx") await S.exportPptx(source, `${deck.title} (editable).pptx`, prog);
+      else if (kind === "pdf") await S.exportPdf(source, `${deck.title} (edited).pdf`, prog);
+      else if (kind === "png") await S.exportPngs(source, deck.title, prog);
+      else if (kind === "png-one") await S.exportPngs({ slides: [source.slides[cur]] }, `${deck.title} - slide ${cur + 1}`, prog);
+      else if (kind === "pictures") { const n = await S.exportPictures(source, deck.title); status(`${n} picture${n === 1 ? "" : "s"} downloaded.`, "ok"); done(); return; }
       done();
       const motion = deck.slides.some((x) => (x.transition && x.transition.type !== "none") || animsOf(x).length);
-      status(kind === "pptx" ? `PowerPoint downloaded${motion ? ", with your transitions and animations" : ""}. Opens in PowerPoint, Keynote or Google Slides (File → Import).` : "Downloaded.", "ok");
+      const note = skipped ? ` ${skipped} slide${skipped === 1 ? " was" : "s were"} still being read, so ${skipped === 1 ? "it has" : "they have"} no text boxes yet; download again when reading is done to get them.` : "";
+      status(kind === "pptx" ? `PowerPoint downloaded${motion ? ", with your transitions and animations" : ""}. Opens in PowerPoint, Keynote or Google Slides (File → Import).${note}` : `Downloaded.${note}`, "ok");
       setTimeout(() => installPrompt(kind), 1200);
     } catch (error) {
       status(error.message || "Export failed.", "error");
       track("Slide deck export failed", { format: kind, slides: deck.slides.length, error: String(error?.message || "unknown").slice(0, 80) });
+    } finally {
+      document.removeEventListener("visibilitychange", onHide);
+      exporting = null;
+      exportBusy(false);
     }
   }
 })();
