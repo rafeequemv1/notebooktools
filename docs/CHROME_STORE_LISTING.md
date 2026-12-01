@@ -1,8 +1,7 @@
-# Chrome Web Store listing: NotebookTools v0.13.0
+# Chrome Web Store listing: NotebookTools v0.15.39
 
-This replaces `version 0.1/CHROME_STORE_LISTING.md`, which was written for v0.2.3.
-NotebookTools is already live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`),
-so this is an **update**: upload a new package and update the listing text and privacy tab.
+NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so this is an
+**update**: upload the new package, then update the listing text, images and privacy tab.
 
 ## Build the package
 
@@ -10,54 +9,58 @@ so this is an **update**: upload a new package and update the listing text and p
 bash scripts/build-extension-zip.sh
 ```
 
-Upload `dist/notebooktools-extension.zip`. It is built from `notebooktools-extension/`
-(v0.13.0). Do not upload the old `version 0.1/extension` folder.
+Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.15.39).
 
----
+## Images
+
+Upload from `store-assets/` (regenerate with `node scripts/store-assets/render.js`):
+screenshots 1–5 in order, `promo-small-440x280.png` as the small promo tile and
+`promo-marquee-1400x560.png` as the marquee.
 
 ## Extension name (75 chars max)
 
 ```
-NotebookTools — Import to NotebookLM
+NotebookTools — Import, Organize & Export for NotebookLM
 ```
 
 ## Short description (132 chars max)
 
 ```
-Import YouTube, webpages, X, Reddit and AI chats into NotebookLM free. Pro adds a notebooks dashboard, makers and prompt library.
+Bulk import YouTube, webpages, AI chats into NotebookLM. Organize notebooks, edit slides as PowerPoint, export flashcards to Anki.
 ```
 
 ## Detailed description
 
 ```
-NotebookTools is a Chrome extension for Google NotebookLM (now Gemini Notebook). Importing is free; Pro unlocks the rest for a one-time $49.
+NotebookTools is the toolkit Google NotebookLM (now Gemini Notebook) is missing. Bring in sources from anywhere, keep every notebook organized, and take what NotebookLM makes into PowerPoint, Anki, Kahoot, PDF and Word. Free to start; Pro is a one-time $49.
 
-FREE: EVERY WAY TO IMPORT
-• YouTube: an import button on every watch page; whole playlists and channels in bulk
-• Webpages: add the current tab in one click, or extract every link on a page
-• X, Reddit, LinkedIn and AI chats (ChatGPT, Claude, Gemini, Perplexity, Grok): import as clean text
+FREE
+• YouTube: a "Send to NotebookLM" button on every video; whole playlists and channels in bulk
+• Webpages and open tabs: one page or every tab at once, or every link on a page
+• AI chats: ChatGPT, Claude, Gemini, Perplexity, Grok and Kimi conversations as clean sources
+• X threads, Reddit, LinkedIn and Google Docs as clean text
 • Highlights: right-click selected text → Add to NotebookLM
-• Bulk queue: paste links or add all open tabs at once
-• Source meter: see how close each notebook is to its source limit
+• Bulk import queue and a source-limit meter on every notebook
+• Slide editor: open a NotebookLM slide deck, fix any word, move pictures, translate it into 36 languages, and download an editable PowerPoint or PDF
+• Flashcards and quizzes: export to Anki, Quizlet, Kahoot, Wayground (Quizizz), Moodle, CSV or a printable sheet
 
-PRO: $49 ONCE, LIFETIME ACCESS
-• Notebooks dashboard: every notebook in one table, with folders, tags and favorites
+PRO: $49 ONCE, LIFETIME
+• Notebooks dashboard: every notebook in one place with folders, tags, pins, favorites and search across notebooks, sources and notes
 • Source manager: duplicate scan, Google Drive refresh and bulk actions
-• Studio files, and Studio outputs created as you import
-• Blog maker and carousel maker from your notebook
-• Snapshots: capture, annotate and send screenshots to a notebook
-• Prompt library with / commands inside NotebookLM chat
-• Chat export to PDF and Word
+• Prompt library with / commands, and a prompt queue that sends up to 25 prompts one after another
+• Chat export: answers to PDF, Word or Markdown, copy with citations, whole chats in six formats
+• Export whole notebooks, compare and merge notebooks
+• Studio files, blog maker, carousel maker and snapshots
 • Every future Pro feature, no subscription
 
 HOW IT WORKS
 1. Sign in to NotebookLM at notebooklm.google.com
 2. Install NotebookTools and pin it
-3. Import from any page, the NotebookTools toolbar button, or right-click
-NotebookTools uses your existing Google sign-in for NotebookLM. A NotebookTools account is only needed for Pro.
+3. Import from any page, the toolbar button or right-click; the NotebookTools toolbar appears inside every notebook
+Imports use your existing NotebookLM sign-in. A NotebookTools account (Google or email) is only needed for Pro.
 
 PRIVACY
-Imports go from your browser straight to NotebookLM. We do not sell data. The optional account stores only your email, plan and purchase record. Policy: https://www.notebooktools.com/privacy
+Imports go from your browser straight to NotebookLM. Slide decks are edited and translated on your device. We do not sell data. The optional account stores only your email, plan and purchase record. Policy: https://www.notebooktools.com/privacy
 
 NOT AFFILIATED WITH GOOGLE
 NotebookTools is independent and is not affiliated with, endorsed by, or sponsored by Google.
@@ -91,6 +94,16 @@ Reads the URL and title of the current tab when the user clicks import, so that 
 Stores the user's preferences, import queue, saved prompts, snapshots and sign-in session locally on the device.
 ```
 
+### unlimitedStorage
+```
+Saved slide-deck presentations (their slide pictures) and snapshots are kept on the user's device in IndexedDB and can exceed the default storage quota.
+```
+
+### downloads (optional, requested when first used)
+```
+Saves exported files the user asks for (PowerPoint, PDF, Word, flashcard files, notebook ZIPs) and finds NotebookLM files the user downloads so they can be reopened in the slide editor.
+```
+
 ### contextMenus
 ```
 Adds right-click actions: send highlighted text to NotebookLM, extract the links on a page for bulk import, and capture a snapshot.
@@ -99,6 +112,11 @@ Adds right-click actions: send highlighted text to NotebookLM, extract the links
 ### tabs
 ```
 Lists open tabs when the user chooses "add open tabs" for bulk import, detects NotebookLM tabs, and opens the notebooks dashboard and checkout pages.
+```
+
+### identity
+```
+Lets the user sign in to their optional NotebookTools account with Google (chrome.identity.launchWebAuthFlow), only when they click "Continue with Google".
 ```
 
 ### scripting
@@ -125,7 +143,7 @@ Tick these data types:
 | Data type | Why |
 |---|---|
 | **Personally identifiable information** | Email address, only for users who create an optional account (Pro). |
-| **Authentication information** | Password and session token for the optional account, sent to our auth provider (Supabase). |
+| **Authentication information** | Password or Google sign-in, and the session token, for the optional account, handled by our auth provider (Supabase). |
 | **Website content** | Text, links and URLs of pages the user chooses to import, sent to the user's own NotebookLM. |
 
 Leave everything else unticked (no health, financial/payment, location, web history, user activity or personal communications collected by the extension; payments happen on Dodo Payments' checkout page, not in the extension).
@@ -139,10 +157,11 @@ Then certify all three:
 
 ## Before you submit
 
-- [ ] Supabase → Authentication → URL Configuration: add `https://www.notebooktools.com/account` to **Redirect URLs** (email confirmation and password-reset links land there)
+- [ ] Supabase → Authentication → URL Configuration → **Redirect URLs**: `https://www.notebooktools.com/account` (email links and website Google sign-in) and `https://fhjgbniefbimnklnnomlhkkiekcjddmj.chromiumapp.org/**` (extension Google sign-in)
+- [x] Supabase Google provider enabled (checked 30 Nov 2026)
 - [ ] Supabase → Authentication → Emails → Templates: paste the branded templates from `supabase/templates/`
 - [ ] Supabase → Authentication → Attack Protection: turn on **leaked password protection**
 - [ ] Dodo dashboard: webhook endpoint points to `https://vgqfjwwnezwhzwfhpmkz.supabase.co/functions/v1/dodo-webhook` for `payment.succeeded` and `refund.succeeded`, live mode
 - [ ] End-to-end test with a real purchase (refund it afterwards): buy → Pro unlocks in the extension → "Pro is active" email arrives → refund → plan returns to Free
-- [ ] Update screenshots: add one of the notebooks dashboard and one of the upgrade dialog
+- [x] Screenshots and promo tiles: `store-assets/`
 - [ ] Build the zip, upload, paste the text above, update the privacy tab, submit

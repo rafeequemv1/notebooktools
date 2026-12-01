@@ -235,7 +235,7 @@
               '<div class="acct-who"><span class="acct-avatar">' + esc((s.user.name || s.user.email || "?").charAt(0).toUpperCase()) + '</span><span class="acct-name">' + who + '</span></div>' +
               '<div class="acct-plan' + (pro ? ' is-pro' : '') + '"><span class="acct-badge">' + (pro ? 'Pro' : 'Free') + '</span>' +
               (pro ? '<p>Pro for life' + (since ? ', since ' + esc(since) : '') + '. Every feature is unlocked in the extension.</p>'
-                   : '<p>Imports, the notebooks hub and the slide editor are free. Pro unlocks the rest, once, for life.</p><a class="button button-primary" id="getPro" href="' + esc(auth.tieCheckout(CHECKOUT, s)) + '" target="_blank" rel="noopener noreferrer">Get Pro, $49 once</a>') +
+                   : '<p>Every way to import, the slide editor and flashcard export are free. Pro adds the notebooks dashboard, folders and tags, chat export, the prompt queue and more, once, for life.</p><a class="button button-primary" id="getPro" href="' + esc(auth.tieCheckout(CHECKOUT, s)) + '" target="_blank" rel="noopener noreferrer">Get Pro, $49 once</a>') +
               '</div>' +
               '<div class="acct-ext"><p><strong>Use it in the extension:</strong> open the NotebookTools side panel and sign in with the same ' + (s.user.avatar ? 'Google account' : 'email') + '. Your plan follows you.</p>' +
               '<a class="button button-ghost" href="' + STORE + '" target="_blank" rel="noopener noreferrer">Get the extension</a></div>' +
