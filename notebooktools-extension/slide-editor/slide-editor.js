@@ -234,6 +234,9 @@
   // After a download on the website: the extension puts this editor inside NotebookLM
   function installPrompt(kind) {
     if (!onWeb || document.querySelector(".se-install")) return;
+    // Phones, Safari and Firefox can't install the extension
+    const browser = document.documentElement.getAttribute("data-browser") || "chrome";
+    if (browser === "mobile" || browser === "other") return;
     try {
       if (localStorage.getItem("ntEditorInstallHidden") === "1" || sessionStorage.getItem("ntEditorInstallShown") === "1") return;
       sessionStorage.setItem("ntEditorInstallShown", "1");
@@ -245,10 +248,10 @@
     card.innerHTML = `
       <img src="/assets/logo-mark-32.png" alt="" width="28" height="28">
       <div class="se-install-text">
-        <p class="se-install-title">${what} Next time, skip the PDF.</p>
-        <p>The free NotebookTools extension opens NotebookLM slide decks in this editor right inside NotebookLM, and adds bulk import, folders and a prompt library.</p>
+        <p class="se-install-title">${what} Next time, skip the PDF download.</p>
+        <p>With the free NotebookTools extension, an <b>Edit deck</b> button appears on every slide deck in NotebookLM and opens it straight in this editor, with your edits saved. It also adds one-click import and flashcard export.</p>
         <div class="se-install-actions">
-          <a class="se-btn is-primary" href="${STORE_URL}" target="_blank" rel="noopener noreferrer" data-install="go">Add to Chrome, free</a>
+          <a class="se-btn is-primary" href="${STORE_URL}" target="_blank" rel="noopener noreferrer" data-install="go">${browser === "edge" ? "Add to Edge, free" : "Add to Chrome, free"}</a>
           <button type="button" class="se-btn" data-install="later">Not now</button>
           <button type="button" class="se-install-never" data-install="never">Don't show again</button>
         </div>
@@ -530,6 +533,55 @@
     }
   };
 
+  /* ---------- When a deck can't be opened: say why, and what to do ---------- */
+  const SPLIT_URL = "/tools/split-pdf-for-notebooklm";
+  const NLM_HOWTO = "In NotebookLM, open the slide deck in Studio, then ⋮ → Download, and open that PDF here.";
+  function unsupportedReason(files) {
+    const name = (files[0] && files[0].name) || "";
+    if (/\.(pptx?|key|odp)$/i.test(name)) return { text: `“${name}” is already a presentation file. This editor opens NotebookLM slide decks saved as PDF (or slide images). ${NLM_HOWTO}` };
+    if (/\.(heic|heif)$/i.test(name)) return { text: "iPhone HEIC photos can't be opened in the browser. Save them as JPG or PNG first, then try again." };
+    if (/\.(docx?|txt|md|html?)$/i.test(name)) return { text: `“${name}” is a document, not a slide deck. Open a NotebookLM slide deck PDF, or slide images (PNG, JPG, WebP). ${NLM_HOWTO}` };
+    return { text: `That file type isn't supported. Open a NotebookLM slide deck PDF, or slide images (PNG, JPG, WebP). ${NLM_HOWTO}` };
+  }
+  function pdfErrorKind(error) {
+    const n = `${error?.name || ""} ${error?.message || ""}`;
+    if (/password/i.test(n)) return "password";
+    if (/invalid|corrupt|unexpected|missing|xref|format error/i.test(n)) return "invalid-pdf";
+    if (/memory|allocation|out of/i.test(n)) return "too-large";
+    return "pdf-error";
+  }
+  function openErrorReason(error) {
+    switch (error?.kind) {
+      case "password": return { text: "This PDF is password-protected. Open it, print or save it as a new PDF without a password, then try again." };
+      case "invalid-pdf": return { text: `This file isn't a readable PDF: it may be damaged or didn't finish downloading. Download it again, then try again. ${NLM_HOWTO}` };
+      case "too-large": return { text: "This deck is too large for the browser to open in one go. Split it into smaller parts, then open each part.", link: [SPLIT_URL, "Split the PDF free"] };
+      case "too-many-pages": return { text: `This PDF has ${error.pages} pages. The editor opens decks of up to 150 slides; split it into parts, then open each part.`, link: [SPLIT_URL, "Split the PDF free"] };
+      case "bad-image": return { text: `“${error.file}” couldn't be read as an image. Save it as PNG or JPG, then try again.` };
+      case "empty": return { text: "No slides were found in that file." };
+      default: return { text: `That file couldn't be opened${error?.message ? ` (${error.message})` : ""}. Try downloading the deck again, or open slide images instead.` };
+    }
+  }
+  function startError(reason) {
+    let box = $("#seStartError");
+    if (!reason) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "seStartError";
+      box.className = "se-start-error";
+      box.setAttribute("role", "alert");
+      $("#seStart .se-start-card").prepend(box);
+    }
+    box.innerHTML = `<strong>Couldn't open that file.</strong> <span>${esc(reason.text)}</span>${reason.link ? ` <a href="${esc(reason.link[0])}">${esc(reason.link[1])} →</a>` : ""}`;
+  }
+  function openFailed(reason, kind, files, error) {
+    $("#seEditor").hidden = true;
+    $("#seStart").hidden = false;
+    status("");
+    startError(reason);
+    const f = files && files[0];
+    track("Slide deck open failed", { kind, type: f ? ((f.name.includes(".") ? f.name.split(".").pop() : f.type) || "").toLowerCase().slice(0, 20) : "", mb: f ? Math.round(f.size / 1048576) : 0, error: String(error?.message || "").slice(0, 80) });
+  }
+
   async function openFiles(files, options = {}) {
     const ocr = $("#seOcr").checked;
     const objectsOn = $("#seObjects").checked;
@@ -541,13 +593,19 @@
     $("#seStart").hidden = true;
     $("#seEditor").hidden = false;
     status("Opening…");
+    startError("");
+    const pdfs = files.filter((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name));
+    const images = files.filter((f) => /^image\/(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.type) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name));
+    if (!pdfs.length && !images.length) return openFailed(unsupportedReason(files), "unsupported", files);
     if (!loader.isOpen()) loader.show("Opening your deck");
     try {
-      const pdfs = files.filter((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name));
-      const images = files.filter((f) => /^image\//.test(f.type));
       newDeck(options.title || P.baseName((pdfs[0] || images[0] || { name: "slides" }).name), options.source);
       for (const f of pdfs) {
-        const { pdf, pageCount } = await S.loadPdf(await P.bytesOf(f));
+        if (f.size > 300 * 1024 * 1024) throw Object.assign(new Error("big"), { kind: "too-large" });
+        let opened;
+        try { opened = await S.loadPdf(await P.bytesOf(f)); } catch (error) { throw Object.assign(error, { kind: pdfErrorKind(error) }); }
+        const { pdf, pageCount } = opened;
+        if (pageCount > 150) throw Object.assign(new Error("pages"), { kind: "too-many-pages", pages: pageCount });
         for (let i = 1; i <= pageCount; i += 1) {
           status(`Opening slide ${i} of ${pageCount}…`);
           const page = await S.renderOriginal(pdf, i);
@@ -557,7 +615,8 @@
         }
       }
       for (const f of images) {
-        const img = await createImageBitmap(f);
+        let img;
+        try { img = await createImageBitmap(f); } catch (_e) { throw Object.assign(new Error("image"), { kind: "bad-image", file: f.name }); }
         const canvas = document.createElement("canvas");
         canvas.width = S.W;
         canvas.height = Math.round((S.W * img.height) / img.width);
@@ -565,12 +624,10 @@
         deck.slides.push(S.newSlide(canvas));
         loader.frame(images.indexOf(f), images.length, canvas);
       }
-      if (!deck.slides.length) throw new Error("No slides found in that file.");
+      if (!deck.slides.length) throw Object.assign(new Error("empty"), { kind: "empty" });
     } catch (error) {
       loader.hide();
-      status(error.message || "That file couldn't be opened. If the PDF has a password, remove it first.", "error");
-      track("Slide deck open failed", { error: String(error?.message || "unknown").slice(0, 80) });
-      return;
+      return openFailed(openErrorReason(error), error?.kind || "unknown", files, error);
     }
     loader.hide();
     const readStart = Date.now();

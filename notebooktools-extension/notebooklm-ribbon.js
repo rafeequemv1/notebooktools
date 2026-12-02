@@ -443,7 +443,6 @@
     "studio-files": "studio-files",
     blog: "blog-maker",
     carousel: "carousel-maker",
-    editdeck: "studio-files",
     snapdoc: "snapshots",
     prompts: "prompt-library",
     hub: "notebooks-hub",
