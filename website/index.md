@@ -161,23 +161,32 @@ New to NotebookLM? [What it is](https://www.notebooktools.com/blog/what-is-noteb
 
 Pricing
 
-## Import free. Unlock everything for life.
+## Use almost everything free. Go unlimited for life.
 
-Every import option is free. Pro is a single $49 payment that unlocks the dashboard, makers and tools, now and as new ones arrive.
+Every import, the slide editor and flashcard export are free with no limits. The dashboard, exports, prompts and makers are free to use every day, with limits. Pro removes every limit for a single $49 payment.
 
 Free
 
 $0 forever
 
-Every way to get content into NotebookLM.
+Everything you need to start, and a daily taste of every tool.
 
 [Add to Chrome](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj)
 
-- One-click import: YouTube, webpages, X, Reddit and AI chats
-- Right-click highlights to a notebook
-- Bulk queue: pasted links, open tabs, playlists and channels
-- Link extraction from any page
-- Source limit meter
+Unlimited
+
+- Every import: YouTube, webpages, X, Reddit, AI chats, highlights, bulk queue
+- Slide editor with PowerPoint download and translation
+- Flashcards and quizzes to Anki, Quizlet and Kahoot
+- Notebooks dashboard with search, pins and favorites
+
+Free with limits
+
+- 3 folders and 5 tags
+- 5 chat exports a day
+- 10 saved prompts, prompt queue of 3
+- 5 snapshots a day
+- 3 blog posts or carousels a month
 
 Lifetime
 
@@ -185,20 +194,38 @@ Pro
 
 $49 one-time
 
-Everything in Free, plus every tool, for life.
+No limits on anything, now and as new tools arrive.
 
 [Get Pro, $49 once](https://checkout.dodopayments.com/buy/pdt_0NqwhiU4r4xHT1O5izA99?quantity=1&metadata_app=notebooktools&redirect_url=https%3A%2F%2Fwww.notebooktools.com%2F%3Fcheckout%3Dsuccess%23pricing)
 
-- Notebooks dashboard with folders, tags and favorites
-- Source manager: duplicate scan, Drive refresh, bulk actions
-- Studio files and Studio outputs on import
-- Blog maker and carousel maker
-- Snapshots with annotation
-- Prompt library with / commands
-- Chat export to PDF and Word
+- Unlimited folders and tags, plus bulk move, tag and delete
+- Unlimited chat export: PDF, Word, Markdown, with citations
+- Unlimited saved prompts, prompt queue of 25
+- Source manager: bulk delete and Drive refresh
+- Unlimited snapshots, blog posts and carousels, no watermark
+- Whole-notebook export, compare and merge
+- Studio outputs created as you import
 - Every future Pro feature, no subscription
 
-Buy with the email you use in the extension (side panel → **Sign in**), or create your account with that email afterwards. Pro switches on by itself once payment completes, and we email you a confirmation. Secure checkout by Dodo Payments.
+| Feature | Free | Pro |
+|---|---|---|
+| Every import: YouTube, webpages, X, Reddit, AI chats, highlights, bulk queue | Unlimited | Unlimited |
+| Slide editor and PowerPoint download | Unlimited | Unlimited |
+| Flashcards and quizzes to Anki, Quizlet, Kahoot, Moodle | Unlimited | Unlimited |
+| Notebooks dashboard with search, pins and favorites | ✓ | ✓ |
+| Folders and tags | 3 folders, 5 tags | Unlimited |
+| Move, tag or delete notebooks in bulk | — | ✓ |
+| Chat export: PDF, Word, Markdown, copy with citations | 5 a day | Unlimited |
+| Saved prompts and the / menu | 10 prompts | Unlimited |
+| Prompt queue | 3 prompts a run | 25 prompts a run |
+| Source manager: duplicates and Drive refresh | Scan + 3 refreshes a day | Bulk delete and refresh |
+| Snapshots | 5 a day | Unlimited |
+| Blog maker and carousel maker | 3 a month | Unlimited, no watermark |
+| Whole-notebook ZIP export | 1 a month | Unlimited |
+| Compare and merge notebooks, Studio outputs on import | — | ✓ |
+| Future Pro features | — | Included for life |
+
+Sign in with the same account in the extension and on this site (Google or email). Pro switches on by itself once payment completes, and we email you a confirmation. Secure checkout by Dodo Payments.
 
 FAQ
 
@@ -210,7 +237,7 @@ NotebookTools is a Chrome extension that helps you import content into Google No
 
 ### Is NotebookTools free?
 
-Yes for imports. The **Free plan includes every import option**: YouTube, webpages, X, AI chats, highlights and the bulk queue. **Pro** is a one-time **$49 USD** that unlocks the notebooks dashboard, source manager, blog and carousel makers, snapshots, prompt library and chat export, plus every future Pro feature, for life. Buy with the email you use in the extension and Pro turns on automatically. No subscription.
+Yes. **Every import, the slide editor and flashcard export are free with no limits**, and the notebooks dashboard, chat export, saved prompts, snapshots and the blog and carousel makers are free to use every day with limits (for example 5 chat exports a day and 3 folders). **Pro** is a one-time **$49 USD** that removes every limit and adds bulk actions, notebook merge and every future Pro feature, for life. No subscription.
 
 ### How is this different from importing in NotebookLM directly?
 
