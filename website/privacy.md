@@ -3,7 +3,7 @@
 > NotebookTools privacy policy: no data sales. Imports use your NotebookLM session in Chrome; optional accounts store only your email, plan and purchase record.
 > Source: https://www.notebooktools.com/privacy
 
-Last updated: October 2026 · NotebookTools extension version 0.6.0
+Last updated: December 2026 · NotebookTools extension version 0.15.39
 
 NotebookTools is an independent Chrome extension that helps you import content into your Google NotebookLM account — including YouTube videos, X (Twitter) posts and articles, webpage URLs, and text you highlight on the web. This policy explains what data the extension handles and what we do not collect.
 
@@ -25,13 +25,17 @@ NotebookTools does not collect analytics. Imports go straight from your browser 
 
 ## Accounts and payments
 
-Signing in is optional; every Free feature works without an account. If you create an account in the side panel, we store:
+Signing in is optional; every Free feature works without an account. You can sign in in the extension or on notebooktools.com, with Google (including Google One Tap on the website) or with an email and password. We store:
 
-- Your email address and a securely hashed password (handled by our authentication provider, Supabase).
+- Your email address, and either a securely hashed password or, if you sign in with Google, the name and profile picture Google shares (handled by our authentication provider, Supabase). We ask Google only for your email, name and profile picture.
 - Your plan (Free or Pro) and when Pro started.
 - For Pro purchases: the payment ID, amount, currency and the email used at checkout, so Pro can be matched to your account.
 
-This data is stored with [Supabase](https://supabase.com/privacy) in the EU (Ireland). Payments are processed by [Dodo Payments](https://dodopayments.com/privacy-policy), our merchant of record; we never see or store your card details. The extension keeps your sign-in session locally in Chrome on your device. To delete your account and its data, contact us via the [support page](https://www.notebooktools.com/support).
+This data is stored with [Supabase](https://supabase.com/privacy) in the EU (Ireland). Payments are processed by [Dodo Payments](https://dodopayments.com/privacy-policy), our merchant of record; we never see or store your card details. The extension keeps your sign-in session locally in Chrome, and the website keeps it in your browser's local storage, on your device. To delete your account and its data, contact us via the [support page](https://www.notebooktools.com/support).
+
+## Slide editor and translation
+
+The slide editor reads, edits and exports slide decks entirely in your browser; decks are never uploaded to us. Saved presentations stay in your browser's storage. Translating a deck uses the translator built into Chrome, which runs on your device; the text is not sent to NotebookTools.
 
 ## What we send
 
