@@ -1239,6 +1239,7 @@
 .se-el { box-sizing: border-box; cursor: move; position: absolute; }
 .se-el:hover { outline: 1px dashed rgba(138, 180, 248, 0.8); }
 .se-el.is-selected { outline: 2px solid #4c8df6; z-index: 3; }
+.se-el.is-selected.is-card { z-index: auto; } /* a card stays under its own text and icon */
 .se-text { display: flex; flex-direction: column; overflow: visible; }
 .se-txt { outline: none; overflow-wrap: break-word; white-space: pre-wrap; }
 .se-text.is-editing { cursor: text; outline: 2px solid #4c8df6; }

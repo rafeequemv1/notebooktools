@@ -1,6 +1,6 @@
 # Edit NotebookLM Infographics
 
-> NotebookLM infographics download as a flat image, so you can't fix a typo or change a word. Open the image here: the text is read with OCR, painted out, and put back as real text boxes in the same places, with headlines and big figures included. Icons become separate pictures you can move or delete. Edit, translate into 36 languages, then download a PNG, a PDF or an editable PowerPoint. Everything runs in your browser.
+> NotebookLM infographics download as a flat image, so you can't fix a typo or change a word. Open the image here: the text is read with OCR, painted out, and put back as real text boxes in the same places, with headlines and big figures included. Cards, tiles and banners become real shapes you can recolour, resize or move (their text and icons move with them), and icons become separate pictures. Edit, translate into 36 languages, then download a PNG, a PDF or an editable PowerPoint. Everything runs in your browser.
 
 - Tool: https://www.notebooktools.com/tools/edit-notebooklm-infographic
 - Price: free, no sign-up
@@ -11,7 +11,7 @@
 
 1. In NotebookLM, open the infographic in Studio and download it (PNG).
 2. Drop the image here, or click Try with a sample. Keep "Editable text (OCR)" on.
-3. Wait a few seconds while the text is read: headlines, figures and paragraphs become text boxes, icons become pictures.
+3. Wait a few seconds while the text is read: headlines, figures and paragraphs become text boxes, cards and banners become shapes, icons become pictures.
 4. Double-click any text to change it. Drag to move, use the handles to resize, and use the panel on the right for font, size and colour.
 5. Optional: click Translate to put the whole infographic into another language.
 6. Click Download PNG (or choose PDF or PowerPoint from the arrow menu).
@@ -33,6 +33,10 @@ Close, not identical. Fonts are matched to the nearest common font and the area 
 ### Can I move or delete the icons?
 
 Yes, on plain backgrounds. Icons and illustrations become separate pictures you can drag, resize or delete, and they stay separate objects in the PowerPoint download.
+
+### Can I change the cards and boxes?
+
+Yes. Stat cards, icon tiles and banners become real shapes: change their colour, corner rounding or border, resize them, or drag them and the text and icons on them move along. In the PowerPoint download they stay editable shapes.
 
 ### Can I translate a NotebookLM infographic?
 

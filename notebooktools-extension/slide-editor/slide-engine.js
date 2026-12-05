@@ -2191,6 +2191,8 @@ window.NTSlides = (() => {
       // edges left where text was painted out (a coloured cell, a soft gradient)
       if (pix.filter((j) => paintedHalf[j]).length >= n * 0.85) continue;
       if (Math.min(w, h) <= 5) continue; // a straight line: rule, border, band edge
+      // (on a tall page: the faint rounded corner of a tinted tile, a short thin arc, is the tile's edge)
+      if (options.icons && ext < 40 && n / ext < 5) continue;
       // A box or card: its pixels all sit along its own edges
       const rim = Math.max(6, Math.round(Math.min(w, h) * 0.06));
       let onRim = 0;
@@ -2211,7 +2213,14 @@ window.NTSlides = (() => {
         }
         return tests >= 4 && hit / tests >= 0.8;
       };
-      if (w >= 30 && h >= 16 && onRim / n > 0.85 && !filledSmall() && !softPhoto(sd, busy, sw, x0 + rim + 2, y0 + rim + 2, x1 - rim - 2, y1 - rim - 2)) continue;
+      // (a small line icon, a clock or a document drawn as an outline, is a picture, not a card:
+      // only on a tall page such as an infographic, where icons sit in tinted tiles)
+      const lineIcon = () => {
+        if (!options.icons || Math.max(w, h) > 80 || Math.min(w, h) < 24 || Math.max(w, h) > 1.6 * Math.min(w, h)) return false;
+        for (let y = y0; y <= y1; y += 1) for (let x = x0; x <= x1; x += 1) if (paintedHalf[y * sw + x]) return false;
+        return true;
+      };
+      if (w >= 30 && h >= 16 && onRim / n > 0.85 && !filledSmall() && !lineIcon() && !softPhoto(sd, busy, sw, x0 + rim + 2, y0 + rim + 2, x1 - rim - 2, y1 - rim - 2)) continue;
       // A lone thin stroke (a diagonal leader line, an arrow) stays in the background
       const cx = mx / n, cy = my / n;
       const vxx = mxx / n - cx * cx, vyy = myy / n - cy * cy, vxy = mxy / n - cx * cy;
@@ -2406,7 +2415,8 @@ window.NTSlides = (() => {
     boxes = boxes.filter((b) => {
       const w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1;
       // Big enough to be a picture, not the whole slide (a full-slide photo stays the background)
-      return w * h < slideArea * 0.8 && w * h > slideArea * 0.002 && Math.max(w, h) >= 24 && b.n / (w * h) > 0.02;
+      // (on a tall page, small is judged against a 16:9 slide of the same width, so icons count)
+      return w * h < slideArea * 0.8 && w * h > (options.icons ? Math.min(slideArea, sw * sw * 0.5625) : slideArea) * 0.002 && Math.max(w, h) >= 24 && b.n / (w * h) > 0.02;
     });
     if (!boxes.length) return { objects: [] };
 
@@ -3036,6 +3046,17 @@ window.NTSlides = (() => {
   // or an ellipse's share of it. A card is taken only when everything inside it is taken too
   // (nested shapes, or text and pictures already out), so nothing is hidden under it; its soft
   // shadow goes with it. Only on a page of one plain colour.
+  // Is this pixel a mix of colours a and b (an anti-aliased edge between them)?
+  function blendOf(d, i, a, b) {
+    const v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (len < 300) return false;
+    const q = [d[i] - a[0], d[i + 1] - a[1], d[i + 2] - a[2]];
+    const t = (q[0] * v[0] + q[1] * v[1] + q[2] * v[2]) / len;
+    if (t < -0.05 || t > 1.05) return false;
+    const off = Math.hypot(q[0] - t * v[0], q[1] - t * v[1], q[2] - t * v[2]);
+    return off < 18;
+  }
+
   function findPanels(slide) {
     const W0 = slide.w, H0 = slide.h, N = W0 * H0;
     const ctx = slide.clean.getContext("2d", { willReadFrequently: true });
@@ -3106,6 +3127,7 @@ window.NTSlides = (() => {
       const shadow = rows > 0 && dark >= rows * 0.6;
       shapes.set(r.id, {
         id: id(), type, x: r.x0, y: r.y0, w: bw, h: bh, fill: hex(median(r.rs), median(r.gs), median(r.bs)),
+        rgb: [median(r.rs), median(r.gs), median(r.bs)],
         stroke: null, strokeWidth: 0, opacity: 1, ...(type === "rect" ? { radius: Math.min(Math.round(t / 0.293), Math.floor(Math.min(bw, bh) / 2)) } : {}),
         ...(shadow ? { shadow: true } : {}), detected: true, _r: r
       });
@@ -3116,21 +3138,24 @@ window.NTSlides = (() => {
       const r = s._r, pad = s.shadow ? 34 : 3;
       for (let y = Math.max(0, r.y0 - pad); y <= Math.min(H0 - 1, r.y1 + pad + (s.shadow ? 12 : 0)); y += 1) for (let x = Math.max(0, r.x0 - pad); x <= Math.min(W0 - 1, r.x1 + pad); x += 1) {
         const p = y * W0 + x, l = lab[p];
-        if (l === -1) continue;
+        // (the page right at its edge is set to the exact page colour: no faint outline is left)
+        if (l === -1) { if (x >= r.x0 - 3 && x <= r.x1 + 3 && y >= r.y0 - 3 && y <= r.y1 + 3) { const i = p * 4; d[i] = pc[0]; d[i + 1] = pc[1]; d[i + 2] = pc[2]; } continue; }
         const inBox = x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
         const o = l > 0 ? regions[l] : null;
         // Around it only edges and shadow (a little darker than the page), never a neighbour
         if (!inBox && !(o && o.n < SMALL) && !(l === r.id)) {
           const i = p * 4;
           const darker = lum(pc) - lum([d[i], d[i + 1], d[i + 2]]);
-          if (!(darker > 0 && darker < 40 && near(i, pc, 90))) continue;
+          // (its soft edge: a blend of its colour and the page, just outside it)
+          const edge = x >= r.x0 - 3 && x <= r.x1 + 3 && y >= r.y0 - 3 && y <= r.y1 + 3 && blendOf(d, i, pc, s.rgb);
+          if (!edge && !(darker > 0 && darker < 40 && near(i, pc, 90))) continue;
         }
         const i = p * 4;
         d[i] = pc[0]; d[i + 1] = pc[1]; d[i + 2] = pc[2];
       }
     }
     ctx.putImageData(img, 0, 0);
-    return [...shapes.values()].map(({ _r, ...s }) => s).sort((a, b) => b.w * b.h - a.w * a.h);
+    return [...shapes.values()].map(({ _r, rgb, ...s }) => s).sort((a, b) => b.w * b.h - a.w * a.h);
   }
 
   // A flat shape as a native one: a (rounded) rectangle or an ellipse, with its colour, corner

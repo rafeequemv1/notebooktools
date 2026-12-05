@@ -12,6 +12,8 @@
   const app = $("#seApp");
   // Infographic page: same editor, tuned for one tall image (NotebookLM infographic)
   const IG = app.dataset.mode === "infographic";
+  // Infographics: cards, tiles and banners become shapes, line icons become pictures of their own
+  const readOpts = (objects) => (IG && objects ? { objects, shapes: true, icons: true } : { objects });
   const PRIMARY = IG ? { act: "png-one", label: "Download PNG" } : { act: "pptx", label: "Download PowerPoint" };
   if (!app) return;
 
@@ -471,7 +473,7 @@
         s.status = "working";
         markScanning();
         try {
-          await S.analyze(s, (p) => showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length} · ${Math.round(p * 100)}%`), { objects: objectsOn });
+          await S.analyze(s, (p) => showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length} · ${Math.round(p * 100)}%`), readOpts(objectsOn));
         } catch (_error) {
           S.skipAnalysis(s);
           s.status = "error";
@@ -656,7 +658,7 @@
           s.status = "working";
           markScanning();
           try {
-            await S.analyze(s, (p) => showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length} · ${Math.round(p * 100)}%`), { objects: objectsOn });
+            await S.analyze(s, (p) => showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length} · ${Math.round(p * 100)}%`), readOpts(objectsOn));
           } catch (_error) {
             S.skipAnalysis(s);
             s.status = "error";
@@ -674,8 +676,10 @@
           const failed = deck.slides.filter((x) => x.status === "error").length;
           if (ocr) track("Slide deck read", { slides: deck.slides.length, failed, seconds: Math.round((Date.now() - readStart) / 1000) });
           const textCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.type === "text").length, 0);
-          const objCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected).length, 0);
-          status(ocr ? `Ready. ${textCount} text boxes${objCount ? ` and ${objCount} picture${objCount === 1 ? "" : "s"}` : ""} found${failed ? `; ${failed} slide${failed === 1 ? "" : "s"} couldn't be read` : ""}. Double-click any text to edit it; drag pictures to move them.` : "Ready.", "ok");
+          const objCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected && e.type === "image").length, 0);
+          const shapeCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected && e.type !== "image").length, 0);
+          const found = [`${textCount} text boxes`, objCount && `${objCount} picture${objCount === 1 ? "" : "s"}`, shapeCount && `${shapeCount} shape${shapeCount === 1 ? "" : "s"}`].filter(Boolean);
+          status(ocr ? `Ready. ${found.length > 1 ? `${found.slice(0, -1).join(", ")} and ${found[found.length - 1]}` : found[0]} found${failed ? `; ${failed} slide${failed === 1 ? "" : "s"} couldn't be read` : ""}. Double-click any text to edit it; drag pictures to move them.` : "Ready.", "ok");
         }
       });
     });
@@ -822,7 +826,7 @@
 
   function elementNode(el) {
     const node = document.createElement("div");
-    node.className = `se-el se-${el.type}${el.id === selected ? " is-selected" : ""}${el.locked ? " is-locked" : ""}`;
+    node.className = `se-el se-${el.type}${el.id === selected ? " is-selected" : ""}${el.locked ? " is-locked" : ""}${el.detected && isShape(el) ? " is-card" : ""}`;
     node.dataset.id = el.id;
     paint(node, el);
     if (el.id === selected) addHandles(node, el);
@@ -1798,7 +1802,7 @@
       renderAll();
       queue = queue.then(async () => {
         showProgress("Reading text on this slide…");
-        try { await S.analyze(s, (p) => showProgress(`Reading text… ${Math.round(p * 100)}%`), { objects: $("#seObjects").checked }); } catch (_e) { S.skipAnalysis(s); s.status = "error"; }
+        try { await S.analyze(s, (p) => showProgress(`Reading text… ${Math.round(p * 100)}%`), readOpts($("#seObjects").checked)); } catch (_e) { S.skipAnalysis(s); s.status = "error"; }
         showProgress("");
         if (deck.slides.includes(s)) { renderThumb(deck.slides.indexOf(s)); if (slide() === s) { renderStage(); renderPanels(); } }
         scheduleSave(400);
@@ -1945,6 +1949,14 @@
     refreshThumbSoon();
     status("Merged into one picture.");
   }
+  // A card found on the slide carries what sits on it (its text, its icon) when it's moved
+  function ridersOf(el) {
+    if (!el.detected || !isShape(el) || el.rotate) return [];
+    const list = slide()?.elements || [];
+    const at = list.indexOf(el), pad = 4;
+    return list.filter((o, i) => i > at && !o.locked && !o.rotate && o.x >= el.x - pad && o.y >= el.y - pad && o.x + o.w <= el.x + el.w + pad && o.y + o.h <= el.y + el.h + pad)
+      .map((o) => ({ id: o.id, x: o.x, y: o.y }));
+  }
   $("#seStage").addEventListener("pointerdown", (event) => {
     const node = event.target.closest(".se-el");
     if (mergeFrom) {
@@ -1967,7 +1979,7 @@
     if (el.locked) return;
     const handle = event.target.closest("[data-handle]")?.dataset.handle || null;
     const r = node.getBoundingClientRect();
-    drag = { id: idv, handle, sx: event.clientX, sy: event.clientY, cx: r.left + r.width / 2, cy: r.top + r.height / 2, start: { x: el.x, y: el.y, w: el.w, h: el.h, rotate: el.rotate || 0 }, moved: false, before: snapshot(), snap: snapTargets(el) };
+    drag = { id: idv, handle, sx: event.clientX, sy: event.clientY, cx: r.left + r.width / 2, cy: r.top + r.height / 2, start: { x: el.x, y: el.y, w: el.w, h: el.h, rotate: el.rotate || 0 }, moved: false, before: snapshot(), snap: snapTargets(el), riders: handle ? [] : ridersOf(el) };
     $("#seStage").setPointerCapture(event.pointerId);
   });
   $("#seStage").addEventListener("pointermove", (event) => {
@@ -1998,6 +2010,14 @@
       if (event.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) y = st.y; else x = st.x; }
       el.x = Math.round(x);
       el.y = Math.round(y);
+      for (const r of drag.riders) {
+        const o = find(r.id);
+        if (!o) continue;
+        o.x = r.x + el.x - st.x;
+        o.y = r.y + el.y - st.y;
+        const n = nodeOf(o.id);
+        if (n) applyBox(n, o);
+      }
     } else {
       // Work in the element's own (rotated) frame.
       const a = (-(st.rotate || 0) * Math.PI) / 180;
