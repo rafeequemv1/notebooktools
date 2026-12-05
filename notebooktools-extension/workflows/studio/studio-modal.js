@@ -119,7 +119,7 @@
                 <span class="nts-title" title="${esc(a.title)}">${esc(a.title)}</span>
                 <span class="nts-meta">${[a.type, a.duration, status].filter(Boolean).map(esc).join(" · ")}</span>
               </span>
-              ${a.type === "Slide deck" && (!a.status || a.status === "ready") ? `<button type="button" class="nts-link nts-edit" data-edit="${esc(a.id)}" data-stop title="Open in the NotebookTools slide editor: editable text, export PowerPoint">Edit</button>` : ""}
+              ${(a.type === "Slide deck" || a.type === "Infographic") && (!a.status || a.status === "ready") ? `<button type="button" class="nts-link nts-edit" data-edit="${esc(a.id)}" data-stop title="${a.type === "Infographic" ? "Open in the NotebookTools infographic editor: editable text, movable cards and icons, export PNG" : "Open in the NotebookTools slide editor: editable text, export PowerPoint"}">Edit</button>` : ""}
               ${link ? `<a class="nts-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-stop>${a.downloadUrl ? "Download" : "Open"}</a>` : ""}
             </label>`;
           }).join("")}
@@ -204,8 +204,8 @@
         event.stopPropagation();
         const item = state.items.find((a) => a.id === edit.dataset.edit);
         const authUser = window.NotebookToolsNotebookLM?.currentPageAuthUser?.() ?? new URLSearchParams(location.search).get("authuser");
-        chrome.runtime.sendMessage({ type: "notebooktools-open-slide-editor", notebookId: state.notebookId, artifactId: item?.id, title: item?.title, authUser });
-        state.note = "Opening the slide editor in a new tab…";
+        chrome.runtime.sendMessage({ type: "notebooktools-open-slide-editor", notebookId: state.notebookId, artifactId: item?.id, title: item?.title, authUser, kind: item?.type === "Infographic" ? "infographic" : "deck" });
+        state.note = item?.type === "Infographic" ? "Opening the infographic editor in a new tab…" : "Opening the slide editor in a new tab…";
         render();
         return;
       }

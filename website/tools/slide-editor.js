@@ -5,6 +5,8 @@
    Layout: top bar (file, insert, view, export) · format strip that changes
    with the selection · slides | stage | inspector (Design / Motion). */
 (() => {
+  // the sample infographic sits next to this script (the website's /tools, the extension's /slide-editor)
+  const IG_SAMPLE = new URL("samples/notebooklm-style-infographic.png", (document.currentScript && document.currentScript.src) || location.href).href;
   const P = NTPdf;
   const S = NTSlides;
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -157,7 +159,7 @@
       <span class="se-btn is-icon">${ico("text")}</span>`;
     const body = part(".se-body");
     if (IG) {
-      const img = `<img src="samples/notebooklm-style-infographic.png" alt="" loading="lazy">`;
+      const img = `<img src="${IG_SAMPLE}" alt="" loading="lazy">`;
       body.querySelector(".se-thumbs").innerHTML = `<span class="se-thumb is-on is-tall"><span class="se-thumb-n">1</span><span class="se-thumb-img">${img}</span></span>`;
       body.querySelector(".se-stage-wrap").innerHTML = `<div class="se-ghost-stage is-tall">${img}<span class="se-ghost-sel" style="left:6.5%;top:6.5%;width:70%;height:12%">${["nw", "ne", "se", "sw"].map((d) => `<i class="se-handle is-${d}"></i>`).join("")}</span></div>`;
     } else {

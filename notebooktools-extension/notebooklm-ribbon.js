@@ -337,7 +337,8 @@
       ["blog", "doc", "Blog post", "with slide images"],
       ["carousel", "carousel", "Carousel", "from a slide deck"],
       ["snapdoc", "camera", "Snapshots", "capture, review, write"],
-      ["editdeck", "studio", "Edit a slide deck", "editable text, PowerPoint"]
+      ["editdeck", "studio", "Edit a slide deck", "editable text, PowerPoint"],
+      ["editinfographic", "studio", "Edit an infographic", "editable text, PNG"]
     ].map(([value, ic, label, hint]) => `<button type="button" class="ntr-menu-item" data-value="${value}">${icon(ic, 15)}<span>${esc(label)} <small class="ntr-menu-hint">${esc(hint)}</small></span></button>`).join("");
     openMenu(anchor, `<p class="ntr-menu-title">Create from this notebook</p>${items}`, (value) => {
       closeMenu();
@@ -477,6 +478,8 @@
       case "blog": return clickWorkflow(".notebooktools-blog-workflow-btn", "Blog workflow", button);
       case "editdeck":
         return window.NotebookToolsStudioModal?.open(notebookId(), { type: "Slide deck" });
+      case "editinfographic":
+        return window.NotebookToolsStudioModal?.open(notebookId(), { type: "Infographic" });
       case "carousel":
         if (!window.NotebookToolsCarousel) return toast("Carousel is still loading. Try again in a moment.", true);
         return window.NotebookToolsCarousel.open(notebookId());

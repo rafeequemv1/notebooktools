@@ -11,7 +11,7 @@
   const artifactId = params.get("artifact");
   const title = (params.get("title") || "Slide deck").replace(/[<>:"/\\|?*]+/g, "-").slice(0, 90);
   const authUser = params.get("authuser");
-  if (title) document.title = `${title} · Slide editor · NotebookTools`;
+  if (title) document.title = `${title} · ${params.get("mode") === "infographic" ? "Infographic editor" : "Slide editor"} · NotebookTools`;
   // A presentation saved on this computer (from the Presentations tab)
   const savedId = params.get("deck");
   if (savedId && window.NTSlideEditor) {
@@ -150,6 +150,49 @@
     editor.status(error?.message || "Couldn't open the slide deck.", "error");
   }
 
+  async function openInfographic() {
+    loader.show(`Importing “${title}” from NotebookLM`);
+    loader.text("Finding your infographic…");
+    try {
+      let item = null;
+      for (let tries = 0; tries < 30; tries += 1) {
+        const list = await window.NotebookToolsNotebookLM.listNotebookLmArtifacts(notebookId, options);
+        item = list.find((a) => artifactId && a.id === artifactId) || list.find((a) => a.typeCode === 7 && a.title === params.get("title")) || null;
+        if (!item || item.status !== "generating") break;
+        loader.text("Still generating in NotebookLM. Checking again in 10 seconds…");
+        await sleep(10000);
+      }
+      if (item?.status === "generating") throw new Error("This infographic is still generating in NotebookLM. Try Edit again when it's finished.");
+      const url = item && (item.downloadUrl || item.mediaUrl);
+      if (!url) throw new Error("NotebookLM didn\u2019t give a direct link to this infographic.");
+      loader.text("Downloading the infographic…");
+      const blob = await download(url);
+      const bitmap = await createImageBitmap(blob); // throws if it isn't a picture
+      loader.frame(0, 1, bitmap);
+      bitmap.close?.();
+      const type = /^image\//.test(blob.type || "") ? blob.type : "image/png";
+      const ext = /jpe?g/i.test(type) ? "jpg" : /webp/i.test(type) ? "webp" : "png";
+      loader.text("Opening the infographic…");
+      await editor.open([new File([blob], `${title}.${ext}`, { type })], openOptions);
+    } catch (error) {
+      if (/still generating/.test(error.message || "")) return fail(error);
+      // Couldn't fetch it directly: the person downloads it from NotebookLM and picks the file
+      loader.text(/HTTP 40[13]/.test(error.message || "") || /decode|image|bitmap/i.test(error.message || "") ? "NotebookLM didn\u2019t let us download the infographic directly." : (error.message || "Couldn\u2019t download the infographic directly."));
+      const card = document.querySelector(".se-loader-card");
+      card?.querySelector(".se-loader-actions")?.remove();
+      document.querySelector("#seLoaderStrip")?.classList.remove("is-waiting");
+      const actions = document.createElement("div");
+      actions.className = "se-loader-actions";
+      actions.innerHTML = '<button type="button" class="se-btn is-primary" data-pick>Choose the infographic file</button><p class="se-loader-hint">In NotebookLM, open the infographic\u2019s \u22ee menu \u2192 Download, then choose the PNG here. It opens on this computer; nothing is uploaded.</p>';
+      card?.append(actions);
+      actions.querySelector("[data-pick]").addEventListener("click", () => {
+        actions.remove();
+        loader.hide();
+        document.querySelector('[data-act="new"]')?.click();
+      });
+    }
+  }
+
   // Edited this deck before: reopen the saved edits (with a way to start over)
   const fresh = params.get("fresh") === "1";
   const saved = fresh ? null : await editor.findSaved(notebookId, artifactId || "").catch(() => null);
@@ -161,6 +204,12 @@
       location.search = next.toString();
     }));
     if (opened) return;
+  }
+
+  // An infographic (slide-editor.html?mode=infographic): its image, straight from NotebookLM
+  if (params.get("mode") === "infographic") {
+    await openInfographic();
+    return;
   }
 
   loader.show(`Importing “${title}” from NotebookLM`);

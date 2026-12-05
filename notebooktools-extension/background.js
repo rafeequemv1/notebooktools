@@ -294,6 +294,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === "notebooktools-open-slide-editor") {
     void (async () => {
       const params = new URLSearchParams({ notebook: message.notebookId || "", artifact: message.artifactId || "", title: message.title || "Slide deck" });
+      if (message.kind === "infographic") params.set("mode", "infographic");
       let authUser = message.authUser;
       if (authUser === undefined || authUser === null || authUser === "") {
         const stored = await chrome.storage.local.get("notebooktoolsAuthUser");

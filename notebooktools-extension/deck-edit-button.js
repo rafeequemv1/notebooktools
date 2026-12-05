@@ -119,7 +119,33 @@
     return byLength.find((a) => norm(a.title) === title) || byLength.find((a) => a.title && title.includes(norm(a.title))) || null;
   }
 
+  /** Studio list unknown: an open view showing one tall portrait picture is an infographic (decks are 16:9). */
+  function tallPicture(panel) {
+    let box = panel;
+    for (let i = 0; box && i < 3; i += 1, box = box.parentElement) {
+      const pics = [...box.querySelectorAll("img, canvas")].filter((m) => { const r = m.getBoundingClientRect(); return r.width > 120 && r.height > 120; });
+      if (pics.length) {
+        const r = pics[0].getBoundingClientRect();
+        return pics.length === 1 && r.height > r.width * 1.15;
+      }
+    }
+    return false;
+  }
+
   /* ---------- The button ---------- */
+  const EDITABLE = new Set([7, 8]); // Studio types: infographic, slide deck
+  /** Slide deck or infographic: the button's words and what it opens. */
+  function setKind(button, kind, row) {
+    if (button.dataset.kind === kind) return;
+    button.dataset.kind = kind;
+    const ig = kind === "infographic";
+    button.title = ig ? "Edit the infographic's text, move its cards and icons, download PNG (NotebookTools)" : "Edit text, move pictures and download PowerPoint (NotebookTools)";
+    button.setAttribute("aria-label", ig ? "Edit infographic with NotebookTools" : "Edit slides with NotebookTools");
+    const span = button.querySelector("span");
+    span.textContent = row ? "Edit" : ig ? "Edit infographic" : "Edit slides";
+    delete span.dataset.text;
+  }
+
   function makeButton() {
     const button = document.createElement("button");
     button.type = "button";
@@ -138,7 +164,8 @@
           type: "notebooktools-open-slide-editor",
           notebookId: notebookId(),
           artifactId: button.dataset.artifact || "",
-          title: button.dataset.title || "Slide deck",
+          title: button.dataset.title || (button.dataset.kind === "infographic" ? "Infographic" : "Slide deck"),
+          kind: button.dataset.kind || "deck",
           authUser
         });
         labelEl.textContent = "Opening…";
@@ -191,8 +218,9 @@
         list = await loadItems(true);
         item = itemFor(view, list);
       }
-      // Hide only when the Studio list says it's something else (audio, report…)
-      const isDeck = item ? item.typeCode === 8 : true;
+      // Hide only when the Studio list says it's something else (audio, report…).
+      // Slide decks (8) and infographics (7) open in the editor.
+      const isDeck = item ? EDITABLE.has(item.typeCode) : true;
       const existing = view.panel.querySelector(`.${BTN_CLASS}`);
       if (!isDeck) {
         existing?.remove();
@@ -200,6 +228,7 @@
         continue;
       }
       const button = existing || makeButton();
+      setKind(button, (item ? item.typeCode === 7 : tallPicture(view.panel)) ? "infographic" : "deck", false);
       button.dataset.artifact = item?.id || "";
       button.dataset.title = item?.title || view.title;
       button.classList.toggle("is-dark", isDarkPage());
@@ -225,7 +254,7 @@
   // A row is the smallest box round the deck's title that holds exactly one
   // ⋮ (More options) button. The open deck's own header is left alone.
   function placeRowButtons(list, views) {
-    const deckTitles = new Map(list.filter((a) => a.typeCode === 8 && a.title).map((a) => [norm(a.title), a]));
+    const deckTitles = new Map(list.filter((a) => EDITABLE.has(a.typeCode) && a.title).map((a) => [norm(a.title), a]));
     if (!deckTitles.size) return;
     const skip = new Set(views.map((v) => v.more).filter(Boolean));
     for (const more of document.querySelectorAll("button, [role='button']")) {
@@ -255,6 +284,7 @@
         slot.parentElement.insertBefore(button, slot);
         placed.set(button, slot);
       }
+      setKind(button, item.typeCode === 7 ? "infographic" : "deck", true);
       button.dataset.artifact = item.id || "";
       button.dataset.title = item.title;
       button.classList.toggle("is-dark", isDarkPage());
