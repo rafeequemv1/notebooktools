@@ -1,4 +1,4 @@
-# Chrome Web Store listing: NotebookTools v0.15.40
+# Chrome Web Store listing: NotebookTools v0.16.0
 
 NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so this is an
 **update**: upload the new package, then update the listing text, images and privacy tab.
@@ -9,7 +9,7 @@ NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so t
 bash scripts/build-extension-zip.sh
 ```
 
-Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.15.40).
+Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.16.0).
 
 ## Images
 
@@ -43,14 +43,17 @@ FREE
 • Bulk import queue and a source-limit meter on every notebook
 • Slide editor: open a NotebookLM slide deck, fix any word, move pictures, translate it into 36 languages, and download an editable PowerPoint or PDF
 • Flashcards and quizzes: export to Anki, Quizlet, Kahoot, Wayground (Quizizz), Moodle, CSV or a printable sheet
+• Notebooks dashboard: every notebook in one place with search, pins and favorites
+• Try the rest free, with limits: 3 folders and 5 tags, 5 chat exports a day, 10 saved prompts and a prompt queue of 3, 5 snapshots a day, 3 blog posts or carousels a month
 
 PRO: $49 ONCE, LIFETIME
-• Notebooks dashboard: every notebook in one place with folders, tags, pins, favorites and search across notebooks, sources and notes
-• Source manager: duplicate scan, Google Drive refresh and bulk actions
-• Prompt library with / commands, and a prompt queue that sends up to 25 prompts one after another
-• Chat export: answers to PDF, Word or Markdown, copy with citations, whole chats in six formats
+• No limits: unlimited folders and tags with bulk move, tag and delete
+• Unlimited chat export: answers to PDF, Word or Markdown with citations, whole chats in six formats
+• Unlimited saved prompts and a prompt queue of 25
+• Source manager: duplicate scan, Google Drive refresh and bulk delete
+• Unlimited snapshots, blog posts and carousels, no watermark
 • Export whole notebooks, compare and merge notebooks
-• Studio files, blog maker, carousel maker and snapshots
+• Studio outputs created as you import
 • Every future Pro feature, no subscription
 
 HOW IT WORKS
