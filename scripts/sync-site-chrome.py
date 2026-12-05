@@ -52,9 +52,14 @@ AUDIENCES = [
     ("/creators", "Content creators", "creators", "Research, scripts, posts and carousels", '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
 ]
 
+EDITORS = [
+    ("/tools/edit-notebooklm-slides", "Slide editor", "editor", "Slide deck PDF to editable PowerPoint", '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/>'),
+    ("/tools/edit-notebooklm-infographic", "Infographic editor", "infographic", "Fix text, move cards and icons, download PNG", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/>'),
+]
+
 NAV = [
     ("/features", "Features", "features"),
-    ("/tools/edit-notebooklm-slides", "Slide editor", "editor"),
+    ("@editors", "Editors", None),
     ("@audiences", "Who it's for", None),
     ("/#pricing", "Pricing", None),
     ("/blog", "Blog", "blog"),
@@ -64,6 +69,8 @@ NAV = [
 
 
 def section_of(rel: str) -> str | None:
+    if rel == "tools/edit-notebooklm-infographic.html":
+        return "infographic"
     if rel == "tools/edit-notebooklm-slides.html" or rel.startswith(("es/editar-", "pt/editar-", "zh-tw/edit-")):
         return "editor"
     if rel.startswith("features/"):
@@ -83,13 +90,14 @@ def header_html(rel: str) -> str:
     current = section_of(rel)
     links = []
     for href, label, key in NAV:
-        if href == "@audiences":
-            on = current in [k for _h, _l, k, _d, _i in AUDIENCES]
+        if href in ("@audiences", "@editors"):
+            group = AUDIENCES if href == "@audiences" else EDITORS
+            on = current in [k for _h, _l, k, _d, _i in group]
             items = "\n".join(
                 f'              <a class="nav-menu-item" href="{h}"{" aria-current=\"page\"" if k == current else ""}>'
                 f'<span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ico}</svg></span>'
                 f'<span class="nav-menu-text"><strong>{l}</strong><small>{d}</small></span></a>'
-                for h, l, k, d, ico in AUDIENCES)
+                for h, l, k, d, ico in group)
             links.append(f"""          <div class="nav-menu">
             <button type="button" class="nav-menu-btn{" is-current" if on else ""}" aria-expanded="false" aria-haspopup="true">{label}<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="nav-menu-panel">
