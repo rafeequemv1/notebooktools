@@ -3,6 +3,12 @@ const AUTH_USER_KEY = "notebooktoolsAuthUser";
 const VIEW_MODE_KEY = "notebooktoolsNotebooksView";
 const BROWSE_MODE_KEY = "notebooktoolsBrowseMode";
 
+// Free: 3 folders and 5 tags (plan-gate.js); Pro: unlimited
+async function notebookToolsAllowNew(kind, nextCount) {
+  if (!globalThis.NotebookToolsPlan) return true;
+  return globalThis.NotebookToolsPlan.allowCount(kind, nextCount);
+}
+
 const NotebookToolsNotebookFolders = {
   async getState() {
     const stored = await chrome.storage.local.get(NOTEBOOK_FOLDERS_KEY);
@@ -78,6 +84,8 @@ const NotebookToolsNotebookFolders = {
     const state = await this.getState();
 
     const parts = cleaned.split("/").map((part) => part.trim()).filter(Boolean);
+    const adding = parts.filter((_part, i) => !state.folders.includes(parts.slice(0, i + 1).join("/"))).length;
+    if (adding && !(await notebookToolsAllowNew("folders", state.folders.length + adding))) return null;
     let changed = false;
     parts.forEach((_part, i) => {
       const path = parts.slice(0, i + 1).join("/");
@@ -105,6 +113,7 @@ const NotebookToolsNotebookFolders = {
     if (!cleaned || cleaned === "Unfiled") {
       delete state.assignments[notebookId];
     } else {
+      if (!state.folders.includes(cleaned) && !(await notebookToolsAllowNew("folders", state.folders.length + 1))) return state;
       state.assignments[notebookId] = cleaned;
 
       if (!state.folders.includes(cleaned)) {
@@ -127,6 +136,7 @@ const NotebookToolsNotebookFolders = {
     const state = await this.getState();
 
     if (!state.tags.includes(cleaned)) {
+      if (!(await notebookToolsAllowNew("tags", state.tags.length + 1))) return null;
       state.tags.push(cleaned);
       state.tags.sort((a, b) => a.localeCompare(b));
       await this.saveState(state);
@@ -148,6 +158,7 @@ const NotebookToolsNotebookFolders = {
     }
 
     const current = Array.isArray(state.tagAssignments[notebookId]) ? state.tagAssignments[notebookId] : [];
+    if (!current.includes(cleaned) && !state.tags.includes(cleaned) && !(await notebookToolsAllowNew("tags", state.tags.length + 1))) return state;
 
     if (current.includes(cleaned)) {
       const next = current.filter((tag) => tag !== cleaned);

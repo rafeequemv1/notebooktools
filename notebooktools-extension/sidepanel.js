@@ -240,10 +240,7 @@ async function openPanel(panelName) {
 // dropdown closes so the page can be dragged on; snapshots are reviewed and
 // sent from Snapshots on the notebook page.
 async function startSnapshot() {
-  if (!(await NotebookToolsPlan.can("snapshots"))) {
-    NotebookToolsPlan.showUpgrade("snapshots");
-    return;
-  }
+  if (!(await NotebookToolsPlan.use("snapshots"))) return;
   const show = (message, type = "error") => NotebookToolsUI.setImportStatus(statusBox, { message, type });
   try {
     let [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
@@ -969,7 +966,7 @@ function renderUpgradeHint() {
   card.className = "sp-nudge sp-nudge-hint";
   card.dataset.nudge = "upgrade";
   card.innerHTML = `
-    <p>Keep notebooks tidy: Pro finds duplicate sources and refreshes Drive files in bulk. <a href="#" data-act="see-pro">See Pro</a></p>
+    <p>Keep notebooks tidy: find duplicate sources and refresh Drive files (3 free runs a day, unlimited with Pro). <a href="#" data-act="see-pro">See Pro</a></p>
     <button type="button" class="sp-nudge-close" data-act="close" title="Dismiss" aria-label="Dismiss">&times;</button>`;
   card.querySelector("[data-act='see-pro']").addEventListener("click", (event) => {
     event.preventDefault();

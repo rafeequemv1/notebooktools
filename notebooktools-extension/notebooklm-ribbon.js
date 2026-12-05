@@ -311,6 +311,8 @@
           const title = (document.title || "").replace(/\s*[-–|]\s*(NotebookLM|Gemini Notebook).*$/i, "").trim();
           return void window.NotebookToolsNotebookExport?.openDialog([{ id: notebookId(), title: title || "This notebook" }]);
         }
+        // Answers and whole-chat exports: 5 free a day
+        if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.use("chat-export"))) return;
         if (formatId === "answer:cite") {
           if (!window.NotebookToolsAnswerExport?.copyWithCitations) throw new Error("Export is still loading. Try again in a moment.");
           return toast(await window.NotebookToolsAnswerExport.copyWithCitations());
@@ -438,7 +440,6 @@
     folder: "organize",
     tags: "organize",
     favorite: "organize",
-    export: "chat-export",
     "manage-sources": "manage-sources",
     "studio-files": "studio-files",
     blog: "blog-maker",
@@ -450,7 +451,9 @@
 
   async function handle(action, button, ribbon) {
     const proKey = PRO_ACTIONS[action];
-    if (proKey && window.NotebookToolsPlan && !(await window.NotebookToolsPlan.can(proKey))) {
+    // Opening the source manager or a maker uses one free run; other keys only check
+    const countsOnOpen = ["manage-sources", "blog-maker", "carousel-maker"].includes(proKey);
+    if (proKey && window.NotebookToolsPlan && !(await (countsOnOpen ? window.NotebookToolsPlan.use(proKey, { silent: true }) : window.NotebookToolsPlan.can(proKey)))) {
       window.NotebookToolsPlan.showUpgrade(proKey);
       return;
     }

@@ -137,7 +137,11 @@
       option.dataset.exportFormat = format.id;
       option.textContent = format.label;
       option.addEventListener("click", () => {
-        void runExport(format.id, option);
+        void (async () => {
+          // 5 free chat exports a day (plan-gate.js); counted when one runs
+          if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.use("chat-export"))) return;
+          runExport(format.id, option);
+        })();
       });
       menu.append(option);
     }

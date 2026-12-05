@@ -295,10 +295,7 @@
   async function openDialog(notebooks, options = {}) {
     const list = (notebooks || []).filter((n) => n && n.id);
     if (!list.length) return;
-    if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.can("notebook-export"))) {
-      window.NotebookToolsPlan.showUpgrade("notebook-export");
-      return;
-    }
+    if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.use("notebook-export"))) return;
     if (!document.getElementById(STYLE_ID)) {
       const style = document.createElement("style");
       style.id = STYLE_ID;

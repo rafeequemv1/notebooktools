@@ -84,6 +84,10 @@ const NotebookToolsCustomPrompts = {
         updatedAt: now
       };
     } else {
+      // Free: 10 saved prompts (plan-gate.js); Pro: unlimited
+      if (globalThis.NotebookToolsPlan && !(await globalThis.NotebookToolsPlan.allowCount("prompts", items.length + 1))) {
+        throw new Error("Free includes 10 saved prompts. Delete one, or get Pro for unlimited prompts.");
+      }
       items.unshift({
         id: `custom-${now}-${Math.random().toString(36).slice(2, 8)}`,
         title: cleanedTitle,

@@ -189,10 +189,8 @@
   async function run() {
     if (state.running) return;
     if (!pending().length) { state.message = "Add a prompt to the queue first."; return render(); }
-    if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.can("prompt-queue"))) {
-      window.NotebookToolsPlan.showUpgrade("prompt-queue");
-      return;
-    }
+    // Free: queues of up to 3 prompts; Pro: up to 25
+    if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.allowCount("queue", pending().length))) return;
     const token = ++loopToken;
     let problem = "";
     state.running = true;

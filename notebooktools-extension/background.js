@@ -17,7 +17,7 @@ async function showUpgradeInTab(tabId, featureKey) {
 
 /* Runs a Pro-only background action, or shows the upgrade dialog in the tab. */
 async function runPro(featureKey, tab, action) {
-  if (await NotebookToolsPlan.can(featureKey)) return action();
+  if (await NotebookToolsPlan.use(featureKey, { silent: true })) return action();
   if (tab?.id) await showUpgradeInTab(tab.id, featureKey);
   return null;
 }
@@ -332,7 +332,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === "notebooktools-snapshot-continuous-start") {
     void (async () => {
       try {
-        if (!(await NotebookToolsPlan.can("snapshots"))) {
+        if (!(await NotebookToolsPlan.use("snapshots", { silent: true }))) {
           sendResponse({ ok: false, upgrade: "snapshots" });
           return;
         }
@@ -359,7 +359,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === "notebooktools-ribbon-snapshot") {
     void (async () => {
       try {
-        if (!(await NotebookToolsPlan.can("snapshots"))) {
+        if (!(await NotebookToolsPlan.use("snapshots", { silent: true }))) {
           sendResponse({ ok: false, upgrade: "snapshots" });
           return;
         }

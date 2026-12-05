@@ -1901,7 +1901,8 @@ document.querySelector("#nbBulkBar")?.addEventListener("click", (event) => {
   }
 
   event.stopPropagation();
-  runBulk(btn.dataset.bulk, btn);
+  // Bulk move, tag and delete are Pro (plan-gate.js)
+  void NotebookToolsPlan.requirePro("hub-bulk", () => runBulk(btn.dataset.bulk, btn));
 });
 refreshButton?.addEventListener("click", () => loadNotebooks({ force: true }));
 createButton?.addEventListener("click", createNotebook);

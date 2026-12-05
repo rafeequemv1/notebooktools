@@ -44,6 +44,7 @@
     "notebook-export": "Export whole notebooks (ZIP)",
     "notebook-merge": "Compare, merge and copy sources between notebooks",
     "source-notes": "Highlights and notes on sources",
+    "hub-bulk": "Bulk actions in the notebooks dashboard",
   };
 
   function storageGet(keys) {
@@ -69,8 +70,53 @@
     };
   }
 
+  /* ---------- Free with limits (0.16) ----------
+     FREE: free for everyone, no limit. LIMITS: free a number of times per day
+     or month, counted on this device. COUNTS: free up to a number of items.
+     Anything else in PRO_FEATURES is Pro only. Pro removes every limit. */
+  const FREE = new Set(["notebooks-hub", "organize", "studio-files", "prompt-library", "prompt-queue", "source-notes"]);
+  const LIMITS = {
+    "chat-export": { n: 5, per: "day", what: "chat exports" },
+    "snapshots": { n: 5, per: "day", what: "snapshots" },
+    "manage-sources": { n: 3, per: "day", what: "source manager runs" },
+    "makers": { n: 3, per: "month", what: "blog posts and carousels" },
+    "notebook-export": { n: 1, per: "month", what: "whole-notebook exports" },
+  };
+  const SHARED = { "blog-maker": "makers", "carousel-maker": "makers" };
+  const COUNTS = {
+    folders: { n: 3, what: "folders" },
+    tags: { n: 5, what: "tags" },
+    prompts: { n: 10, what: "saved prompts" },
+    queue: { n: 3, what: "prompts in a queue run" },
+  };
+  const USAGE_KEY = "notebooktoolsUsage";
+  const limitOf = (key) => LIMITS[SHARED[key] || key] || null;
+  const periodId = (per) => { const d = new Date(); return per === "month" ? `${d.getFullYear()}-${d.getMonth() + 1}` : `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+
+  async function usageOf(key) {
+    const name = SHARED[key] || key;
+    const lim = LIMITS[name];
+    if (!lim) return null;
+    const all = (await storageGet([USAGE_KEY]))[USAGE_KEY] || {};
+    const row = all[name];
+    const used = row && row.period === periodId(lim.per) ? row.used : 0;
+    return { name, used, limit: lim.n, left: Math.max(0, lim.n - used), per: lim.per, what: lim.what };
+  }
+  async function bump(name) {
+    const lim = LIMITS[name];
+    const all = (await storageGet([USAGE_KEY]))[USAGE_KEY] || {};
+    const period = periodId(lim.per);
+    const row = all[name] && all[name].period === period ? all[name] : { period, used: 0 };
+    all[name] = { period, used: row.used + 1 };
+    await new Promise((resolve) => { try { chrome.storage.local.set({ [USAGE_KEY]: all }, resolve); } catch (_e) { resolve(); } });
+    return lim.n - all[name].used;
+  }
+  function track(name, props) {
+    try { if (typeof root.piqo === "function") root.piqo(name, props); } catch (_e) { /* analytics never blocks */ }
+  }
+
   function isProFeature(key) {
-    return Object.prototype.hasOwnProperty.call(PRO_FEATURES, key);
+    return Object.prototype.hasOwnProperty.call(PRO_FEATURES, key) && !FREE.has(key);
   }
 
   // Ask the background (or account.js in this page) to re-read the plan from the server.
@@ -91,9 +137,56 @@
     });
   }
 
-  /** True when the feature is free or the user is on Pro. */
+  async function isPro() {
+    let state = await readState();
+    if (state.plan === "pro") return true;
+    if (state.signedIn && Date.now() - state.checkedAt > RECHECK_MS) {
+      await refreshPlan();
+      state = await readState();
+    }
+    return state.plan === "pro";
+  }
+
+  /**
+   * Uses one of a limited feature's free runs (or none on Pro). Returns true
+   * when it may run; otherwise shows the limit dialog (unless silent).
+   * Free and Pro-only features behave as can().
+   */
+  async function use(key, { silent = false } = {}) {
+    if (!limitOf(key)) {
+      const ok = await can(key);
+      if (!ok && !silent) showUpgrade(key);
+      return ok;
+    }
+    if (await isPro()) return true;
+    const u = await usageOf(key);
+    if (u.left > 0) {
+      const left = await bump(u.name);
+      track("Free limit used", { feature: u.name, left });
+      return true;
+    }
+    track("Free limit reached", { feature: u.name });
+    if (!silent) showUpgrade(key);
+    return false;
+  }
+
+  /** For count limits (folders, tags, saved prompts, queue length): may the user have `next` of them? */
+  async function allowCount(kind, next, { silent = false } = {}) {
+    const c = COUNTS[kind];
+    if (!c || next <= c.n) return true;
+    if (await isPro()) return true;
+    track("Free limit reached", { feature: kind });
+    if (!silent) showUpgrade(`count:${kind}`);
+    return false;
+  }
+
+  /** True when the feature is free, has free runs left, or the user is on Pro. Doesn't use a run. */
   async function can(key) {
-    if (!isProFeature(key)) return true;
+    if (!isProFeature(key) && !limitOf(key)) return true;
+    if (limitOf(key)) {
+      if (await isPro()) return true;
+      return (await usageOf(key)).left > 0;
+    }
     let state = await readState();
     if (state.plan === "pro") return true;
     if (state.signedIn && Date.now() - state.checkedAt > RECHECK_MS) {
@@ -162,12 +255,20 @@
     .note { font-size: 12px; color: #80868b; margin: 12px 0 0; text-align: center; }
   `;
 
-  function cardHtml(label, { dismissible }) {
-    const list = Object.values(PRO_FEATURES).map((name) => `<li>${name}</li>`).join("");
+  const PRO_LIST = [
+    "Unlimited folders, tags and bulk actions",
+    "Unlimited chat export (PDF, Word, Markdown, citations)",
+    "Unlimited saved prompts, queues of 25",
+    "Unlimited snapshots, blog posts and carousels",
+    "Source manager, notebook export and merge",
+    "Every future Pro feature",
+  ];
+  function cardHtml(label, { dismissible, heading, lead, badge }) {
+    const list = PRO_LIST.map((name) => `<li>${name}</li>`).join("");
     return `
-      <span class="badge">Pro feature</span>
-      <h2>${label} is part of NotebookTools Pro</h2>
-      <p>Free includes every import option. Pro unlocks everything else, for life:</p>
+      <span class="badge">${badge || "Pro feature"}</span>
+      <h2>${heading || `${label} is part of NotebookTools Pro`}</h2>
+      <p>${lead || "Free includes every import, the slide editor and a daily allowance of most tools. Pro removes every limit, for life:"}</p>
       <ul>${list}</ul>
       <div class="actions">
         <button type="button" class="primary" data-act="buy">Get Pro, ${PRICE_LABEL} once</button>
@@ -196,7 +297,12 @@
     host.setAttribute("data-notebooktools-upgrade", "");
     const shadow = host.attachShadow({ mode: "open" });
     const label = PRO_FEATURES[key] || "This feature";
-    shadow.innerHTML = `<style>${STYLE}</style><div class="backdrop" role="dialog" aria-modal="true" aria-label="Upgrade to Pro"><div class="card">${cardHtml(label, { dismissible: true })}</div></div>`;
+    const opts = { dismissible: true };
+    const lim = limitOf(key);
+    const count = String(key).startsWith("count:") ? COUNTS[String(key).slice(6)] : null;
+    if (lim) Object.assign(opts, { badge: "Free limit reached", heading: `You've used ${lim.per === "day" ? "today's" : "this month's"} ${lim.n} free ${lim.what}`, lead: `More free ${lim.what} ${lim.per === "day" ? "tomorrow" : "next month"}. Or go unlimited with Pro, once, for life:` });
+    if (count) Object.assign(opts, { badge: "Free limit reached", heading: `Free includes ${count.n} ${count.what}`, lead: "Pro removes the limit, and every other one, once, for life:" });
+    shadow.innerHTML = `<style>${STYLE}</style><div class="backdrop" role="dialog" aria-modal="true" aria-label="Upgrade to Pro"><div class="card">${cardHtml(label, opts)}</div></div>`;
     const close = () => {
       host.remove();
       if (open === host) open = null;
@@ -255,8 +361,14 @@
     PRODUCT_ID,
     PRICE_LABEL,
     PRO_FEATURES,
+    LIMITS,
+    COUNTS,
     isProFeature,
     can,
+    use,
+    allowCount,
+    usageOf,
+    isPro,
     requirePro,
     showUpgrade,
     lockPage,
