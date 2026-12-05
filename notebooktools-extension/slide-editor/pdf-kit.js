@@ -3,6 +3,7 @@
    PDFs, pdf.js reads and renders them, Tesseract.js does OCR; all three are
    served from /tools/vendor/. */
 window.NTPdf = (() => {
+  const KIT_URL = (document.currentScript && document.currentScript.src) || location.href;
   const VENDOR = window.NT_VENDOR || "/tools/vendor";
   let pdfLibPromise = null;
   let pdfjsPromise = null;
@@ -489,6 +490,11 @@ window.NTPdf = (() => {
     if (kind === "slides") return [pdfFile(await slidesPdf(), "how-sleep-builds-memory-slides.pdf")];
     if (kind === "image") return [await whiteboardImage()];
     if (kind === "deck") return [pdfFile(await imageDeckPdf(), "notebooklm-style-slide-deck.pdf")];
+    if (kind === "infographic") {
+      const res = await fetch(new URL("samples/notebooklm-style-infographic.png", KIT_URL));
+      if (!res.ok) throw new Error("Couldn't load the sample.");
+      return [new File([await res.blob()], "notebooklm-style-infographic.png", { type: "image/png" })];
+    }
     return [];
   }
 

@@ -928,6 +928,59 @@ window.NTSlides = (() => {
     }
   }
 
+  // Big lettering (infographic headlines and figures) reads better smaller:
+  // a sparse pass over a half-size copy, its boxes scaled back up.
+  function scaleBlocks(blocks, f) {
+    const sb = (b) => b && { x0: b.x0 * f, y0: b.y0 * f, x1: b.x1 * f, y1: b.y1 * f };
+    const words = (ws) => (ws || []).map((w) => ({ ...w, bbox: sb(w.bbox), symbols: (w.symbols || []).map((sy) => ({ ...sy, bbox: sb(sy.bbox) })) }));
+    return (blocks || []).map((bl) => ({ ...bl, bbox: sb(bl.bbox), paragraphs: (bl.paragraphs || []).map((pa) => ({ ...pa, bbox: sb(pa.bbox), lines: (pa.lines || []).map((ln) => ({ ...ln, bbox: sb(ln.bbox), words: words(ln.words) })) })) }));
+  }
+  function startLarge(slide) {
+    if (typeof P.ocrSparse !== "function") return Promise.resolve(null);
+    try {
+      const c = document.createElement("canvas");
+      c.width = Math.round(slide.w / 2);
+      c.height = Math.round(slide.h / 2);
+      const ctx = c.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(slide.original, 0, 0, c.width, c.height);
+      return P.ocrSparse(c).then((blocks) => scaleBlocks(blocks, slide.w / c.width)).catch(() => null);
+    } catch (_error) {
+      return Promise.resolve(null);
+    }
+  }
+
+  // Readings from the half-size pass: a confident, fuller reading of big text
+  // replaces the page pass's fragments of it ("4" + "0%" → "40%", "90" + "min" → "90 min").
+  async function addLargeText(slide, segs, img, job) {
+    const blocks = await job;
+    if (!blocks) return;
+    for (const sg of segmentsOf(blocks, img)) {
+      const chars = (sg.text.match(/\p{L}|\d/gu) || []).length;
+      if (sg.conf < 80 || sg.quality < 0.6 || chars < 2) continue;
+      const area = Math.max(1, (sg.x1 - sg.x0) * (sg.y1 - sg.y0));
+      const hits = segs.filter((k) => {
+        const ix = Math.max(0, Math.min(k.x1, sg.x1) - Math.max(k.x0, sg.x0));
+        const iy = Math.max(0, Math.min(k.y1, sg.y1) - Math.max(k.y0, sg.y0));
+        return ix * iy > Math.min(area, (k.x1 - k.x0) * (k.y1 - k.y0)) * 0.2;
+      });
+      if (!hits.length) { sg.sparse = true; segs.push(sg); continue; }
+      const inside = (k) => {
+        const ix = Math.max(0, Math.min(k.x1, sg.x1) - Math.max(k.x0, sg.x0));
+        const iy = Math.max(0, Math.min(k.y1, sg.y1) - Math.max(k.y0, sg.y0));
+        return ix * iy >= (k.x1 - k.x0) * (k.y1 - k.y0) * 0.6;
+      };
+      const same = hits.length === 1 && hits[0].text.replace(/\s/g, "") === sg.text.replace(/\s/g, "");
+      // fragments of this reading: each sits mostly inside it and none is a longer line
+      const fragments = hits.every((k) => inside(k) && (k.text.match(/\p{L}|\d/gu) || []).length <= chars);
+      if (!same && sg.conf >= 90 && fragments) {
+        for (const k of hits) segs.splice(segs.indexOf(k), 1);
+        sg.sparse = true;
+        segs.push(sg);
+      }
+    }
+  }
+
   async function addSparseText(slide, segs, img, sparseJob) {
     const blocks = await sparseJob;
     if (!blocks) return;
@@ -1214,7 +1267,8 @@ window.NTSlides = (() => {
         if (ring.length < 8 || calm < ring.length * 0.9) continue;
       }
       // a letter inside a word the page pass read with confidence ("e" in "Sheet") is not a badge
-      const inWord = segs.some((sg) => sg.words.some((wd) => (wd.confidence ?? 0) >= 70 && (wd.text.match(/\p{L}/gu) || []).length >= 3
+      // (nor a figure like "40%" read confidently inside a card)
+      const inWord = segs.some((sg) => sg.words.some((wd) => (((wd.confidence ?? 0) >= 70 && (wd.text.match(/\p{L}/gu) || []).length >= 3) || ((wd.confidence ?? 0) >= 85 && (wd.text.match(/\p{L}|\d/gu) || []).length >= 2))
         && Math.min(wd.bbox.x1, bx1) - Math.max(wd.bbox.x0, bx0) > w * 0.5 && Math.min(wd.bbox.y1, by1) - Math.max(wd.bbox.y0, by0) > h * 0.5));
       if (inWord) continue;
       // nor are letters already read as a label line
@@ -1726,6 +1780,8 @@ window.NTSlides = (() => {
       if (m.status === "recognizing text") onProgress(m.progress);
     });
     const sparseJob = startSparse(slide);
+    // Tall pages (infographics) carry big headlines and figures: read those at half size too
+    const largeJob = slide.h > slide.w * 1.05 || options.largeText ? startLarge(slide) : null;
     // (a moment later, once the OCR workers have their images: the page pass then
     // runs in its worker while the label lines are found here)
     const labelLines = new Promise((resolve) => setTimeout(() => resolve(startLabels(slide)), 400));
@@ -1740,6 +1796,7 @@ window.NTSlides = (() => {
     T("page ocr");
     const allSegs = segmentsOf(blocks, img);
     await addSparseText(slide, allSegs, img, sparseJob);
+    if (largeJob) await addLargeText(slide, allSegs, img, largeJob);
     T("sparse");
     await readLabels(slide, allSegs, img, await labelLines);
     T("labels");
@@ -3875,7 +3932,7 @@ window.NTSlides = (() => {
       files.push({ name: `${baseName} - ${String(i + 1).padStart(2, "0")}.png`, data: new Uint8Array(await blob.arrayBuffer()) });
     }
     onProgress(deck.slides.length, deck.slides.length);
-    if (files.length === 1) P.saveBlob(new Blob([files[0].data], { type: "image/png" }), files[0].name);
+    if (files.length === 1) P.saveBlob(new Blob([files[0].data], { type: "image/png" }), `${baseName}.png`);
     else P.saveBlob(P.zip(files), `${baseName} (slides).zip`);
   }
 

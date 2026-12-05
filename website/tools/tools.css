@@ -1594,3 +1594,5 @@
 .se-start-error { background: #fce8e6; border-radius: 14px; color: #5f2120; font-size: 13.5px; line-height: 1.45; padding: 10px 12px; }
 .se-start-error strong { color: #a50e0e; }
 .se-start-error a { color: #a50e0e; font-weight: 500; white-space: nowrap; }
+.se-ghost-stage.is-tall { aspect-ratio: 1080 / 1414; height: 100%; width: auto; }
+.se-ghost-stage img, .se-thumb.is-tall img { display: block; height: 100%; object-fit: cover; width: 100%; }

@@ -10,6 +10,9 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = NTTools.esc;
   const app = $("#seApp");
+  // Infographic page: same editor, tuned for one tall image (NotebookLM infographic)
+  const IG = app.dataset.mode === "infographic";
+  const PRIMARY = IG ? { act: "png-one", label: "Download PNG" } : { act: "pptx", label: "Download PowerPoint" };
   if (!app) return;
 
   const FONTS = ["Arial", "Helvetica", "Georgia", "Times New Roman", "Verdana", "Trebuchet MS", "Courier New"];
@@ -78,13 +81,13 @@
           <button type="button" class="se-btn" data-act="present" title="Present from this slide (F5)">${ico("play")}<span>Present</span></button>
           <button type="button" class="se-btn is-icon" data-act="full" title="Full-screen editor">${ico("expand")}</button>
           <div class="se-split">
-            <button type="button" class="se-btn is-primary" data-act="pptx">${ico("download")}<span>Download PowerPoint</span></button>
+            <button type="button" class="se-btn is-primary" data-act="${PRIMARY.act}">${ico("download")}<span>${PRIMARY.label}</span></button>
             <button type="button" class="se-btn is-primary is-caret" data-act="menu" aria-label="More formats" aria-haspopup="menu">${ico("caret")}</button>
             <div class="se-menu" id="seMenu" hidden role="menu">
               <button type="button" role="menuitem" data-act="pptx">PowerPoint (.pptx), editable</button>
               <button type="button" role="menuitem" data-act="pdf">PDF with real text</button>
               <button type="button" role="menuitem" data-act="png">PNG images (.zip)</button>
-              <button type="button" role="menuitem" data-act="png-one">This slide as PNG</button>
+              <button type="button" role="menuitem" data-act="png-one">${IG ? "Edited image (.png)" : "This slide as PNG"}</button>
               <button type="button" role="menuitem" data-act="pictures">All pictures (.zip)</button>
             </div>
           </div>
@@ -142,7 +145,7 @@
     };
     const bar = part(".se-bar");
     const count = bar.querySelector(".se-count");
-    if (count) count.textContent = "4 slides";
+    if (count) count.textContent = IG ? "1 infographic" : "4 slides";
     bar.querySelector(".se-chip")?.remove();
     const fmt = part(".se-fmt");
     fmt.innerHTML = `<span class="se-fmt-title">Text</span>
@@ -151,8 +154,14 @@
       <span class="se-ghost-dot" style="background:#1f1f1f"></span><span class="se-ghost-dot" style="background:#0b57d0"></span><span class="se-ghost-dot" style="background:#e37400"></span><span class="se-sep"></span>
       <span class="se-btn is-icon">${ico("text")}</span>`;
     const body = part(".se-body");
+    if (IG) {
+      const img = `<img src="samples/notebooklm-style-infographic.png" alt="" loading="lazy">`;
+      body.querySelector(".se-thumbs").innerHTML = `<span class="se-thumb is-on is-tall"><span class="se-thumb-n">1</span><span class="se-thumb-img">${img}</span></span>`;
+      body.querySelector(".se-stage-wrap").innerHTML = `<div class="se-ghost-stage is-tall">${img}<span class="se-ghost-sel" style="left:6.5%;top:6.5%;width:70%;height:12%">${["nw", "ne", "se", "sw"].map((d) => `<i class="se-handle is-${d}"></i>`).join("")}</span></div>`;
+    } else {
     body.querySelector(".se-thumbs").innerHTML = [0, 1, 2, 3].map((i) => `<span class="se-thumb${i === 1 ? " is-on" : ""}"><span class="se-thumb-n">${i + 1}</span><span class="se-thumb-img">${ghostSlide(i)}</span></span>`).join("");
     body.querySelector(".se-stage-wrap").innerHTML = `<div class="se-ghost-stage">${ghostSlide(1)}<span class="se-ghost-sel" style="left:5.6%;top:11%;width:44%;height:12%">${["nw", "ne", "se", "sw"].map((d) => `<i class="se-handle is-${d}"></i>`).join("")}</span></div>`;
+    }
     body.querySelector(".se-props").innerHTML = `
       <div class="se-tabs"><button type="button" class="is-on">Design</button><button type="button">Motion</button></div>
       <p class="se-label">Title text</p>
@@ -229,7 +238,7 @@
   };
   // Usage events on the website (not in the extension's copy of the editor)
   const onWeb = /^https?:$/.test(location.protocol);
-  const track = (name, props) => { try { if (onWeb && typeof window.piqo === "function") window.piqo(name, props); } catch (_e) { /* analytics never breaks the editor */ } };
+  const track = (name, props) => { try { if (onWeb && typeof window.piqo === "function") window.piqo(name, IG ? { ...props, mode: "infographic" } : props); } catch (_e) { /* analytics never breaks the editor */ } };
   const STORE_URL = "https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj";
   // After a download on the website: the extension puts this editor inside NotebookLM
   function installPrompt(kind) {
@@ -478,7 +487,9 @@
 
   /* ---------- Open ---------- */
   buildGhost();
-  P.dropZone($("#seDrop"), { label: "Drop slide PDF or images", hint: "or", multiple: true, accept: ".pdf,application/pdf,image/png,image/jpeg,image/webp", sample: "deck" }, openFiles);
+  P.dropZone($("#seDrop"), IG
+    ? { label: "Drop a NotebookLM infographic (PNG, JPG or PDF)", hint: "or", multiple: false, accept: ".pdf,application/pdf,image/png,image/jpeg,image/webp", sample: "infographic" }
+    : { label: "Drop slide PDF or images", hint: "or", multiple: true, accept: ".pdf,application/pdf,image/png,image/jpeg,image/webp", sample: "deck" }, openFiles);
 
   /* ---------- Import progress: frames fill in slide by slide ---------- */
   const loader = {
@@ -711,7 +722,7 @@
     renderThumbs();
     renderStage();
     renderPanels();
-    $("#seCount").textContent = deck.slides.length ? `Slide ${cur + 1} of ${deck.slides.length}` : "";
+    $("#seCount").textContent = !deck.slides.length ? "" : IG && deck.slides.length === 1 ? "Infographic" : `Slide ${cur + 1} of ${deck.slides.length}`;
   }
 
   function renderPanels() {
@@ -2361,7 +2372,7 @@
   const unreadCount = () => deck.slides.filter((x) => x.status === "pending" || x.status === "working").length;
   function exportBusy(on) {
     const label = $("#seEditor .se-split .se-btn.is-primary:first-child span");
-    if (label) label.textContent = on ? "Preparing…" : "Download PowerPoint";
+    if (label) label.textContent = on ? "Preparing…" : PRIMARY.label;
     $("#seEditor .se-split")?.classList.toggle("is-busy", on);
   }
   function statusWithButton(msg, label, onClick) {
@@ -2412,7 +2423,7 @@
       if (kind === "pptx") await S.exportPptx(source, `${deck.title} (editable).pptx`, prog);
       else if (kind === "pdf") await S.exportPdf(source, `${deck.title} (edited).pdf`, prog);
       else if (kind === "png") await S.exportPngs(source, deck.title, prog);
-      else if (kind === "png-one") await S.exportPngs({ slides: [source.slides[cur]] }, `${deck.title} - slide ${cur + 1}`, prog);
+      else if (kind === "png-one") await S.exportPngs({ slides: [source.slides[cur]] }, IG ? `${deck.title} (edited)` : `${deck.title} - slide ${cur + 1}`, prog);
       else if (kind === "pictures") { const n = await S.exportPictures(source, deck.title); status(`${n} picture${n === 1 ? "" : "s"} downloaded.`, "ok"); done(); return; }
       done();
       const motion = deck.slides.some((x) => (x.transition && x.transition.type !== "none") || animsOf(x).length);

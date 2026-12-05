@@ -11,6 +11,7 @@ Updated: 2026-11-22
 - [Text Splitter for NotebookLM](https://www.notebooktools.com/tools/text-splitter): Too long for one source? Split a transcript or book into parts that fit NotebookLM's 500,000-word limit.
 - [NotebookLM Answer Cleaner](https://www.notebooktools.com/tools/notebooklm-answer-cleaner): Copied an answer from NotebookLM? Strip the citation numbers and … markers. Get clean text or Markdown.
 - [NotebookLM Slide Editor (PDF to PPTX)](https://www.notebooktools.com/tools/edit-notebooklm-slides): Make a NotebookLM slide deck editable: OCR turns the text into real text boxes. Edit, present, download PowerPoint.
+- [NotebookLM Infographic Editor](https://www.notebooktools.com/tools/edit-notebooklm-infographic): Make a NotebookLM infographic editable: fix typos, change any text, move icons, then download PNG, PDF or PowerPoint.
 - [Split PDF for NotebookLM](https://www.notebooktools.com/tools/split-pdf-for-notebooklm): Book or PDF too big for one source? Split it into equal parts, every N pages, by ranges or under a size limit.
 - [Merge PDFs](https://www.notebooktools.com/tools/merge-pdf): Combine lecture handouts, papers or scans (and images) into one PDF. One source instead of ten.
 - [PDF to Text / Markdown](https://www.notebooktools.com/tools/pdf-to-text): Get clean text or Markdown from any PDF, with OCR for scanned pages. Fixes broken line wraps.

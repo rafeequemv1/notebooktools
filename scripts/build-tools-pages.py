@@ -254,6 +254,40 @@ TOOLS = [
         "links": [("/tools/pdf-to-images", "PDF slides to images"), ("/notebooklm-slide-styles", "NotebookLM slide deck styles"), ("/blog/notebooklm-slide-prompts", "NotebookLM slide prompts"), ("/tools/notebooklm-prompts", "NotebookLM prompt library")],
         "cta": "<strong>Get better slides from NotebookLM in the first place.</strong> NotebookTools adds 14 slide style cards to NotebookLM's slide deck dialog and turns any deck into a LinkedIn or Instagram carousel (Pro).",
     },
+    # ---------------- Infographic editor (the slide editor in infographic mode) ----------------
+    {
+        "slug": "edit-notebooklm-infographic",
+        "group": "pdf",
+        "icon": "slides",
+        "name": "NotebookLM Infographic Editor",
+        "card": "Make a NotebookLM infographic editable: fix typos, change any text, move icons, then download PNG, PDF or PowerPoint.",
+        "title": "Edit NotebookLM Infographics: Change the Text, Free (PNG, PDF, PPTX)",
+        "description": "Free NotebookLM infographic editor: open the infographic image, OCR turns its headlines, figures and text into editable text boxes and its icons into movable pictures. Fix typos, change wording or translate, then download PNG, PDF or PowerPoint. Runs in your browser; nothing is uploaded.",
+        "h1": "Edit NotebookLM Infographics",
+        "answer": "NotebookLM infographics download as a flat image, so you can't fix a typo or change a word. Open the image here: the text is read with OCR, painted out, and put back as real text boxes in the same places, with headlines and big figures included. Icons become separate pictures you can move or delete. Edit, translate into 36 languages, then download a PNG, a PDF or an editable PowerPoint. Everything runs in your browser.",
+        "script": "slide-editor.js",
+        "extra_scripts": ["pdf-kit.js", "slide-engine.js"],
+        "raw_app": '<section class="se-app" id="seApp" data-mode="infographic" aria-label="NotebookLM infographic editor"><p class="tool-empty">Loading the editor…</p></section>',
+        "steps": [
+            "In NotebookLM, open the infographic in Studio and download it (PNG).",
+            "Drop the image here, or click Try with a sample. Keep \"Editable text (OCR)\" on.",
+            "Wait a few seconds while the text is read: headlines, figures and paragraphs become text boxes, icons become pictures.",
+            "Double-click any text to change it. Drag to move, use the handles to resize, and use the panel on the right for font, size and colour.",
+            "Optional: click Translate to put the whole infographic into another language.",
+            "Click Download PNG (or choose PDF or PowerPoint from the arrow menu).",
+        ],
+        "faq": [
+            ("Can you edit a NotebookLM infographic?", "Not inside NotebookLM: infographics are generated as images, so the text can't be changed there. This editor reads the text with OCR and turns it into real text boxes you can edit, then saves a new image."),
+            ("How do I fix a typo in a NotebookLM infographic?", "Download the infographic from Studio, open it here, double-click the word and type the correction, then click Download PNG. The rest of the design stays as it was."),
+            ("Will it look exactly like the original?", "Close, not identical. Fonts are matched to the nearest common font and the area behind the old text is filled from the surrounding colours: clean on flat backgrounds and cards, but busy photos can show faint marks. Use Original to compare."),
+            ("Can I move or delete the icons?", "Yes, on plain backgrounds. Icons and illustrations become separate pictures you can drag, resize or delete, and they stay separate objects in the PowerPoint download."),
+            ("Can I translate a NotebookLM infographic?", "Yes. Click Translate and pick one of 36 languages; every text box is translated in place, keeping its position, font and colour. It uses the translator built into Chrome on a computer (version 138 or newer), so nothing is uploaded."),
+            ("Can I edit NotebookLM slide decks too?", "Yes: the NotebookLM Slide Editor does the same for slide deck PDFs and downloads an editable PowerPoint."),
+            ("Is my infographic uploaded?", "No. Tesseract OCR, pdf-lib and PptxGenJS all run in your browser. The image never leaves your device."),
+        ],
+        "links": [("/tools/edit-notebooklm-slides", "NotebookLM Slide Editor (PDF to PowerPoint)"), ("/tools/image-to-text-ocr", "Image to text (OCR)"), ("/blog/notebooklm-video-overview", "NotebookLM Video Overviews"), ("/tools/notebooklm-prompts", "NotebookLM prompt library")],
+        "cta": "<strong>Edit infographics and slide decks right inside NotebookLM.</strong> The free NotebookTools extension adds bulk import, folders, flashcard export and an Edit deck button to every slide deck.",
+    },
     # ---------------- PDF & image tools (pdf-kit.js) ----------------
     {
         "slug": "split-pdf-for-notebooklm",
@@ -717,7 +751,7 @@ def tool_page(t: dict) -> str:
     steps = "".join(f"<li>{E(s)}</li>" for s in t["steps"])
     faq = "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in t["faq"])
     links = "".join(f'<li><a href="{h}">{E(l)}</a></li>' for h, l in t["links"])
-    wide = t["slug"] == "edit-notebooklm-slides"
+    wide = t["slug"] in ("edit-notebooklm-slides", "edit-notebooklm-infographic")
     main_open, main_close = wide_main(app_html) if wide else ('<main class="tools-main">', "</main>")
     return f"""{head(t['title'], t['description'], path, schema, alternates=alternates)}
   <body>

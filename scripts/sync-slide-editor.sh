@@ -11,4 +11,5 @@ for f in tools.js pdf-kit.js slide-engine.js slide-editor.js deck-store.js tools
 done
 cp -R "$src/vendor/tesseract/." "$ext/vendor/tesseract/"
 cp -R "$src/vendor/pptxgenjs/." "$ext/vendor/pptxgenjs/"
+mkdir -p "$ext/slide-editor/samples" && cp "$src/samples/notebooklm-style-infographic.png" "$ext/slide-editor/samples/"
 echo "Synced slide editor into the extension"
