@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLMの使い方：初心者向けチュートリアルとログインガイド（2026年）</title>
+    <meta
+      name="description"
+      content="NotebookLM（現 Gemini Notebook）の使い方をステップごとに解説。notebooklm.google.com へのログイン、ノートブックの作成、ソースの追加、引用付きの質問、音声解説の作成まで。無料・ダウンロード不要。"
+    >
+    <meta name="keywords" content="NotebookLM チュートリアル, Google NotebookLM 使い方, NotebookLM 初心者">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/ja/blog/notebooklm-tutorial-beginners">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-tutorial-beginners">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-tutorial-beginners">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-tutorial-beginners">
+    <link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/notebooklm-tutorial-beginners">
+    <link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/notebooklm-tutorial-beginners">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-tutorial-beginners">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="NotebookLMの使い方：初心者向けチュートリアルとログインガイド（2026年）">
+    <meta property="og:description" content="7つのステップで初めてのNotebookLMノートブックを作成：ログイン、ソースの追加、資料とのチャット、そしてお好みで音声解説まで。">
+    <meta property="og:url" content="https://www.notebooktools.com/ja/blog/notebooklm-tutorial-beginners">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-tutorial-beginners.jpg">
+    <meta property="article:published_time" content="2026-06-23">
+    <meta property="article:modified_time" content="2026-11-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLMの使い方：初心者向けチュートリアルとログインガイド（2026年）">
+    <meta name="twitter:description" content="Google NotebookLMを初めて使う人のためのステップバイステップガイド。ノートブックを作成し、ソースを追加して、最初の質問をしてみましょう。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-tutorial-beginners.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "初心者向けNotebookLMチュートリアル（ステップバイステップ）",
+      "description": "Google NotebookLMの初心者向けガイド：ノートブックの作成、PDFやYouTubeソースの追加、資料とのチャット、音声解説の試し方。",
+      "datePublished": "2026-06-23",
+      "author": {
+        "@type": "Organization",
+        "name": "NotebookTools"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotebookTools",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.notebooktools.com/assets/blog/og/notebooklm-tutorial-beginners.jpg"
+        }
+      },
+      "mainEntityOfPage": "https://www.notebooktools.com/ja/blog/notebooklm-tutorial-beginners",
+      "dateModified": "2026-11-19",
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ブログ",
+          "item": "https://www.notebooktools.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NotebookLMのヒント",
+          "item": "https://www.notebooktools.com/blog/category/notebooklm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "初心者向けNotebookLMチュートリアル",
+          "item": "https://www.notebooktools.com/ja/blog/notebooklm-tutorial-beginners"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "NotebookLMにログインするには？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "notebooklm.google.com にアクセスし、Googleアカウントでログインします。個人のGmailアカウントならすぐに無料で使えます。職場や学校のアカウントの場合は、先にGoogle Workspaceの管理者がNotebookLMを有効にする必要があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLMはダウンロードが必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。パソコンでは notebooklm.google.com でWebブラウザから使えます。スマートフォンやタブレットではNotebookLMアプリも利用できます。NotebookToolsは任意で、Chromeからのインポートを速くするためのものです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "初心者でもNotebookLMは無料で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。NotebookLMはGoogleアカウントがあれば無料です。ノートブック100個（各50ソースまで）に加え、利用上限の範囲内でチャットとStudioの出力が使えます。上限の詳細は「NotebookLMは無料？」をご覧ください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLMを始めるのに何が必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Googleアカウントとウェブブラウザがあれば始められます。いちばんスムーズなのはChromeで、後でNotebookTools拡張機能を使ってワンクリックでインポートする場合は特におすすめです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PDFやYouTube以外にどんなファイルを追加できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NotebookLMはGoogleドキュメント、スライド、スプレッドシート、ウェブのURL、音声ファイル、貼り付けたテキストにも対応しています。各ソースは最大500,000語または200 MBまでです。最初はPDFとYouTubeがいちばん手軽です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "初心者でもNotebookLMにYouTube動画を追加できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。ノートブックで「ソースを追加」をクリックし、公開されているYouTubeのURLを貼り付けます。NotebookLMが動画を処理し、その内容についてチャットで質問できるようになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLMがソースを処理するのにどれくらいかかりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ほとんどのPDFや短いYouTube動画は1分以内に処理が終わります。長い動画や大きな文書は数分かかることがあります。詳しい質問をする前に、ソースが準備完了と表示されるまで待ちましょう。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLMはインターネット上のあらゆることに答えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。ノートブック内のソースに基づいて答えます。それこそが狙いで、自分の資料までたどれる根拠のある回答が得られます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/ja/" aria-label="NotebookTools ホーム">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="メイン">
+          <a href="/ja/features">機能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">エディター<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/ja/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>スライドエディター</strong><small>PDF のスライドを編集可能な PowerPoint に変換</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>インフォグラフィックエディター</strong><small>テキスト修正、カードやアイコンの移動、PNG ダウンロード</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">対象ユーザー<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/ja/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学習ガイド、単語カード、復習用ポッドキャスト</small></span></a>
+              <a class="nav-menu-item" href="/ja/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教師</strong><small>授業計画、小テスト、授業資料</small></span></a>
+              <a class="nav-menu-item" href="/ja/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究者</strong><small>文献レビューと整理されたソース管理</small></span></a>
+              <a class="nav-menu-item" href="/ja/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>コンテンツクリエイター</strong><small>リサーチ、台本、投稿、カルーセル</small></span></a>
+            </div>
+          </div>
+          <a href="/ja/#pricing">料金</a>
+          <a href="/blog" aria-current="page">ブログ</a>
+          <a href="/tools">無料ツール</a>
+          <a href="/support">サポート</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>JA</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-tutorial-beginners" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-tutorial-beginners" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-tutorial-beginners" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/blog/notebooklm-tutorial-beginners" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/blog/notebooklm-tutorial-beginners" hreflang="ja" lang="ja" aria-current="true"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Chrome に追加 — 無料</a>
+            <a class="button button-ghost" href="/ja/#pricing">Pro を購入 — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Chrome に追加</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="パンくずリスト">
+        <a href="/blog">ブログ</a> <span aria-hidden="true">/</span> <a href="/blog/category/notebooklm">NotebookLMのヒント</a> <span aria-hidden="true">/</span> <span>NotebookLMチュートリアル</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">NotebookLMのヒント</span>
+          <h1>初心者向けNotebookLMチュートリアル（ステップバイステップ）</h1>
+          <div class="blog-article-byline">
+            <span>更新日 <time datetime="2026-11-19">2026年11月19日</time></span> <span class="blog-article-dot">·</span> <span>読了時間 9分</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/notebooklm-tutorial-beginners.webp" alt="初心者向けNotebookLMチュートリアル（ステップバイステップ）" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">要点</p>
+            <p><strong>NotebookLM（現 Gemini Notebook）を使うには、notebooklm.google.com にアクセスしてGoogleアカウントでログインし、ノートブックを作成して、PDFやYouTubeのリンクなどのソースを追加し、チャットで質問します。</strong>どの回答にも根拠となった箇所の引用が付き、Studioを使えば同じソースから音声解説、スライド資料、フラッシュカード、クイズも作れます。無料でダウンロードも不要。ノートブック100個（各50ソースまで）が使えます。</p>
+          </div>
+
+          <p class="blog-lead">
+            <strong>このNotebookLMチュートリアルでは、最初のノートブックをゼロから作る手順を案内します。</strong>Googleのリサーチアシスタントを初めて使う方で、メニューで迷わずに<em>Google NotebookLMの使い方</em>を知りたいなら、以下の7つのステップに沿って進めてください。最後には、実際のノートブックと少なくとも1つのソース、そしてその資料に基づいた最初のチャット回答が手に入ります。
+          </p>
+
+          <p>
+            NotebookLMは一般的なチャットボットではありません。渡した文書や動画を読み込み、そのソースに基づいて質問に答えます。だからこそ、学習やリサーチ、長い資料を「質問できる形」に変えるのに役立つのです。初めて使う方は、まず<a href="/blog/what-is-notebooklm">NotebookLMとは何か</a>を読んでから、この実践ガイドに戻ってきてください。
+          </p>
+
+          <h2>始める前に</h2>
+          <p>
+            必要なものは2つだけ。<strong>Googleアカウント</strong>（Gmailで問題ありません）と最新のウェブブラウザです。NotebookLMはブラウザで動作し、Chromeは互換性の問題がいちばん起きにくいため、Google Chromeをおすすめします。SafariやFirefoxでも使えますが、後で補助の拡張機能を使ってYouTube動画やウェブページをインポートするつもりなら、Chromeがいちばん手間がかかりません。
+          </p>
+          <p>
+            NotebookLMは個人利用なら無料です。始めるのにクレジットカードもGoogle Workspaceの契約も必要ありません。上限と料金の詳しい内訳は<a href="/blog/is-notebooklm-free">NotebookLMは無料？</a>をご覧ください。
+          </p>
+          <p>
+            練習用のコンテンツを1つ用意しましょう。手元にあるPDF（シラバス、論文、レポートなど）か、興味のあるテーマの公開YouTube動画がおすすめです。実際にアップロードするものがあると、以下の各ステップがすっと理解できます。
+          </p>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">NotebookLMをもっと活用しよう</p>
+              <p>NotebookToolsは、NotebookLM（Gemini Notebook）向けの無料Chrome拡張機能です。YouTube、ウェブページ、AIチャットをワンクリックでインポートし、すべてのノートブックを1つの表で管理して、回答をきれいなPDFやWordファイルとして保存できます。</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Chromeに追加（無料）</a> <a class="post-cta-link" href="/ja/features">すべての機能を見る →</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <ol class="blog-listicle">
+            <li>
+              <h2>ステップ1：notebooklm.google.com を開いてログインする</h2>
+              <p>
+                ブラウザで<a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">notebooklm.google.com</a>にアクセスします。ログインしていない場合は、Googleからアカウントでのログインを求められます。ノートブックをひも付けたいGoogleアカウントを使いましょう。後からアカウントを切り替えると、別のライブラリで一からやり直すことになります。
+              </p>
+              <p>
+                ログインすると、既存のノートブックが並んだNotebookLMのホーム画面か、新規作成を促す空の画面が表示されます。ページが真っ白だったり読み込みが止まったりする場合は、一度再読み込みして正しいURLにいるか確認してください。初心者がよくやる失敗は、うっかりGoogleドキュメントやGeminiのページを開いてしまうことです。
+              </p>
+              <h3 id="login">NotebookLMへのログイン：サインインとアクセスの方法</h3>
+              <ol>
+                <li><strong>正しいアドレスを開く。</strong>notebooklm.google.com にアクセスします。現在はGemini Notebookという名前で表示されますが、アドレスは同じです。パソコンではダウンロード不要で、Chrome、Edge、Safari、Firefoxで動作します。スマートフォンやタブレットではNotebookLMアプリが使えます。</li>
+                <li><strong>Googleアカウントでログインする。</strong><em>NotebookLMを試す</em>または<em>ログイン</em>をクリックして、アカウントを選びます。個人のGmailアカウントならすぐに無料で使え、カード登録、試用期間、別途の登録は一切不要です。</li>
+                <li><strong>職場や学校のアカウントの場合は？</strong>アクセスに関するメッセージが表示されたら、Google Workspaceの管理者がNotebookLMを有効にしていません。管理者に有効化を依頼するか、代わりに個人アカウントでログインしてください。</li>
+                <li><strong>年齢と地域を確認する。</strong>個人アカウントはこのサービスについてGoogleが定める最低年齢を満たしている必要があります。NotebookLMは、Geminiが使えるほとんどの国で利用できます。</li>
+              </ol>
+            </li>
+            <li>
+              <h2>ステップ2：最初のノートブックを作成し、わかりやすい名前を付ける</h2>
+              <p>
+                <strong>新規作成</strong>（またはホーム画面にある同等のボタン）をクリックして、新しいノートブックを作ります。来週見てもすぐわかる名前を付けましょう。「ノートブック1」のようなあいまいなタイトルはすぐに混乱のもとになります。よい例：「マーケティング入門の課題文献」「第3四半期の製品リサーチ」「スペイン語ポッドキャストのメモ」。
+              </p>
+              <p>
+                ノートブックは、1つのプロジェクトやテーマ用のフォルダだと考えてください。ノートブックはいくつでも作れますが、1つのノートブック内のソースは互いに関連しているのが理想です。そうすれば、チャットで質問したときにNotebookLMがそのノートブック内のすべてを横断して検索し、まとまりのある回答を返してくれます。
+              </p>
+            </li>
+            <li>
+              <h2>ステップ3：最初のソースを追加する（PDFまたはYouTube）</h2>
+              <p>
+                新しいノートブックの中で、ソースパネルにある<strong>ソースを追加</strong>またはプラスアイコンを探します。NotebookLMはさまざまな形式に対応していますが、初回はPDFのアップロードかYouTubeのURLを試してみましょう。
+              </p>
+              <p>
+                <strong>PDFを追加する：</strong>アップロードを選ぶか、ファイルをウィンドウにドラッグします。講義スライド、スキャンした章、書き出したレポートなど、どれでも使えます。各ソースは最大500,000語または200 MBまでなので、普段使う文書ならほぼ問題ありません。PDFにパスワードがかかっている場合は、先にロックを解除しないとNotebookLMが読み込めません。
+              </p>
+              <p>
+                <strong>YouTube動画を追加する：</strong>YouTubeのオプションを選び、動画ページの完全なURL（ブラウザのアドレスバーにあるリンク）を貼り付けます。動画は公開されている必要があります。NotebookLMが文字起こしと音声の内容を取り込むので、全編を見直さなくても要約したり質問したりできます。動画のインポートについて詳しくは、<a href="/blog/youtube-to-notebooklm">NotebookLMでYouTube動画を要約する方法</a>のガイドをご覧ください。
+              </p>
+              <p>
+                ソースは後からいくらでも追加できます。今のところは、しっかりしたPDF1つか、わかりやすいYouTube動画1本があれば、流れを覚えるには十分です。
+              </p>
+            </li>
+            <li>
+              <h2>ステップ4：処理が終わるのを待つ</h2>
+              <p>
+                ソースを追加すると、NotebookLMが取り込むまで少し時間がかかります。通常、ソース名の横に処理中の表示が出ます。短いPDFや一般的なYouTube動画なら1分以内に終わることが多いですが、長い動画や大きな文書は数分かかることがあります。
+              </p>
+              <p>
+                ソースの読み込み中に慌ててチャットを始めないでください。処理が終わる前の回答は、内容が薄かったり不完全だったりすることがあります。ソースが準備完了（読み込みアイコンが消えた状態）になるまで待ちましょう。処理に失敗した場合は、PDFが壊れていないか、YouTubeのリンクが公開されているか、ノートブックを所有するのと同じGoogleアカウントでログインしているかを確認してください。
+              </p>
+            </li>
+            <li>
+              <h2>ステップ5：チャットで最初の質問をする</h2>
+              <p>
+                ノートブックの右側にあるチャットパネルを開き、普段使う言葉で質問を入力します。NotebookLMはこのノートブック内のソースだけを使って答え、どの文書や動画からの情報かを引用で示すことがよくあります。この引用の仕組みこそ、一般的なAIチャットツールではなくNotebookLMを使う最大の理由の1つです。
+              </p>
+              <p>
+                最初のソースで、次の3つのプロンプト例を試してみましょう。
+              </p>
+              <ul>
+                <li><em>「初心者にもわかるように、5つの箇条書きで要約してください。」</em></li>
+                <li><em>「ここで最も重要な3つの考え方は何ですか？それぞれなぜ重要なのですか？」</em></li>
+                <li><em>「調べておくべき用語を、それぞれ1文の定義付きで挙げてください。」</em></li>
+              </ul>
+              <p>
+                回答を読んだら、続けて質問してみましょう。NotebookLMはセッション内の会話を覚えているので、特定の箇条書きを掘り下げたり、もっとやさしい説明を求めたりできます。回答がおかしいと感じたら、そのソースに本当にその情報が含まれているか確認してください。NotebookLMはアップロードした資料に基づいて答えるよう設計されており、ウェブ上の情報から事実をでっち上げることはしません。
+              </p>
+            </li>
+            <li>
+              <h2>ステップ6：音声解説を試す（任意ですが楽しい機能）</h2>
+              <p>
+                ソースの処理が終わったら、ノートブックのツールから<strong>音声解説</strong>を探してみましょう。NotebookLMは、2人のAIホストがあなたのソースについて語り合うポッドキャスト風の会話を生成できます。料理中や通勤中、散歩中に要点を耳で聞けるので、意外なほど便利です。
+              </p>
+              <p>
+                音声解説の生成はチャットの返答より少し時間がかかるので、必須ではなくおまけのステップと考えてください。まず一度聞いて全体像をつかみ、正確な引用や詳しい追加質問が必要になったらチャットに戻りましょう。初日からすべての初心者に必要な機能ではありませんが、こんな機能があると知っておくために一度試す価値はあります。
+              </p>
+            </li>
+            <li>
+              <h2>ステップ7：NotebookToolsでさらにスピードアップ（任意）</h2>
+              <p>
+                YouTubeのURLをコピーしてNotebookLMに切り替えるやり方でも問題ありませんが、動画や記事を頻繁にインポートするなら面倒になってきます。<a href="/blog/what-is-notebooktools">NotebookTools</a>は、YouTubeの動画ページやウェブ記事にインポートボタンを追加する無料のChrome拡張機能です。クリックしてノートブックを選べば、手動で貼り付けなくてもソースが追加されます。<a href="/ja/#install">Chrome Web Storeからインストール</a>し、NotebookLMとChromeの両方で同じGoogleアカウントにログインしたままにしておきましょう。
+              </p>
+              <p>
+                このチュートリアルを終えるのにNotebookToolsは必要ありません。ステップ1〜6はすべてNotebookLMの中だけで完結します。拡張機能は、この流れが手になじんできたときに時間を節約してくれるものです。
+              </p>
+            </li>
+          </ol>
+
+          <h2>初心者によくある失敗</h2>
+          <p>
+            <strong>URLが違う。</strong>NotebookLMは notebooklm.google.com にあります。ブックマークしておけば、Gemini、Googleドライブ、あるいは見た目は似ていても動作が異なる古いLabsのページにたどり着くことはありません。
+          </p>
+          <p>
+            <strong>ログインしていない。</strong>ログイン画面が表示されたり、ライブラリが空のままノートブックが読み込まれなかったりする場合は、ブラウザでどのGoogleアカウントが有効になっているか確認してください。シークレットウィンドウや共用パソコンがよくある原因です。
+          </p>
+          <p>
+            <strong>ノートブックが空。</strong>チャットが役に立つのは、ノートブックにソースが入っているときだけです。回答がありきたりだったり、NotebookLMが情報を見つけられないと言ったりする場合は、処理済みのソースを少なくとも1つ追加したか、質問する前に処理が終わっていたかを確認しましょう。
+          </p>
+          <p>
+            <strong>処理が終わる前に質問する。</strong>アップロードごとに処理が終わるまで待ちましょう。数秒余分に待つほうが、あいまいな最初の回答よりずっとましです。
+          </p>
+
+          <h2>さらに使いこなす準備ができました</h2>
+          <p>
+            これで基本の流れ（ノートブックを作る、ソースを追加する、待つ、チャットする、必要なら聞く）が身につきました。ここからは、PDFを追加したり、複数のYouTube講義を1か所にまとめたり、学習向けのワークフローに広げたりできます。使い方は同じまま、時間とともにより充実した資料を加えていくだけです。
+          </p>
+
+          <h2 id="faq">よくある質問</h2>
+          <h3>NotebookLMにログインするには？</h3>
+          <p>notebooklm.google.com にアクセスし、Googleアカウントでログインします。個人のGmailアカウントならすぐに無料で使えます。職場や学校のアカウントの場合は、先にGoogle Workspaceの管理者がNotebookLMを有効にする必要があります。</p>
+          <h3>NotebookLMはダウンロードが必要ですか？</h3>
+          <p>いいえ。パソコンでは notebooklm.google.com でWebブラウザから使えます。スマートフォンやタブレットではNotebookLMアプリも利用できます。NotebookToolsは任意で、Chromeからのインポートを速くするためのものです。</p>
+          <h3>初心者でもNotebookLMは無料で使えますか？</h3>
+          <p>はい。NotebookLMはGoogleアカウントがあれば無料です。ノートブック100個（各50ソースまで）に加え、利用上限の範囲内でチャットとStudioの出力が使えます。上限の詳細は<a href="/blog/is-notebooklm-free">NotebookLMは無料？</a>をご覧ください。</p>
+          <h3>NotebookLMを始めるのに何が必要ですか？</h3>
+          <p>Googleアカウントとウェブブラウザがあれば始められます。いちばんスムーズなのはChromeで、後でNotebookTools拡張機能を使ってワンクリックでインポートする場合は特におすすめです。</p>
+          <h3>PDFやYouTube以外にどんなファイルを追加できますか？</h3>
+          <p>NotebookLMはGoogleドキュメント、スライド、スプレッドシート、ウェブのURL、音声ファイル、貼り付けたテキストにも対応しています。各ソースは最大500,000語または200 MBまでです。最初はPDFとYouTubeがいちばん手軽です。</p>
+          <h3>初心者でもNotebookLMにYouTube動画を追加できますか？</h3>
+          <p>はい。ノートブックで「ソースを追加」をクリックし、公開されているYouTubeのURLを貼り付けます。NotebookLMが動画を処理し、その内容についてチャットで質問できるようになります。</p>
+          <h3>NotebookLMがソースを処理するのにどれくらいかかりますか？</h3>
+          <p>ほとんどのPDFや短いYouTube動画は1分以内に処理が終わります。長い動画や大きな文書は数分かかることがあります。詳しい質問をする前に、ソースが準備完了と表示されるまで待ちましょう。</p>
+          <h3>NotebookLMはインターネット上のあらゆることに答えられますか？</h3>
+          <p>いいえ。ノートブック内のソースに基づいて答えます。それこそが狙いで、自分の資料までたどれる根拠のある回答が得られます。</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="Chrome Web Storeで入手" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            あわせて読みたい：<a href="/blog/what-is-notebooklm">NotebookLMとは？</a> · <a href="/blog/is-notebooklm-free">NotebookLMは無料？</a> · <a href="/blog/youtube-to-notebooklm">NotebookLMでYouTubeを要約</a> · <a href="/blog/category/notebooklm">NotebookLMのヒント</a> · <a href="/support">サポート</a> · <a href="/blog">ブログ記事一覧</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="NotebookToolsをインストール">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>ワンクリックでNotebookLMにインポート</h2>
+            <p>無料のChrome拡張機能。YouTube、ウェブページ、Xの投稿、ハイライトをノートブックにインポートできます。</p>
+            <ul class="blog-cta-features">
+              <li>YouTube動画ページにボタンを追加</li>
+              <li>ハイライトを右クリックで追加</li>
+              <li>Googleのログインでそのまま使える</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="Chrome Web Storeで入手" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">無料 · 追加アカウント不要</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/ja/" aria-label="NotebookTools ホーム">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>NotebookLM のための Chrome 拡張機能。すばやくインポートし、すべてのノートブックを整理して、リサーチをもっと活用。無料で始められ、Pro は買い切りで永久に使えます。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Chrome に追加</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>製品</h2>
+            <a href="/ja/features">機能</a>
+            <a href="/ja/students">学生向け</a>
+            <a href="/ja/teachers">教師向け</a>
+            <a href="/ja/researchers">研究者向け</a>
+            <a href="/ja/creators">コンテンツクリエイター向け</a>
+            <a href="/ja/#how-it-works">使い方</a>
+            <a href="/ja/#pricing">料金</a>
+            <a href="/ja/#install">インストール</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>リソース</h2>
+            <a href="/blog">ブログ</a>
+            <a href="/blog/what-is-notebooklm">NotebookLM とは？</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM プロンプト</a>
+            <a href="/notebooklm-slide-styles">スライドのスタイル</a>
+            <a href="/ja/blog/notebooklm-tutorial-beginners">初心者向けチュートリアル</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>無料ツール</h2>
+            <a href="/ja/edit-notebooklm-slides">NotebookLM のスライドを編集 (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">NotebookLM 用に PDF を分割</a>
+            <a href="/tools/merge-pdf">PDF を結合</a>
+            <a href="/tools/pdf-to-text">PDF をテキストに変換</a>
+            <a href="/tools/image-to-text-ocr">画像をテキストに変換 (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM プロンプト集</a>
+            <a href="/tools">無料ツール全 13 種 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>会社情報</h2>
+            <a href="/support">サポート</a>
+            <a href="/privacy">プライバシーポリシー</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 向けの独立したツールです。Google とは提携していません。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

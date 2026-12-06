@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLMはあなたのデータで学習する？答えはノー：プライバシーのルールを解説</title>
+    <meta
+      name="description"
+      content="いいえ。Googleによると、通常の利用ではNotebookLMがあなたのソース、チャット、アップロードをモデルの学習に使うことはありません。例外はフィードバックで、Workspaceではさらに厳しいルールが適用されます。"
+    >
+    <meta name="keywords" content="NotebookLM プライバシー, NotebookLM 学習 データ, NotebookLM データ, Google NotebookLM 学習, NotebookLM Workspace プライバシー">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/ja/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-privacy">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="NotebookLMはあなたのデータで学習する？答えはノー：プライバシーのルールを解説">
+    <meta property="og:description" content="いいえ。Googleによると、通常の利用ではNotebookLMがあなたのソース、チャット、アップロードをモデルの学習に使うことはありません。例外はフィードバックで、Workspaceではさらに厳しいルールが適用されます。">
+    <meta property="og:url" content="https://www.notebooktools.com/ja/blog/notebooklm-privacy">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg">
+    <meta property="article:published_time" content="2026-08-23">
+    <meta property="article:modified_time" content="2026-11-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLMはあなたのデータで学習する？答えはノー：プライバシーのルールを解説">
+    <meta name="twitter:description" content="NotebookLMの学習、フィードバック、Workspaceの保護についてGoogleが説明していること。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "inLanguage": "ja",
+      "headline": "NotebookLMのプライバシー：GoogleはあなたのデータでAIを学習させる？",
+      "description": "Googleによると、通常のNotebookLMのコンテンツが基盤となる生成AIモデルの学習に使われることはありません。例外はフィードバックです。Workspaceユーザーにはより強力な保護があります。",
+      "datePublished": "2026-08-23",
+      "author": {
+        "@type": "Organization",
+        "name": "NotebookTools"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotebookTools",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg"
+        }
+      },
+      "mainEntityOfPage": "https://www.notebooktools.com/ja/blog/notebooklm-privacy",
+      "dateModified": "2026-11-19"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ブログ",
+          "item": "https://www.notebooktools.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NotebookLMのヒント",
+          "item": "https://www.notebooktools.com/blog/category/notebooklm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "NotebookLMのプライバシー",
+          "item": "https://www.notebooktools.com/ja/blog/notebooklm-privacy"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "NotebookLMはあなたのデータで学習しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Googleによると、通常の利用でNotebookLMのコンテンツがGoogleの基盤となる生成AIモデルの学習に直接使われることはありません。重要な例外はフィードバックです。高評価や低評価をクリックすると、関連するコンテンツが確認され、Googleのプロダクトや機械学習技術の改善に使われることがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLMはプライベートですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ほぼそうですが、注意点が2つあります。Googleによると、通常の利用ではノートブックのコンテンツが基盤AIモデルの学習に使われることはありません。ただし個人アカウントでは、送信したフィードバックと関連コンテンツが専門のチームに確認され、Googleアカウントとの関連付けを外した状態で最長3年間保存されることがあります。また、ノートブックを共有すると、他の人がその内容にアクセスできるようになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLMは機密文書を扱っても安全ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Googleの現在のポリシーは、通常の研究や学習には安心できる内容ですが、プライバシーと機密保持は別のものです。機密ファイルをアップロードする前に、所属組織のAIポリシーを確認し、その資料をアップロードする許可があるかを確かめ、できれば管理されたWorkspaceアカウントを使い、機密性の高い内容をフィードバックとして送らないようにしましょう。ノートブックを共有すると、他の人がその内容にアクセスできることもあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google WorkspaceではNotebookLMのプライバシーは変わりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。Googleによると、Google WorkspaceおよびWorkspace for Educationのユーザーについては、ノートブックへのアップロード、質問、モデルの回答が人間のレビュアーに確認されることも、AIモデルの学習に使われることもありません。フィードバックを送った場合も同様です。Google Cloudのユーザーには、プロジェクト単位の追加の保護があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "仕事の調査に個人のGmailアカウントを使ってもよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ファイルが機密であれば、管理されたWorkspaceアカウントと、組織が承認したツールを使うことをおすすめします。個人アカウントのフィードバックに関するルールはより緩やかです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookToolsでインポートすると、この点は変わりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。NotebookToolsは、すでにログインしているNotebookLM / Googleのセッションにソースを送るだけです。ノートブック自体には、引き続きGoogleのNotebookLMのプライバシー規約が適用されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Googleの最新ポリシーはどこで読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "まずは「Gemini Notebook のプライバシーと利用規約」を読んでください。ポリシーは変わることがあるので、機密性の高いファイルをアップロードする前に確認しましょう。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/ja/" aria-label="NotebookTools ホーム">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="メイン">
+          <a href="/ja/features">機能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">エディター<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/ja/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>スライドエディター</strong><small>PDF のスライドを編集可能な PowerPoint に変換</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>インフォグラフィックエディター</strong><small>テキスト修正、カードやアイコンの移動、PNG ダウンロード</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">対象ユーザー<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/ja/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学習ガイド、単語カード、復習用ポッドキャスト</small></span></a>
+              <a class="nav-menu-item" href="/ja/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教師</strong><small>授業計画、小テスト、授業資料</small></span></a>
+              <a class="nav-menu-item" href="/ja/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究者</strong><small>文献レビューと整理されたソース管理</small></span></a>
+              <a class="nav-menu-item" href="/ja/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>コンテンツクリエイター</strong><small>リサーチ、台本、投稿、カルーセル</small></span></a>
+            </div>
+          </div>
+          <a href="/ja/#pricing">料金</a>
+          <a href="/blog" aria-current="page">ブログ</a>
+          <a href="/tools">無料ツール</a>
+          <a href="/support">サポート</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>JA</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-privacy" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-privacy" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-privacy" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-privacy" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-privacy" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/blog/notebooklm-privacy" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/blog/notebooklm-privacy" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/blog/notebooklm-privacy" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/blog/notebooklm-privacy" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/blog/notebooklm-privacy" hreflang="ja" lang="ja" aria-current="true"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/blog/notebooklm-privacy" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Chrome に追加 — 無料</a>
+            <a class="button button-ghost" href="/ja/#pricing">Pro を購入 — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Chrome に追加</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="パンくずリスト">
+        <a href="/blog">ブログ</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/category/notebooklm">NotebookLMのヒント</a>
+        <span aria-hidden="true">/</span>
+        <span>プライバシー</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">NotebookLMのヒント</span>
+          <h1>NotebookLMのプライバシー：GoogleはあなたのデータでAIを学習させる？</h1>
+          <div class="blog-article-byline">
+            <span>更新日 <time datetime="2026-11-19">2026年11月19日</time></span>
+            <span class="blog-article-dot">·</span>
+            <span>7分で読めます</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/notebooklm-privacy.webp" alt="NotebookLMのプライバシー：GoogleはあなたのデータでAIを学習させる？" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">要点</p>
+            <p><strong>いいえ、通常の利用では学習に使われません。Googleによると、<a href="/blog/what-is-notebooklm">NotebookLM</a>（現在のGemini Notebook）に追加したソース、質問、ノートブックのコンテンツが、基盤となる生成AIモデルの学習に使われることはありません。</strong>例外はフィードバックです。個人アカウントで高評価や低評価をクリックすると、関連するコンテンツが確認され、Googleのプロダクトの改善に使われることがあります。WorkspaceおよびWorkspace for Educationのアカウントでは、フィードバックを送った場合でも、ノートブックのコンテンツが人間に確認されることも、AIモデルの学習に使われることもないとGoogleは説明しています。</p>
+          </div>
+
+          <h2>NotebookLMはあなたのデータで学習しますか？</h2>
+          <p>
+            <strong>Googleによると、通常の利用でNotebookLMのコンテンツがGoogleの基盤となる
+            生成AIモデルの学習に直接使われることはありません。</strong>
+          </p>
+          <p>
+            アップロードしたソース、質問、ノートブックのコンテンツは、NotebookLMが<em>あなたの</em>ソースをもとに
+            質問に答えたり出力を生成したりするために使われます。これは製品が設計どおりに動いているということであり、
+            あなたのファイルが公開のモデル学習データに加えられることとは違います。
+          </p>
+          <p>
+            ただし、重要な例外が1つあります。<strong>フィードバック</strong>です。
+          </p>
+          <p>
+            高評価や低評価をクリックすると、関連するコンテンツが専門のトレーニングを受けたチームに確認され、
+            Googleのプロダクトや機械学習技術の改善に使われることがある、とGoogleは説明しています。
+            これには、プロンプト、アップロード、ソース、モデルの回答、生成されたコンテンツが含まれる場合があります。
+          </p>
+          <p>
+            個人アカウントの場合、確認されたフィードバックと関連コンテンツは、Googleアカウントとの関連付けを外した状態で
+            最長3年間保存されることがある、とGoogleは説明しています。
+          </p>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">ブラウザの中で動く拡張機能</p>
+              <p>NotebookToolsは、あなた自身のGoogleログインを使ってNotebookLMにインポート、整理、エクスポートの機能を追加します。ノートブックはあなたのGoogleアカウントの中に保存されたままです。</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Chromeに無料で追加</a>
+              <a class="post-cta-link" href="/privacy">プライバシーポリシーを読む →</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <h2>Google Workspaceの場合は？</h2>
+          <p>
+            Google WorkspaceとWorkspace for Educationのユーザーには、Googleがより強力な保護を提供しています。
+          </p>
+          <p>
+            Googleによると、これらのユーザーのノートブックへのアップロード、質問、モデルの回答は、
+            フィードバックを送った場合も含めて、<strong>人間のレビュアーに確認されることも、AIモデルの学習に使われることもありません</strong>。
+          </p>
+          <p>
+            Google Cloudのユーザーにも追加の保護があります。Googleによると、アップロードしたファイルは
+            該当するGoogle Cloudプロジェクト内にとどまり、ファイル、チャット、モデルの出力が人間のレビュアーに
+            確認されることも、生成AIモデルの改善に使われることもありません。
+          </p>
+          <p>
+            学校や会社で使う場合は、個人のGmailアカウントと管理されたWorkspaceアカウントのどちらで
+            ログインしているかを確認しましょう。ルールは同じではありません。
+          </p>
+
+          <h2>NotebookLMは研究に使っても安全ですか？</h2>
+          <p>
+            通常の研究や学習であれば、Googleの現在のポリシーは安心できる内容です。通常のNotebookLMの利用で、
+            あなたの文書が基盤AIモデルの学習に直接使われることはありません。
+          </p>
+          <p>
+            それでも、プライバシーと機密保持は別のものです。
+          </p>
+          <p>
+            未発表の研究、社内ファイル、個人情報、その他の機密資料をアップロードする前に、
+            所属組織のAIポリシーを確認し、その情報を処理する許可があるかを確かめてください。
+            また、<strong>ノートブックを共有すると、他の人がその内容にアクセスできるようになる</strong>ことも覚えておきましょう。
+          </p>
+          <p>
+            NotebookToolsは、<em>あなたの</em>NotebookLMアカウントにソースをインポートするChrome拡張機能です。
+            ノートブックのファイルを保存するバックエンドは運用していません。拡張機能の仕組みについては
+            <a href="/privacy">プライバシーポリシー</a>をご覧ください。
+          </p>
+
+          <h2>機密性の高い研究の場合は？</h2>
+          <p>
+            資料の機密性が非常に高い場合は、一般向けのポリシーだけに頼らないでください。
+            まず次の5つを確認しましょう。
+          </p>
+          <ol>
+            <li>そもそも、この資料をアップロードしてよいか？</li>
+            <li>所属機関は、この作業にNotebookLM（またはGemini Notebook）を使うことを認めているか？</li>
+            <li>使っているのは個人のGoogleアカウントか、管理されたWorkspaceアカウントか？</li>
+            <li>ファイルに機密情報や個人情報が含まれていないか？</li>
+            <li>その機密内容を含むフィードバックを送ってしまう可能性はないか？</li>
+          </ol>
+          <p>
+            Googleは、フィードバックを送る際に機密情報やセンシティブな情報を含めないよう明確に呼びかけています。
+            回答を評価する必要がある場合は、先に個人を特定できる情報を取り除くか、
+            フィードバック自体を送らないようにしましょう。
+          </p>
+
+          <h2>まとめ</h2>
+          <p>
+            <strong>NotebookLMはあなたのデータで学習するのか？</strong>
+          </p>
+          <p>
+            通常の利用では、<strong>Googleの答えはノーです。NotebookLMのコンテンツが基盤となる
+            生成AIモデルの学習に直接使われることはありません。</strong>
+          </p>
+          <p>
+            重要な例外は<strong>フィードバック</strong>です。高評価や低評価を送ると、
+            関連するコンテンツが確認され、Googleのプロダクトや機械学習技術の
+            改善に使われることがあります。
+          </p>
+          <p>
+            WorkspaceおよびWorkspace for Educationのユーザーについては、ノートブックのコンテンツが
+            人間のレビュアーに確認されることも、AIモデルの学習に使われることもないとGoogleは説明しています。
+          </p>
+          <p>
+            Googleの製品名やポリシーは変わることがあり、新しいヘルプページでは
+            <em>Gemini Notebook</em>と表記されている場合があります。機密性の非常に高い情報にNotebookLMを使う前に、
+            公式ドキュメントを確認してください。
+          </p>
+
+          <h2>出典</h2>
+          <ul>
+            <li>
+              Google「Gemini Notebook のプライバシーと利用規約」 —
+              <a href="https://support.google.com/gemininotebook/answer/17004255" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/17004255</a>
+            </li>
+            <li>
+              Google「Gemini Notebook について」 —
+              <a href="https://support.google.com/gemininotebook/answer/16164461" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/16164461</a>
+            </li>
+            <li>
+              Google「Gemini アプリのノートブック」 —
+              <a href="https://support.google.com/gemininotebook/answer/17003757" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/17003757</a>
+            </li>
+            <li>
+              Google「Google Cloud 向け Gemini Notebook」 —
+              <a href="https://support.google.com/gemininotebook/answer/16213268" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/16213268</a>
+            </li>
+            <li>
+              Google「NotebookLM は Gemini Notebook になりました」 —
+              <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/" target="_blank" rel="noopener noreferrer">blog.google</a>
+            </li>
+          </ul>
+          <p>最終確認日：2026年8月23日</p>
+
+          <h2 id="faq">よくある質問</h2>
+          <h3>NotebookLMはあなたのデータで学習しますか？</h3>
+          <p>Googleによると、通常の利用でNotebookLMのコンテンツがGoogleの基盤となる生成AIモデルの学習に直接使われることはありません。重要な例外はフィードバックです。高評価や低評価をクリックすると、関連するコンテンツが確認され、Googleのプロダクトや機械学習技術の改善に使われることがあります。</p>
+          <h3>NotebookLMはプライベートですか？</h3>
+          <p>ほぼそうですが、注意点が2つあります。Googleによると、通常の利用ではノートブックのコンテンツが基盤AIモデルの学習に使われることはありません。ただし個人アカウントでは、送信したフィードバックと関連コンテンツが専門のチームに確認され、Googleアカウントとの関連付けを外した状態で最長3年間保存されることがあります。また、ノートブックを共有すると、他の人がその内容にアクセスできるようになります。</p>
+          <h3>NotebookLMは機密文書を扱っても安全ですか？</h3>
+          <p>Googleの現在のポリシーは、通常の研究や学習には安心できる内容ですが、プライバシーと機密保持は別のものです。機密ファイルをアップロードする前に、所属組織のAIポリシーを確認し、その資料をアップロードする許可があるかを確かめ、できれば管理されたWorkspaceアカウントを使い、機密性の高い内容をフィードバックとして送らないようにしましょう。ノートブックを共有すると、他の人がその内容にアクセスできることもあります。</p>
+          <h3>Google WorkspaceではNotebookLMのプライバシーは変わりますか？</h3>
+          <p>はい。Googleによると、Google WorkspaceおよびWorkspace for Educationのユーザーについては、ノートブックへのアップロード、質問、モデルの回答が人間のレビュアーに確認されることも、AIモデルの学習に使われることもありません。フィードバックを送った場合も同様です。Google Cloudのユーザーには、プロジェクト単位の追加の保護があります。</p>
+          <h3>仕事の調査に個人のGmailアカウントを使ってもよいですか？</h3>
+          <p>ファイルが機密であれば、管理されたWorkspaceアカウントと、組織が承認したツールを使うことをおすすめします。個人アカウントのフィードバックに関するルールはより緩やかです。</p>
+          <h3>NotebookToolsでインポートすると、この点は変わりますか？</h3>
+          <p>いいえ。NotebookToolsは、すでにログインしているNotebookLM / Googleのセッションにソースを送るだけです。ノートブック自体には、引き続きGoogleのNotebookLMのプライバシー規約が適用されます。</p>
+          <h3>Googleの最新ポリシーはどこで読めますか？</h3>
+          <p>まずは<a href="https://support.google.com/gemininotebook/answer/17004255" target="_blank" rel="noopener noreferrer">「Gemini Notebook のプライバシーと利用規約」</a>を読んでください。ポリシーは変わることがあるので、機密性の高いファイルをアップロードする前に確認しましょう。</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="Chrome Web Storeで入手" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            関連記事：<a href="/blog/what-is-notebooklm">NotebookLMとは？</a> ·
+            <a href="/privacy">NotebookToolsのプライバシー</a> ·
+            <a href="/blog/is-notebooklm-free">NotebookLMは無料？</a> ·
+            <a href="/blog/notebooklm-review-2026">NotebookLMレビュー</a> ·
+            <a href="/support">サポート</a> ·
+            <a href="/blog">ブログ記事一覧</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="NotebookToolsをインストール">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>NotebookLMにワンクリックでインポート</h2>
+            <p>無料のChrome拡張機能。YouTube、Webページ、Xの投稿、ハイライトをノートブックにインポートできます。</p>
+            <ul class="blog-cta-features">
+              <li>YouTube再生ページにボタンを追加</li>
+              <li>ハイライトを右クリックするだけ</li>
+              <li>Googleログインでそのまま使える</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="Chrome Web Storeで入手" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">無料 · 追加のアカウントは不要</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/ja/" aria-label="NotebookTools ホーム">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>NotebookLM のための Chrome 拡張機能。すばやくインポートし、すべてのノートブックを整理して、リサーチをもっと活用。無料で始められ、Pro は買い切りで永久に使えます。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Chrome に追加</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>製品</h2>
+            <a href="/ja/features">機能</a>
+            <a href="/ja/students">学生向け</a>
+            <a href="/ja/teachers">教師向け</a>
+            <a href="/ja/researchers">研究者向け</a>
+            <a href="/ja/creators">コンテンツクリエイター向け</a>
+            <a href="/ja/#how-it-works">使い方</a>
+            <a href="/ja/#pricing">料金</a>
+            <a href="/ja/#install">インストール</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>リソース</h2>
+            <a href="/blog">ブログ</a>
+            <a href="/blog/what-is-notebooklm">NotebookLM とは？</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM プロンプト</a>
+            <a href="/notebooklm-slide-styles">スライドのスタイル</a>
+            <a href="/ja/blog/notebooklm-tutorial-beginners">初心者向けチュートリアル</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>無料ツール</h2>
+            <a href="/ja/edit-notebooklm-slides">NotebookLM のスライドを編集 (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">NotebookLM 用に PDF を分割</a>
+            <a href="/tools/merge-pdf">PDF を結合</a>
+            <a href="/tools/pdf-to-text">PDF をテキストに変換</a>
+            <a href="/tools/image-to-text-ocr">画像をテキストに変換 (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM プロンプト集</a>
+            <a href="/tools">無料ツール全 13 種 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>会社情報</h2>
+            <a href="/support">サポート</a>
+            <a href="/privacy">プライバシーポリシー</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 向けの独立したツールです。Google とは提携していません。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 会用你的数据训练吗？不会：隐私规则详解</title>
+    <meta
+      name="description"
+      content="不会。Google 表示，正常使用时 NotebookLM 不会用你的来源、对话或上传内容训练模型。反馈是例外，而 Workspace 的规则更严格。"
+    >
+    <meta name="keywords" content="NotebookLM 隐私, NotebookLM 会用我的数据训练吗, NotebookLM 数据, Google NotebookLM 训练, NotebookLM Workspace 隐私">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-privacy">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="NotebookLM 会用你的数据训练吗？不会：隐私规则详解">
+    <meta property="og:description" content="不会。Google 表示，正常使用时 NotebookLM 不会用你的来源、对话或上传内容训练模型。反馈是例外，而 Workspace 的规则更严格。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/notebooklm-privacy">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg">
+    <meta property="article:published_time" content="2026-08-23">
+    <meta property="article:modified_time" content="2026-11-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 会用你的数据训练吗？不会：隐私规则详解">
+    <meta name="twitter:description" content="Google 对 NotebookLM 训练、反馈和 Workspace 保护措施的官方说法。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "NotebookLM 隐私：Google 会用你的数据训练 AI 吗？",
+      "description": "Google 表示，日常的 NotebookLM 内容不会被用来训练基础生成式 AI 模型。反馈是例外。Workspace 用户享有更强的保护。",
+      "datePublished": "2026-08-23",
+      "author": {
+        "@type": "Organization",
+        "name": "NotebookTools"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotebookTools",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg"
+        }
+      },
+      "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/notebooklm-privacy",
+      "dateModified": "2026-11-19",
+      "inLanguage": "zh-Hans"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://www.notebooktools.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NotebookLM 技巧",
+          "item": "https://www.notebooktools.com/blog/category/notebooklm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "NotebookLM 隐私",
+          "item": "https://www.notebooktools.com/zh/blog/notebooklm-privacy"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "NotebookLM 会用你的数据训练吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根据 Google 的说法，正常使用期间，你的 NotebookLM 内容不会被直接用于训练 Google 的基础生成式 AI 模型。重要的例外是反馈：如果你点了“赞”或“踩”，相关内容可能会被审核，并用于改进 Google 产品和机器学习技术。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLM 是私密的吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "基本是，但有两点需要注意。Google 表示，正常使用时你的笔记本内容不会被用来训练其基础 AI 模型。但在个人账号中，你提交的反馈及相关内容可能会由经过培训的团队审核，并最多保留三年，且与你的 Google 账号断开关联。此外，共享笔记本会让其他人看到其中的内容。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLM 适合处理机密文档吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "对于日常研究和学习，Google 目前的政策是让人放心的，但隐私和保密是两回事。上传机密文件之前，请查看你所在机构的 AI 政策，确认你有权上传这些材料，优先使用受管理的 Workspace 账号，并避免在反馈中提交敏感内容。共享笔记本也可能让其他人看到其中的内容。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google Workspace 会改变 NotebookLM 的隐私规则吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "会。Google 表示，Google Workspace 和 Workspace for Education 用户的笔记本上传内容、查询和模型回答不会由人工审核员审核，也不会被用来训练 AI 模型，即使提交了反馈也是如此。Google Cloud 用户还享有额外的项目级保护。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "工作相关的研究应该用个人 Gmail 账号吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "如果文件是机密的，优先使用受管理的 Workspace 账号和所在机构批准的工具。个人账号的反馈规则保护较弱。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "用 NotebookTools 导入会改变这些规则吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。NotebookTools 只是把来源发送到你现有的 NotebookLM / Google 会话中。笔记本本身仍然适用 Google 的 NotebookLM 隐私条款。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "在哪里可以阅读 Google 当前的政策？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以先从《Gemini Notebook 中的隐私与使用条款》开始。政策可能会变化，上传敏感文件前请再核实一遍。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hans"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/zh/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">编辑器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>幻灯片编辑器</strong><small>将 PDF 幻灯片转为可编辑的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>信息图编辑器</strong><small>修改文字、移动卡片和图标、下载 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">适用人群<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学习指南、抽认卡和复习播客</small></span></a>
+              <a class="nav-menu-item" href="/zh/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教师</strong><small>教案、测验和课堂材料</small></span></a>
+              <a class="nav-menu-item" href="/zh/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人员</strong><small>文献综述与井然有序的来源管理</small></span></a>
+              <a class="nav-menu-item" href="/zh/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>内容创作者</strong><small>调研、脚本、帖子和轮播图</small></span></a>
+            </div>
+          </div>
+          <a href="/zh/#pricing">价格</a>
+          <a href="/zh/blog" aria-current="page">博客</a>
+          <a href="/tools">免费工具</a>
+          <a href="/support">支持</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ZH</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-privacy" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-privacy" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-privacy" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-privacy" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-privacy" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/blog/notebooklm-privacy" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/blog/notebooklm-privacy" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/blog/notebooklm-privacy" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/blog/notebooklm-privacy" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/blog/notebooklm-privacy" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/blog/notebooklm-privacy" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>添加到 Chrome — 免费</a>
+            <a class="button button-ghost" href="/zh/#pricing">获取 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="面包屑导航">
+        <a href="/zh/blog">博客</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/category/notebooklm">NotebookLM 技巧</a>
+        <span aria-hidden="true">/</span>
+        <span>隐私</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">NotebookLM 技巧</span>
+          <h1>NotebookLM 隐私：Google 会用你的数据训练 AI 吗？</h1>
+          <div class="blog-article-byline">
+            <span>更新于 <time datetime="2026-11-19">2026 年 11 月 19 日</time></span>
+            <span class="blog-article-dot">·</span>
+            <span>阅读约 7 分钟</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/notebooklm-privacy.webp" alt="NotebookLM 隐私：Google 会用你的数据训练 AI 吗？" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">简短回答</p>
+            <p><strong>正常使用时不会。Google 表示，你添加到 <a href="/blog/what-is-notebooklm">NotebookLM</a>（现名 Gemini Notebook）中的来源、提问和笔记本内容，不会被用来训练其基础生成式 AI 模型。</strong>例外是反馈：在个人账号中，如果你点了“赞”或“踩”，相关内容可能会被审核，并用于改进 Google 产品。对于 Workspace 和 Workspace for Education 账号，Google 表示笔记本内容不会被人工审核，也不会被用来训练 AI 模型，即使你提交了反馈也是如此。</p>
+          </div>
+
+          <h2>NotebookLM 会用你的数据训练吗？</h2>
+          <p>
+            <strong>根据 Google 的说法，正常使用期间，你的 NotebookLM 内容不会被直接用于训练 Google 的基础
+            生成式 AI 模型。</strong>
+          </p>
+          <p>
+            上传的来源、提问和笔记本内容，是用来帮助 NotebookLM 根据<em>你自己的</em>来源回答问题、
+            生成内容的。这是产品按设计正常工作，
+            和把你的文件加入公开的模型训练集不是一回事。
+          </p>
+          <p>
+            但有一个重要的例外：<strong>反馈</strong>。
+          </p>
+          <p>
+            如果你点了“赞”或“踩”，Google 表示相关内容可能会由经过专门培训的团队审核，
+            并用于改进 Google 产品和机器学习技术。
+            其中可能包括你的提示词、上传内容、来源、模型回答以及生成的内容。
+          </p>
+          <p>
+            对于个人账号，Google 表示经审核的反馈及相关内容最多可保留三年，
+            且与你的 Google 账号断开关联。
+          </p>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">一款在浏览器中运行的扩展程序</p>
+              <p>NotebookTools 为 NotebookLM 增加导入、整理和导出功能，使用你自己的 Google 登录，因此你的笔记本始终保存在你的 Google 账号中。</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免费添加到 Chrome</a>
+              <a class="post-cta-link" href="/privacy">阅读我们的隐私政策 →</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <h2>Google Workspace 又如何？</h2>
+          <p>
+            Google 为 Google Workspace 和 Workspace for Education 用户提供了更强的保护。
+          </p>
+          <p>
+            Google 表示，这些用户的笔记本上传内容、查询和模型回答
+            <strong>不会由人工审核员审核，也不会被用来训练 AI 模型</strong>，即使提交了
+            反馈也是如此。
+          </p>
+          <p>
+            Google Cloud 用户也享有额外保护。Google 表示，上传的文件会保留在
+            相应的 Google Cloud 项目内，文件、对话和模型输出不会由人工审核员审核，
+            也不会被用来改进生成式 AI 模型。
+          </p>
+          <p>
+            如果你在学校或公司工作，请确认自己登录的是个人 Gmail
+            账号还是受管理的 Workspace 账号。两者的规则并不相同。
+          </p>
+
+          <h2>用 NotebookLM 做研究安全吗？</h2>
+          <p>
+            对于日常的研究和学习，Google 目前的政策是让人放心的。正常使用 NotebookLM 时，
+            你的文档不会被直接用于训练基础 AI 模型。
+          </p>
+          <p>
+            不过，隐私和保密仍然是两回事。
+          </p>
+          <p>
+            在上传未发表的研究、公司文件、个人信息或其他
+            机密材料之前，请先查看你所在机构的 AI 政策，并确认你有权
+            处理这些信息。另外请记住，
+            <strong>共享笔记本可能会让其他人看到其中的内容</strong>。
+          </p>
+          <p>
+            NotebookTools 是一款 Chrome 扩展程序，用于把来源导入到<em>你自己的</em> NotebookLM 账号中。
+            它没有运营任何存储你笔记本文件的后端服务器。扩展的工作方式请参阅我们的
+            <a href="/privacy">隐私政策</a>。
+          </p>
+
+          <h2>机密研究怎么办？</h2>
+          <p>
+            如果材料高度敏感，不要只依赖面向普通用户的通用政策。
+            请先问自己这五个问题：
+          </p>
+          <ol>
+            <li>你是否被允许上传这些材料？</li>
+            <li>你所在的机构是否允许在这项工作中使用 NotebookLM（或 Gemini Notebook）？</li>
+            <li>你使用的是个人 Google 账号，还是受管理的 Workspace 账号？</li>
+            <li>文件中是否包含机密信息或个人信息？</li>
+            <li>你提交的反馈是否可能包含这些敏感内容？</li>
+          </ol>
+          <p>
+            Google 特别建议用户在提交反馈时不要包含机密或敏感信息。
+            如果你需要给某个回答打分，请先删除可识别身份的细节，
+            或者干脆不提交反馈。
+          </p>
+
+          <h2>简短结论</h2>
+          <p>
+            <strong>NotebookLM 会用你的数据训练吗？</strong>
+          </p>
+          <p>
+            正常使用时，<strong>Google 的回答是不会：你的 NotebookLM 内容不会被直接用于训练
+            其基础生成式 AI 模型。</strong>
+          </p>
+          <p>
+            重要的例外是<strong>反馈</strong>。如果你提交了“赞”或“踩”，
+            相关内容可能会被审核，并用于改进 Google 的产品和机器
+            学习技术。
+          </p>
+          <p>
+            对于 Workspace 和 Workspace for Education 用户，Google 表示笔记本内容不会
+            由人工审核员审核，也不会被用来训练 AI 模型。
+          </p>
+          <p>
+            Google 的产品名称和政策可能会变化，较新的帮助页面可能会使用
+            <em>Gemini Notebook</em> 这个名称。在用 NotebookLM 处理
+            高度机密的信息之前，请先查看官方文档。
+          </p>
+
+          <h2>参考来源</h2>
+          <ul>
+            <li>
+              Google，《Gemini Notebook 中的隐私与使用条款》——
+              <a href="https://support.google.com/gemininotebook/answer/17004255" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/17004255</a>
+            </li>
+            <li>
+              Google，《了解 Gemini Notebook》——
+              <a href="https://support.google.com/gemininotebook/answer/16164461" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/16164461</a>
+            </li>
+            <li>
+              Google，《Gemini 应用中的笔记本》——
+              <a href="https://support.google.com/gemininotebook/answer/17003757" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/17003757</a>
+            </li>
+            <li>
+              Google，《适用于 Google Cloud 的 Gemini Notebook》——
+              <a href="https://support.google.com/gemininotebook/answer/16213268" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/16213268</a>
+            </li>
+            <li>
+              Google，《NotebookLM 现已更名为 Gemini Notebook》——
+              <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/" target="_blank" rel="noopener noreferrer">blog.google</a>
+            </li>
+          </ul>
+          <p>最后核实：2026 年 8 月 23 日。</p>
+
+          <h2 id="faq">常见问题</h2>
+          <h3>NotebookLM 会用你的数据训练吗？</h3>
+          <p>根据 Google 的说法，正常使用期间，你的 NotebookLM 内容不会被直接用于训练 Google 的基础生成式 AI 模型。重要的例外是反馈：如果你点了“赞”或“踩”，相关内容可能会被审核，并用于改进 Google 产品和机器学习技术。</p>
+          <h3>NotebookLM 是私密的吗？</h3>
+          <p>基本是，但有两点需要注意。Google 表示，正常使用时你的笔记本内容不会被用来训练其基础 AI 模型。但在个人账号中，你提交的反馈及相关内容可能会由经过培训的团队审核，并最多保留三年，且与你的 Google 账号断开关联。此外，共享笔记本会让其他人看到其中的内容。</p>
+          <h3>NotebookLM 适合处理机密文档吗？</h3>
+          <p>对于日常研究和学习，Google 目前的政策是让人放心的，但隐私和保密是两回事。上传机密文件之前，请查看你所在机构的 AI 政策，确认你有权上传这些材料，优先使用受管理的 Workspace 账号，并避免在反馈中提交敏感内容。共享笔记本也可能让其他人看到其中的内容。</p>
+          <h3>Google Workspace 会改变 NotebookLM 的隐私规则吗？</h3>
+          <p>会。Google 表示，Google Workspace 和 Workspace for Education 用户的笔记本上传内容、查询和模型回答不会由人工审核员审核，也不会被用来训练 AI 模型，即使提交了反馈也是如此。Google Cloud 用户还享有额外的项目级保护。</p>
+          <h3>工作相关的研究应该用个人 Gmail 账号吗？</h3>
+          <p>如果文件是机密的，优先使用受管理的 Workspace 账号和所在机构批准的工具。个人账号的反馈规则保护较弱。</p>
+          <h3>用 NotebookTools 导入会改变这些规则吗？</h3>
+          <p>不会。NotebookTools 只是把来源发送到你现有的 NotebookLM / Google 会话中。笔记本本身仍然适用 Google 的 NotebookLM 隐私条款。</p>
+          <h3>在哪里可以阅读 Google 当前的政策？</h3>
+          <p>可以先从<a href="https://support.google.com/gemininotebook/answer/17004255" target="_blank" rel="noopener noreferrer">《Gemini Notebook 中的隐私与使用条款》</a>开始。政策可能会变化，上传敏感文件前请再核实一遍。</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 获取" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            更多：<a href="/blog/what-is-notebooklm">什么是 NotebookLM？</a> ·
+            <a href="/privacy">NotebookTools 隐私政策</a> ·
+            <a href="/zh/blog/is-notebooklm-free">NotebookLM 免费吗？</a> ·
+            <a href="/blog/notebooklm-review-2026">NotebookLM 评测</a> ·
+            <a href="/support">支持</a> ·
+            <a href="/zh/blog">全部博客文章</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="安装 NotebookTools">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>一键导入 NotebookLM</h2>
+            <p>免费 Chrome 扩展。把 YouTube、网页、X 帖子和高亮内容导入你的笔记本。</p>
+            <ul class="blog-cta-features">
+              <li>YouTube 观看页按钮</li>
+              <li>右键点击任意高亮内容</li>
+              <li>使用你的 Google 登录</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 获取" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">免费 · 无需额外账号</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>专为 NotebookLM 打造的 Chrome 扩展程序。更快导入，整理每个笔记本，让你的研究事半功倍。免费开始，Pro 终身可用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>产品</h2>
+            <a href="/zh/features">功能</a>
+            <a href="/zh/students">学生版</a>
+            <a href="/zh/teachers">教师版</a>
+            <a href="/zh/researchers">研究人员版</a>
+            <a href="/zh/creators">内容创作者版</a>
+            <a href="/zh/#how-it-works">使用方法</a>
+            <a href="/zh/#pricing">价格</a>
+            <a href="/zh/#install">安装</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>资源</h2>
+            <a href="/zh/blog">博客</a>
+            <a href="/blog/what-is-notebooklm">什么是 NotebookLM？</a>
+            <a href="/zh/blog/best-notebooklm-prompts">NotebookLM 提示词</a>
+            <a href="/notebooklm-slide-styles">幻灯片风格</a>
+            <a href="/blog/notebooklm-tutorial-beginners">新手教程</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免费工具</h2>
+            <a href="/zh/edit-notebooklm-slides">编辑 NotebookLM 幻灯片 (PPTX)</a>
+            <a href="/zh/tools/split-pdf-for-notebooklm">为 NotebookLM 拆分 PDF</a>
+            <a href="/zh/tools/merge-pdf">合并 PDF</a>
+            <a href="/zh/tools/pdf-to-text">PDF 转文本</a>
+            <a href="/zh/tools/image-to-text-ocr">图片转文字 (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM 提示词库</a>
+            <a href="/tools">全部 13 款免费工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/support">支持</a>
+            <a href="/privacy">隐私政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的独立工具，与 Google 无关联。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>
