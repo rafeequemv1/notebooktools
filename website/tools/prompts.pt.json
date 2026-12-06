@@ -1,0 +1,719 @@
+{
+  "destinations": {
+    "chat": {
+      "label": "Chat",
+      "color": "#0b57d0",
+      "where": [
+        "Abra o seu notebook.",
+        "Marque as fontes que o prompt deve usar.",
+        "Cole o prompt na caixa do chat, na parte de baixo, e envie."
+      ]
+    },
+    "audio": {
+      "label": "Visão geral em áudio",
+      "color": "#7b3fe4",
+      "where": [
+        "Abra o Estúdio (Studio), à direita.",
+        "Clique no lápis de Visão geral em áudio (Audio Overview) para personalizar (Customise).",
+        "Cole o prompt na caixa de foco e gere."
+      ]
+    },
+    "video": {
+      "label": "Visão geral em vídeo",
+      "color": "#c5221f",
+      "where": [
+        "Abra o Estúdio (Studio), à direita.",
+        "Clique no lápis de Visão geral em vídeo (Video Overview) para personalizar (Customise).",
+        "Cole o prompt na caixa de foco e gere."
+      ]
+    },
+    "slides": {
+      "label": "Apresentação de slides",
+      "color": "#e37400",
+      "where": [
+        "Abra o Estúdio (Studio), à direita.",
+        "Clique no lápis de Apresentação de slides (Slide deck) para personalizar (Customise).",
+        "Cole o prompt no campo de descrição da apresentação (\"Describe the slide deck\") e gere."
+      ]
+    },
+    "report": {
+      "label": "Relatório",
+      "color": "#137333",
+      "where": [
+        "Abra o Estúdio (Studio), à direita.",
+        "Escolha Relatórios (Reports) e depois Criar o seu (Create your own).",
+        "Cole o prompt e gere."
+      ]
+    },
+    "flashcards": {
+      "label": "Cartões didáticos",
+      "color": "#00838f",
+      "where": [
+        "Abra o Estúdio (Studio), à direita.",
+        "Clique no lápis de Cartões didáticos (Flashcards) para personalizar (Customise).",
+        "Cole o prompt na caixa de tema e gere."
+      ]
+    },
+    "quiz": {
+      "label": "Teste",
+      "color": "#b06000",
+      "where": [
+        "Abra o Estúdio (Studio), à direita.",
+        "Clique no lápis de Teste (Quiz) para personalizar (Customise).",
+        "Cole o prompt na caixa de tema e gere."
+      ]
+    },
+    "infographic": {
+      "label": "Infográfico",
+      "color": "#d01884",
+      "where": [
+        "Abra o Estúdio (Studio), à direita.",
+        "Clique no lápis de Infográfico (Infographic) para personalizar (Customise).",
+        "Cole o prompt na caixa de descrição e gere."
+      ]
+    }
+  },
+  "jobs": [
+    "Study",
+    "Research",
+    "Summarize",
+    "Write",
+    "Teach",
+    "Work"
+  ],
+  "prompts": [
+    {
+      "id": "exam-cram-sheet",
+      "title": "Resumão para a prova",
+      "dest": "chat",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Uma página com o que vai cair na prova, montada a partir das suas próprias aulas e leituras.",
+      "when": "Na semana anterior à prova, quando todos os slides das aulas e as leituras da disciplina já estiverem em um só notebook.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Disciplina ou tema",
+          "example": "Introdução à Macroeconomia"
+        },
+        {
+          "key": "format",
+          "label": "Formato da prova",
+          "example": "questões discursivas curtas e uma dissertação"
+        }
+      ],
+      "prompt": "Faça um resumão de uma página para {{course}}. A prova terá {{format}}.\n\n1. Liste as 10 ideias que mais aparecem nas minhas fontes, cada uma com uma definição de uma linha.\n2. Acrescente as fórmulas, datas ou nomes que preciso memorizar, em uma tabela compacta.\n3. Escreva 5 prováveis questões de prova e os pontos principais que uma boa resposta deveria abordar.\n4. Aponte 3 erros comuns que os estudantes cometem com este conteúdo.\n\nUse apenas as minhas fontes e cite-as. Se algo não estiver nas fontes, deixe de fora.",
+      "tip": "Antes de enviar, desmarque as fontes que não fazem parte da prova, como as anotações do ano passado."
+    },
+    {
+      "id": "explain-like-a-tutor",
+      "title": "Explique como um professor particular",
+      "dest": "chat",
+      "jobs": [
+        "Study",
+        "Teach"
+      ],
+      "summary": "Uma explicação paciente, passo a passo, de um conceito difícil, conferida com as suas fontes.",
+      "when": "Quando você se perdeu em um capítulo ou aula e quer que um conceito seja explicado desde o início.",
+      "blanks": [
+        {
+          "key": "concept",
+          "label": "Conceito",
+          "example": "custo de oportunidade"
+        },
+        {
+          "key": "level",
+          "label": "Seu nível",
+          "example": "um calouro de faculdade"
+        }
+      ],
+      "prompt": "Explique {{concept}} para mim como se eu fosse {{level}}, do jeito que um bom professor particular faria.\n\nComece com uma resposta de uma frase, em linguagem simples. Depois desenvolva em três passos curtos, cada um com um exemplo do dia a dia. Aponte a parte que a maioria das pessoas entende errado. Termine com duas perguntas rápidas que eu possa responder para verificar se entendi, e coloque as respostas bem no final.\n\nFique dentro das minhas fontes e cite-as.",
+      "tip": "Faça uma pergunta de acompanhamento, como \"aprofunde o passo 2\", em vez de abrir um novo chat, para manter o contexto."
+    },
+    {
+      "id": "literature-themes",
+      "title": "Temas e lacunas da literatura",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Agrupa seus artigos em temas, mostra onde eles discordam e lista as questões em aberto.",
+      "when": "Você já tem os artigos de uma revisão em um notebook e quer uma estrutura antes de começar a escrever.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pergunta de pesquisa",
+          "example": "como o sono afeta a consolidação da memória"
+        },
+        {
+          "key": "themes",
+          "label": "Número de temas",
+          "example": "3 a 5"
+        }
+      ],
+      "prompt": "Minha pergunta de pesquisa é: {{question}}.\n\nAgrupe minhas fontes em {{themes}} temas. Para cada tema, dê um resumo de duas frases, as fontes que o sustentam e qualquer fonte que discorde. Depois liste as questões que minhas fontes deixam em aberto, formuladas de modo que eu possa pesquisá-las. Termine com as três fontes que devo ler primeiro e o porquê.\n\nCite uma fonte para cada afirmação. Se minhas fontes não tratarem de algo, escreva \"não abordado\" em vez de supor.",
+      "tip": "Funciona melhor com cinco artigos ou mais; os temas só aparecem quando há várias fontes."
+    },
+    {
+      "id": "methods-table",
+      "title": "Tabela comparativa de métodos",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Uma tabela lado a lado com o modo como cada estudo foi feito e o que ele encontrou.",
+      "when": "Quando você precisa comparar desenhos de estudo, amostras e resultados de relance.",
+      "blanks": [
+        {
+          "key": "extra",
+          "label": "Coluna extra",
+          "example": "fonte de financiamento"
+        }
+      ],
+      "prompt": "Faça uma tabela com uma linha por fonte e estas colunas: Fonte | Pergunta de pesquisa | Método | Amostra | Principal resultado | Limitação | {{extra}}.\n\nMantenha cada célula com menos de 20 palavras. Escreva \"não informado\" quando uma fonte não trouxer a informação. Abaixo da tabela, acrescente três frases sobre o que os métodos têm em comum e em que diferem.",
+      "tip": "Copie a tabela para uma planilha com a exportação de chat da extensão para manter a formatação."
+    },
+    {
+      "id": "meeting-brief",
+      "title": "Resumo a partir de notas de reunião",
+      "dest": "chat",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Transforma transcrições e anotações em decisões, responsáveis e questões em aberto.",
+      "when": "Depois de uma série de reuniões ou chamadas, com as transcrições ou anotações adicionadas como fontes.",
+      "blanks": [
+        {
+          "key": "project",
+          "label": "Projeto",
+          "example": "o relançamento do site no terceiro trimestre"
+        },
+        {
+          "key": "reader",
+          "label": "Para quem é",
+          "example": "minha gestora"
+        }
+      ],
+      "prompt": "Escreva um resumo sobre {{project}} para {{reader}}, com base apenas nestas notas de reunião.\n\nSeções: Decisões tomadas (com datas), Itens de ação (responsável e prazo), Questões em aberto, Riscos. Use tópicos. Se faltar um responsável ou uma data, escreva \"sem responsável\" ou \"sem data\" em vez de supor. Mantenha com menos de 300 palavras.",
+      "tip": "Chame as pessoas sempre do mesmo jeito nas notas (pelo primeiro nome) para que os responsáveis sejam identificados corretamente."
+    },
+    {
+      "id": "plain-summary",
+      "title": "Resumo em linguagem simples",
+      "dest": "chat",
+      "jobs": [
+        "Summarize"
+      ],
+      "summary": "Um resumo curto e sem jargões das fontes selecionadas, pensado para um leitor específico.",
+      "when": "Quando você precisa explicar um artigo, relatório ou norma complexa para alguém de fora da área.",
+      "blanks": [
+        {
+          "key": "reader",
+          "label": "Leitor",
+          "example": "uma mãe sem formação em ciências"
+        },
+        {
+          "key": "length",
+          "label": "Tamanho",
+          "example": "150 palavras"
+        }
+      ],
+      "prompt": "Resuma as fontes selecionadas para {{reader}} em cerca de {{length}}.\n\nComece pela conclusão mais importante. Substitua os jargões por palavras do dia a dia ou defina-os entre parênteses na primeira vez. Inclua um exemplo concreto. Termine com \"O que isso significa para você:\" e uma frase.",
+      "tip": "Selecione uma fonte de cada vez para ter um resumo só daquela fonte."
+    },
+    {
+      "id": "essay-outline",
+      "title": "Roteiro de texto dissertativo",
+      "dest": "chat",
+      "jobs": [
+        "Write",
+        "Study"
+      ],
+      "summary": "Uma tese e um roteiro seção por seção, com as evidências de cada ponto.",
+      "when": "Antes de escrever uma redação ou artigo a partir da sua pesquisa, para planejar a argumentação.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pergunta do texto",
+          "example": "A imprensa foi a principal causa da Reforma Protestante?"
+        },
+        {
+          "key": "words",
+          "label": "Número de palavras",
+          "example": "2.000"
+        }
+      ],
+      "prompt": "Ajude-me a planejar um texto dissertativo de {{words}} palavras que responda: {{question}}\n\nProponha uma tese de uma frase. Depois esboce de 4 a 5 seções: para cada uma, o ponto que ela defende, as evidências das minhas fontes (com citações) e um contra-argumento a ser rebatido. Sugira aproximadamente quantas palavras cada seção deve ter. Não escreva o texto em si.",
+      "tip": "Peça uma segunda tese que defenda o lado oposto para testar o seu argumento."
+    },
+    {
+      "id": "lesson-plan",
+      "title": "Plano de aula a partir das fontes",
+      "dest": "chat",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Um plano de aula cronometrado, com objetivos, atividades e uma pergunta de saída.",
+      "when": "Para professores que planejam uma aula a partir de um capítulo de livro didático, artigos ou vídeos no notebook.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema da aula",
+          "example": "o ciclo da água"
+        },
+        {
+          "key": "students",
+          "label": "Alunos",
+          "example": "6º ano do ensino fundamental (11 a 12 anos)"
+        },
+        {
+          "key": "minutes",
+          "label": "Duração da aula (minutos)",
+          "example": "50"
+        }
+      ],
+      "prompt": "Escreva um plano de aula de {{minutes}} minutos sobre {{topic}} para {{students}}, usando apenas as minhas fontes.\n\nInclua: 2 a 3 objetivos de aprendizagem; uma atividade inicial de 5 minutos; a atividade principal com os tempos; uma tarefa em dupla ou em grupo; uma pergunta de saída que mostre se os alunos entenderam; e uma observação sobre o que simplificar para os alunos com dificuldade.",
+      "tip": "Adicione como fonte a habilidade da BNCC ou o currículo da sua escola para que os objetivos fiquem alinhados a ele."
+    },
+    {
+      "id": "devils-advocate",
+      "title": "Revisão de advogado do diabo",
+      "dest": "chat",
+      "jobs": [
+        "Research",
+        "Write"
+      ],
+      "summary": "Encontra as afirmações mais fracas do seu rascunho e o que as fontes dizem contra elas.",
+      "when": "Quando o seu rascunho ou proposta é uma das fontes e você quer colocá-lo à prova antes que outras pessoas o vejam.",
+      "blanks": [
+        {
+          "key": "draft",
+          "label": "Nome da fonte do seu rascunho",
+          "example": "Proposta v2"
+        }
+      ],
+      "prompt": "Atue como um revisor cético de \"{{draft}}\". Usando as outras fontes deste notebook:\n\n1. Liste as 5 afirmações mais fracas do texto, citando cada uma literalmente.\n2. Para cada uma, diga por que ela é fraca e o que as outras fontes dizem (com citações).\n3. Sugira como corrigir ou atenuar cada afirmação.\n\nSeja direto. Não elogie o rascunho.",
+      "tip": "Envie o rascunho como um documento do Google Docs para poder atualizá-lo depois das edições."
+    },
+    {
+      "id": "audio-study-walkthrough",
+      "title": "Podcast de revisão guiada",
+      "dest": "audio",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Uma Visão geral em áudio que ensina a matéria na ordem da prova, com perguntas de revisão.",
+      "when": "Para revisar em movimento: no trajeto, caminhando ou na academia.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Disciplina ou tema",
+          "example": "biologia celular, unidade 3"
+        }
+      ],
+      "prompt": "Ensine {{course}} como uma sessão de estudo para um estudante que está se preparando para uma prova. Percorra os tópicos em uma ordem lógica, defina cada termo-chave na primeira vez em que aparecer e use um exemplo por ideia. A cada poucos minutos, faça uma pausa para propor ao ouvinte uma pergunta de revisão e depois responda a ela. Termine com as cinco coisas para lembrar.",
+      "tip": "Gere primeiro uma versão curta para conferir o foco e depois uma mais longa."
+    },
+    {
+      "id": "audio-debate",
+      "title": "Debate com dois lados",
+      "dest": "audio",
+      "jobs": [
+        "Research",
+        "Study"
+      ],
+      "summary": "Os dois apresentadores defendem lados opostos de uma questão sobre a qual suas fontes discordam.",
+      "when": "Quando suas fontes trazem visões concorrentes e você quer ouvir as duas bem argumentadas.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pergunta do debate",
+          "example": "As cidades deveriam proibir carros no centro?"
+        }
+      ],
+      "prompt": "Transforme isto em um debate sobre: {{question}}. Um apresentador defende a favor, o outro contra, cada um usando apenas evidências das fontes. Mantenha o debate respeitoso e específico, com números e exemplos quando as fontes os trouxerem. Termine dizendo onde as evidências são mais fortes de cada lado e o que ainda não se sabe.",
+      "tip": "Inclua fontes dos dois lados, senão o debate fica desequilibrado."
+    },
+    {
+      "id": "audio-executive-briefing",
+      "title": "Briefing executivo",
+      "dest": "audio",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Uma Visão geral em áudio curta e focada na decisão, para quem tem dez minutos.",
+      "when": "Para atualizar uma pessoa ocupada sobre um relatório, uma análise de mercado ou um conjunto de documentos.",
+      "blanks": [
+        {
+          "key": "listener",
+          "label": "Ouvinte",
+          "example": "um diretor financeiro"
+        },
+        {
+          "key": "decision",
+          "label": "Decisão que precisa tomar",
+          "example": "se deve expandir a operação para a Argentina"
+        }
+      ],
+      "prompt": "Faça um briefing para {{listener}}, que precisa decidir {{decision}}. Pule o contexto que essa pessoa já conhece. Aborde os três fatos mais importantes para a decisão, o principal risco, a principal vantagem e o que ainda é incerto. Seja breve e concreto, e termine com uma recomendação clara apoiada pelas fontes.",
+      "tip": "Escolha a duração mais curta nas configurações da Visão geral em áudio para um briefing de fato de 5 a 10 minutos."
+    },
+    {
+      "id": "audio-beginner",
+      "title": "Explicação para iniciantes",
+      "dest": "audio",
+      "jobs": [
+        "Summarize",
+        "Teach"
+      ],
+      "summary": "Explica um tema técnico para quem está ouvindo falar dele pela primeira vez.",
+      "when": "Quando as fontes são técnicas e o ouvinte é novo na área.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "como as vacinas treinam o sistema imunológico"
+        }
+      ],
+      "prompt": "Explique {{topic}} para um ouvinte curioso e sem conhecimento prévio. Use analogias do dia a dia, evite jargões ou explique-os imediatamente, e construa a partir do básico. Inclua um fato surpreendente das fontes. Termine dizendo o que ler ou assistir em seguida, entre as fontes.",
+      "tip": "Combine com o prompt de Visão geral em vídeo abaixo para ter uma versão visual."
+    },
+    {
+      "id": "video-explainer",
+      "title": "Explicação visual",
+      "dest": "video",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Uma Visão geral em vídeo que explica uma ideia passo a passo, com recursos visuais simples.",
+      "when": "Para explicar um processo ou sistema que é mais fácil de ver do que de ler.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "como um projeto de lei vira lei"
+        },
+        {
+          "key": "audience",
+          "label": "Público",
+          "example": "alunos do ensino médio"
+        }
+      ],
+      "prompt": "Explique {{topic}} para {{audience}}. Mostre como uma sequência de passos claros, uma ideia por slide, com um diagrama simples ou uma imagem legendada para cada passo. Mantenha pouquíssimas palavras na tela. Termine com um slide de recapitulação de todos os passos.",
+      "tip": "Se o resultado ficar denso demais, peça menos passos e gere de novo."
+    },
+    {
+      "id": "video-case-study",
+      "title": "Estudo de caso guiado",
+      "dest": "video",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Percorre um caso: a situação, o que foi feito e o que aconteceu.",
+      "when": "Treinamentos, apresentações ou aulas construídos em torno de um exemplo real das suas fontes.",
+      "blanks": [
+        {
+          "key": "case",
+          "label": "Caso",
+          "example": "o bloqueio do Canal de Suez em 2021"
+        }
+      ],
+      "prompt": "Apresente {{case}} como um estudo de caso. Estrutura: a situação anterior, o que deu errado ou qual decisão foi tomada, o que aconteceu depois (com números das fontes) e três lições. Use uma linha do tempo visual para a sequência dos acontecimentos.",
+      "tip": "Adicione uma fonte com dados (um relatório ou uma tabela) para ter números mais sólidos."
+    },
+    {
+      "id": "slides-lecture",
+      "title": "Apresentação de aula",
+      "dest": "slides",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Uma apresentação didática com uma ideia por slide, exemplos e uma pergunta de verificação.",
+      "when": "Para transformar um capítulo ou um conjunto de leituras em slides para uma aula.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema da aula",
+          "example": "as causas da Primeira Guerra Mundial"
+        },
+        {
+          "key": "students",
+          "label": "Alunos",
+          "example": "calouros de graduação"
+        }
+      ],
+      "prompt": "Crie uma apresentação de aula sobre {{topic}} para {{students}}. Uma ideia por slide, com um título claro que afirme o ponto. Inclua um exemplo ou uma ideia de imagem para cada conceito. A cada 5 slides, inclua uma pergunta de verificação para a turma. Termine com um slide de resumo e três perguntas para discussão.",
+      "tip": "Adicione um estilo da galeria abaixo do prompt para ter um visual consistente."
+    },
+    {
+      "id": "slides-pitch",
+      "title": "Apresentação de pitch",
+      "dest": "slides",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Problema, solução, evidências e pedido, construídos a partir da sua pesquisa.",
+      "when": "Para apresentar uma ideia, produto ou projeto usando pesquisas de mercado e anotações do notebook.",
+      "blanks": [
+        {
+          "key": "idea",
+          "label": "O que você está apresentando",
+          "example": "um aplicativo de reforço para estudantes de enfermagem"
+        },
+        {
+          "key": "audience",
+          "label": "Público",
+          "example": "investidores-anjo"
+        },
+        {
+          "key": "ask",
+          "label": "Seu pedido",
+          "example": "R$ 1 milhão para construir a primeira versão"
+        }
+      ],
+      "prompt": "Crie uma apresentação de pitch para {{idea}} voltada para {{audience}}. Slides: o problema (com um número das fontes), quem o enfrenta, a solução, por que agora, evidências e tração, concorrência, o plano e o pedido: {{ask}}. Os títulos devem afirmar o ponto, não apenas o tema. Mantenha os textos curtos.",
+      "tip": "Use o formato \"Slides do apresentador\" (Presenter slides) se você for falar enquanto passa os slides."
+    },
+    {
+      "id": "slides-research-summary",
+      "title": "Apresentação de resultados de pesquisa",
+      "dest": "slides",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Apresenta o que as fontes encontraram, o grau de certeza e os próximos passos.",
+      "when": "Para compartilhar uma revisão de literatura ou resultados de pesquisa com uma equipe ou com o orientador.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pergunta de pesquisa",
+          "example": "O trabalho remoto afeta a produtividade?"
+        }
+      ],
+      "prompt": "Crie uma apresentação com o que minhas fontes dizem sobre: {{question}}. Comece com um slide de resposta. Depois, um slide por resultado principal com as fontes que o sustentam, um slide sobre onde as fontes discordam, um sobre as limitações e um slide final com os próximos passos recomendados. Coloque os nomes das fontes em cada slide.",
+      "tip": "Funciona melhor quando todas as fontes são artigos ou relatórios, não anotações."
+    },
+    {
+      "id": "report-study-guide",
+      "title": "Guia de estudo",
+      "dest": "report",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Um guia de estudo estruturado, com definições, ideias principais e exercícios.",
+      "when": "Para montar material de revisão de uma unidade ou disciplina.",
+      "blanks": [
+        {
+          "key": "unit",
+          "label": "Unidade ou tema",
+          "example": "química orgânica: mecanismos de reação"
+        },
+        {
+          "key": "questions",
+          "label": "Exercícios",
+          "example": "10"
+        }
+      ],
+      "prompt": "Escreva um guia de estudo de {{unit}}. Seções: termos-chave com definições de uma linha; as ideias principais em ordem lógica; dois exemplos resolvidos; erros comuns; e {{questions}} exercícios com as respostas em uma seção separada no final. Use apenas as fontes e cite-as.",
+      "tip": "Gere de novo depois, marcando um conjunto diferente de fontes para cada subtema."
+    },
+    {
+      "id": "report-briefing-doc",
+      "title": "Briefing para decisão",
+      "dest": "report",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Um briefing de uma página: situação, constatações, riscos e uma recomendação.",
+      "when": "Quando alguém precisa tomar uma decisão a partir de uma pilha de documentos.",
+      "blanks": [
+        {
+          "key": "decision",
+          "label": "Decisão",
+          "example": "qual CRM adotar"
+        },
+        {
+          "key": "reader",
+          "label": "Leitor",
+          "example": "a diretoria"
+        }
+      ],
+      "prompt": "Escreva um briefing de uma página para {{reader}} sobre {{decision}}. Seções: Situação; Opções (uma tabela comparando-as em custo, risco e esforço); Principais constatações com citações; Riscos; Recomendação com o motivo em uma frase. No máximo 500 palavras.",
+      "tip": "Adicione como fonte a página de preços de cada fornecedor para uma comparação justa."
+    },
+    {
+      "id": "report-faq",
+      "title": "Documento de perguntas frequentes",
+      "dest": "report",
+      "jobs": [
+        "Work",
+        "Write"
+      ],
+      "summary": "Transforma documentação extensa nas perguntas que as pessoas realmente fazem, com respostas.",
+      "when": "Para escrever uma página de ajuda, um guia de integração ou as perguntas frequentes de uma política a partir de documentos longos.",
+      "blanks": [
+        {
+          "key": "audience",
+          "label": "Quem vai ler",
+          "example": "novos funcionários"
+        },
+        {
+          "key": "count",
+          "label": "Número de perguntas",
+          "example": "12"
+        }
+      ],
+      "prompt": "Escreva perguntas frequentes (FAQ) para {{audience}} com {{count}} perguntas, com base apenas nas fontes. Escolha as perguntas que um recém-chegado realmente faria, na ordem em que as faria. Responda a cada uma em 2 a 4 frases, com uma citação. Acrescente uma pergunta final: \"Aonde eu vou se minha pergunta não estiver aqui?\"",
+      "tip": "Cole no foco algumas perguntas reais de colegas para orientar o resultado."
+    },
+    {
+      "id": "flashcards-definitions",
+      "title": "Definições e termos",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Cartões didáticos com o vocabulário de uma disciplina: termo na frente, significado no verso.",
+      "when": "No início de uma disciplina ou em matérias com muito vocabulário (direito, biologia, idiomas).",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "direito contratual"
+        }
+      ],
+      "prompt": "Crie cartões didáticos com os termos-chave de {{topic}}. Frente: o termo. Verso: uma definição com menos de 20 palavras e um exemplo curto. Pule os termos que não forem definidos ou explicados nas fontes.",
+      "tip": "Revise os cartões com alguns dias de intervalo; a repetição espaçada rende mais que uma única sessão longa."
+    },
+    {
+      "id": "flashcards-cause-effect",
+      "title": "Cartões de causa e efeito",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Cartões que testam por que as coisas acontecem, não só como elas se chamam.",
+      "when": "História, economia, biologia e qualquer matéria em que entender as causas é importante.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "a Revolução Francesa"
+        }
+      ],
+      "prompt": "Crie cartões didáticos sobre causas e efeitos em {{topic}}. Frente: \"O que causou X?\" ou \"O que aconteceu por causa de Y?\". Verso: a resposta em uma ou duas frases, nomeando o mecanismo, não apenas o evento.",
+      "tip": "Misture estes com os cartões de definições para ter um conjunto completo."
+    },
+    {
+      "id": "quiz-exam-style",
+      "title": "Teste no estilo da prova",
+      "dest": "quiz",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Um teste que reproduz o formato da sua prova, do fácil ao difícil.",
+      "when": "Alguns dias antes da prova, para descobrir o que você ainda não sabe.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "estatística: testes de hipóteses"
+        },
+        {
+          "key": "style",
+          "label": "Estilo da prova",
+          "example": "problemas aplicados, não definições"
+        }
+      ],
+      "prompt": "Faça um teste sobre {{topic}} para mim com questões no estilo de {{style}}. Vá do fácil ao difícil. Use alternativas erradas plausíveis que reflitam equívocos comuns. Depois de cada resposta, explique por que ela está certa.",
+      "tip": "Refaça o teste depois de estudar as explicações das questões que você errou."
+    },
+    {
+      "id": "quiz-misconceptions",
+      "title": "Checagem de concepções erradas",
+      "dest": "quiz",
+      "jobs": [
+        "Teach",
+        "Study"
+      ],
+      "summary": "Questões pensadas para revelar os erros que os estudantes costumam cometer.",
+      "when": "Para professores verificarem a compreensão ou estudantes se testarem antes de uma prova.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "fotossíntese"
+        }
+      ],
+      "prompt": "Escreva um teste sobre {{topic}} em que cada alternativa errada seja uma concepção equivocada real que os estudantes têm. Foque na compreensão, não em frases decoradas. Explique cada resposta correta em uma frase que nomeie a concepção equivocada que ela descarta.",
+      "tip": "Compartilhe o teste com a turma compartilhando o notebook."
+    },
+    {
+      "id": "infographic-process",
+      "title": "Infográfico de processo",
+      "dest": "infographic",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Um visual passo a passo de como algo funciona.",
+      "when": "Para transformar um procedimento, método ou processo natural em uma única imagem.",
+      "blanks": [
+        {
+          "key": "process",
+          "label": "Processo",
+          "example": "como um pedido de empréstimo é aprovado"
+        }
+      ],
+      "prompt": "Crie um infográfico de {{process}} em passos numerados, do início ao fim. Use um rótulo curto e uma linha de explicação por passo, com um ícone simples para cada um. Destaque o passo em que as coisas mais costumam dar errado.",
+      "tip": "Peça a orientação retrato se for para celular ou para um material impresso."
+    },
+    {
+      "id": "infographic-key-stats",
+      "title": "Números-chave em um relance",
+      "dest": "infographic",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Os números mais importantes das suas fontes em um único gráfico fácil de compartilhar.",
+      "when": "Relatórios, posts ou slides em que os números precisam ser captados rapidamente.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "energia renovável no Brasil em 2025"
+        },
+        {
+          "key": "count",
+          "label": "Quantos números",
+          "example": "6"
+        }
+      ],
+      "prompt": "Crie um infográfico com os {{count}} números mais importantes sobre {{topic}} presentes nas fontes. Cada número em destaque grande, com uma explicação de uma linha e o nome da fonte em letra pequena. Agrupe os números relacionados e acrescente um título de uma linha que transmita a mensagem geral.",
+      "tip": "Confira cada número com a respectiva citação antes de compartilhar a imagem."
+    }
+  ],
+  "visualStyleLabel": "Estilo visual",
+  "styles": {
+    "smart-editorial": "Crie uma apresentação de slides a partir das fontes do meu notebook no estilo de uma revista digital de negócios afiada. O texto dos slides deve ser apenas texto simples, sem símbolos de markdown. Slide de capa: layout assimétrico no estilo suíço, um título de 2 a 5 palavras como âncora visual e um subtítulo curto que apresente o problema do leitor. Cores: fundo branco ou cinza frio, texto quase preto, detalhes em amarelo elétrico ou vermelho. Os títulos devem ocupar de 30% a 50% de cada slide, com um salto de tamanho de 10:1 em relação ao corpo do texto. Uma mensagem por slide. Use fotos recortadas e destaques de marca-texto amarelo nos números-chave. Fundamente cada ponto nas minhas fontes.",
+    "architectural-minimal": "Transforme minhas fontes em uma apresentação minimalista e refinada. Tom: profissional, baseado em grid, com muito espaço em branco. Paleta: base cinza-claro ou branca, tipografia preta e, opcionalmente, slides totalmente pretos para dar ênfase. Inclua um pequeno rótulo de seção em cada slide (exemplo: 01. INTRODUÇÃO). Prefira divisões assimétricas, números enormes ao lado do texto narrativo, linhas divisórias finas e linhas do tempo verticais. Títulos sem serifa, corpo de texto arejado. Nada de poluição visual. O conteúdo deve vir apenas das fontes que enviei.",
+    "yellow-black": "Crie slides a partir do meu notebook em um estilo ousado de editorial de moda. Fundo: amarelo saturado. Texto: preto, em uma serifa moderna grande. Layout como uma página dupla de revista, com posicionamento dinâmico da tipografia. Use fotografias de retrato marcantes e pequenos detalhes em estilo manuscrito ou como adesivos. Alto contraste, confiante, com o visual em primeiro lugar. Texto simples nos slides, sem markdown. Conteúdo baseado apenas nas fontes.",
+    "creative-orange": "Gere uma apresentação de slides a partir das minhas fontes que pareça o pitch de uma grande agência criativa. Fundo branco, texto preto, cor de destaque laranja-sangue. Combine fotografia dinâmica com tipografia de display limpa. Espaçamento confiante, hierarquia forte, uma ideia por slide. Sem markdown nos slides. Mantenha as afirmações ligadas aos materiais do meu notebook.",
+    "speaker-minimal": "Crie uma apresentação no estilo de conferência a partir das minhas fontes, com pouquíssimo texto nos slides. Fundo branco, tipografia preta sem serifa, vermelho como destaque apenas para ênfase. Um título e no máximo duas linhas curtas por slide. Use uma única foto de alta qualidade, de retrato ou abstrata, por slide. Deixe-me falar; os slides devem apoiar a narrativa, não substituí-la. Apenas texto simples. Fundamente o conteúdo nas minhas fontes.",
+    "comic-explainer": "Transforme o conteúdo do meu notebook em uma história em slides inspirada em mangá. Use layouts em quadrinhos, balões de fala e um arco narrativo leve para que as ideias sejam mais fáceis de lembrar. Tom amigável, diálogos curtos, ritmo visual entre a preparação e o desfecho. Texto simples nos balões. Ensine os conceitos centrais das minhas fontes por meio de cenas e personagens, não de paredes de tópicos.",
+    "dusty-pink": "Organize minhas fontes como uma apresentação editorial de revista, fofa mas madura. Fundo rosa antigo fosco, texto em grafite, foto recortada do assunto centralizada e com movimento. Chamadas numeradas (NO.1, NO.2) nas margens, texto lateral vertical e marcas de corte sutis nos cantos. Balões desenhados à mão para as citações principais. Slides em formato paisagem, caprichados e na moda. Apenas texto simples. Conteúdo do meu notebook.",
+    "neo-retro-dev": "Crie uma apresentação de slides voltada para desenvolvedores a partir das minhas fontes, em estilo editorial neorretrô. Fundo de papel quadriculado creme-claro, bordas pretas grossas, blocos modulares de cor (rosa-choque, amarelo vivo, ciano). Ícones em pixel art para agentes, código, navegadores e ferramentas. Textos curtos e afirmativos, sem enrolação de marketing. Camadas empilhadas nos slides de arquitetura, evolução da esquerda para a direita nas linhas do tempo. Deve parecer anotações de engenharia comentadas, não um PPT corporativo.",
+    "pink-street": "Crie slides a partir do meu notebook em um estilo pop de rua cor-de-rosa. Fundos rosa, texto branco e preto, ilustrações chapadas com contornos grossos, fotos recortadas em formas suaves. Energia solta, divertida e um pouco rebelde. Cores chapadas, sem degradês. Uma ideia ousada por slide. Texto simples nos slides. Mantenha os fatos ligados às minhas fontes.",
+    "watercolor": "Crie uma apresentação de slides artística a partir das minhas fontes, usando texturas de aquarela molhada em azul royal e vermelho. Fundos pictóricos, tipografia elegante, ritmo de galeria de arte. Deixe os visuais transmitirem a emoção, enquanto o texto permanece mínimo e preciso. Varie a intensidade das pinceladas de um slide para outro. Apenas texto simples. Fundamente a narrativa no meu notebook.",
+    "constructivist": "Transforme minhas fontes em uma apresentação de arte tecnológica construtivista. Fundo com textura de papel bege quente, texto em grafite, detalhes geométricos em amarelo neon e linhas de desenho técnico ultrafinas. Retratos recortados em monocromático, mascarados dentro de círculos e quadrados. Rótulos em estilo de planta técnica (Fig.1, Fig.2), gráficos de radar com linhas em amarelo forte. Intelectual, estrutural, voltado para o futuro. Texto simples nos slides. Conteúdo baseado nas fontes.",
+    "studio-mockup": "Crie uma apresentação de produto premium a partir das fontes do meu notebook. Mockups de dispositivos de alta qualidade sobre fundos de estúdio brancos ou cinza-claro, com sombras suaves. As telas são as protagonistas (70% a 80% da área do slide). Interface dentro das telas: tipografia sem serifa em negrito sobre preto ou degradês vibrantes, com detalhes em roxo e amarelo-ácido. Layouts espaçosos em cartões, números enormes, divisórias finas. Limpo, avançado, pronto para lançamento. Texto simples nos slides. Fatos apenas das minhas fontes.",
+    "athletic-energy": "Gere uma apresentação de slides de alta energia a partir das minhas fontes, com cara de transmissão esportiva. Base preta como asfalto, títulos brancos em itálico, detalhes em verde-limão elétrico e laranja neon. Fotografia de ação dinâmica com desfoque de movimento, cortes diagonais, formas inclinadas e métricas no estilo de placar. Tom apaixonado, rápido e competitivo. Texto simples nos slides. Fundamente estatísticas e afirmações no meu notebook.",
+    "anti-gravity": "Crie uma apresentação narrativa de produto, calma e premium, a partir das minhas fontes. Tela totalmente branca, margens largas, texto alinhado à esquerda. Detalhes em degradê suave de azul para violeta apenas nas bordas dos slides, nunca atrás do texto. Ícones de traço fino, cartões arredondados de funcionalidades e capturas de tela realistas da interface quando ajudarem. Tom: preciso, confiante, sem palavras exageradas. Mostre pensamentos confusos se tornando uma estrutura clara. Uma ideia por slide. Texto simples. Baseado nas fontes."
+  }
+}

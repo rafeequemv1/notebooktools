@@ -1,0 +1,719 @@
+{
+  "destinations": {
+    "chat": {
+      "label": "Chat",
+      "color": "#0b57d0",
+      "where": [
+        "Öffne dein Notebook.",
+        "Hake die Quellen an, die der Prompt nutzen soll.",
+        "Füge den Prompt unten ins Chatfeld ein und sende ihn ab."
+      ]
+    },
+    "audio": {
+      "label": "Audio-Zusammenfassung",
+      "color": "#7b3fe4",
+      "where": [
+        "Öffne rechts das Studio.",
+        "Klicke bei Audio-Zusammenfassung (Audio Overview) auf den Stift (Anpassen).",
+        "Füge den Prompt ins Fokus-Feld ein und starte die Erstellung."
+      ]
+    },
+    "video": {
+      "label": "Video-Zusammenfassung",
+      "color": "#c5221f",
+      "where": [
+        "Öffne rechts das Studio.",
+        "Klicke bei Video-Zusammenfassung (Video Overview) auf den Stift (Anpassen).",
+        "Füge den Prompt ins Fokus-Feld ein und starte die Erstellung."
+      ]
+    },
+    "slides": {
+      "label": "Präsentation",
+      "color": "#e37400",
+      "where": [
+        "Öffne rechts das Studio.",
+        "Klicke bei Präsentation (Slide deck) auf den Stift (Anpassen).",
+        "Füge den Prompt in das Feld zur Beschreibung der Präsentation ein und starte die Erstellung."
+      ]
+    },
+    "report": {
+      "label": "Bericht",
+      "color": "#137333",
+      "where": [
+        "Öffne rechts das Studio.",
+        "Wähle Berichte (Reports) und dann „Eigenen erstellen“ (Create your own).",
+        "Füge den Prompt ein und starte die Erstellung."
+      ]
+    },
+    "flashcards": {
+      "label": "Karteikarten",
+      "color": "#00838f",
+      "where": [
+        "Öffne rechts das Studio.",
+        "Klicke bei Karteikarten (Flashcards) auf den Stift (Anpassen).",
+        "Füge den Prompt ins Themenfeld ein und starte die Erstellung."
+      ]
+    },
+    "quiz": {
+      "label": "Quiz",
+      "color": "#b06000",
+      "where": [
+        "Öffne rechts das Studio.",
+        "Klicke bei Quiz auf den Stift (Anpassen).",
+        "Füge den Prompt ins Themenfeld ein und starte die Erstellung."
+      ]
+    },
+    "infographic": {
+      "label": "Infografik",
+      "color": "#d01884",
+      "where": [
+        "Öffne rechts das Studio.",
+        "Klicke bei Infografik (Infographic) auf den Stift (Anpassen).",
+        "Füge den Prompt ins Beschreibungsfeld ein und starte die Erstellung."
+      ]
+    }
+  },
+  "jobs": [
+    "Study",
+    "Research",
+    "Summarize",
+    "Write",
+    "Teach",
+    "Work"
+  ],
+  "prompts": [
+    {
+      "id": "exam-cram-sheet",
+      "title": "Lernzettel für die Prüfung",
+      "dest": "chat",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Eine Seite mit allem, was in der Prüfung drankommt, erstellt aus deinen eigenen Vorlesungen und Texten.",
+      "when": "In der Woche vor einer Prüfung, sobald alle Vorlesungsfolien und Texte des Kurses in einem Notebook liegen.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Kurs oder Thema",
+          "example": "Einführung in die Makroökonomie"
+        },
+        {
+          "key": "format",
+          "label": "Prüfungsformat",
+          "example": "Kurzantworten und Essayfragen"
+        }
+      ],
+      "prompt": "Erstelle einen einseitigen Lernzettel für {{course}}. Die Prüfung besteht aus {{format}}.\n\n1. Liste die 10 Ideen auf, die in meinen Quellen am häufigsten vorkommen, jeweils mit einer einzeiligen Definition.\n2. Füge die Formeln, Daten oder Namen, die ich mir merken muss, in einer kompakten Tabelle hinzu.\n3. Schreibe 5 wahrscheinliche Prüfungsfragen und die Kernpunkte, die eine starke Antwort treffen würde.\n4. Nenne 3 typische Fehler, die Studierende bei diesem Stoff machen.\n\nVerwende nur meine Quellen und zitiere sie. Wenn etwas nicht in den Quellen steht, lass es weg.",
+      "tip": "Entferne vor dem Absenden die Häkchen bei Quellen, die nicht prüfungsrelevant sind, zum Beispiel Notizen vom letzten Jahr."
+    },
+    {
+      "id": "explain-like-a-tutor",
+      "title": "Erklär es wie ein Nachhilfelehrer",
+      "dest": "chat",
+      "jobs": [
+        "Study",
+        "Teach"
+      ],
+      "summary": "Eine geduldige Schritt-für-Schritt-Erklärung eines schwierigen Konzepts, abgeglichen mit deinen Quellen.",
+      "when": "Wenn dich ein Kapitel oder eine Vorlesung abgehängt hat und du ein Konzept von Grund auf erklärt haben willst.",
+      "blanks": [
+        {
+          "key": "concept",
+          "label": "Konzept",
+          "example": "Opportunitätskosten"
+        },
+        {
+          "key": "level",
+          "label": "Dein Niveau",
+          "example": "Studierender im ersten Semester"
+        }
+      ],
+      "prompt": "Erkläre mir {{concept}}, als wäre ich {{level}}, so wie es ein guter Nachhilfelehrer tun würde.\n\nBeginne mit einer Antwort in einem Satz und in einfacher Sprache. Baue sie dann in drei kurzen Schritten auf, jeweils mit einem Alltagsbeispiel. Weise auf den Teil hin, den die meisten falsch verstehen. Schließe mit zwei kurzen Fragen, mit denen ich prüfen kann, ob ich es verstanden habe, und setze die Antworten ganz ans Ende.\n\nBleib bei meinen Quellen und zitiere sie.",
+      "tip": "Stell eine Folgefrage wie „Geh bei Schritt 2 tiefer“, statt einen neuen Chat zu beginnen, damit der Kontext erhalten bleibt."
+    },
+    {
+      "id": "literature-themes",
+      "title": "Themen und Lücken in der Literatur",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Ordnet deine Paper nach Themen, zeigt, wo sie sich widersprechen, und listet die offenen Fragen auf.",
+      "when": "Du hast die Paper für ein Literaturreview in einem Notebook und willst eine Struktur, bevor du mit dem Schreiben beginnst.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Forschungsfrage",
+          "example": "wie Schlaf die Gedächtniskonsolidierung beeinflusst"
+        },
+        {
+          "key": "themes",
+          "label": "Anzahl der Themen",
+          "example": "3 bis 5"
+        }
+      ],
+      "prompt": "Meine Forschungsfrage lautet: {{question}}.\n\nOrdne meine Quellen {{themes}} Themen zu. Gib für jedes Thema eine Zusammenfassung in zwei Sätzen, die Quellen, die es stützen, und jede Quelle, die widerspricht. Liste dann die Fragen auf, die meine Quellen offenlassen, so formuliert, dass ich sie untersuchen könnte. Nenne zum Schluss die drei Quellen, die ich zuerst lesen sollte, und warum.\n\nBelege jede Aussage mit einer Quelle. Wenn meine Quellen etwas nicht abdecken, schreib „nicht abgedeckt“, statt zu raten.",
+      "tip": "Funktioniert am besten mit fünf oder mehr Papern; Themen zeigen sich erst über mehrere Quellen hinweg."
+    },
+    {
+      "id": "methods-table",
+      "title": "Methodenvergleich als Tabelle",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Eine Tabelle, die nebeneinander zeigt, wie jede Studie durchgeführt wurde und was sie herausgefunden hat.",
+      "when": "Wenn du Studiendesigns, Stichproben und Ergebnisse auf einen Blick vergleichen musst.",
+      "blanks": [
+        {
+          "key": "extra",
+          "label": "Zusätzliche Spalte",
+          "example": "Finanzierungsquelle"
+        }
+      ],
+      "prompt": "Erstelle eine Tabelle mit einer Zeile pro Quelle und diesen Spalten: Quelle | Forschungsfrage | Methode | Stichprobe | Zentrales Ergebnis | Einschränkung | {{extra}}.\n\nHalte jede Zelle unter 20 Wörtern. Schreib „nicht angegeben“, wenn eine Quelle die Information nicht enthält. Füge unter der Tabelle drei Sätze dazu hinzu, was die Methoden gemeinsam haben und worin sie sich unterscheiden.",
+      "tip": "Kopiere die Tabelle mit dem Chat-Export der Erweiterung in eine Tabellenkalkulation, damit die Formatierung erhalten bleibt."
+    },
+    {
+      "id": "meeting-brief",
+      "title": "Kurzbericht aus Meeting-Notizen",
+      "dest": "chat",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Macht aus Transkripten und Notizen Entscheidungen, Zuständigkeiten und offene Fragen.",
+      "when": "Nach einer Reihe von Meetings oder Calls, wenn Transkripte oder Notizen als Quellen hinzugefügt sind.",
+      "blanks": [
+        {
+          "key": "project",
+          "label": "Projekt",
+          "example": "den Website-Relaunch im dritten Quartal"
+        },
+        {
+          "key": "reader",
+          "label": "Für wen er ist",
+          "example": "meine Chefin"
+        }
+      ],
+      "prompt": "Schreibe einen Kurzbericht über {{project}} für {{reader}}, ausschließlich auf Grundlage dieser Meeting-Notizen.\n\nAbschnitte: Getroffene Entscheidungen (mit Datum), Aufgaben (verantwortliche Person und Fälligkeitsdatum), Offene Fragen, Risiken. Verwende Aufzählungspunkte. Wenn eine verantwortliche Person oder ein Datum fehlt, schreib „nicht zugewiesen“ oder „kein Datum“, statt zu raten. Bleib unter 300 Wörtern.",
+      "tip": "Nenne die Personen in den Notizen einheitlich (Vornamen), damit die Zuständigkeiten richtig zugeordnet werden."
+    },
+    {
+      "id": "plain-summary",
+      "title": "Zusammenfassung in einfacher Sprache",
+      "dest": "chat",
+      "jobs": [
+        "Summarize"
+      ],
+      "summary": "Eine kurze Zusammenfassung der ausgewählten Quellen ohne Fachjargon, für eine bestimmte Leserin oder einen bestimmten Leser.",
+      "when": "Wenn du ein dichtes Paper, einen Bericht oder eine Richtlinie jemandem außerhalb des Fachgebiets erklären musst.",
+      "blanks": [
+        {
+          "key": "reader",
+          "label": "Zielperson",
+          "example": "ein Elternteil ohne naturwissenschaftlichen Hintergrund"
+        },
+        {
+          "key": "length",
+          "label": "Länge",
+          "example": "150 Wörter"
+        }
+      ],
+      "prompt": "Fasse die ausgewählten Quellen für {{reader}} in etwa {{length}} zusammen.\n\nBeginne mit der wichtigsten Erkenntnis. Ersetze Fachbegriffe durch Alltagswörter oder erkläre sie beim ersten Vorkommen in Klammern. Füge ein konkretes Beispiel hinzu. Schließe mit „Was das für dich bedeutet:“ und einem Satz.",
+      "tip": "Wähle jeweils nur eine Quelle aus, um eine Zusammenfassung genau dieser Quelle zu bekommen."
+    },
+    {
+      "id": "essay-outline",
+      "title": "Gliederung für eine Erörterung",
+      "dest": "chat",
+      "jobs": [
+        "Write",
+        "Study"
+      ],
+      "summary": "Eine These und eine Gliederung Abschnitt für Abschnitt, mit den Belegen für jeden Punkt.",
+      "when": "Bevor du aus deiner Recherche einen Essay oder Artikel schreibst, um die Argumentation zu planen.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Fragestellung",
+          "example": "War der Buchdruck die Hauptursache der Reformation?"
+        },
+        {
+          "key": "words",
+          "label": "Wortanzahl",
+          "example": "2.000"
+        }
+      ],
+      "prompt": "Hilf mir, einen Essay mit {{words}} Wörtern zu planen, der diese Frage beantwortet: {{question}}\n\nSchlage eine These in einem Satz vor. Gliedere dann 4 bis 5 Abschnitte: jeweils mit dem Punkt, den er macht, den Belegen aus meinen Quellen (mit Zitaten) und einem Gegenargument, auf das ich eingehen sollte. Schlage ungefähr vor, wie viele Wörter jeder Abschnitt bekommen sollte. Schreib den Essay selbst nicht.",
+      "tip": "Bitte um eine zweite These, die die Gegenseite vertritt, um deine Argumentation zu testen."
+    },
+    {
+      "id": "lesson-plan",
+      "title": "Unterrichtsplan aus Quellen",
+      "dest": "chat",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Ein Unterrichtsplan mit Zeitangaben, Lernzielen, Aktivitäten und einer Abschlussfrage.",
+      "when": "Für Lehrkräfte, die eine Stunde aus einem Lehrbuchkapitel, Artikeln oder Videos im Notebook planen.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema der Stunde",
+          "example": "der Wasserkreislauf"
+        },
+        {
+          "key": "students",
+          "label": "Klasse",
+          "example": "7. Klasse (12 bis 13 Jahre)"
+        },
+        {
+          "key": "minutes",
+          "label": "Dauer der Stunde (Minuten)",
+          "example": "45"
+        }
+      ],
+      "prompt": "Schreibe einen Unterrichtsplan für {{minutes}} Minuten zum Thema {{topic}} für {{students}} und verwende nur meine Quellen.\n\nEnthalten sein sollen: 2 bis 3 Lernziele; ein 5-minütiger Einstieg; die Hauptaktivität mit Zeitangaben; eine Partner- oder Gruppenaufgabe; eine Abschlussfrage, die zeigt, ob die Schülerinnen und Schüler es verstanden haben; und ein Hinweis, was sich für Schülerinnen und Schüler mit Schwierigkeiten vereinfachen lässt.",
+      "tip": "Füge den Lehrplan deiner Schule als Quelle hinzu, damit die Lernziele dazu passen."
+    },
+    {
+      "id": "devils-advocate",
+      "title": "Kritische Prüfung als Advocatus Diaboli",
+      "dest": "chat",
+      "jobs": [
+        "Research",
+        "Write"
+      ],
+      "summary": "Findet die schwächsten Aussagen in deinem Entwurf und was die Quellen dagegen sagen.",
+      "when": "Wenn dein eigener Entwurf oder Antrag eine Quelle ist und du ihn auf Herz und Nieren prüfen willst, bevor andere ihn sehen.",
+      "blanks": [
+        {
+          "key": "draft",
+          "label": "Name deiner Entwurfsquelle",
+          "example": "Antrag v2"
+        }
+      ],
+      "prompt": "Übernimm die Rolle einer skeptischen Gutachterin für „{{draft}}“. Nutze dafür die anderen Quellen in diesem Notebook:\n\n1. Liste die 5 schwächsten Aussagen darin auf und zitiere jede wörtlich.\n2. Erkläre bei jeder, warum sie schwach ist und was die anderen Quellen sagen (mit Quellenangaben).\n3. Schlage vor, wie sich jede Aussage korrigieren oder abschwächen lässt.\n\nSei direkt. Lobe den Entwurf nicht.",
+      "tip": "Lade den Entwurf als Google Doc hoch, damit du ihn nach Änderungen aktualisieren kannst."
+    },
+    {
+      "id": "audio-study-walkthrough",
+      "title": "Lern-Podcast zum Durchgehen",
+      "dest": "audio",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Eine Audio-Zusammenfassung, die den Stoff in Prüfungsreihenfolge vermittelt, mit Wiederholungsfragen.",
+      "when": "Zum Lernen unterwegs: beim Pendeln, Spazierengehen oder im Fitnessstudio.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Kurs oder Thema",
+          "example": "Zellbiologie, Einheit 3"
+        }
+      ],
+      "prompt": "Vermittelt {{course}} als Lerneinheit für eine Studentin, die sich auf eine Prüfung vorbereitet. Geht die Themen in einer logischen Reihenfolge durch, definiert jeden Schlüsselbegriff beim ersten Vorkommen und nutzt ein Beispiel pro Idee. Haltet alle paar Minuten inne, stellt der Zuhörerin eine Wiederholungsfrage und beantwortet sie dann. Schließt mit den fünf Dingen, die man sich merken sollte.",
+      "tip": "Erstelle zuerst eine kurze Version, um den Fokus zu prüfen, und dann eine längere."
+    },
+    {
+      "id": "audio-debate",
+      "title": "Debatte mit zwei Seiten",
+      "dest": "audio",
+      "jobs": [
+        "Research",
+        "Study"
+      ],
+      "summary": "Die beiden Moderatoren vertreten gegensätzliche Positionen zu einer Frage, bei der sich deine Quellen uneinig sind.",
+      "when": "Wenn deine Quellen gegensätzliche Ansichten enthalten und du beide gut argumentiert hören willst.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Debattenfrage",
+          "example": "Sollten Städte Autos aus ihren Innenstädten verbannen?"
+        }
+      ],
+      "prompt": "Gestaltet dies als Debatte über: {{question}}. Eine Person argumentiert dafür, die andere dagegen, beide nur mit Belegen aus den Quellen. Bleibt respektvoll und konkret, mit Zahlen und Beispielen, wo die Quellen sie liefern. Schließt damit, wo die Belege auf jeder Seite am stärksten sind und was noch unbekannt ist.",
+      "tip": "Nimm Quellen von beiden Seiten auf, sonst wird die Debatte einseitig."
+    },
+    {
+      "id": "audio-executive-briefing",
+      "title": "Briefing für Führungskräfte",
+      "dest": "audio",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Eine kurze, entscheidungsorientierte Audio-Zusammenfassung für jemanden, der zehn Minuten Zeit hat.",
+      "when": "Wenn du eine vielbeschäftigte Entscheiderin über einen Bericht, eine Marktanalyse oder eine Reihe von Dokumenten informieren willst.",
+      "blanks": [
+        {
+          "key": "listener",
+          "label": "Zuhörer",
+          "example": "einen Finanzvorstand"
+        },
+        {
+          "key": "decision",
+          "label": "Anstehende Entscheidung",
+          "example": "ob in den französischen Markt expandiert werden soll"
+        }
+      ],
+      "prompt": "Brieft {{listener}}, der entscheiden muss, {{decision}}. Lasst Hintergrund weg, den er schon kennt. Behandelt die drei Fakten, die für die Entscheidung am wichtigsten sind, das größte Risiko, die größte Chance und was noch unsicher ist. Haltet es kurz und konkret und schließt mit einer klaren Empfehlung, die von den Quellen gestützt wird.",
+      "tip": "Wähle in den Einstellungen der Audio-Zusammenfassung die kürzeste Länge für ein echtes Briefing von 5 bis 10 Minuten."
+    },
+    {
+      "id": "audio-beginner",
+      "title": "Einsteigerfreundliche Erklärung",
+      "dest": "audio",
+      "jobs": [
+        "Summarize",
+        "Teach"
+      ],
+      "summary": "Erklärt ein Fachthema jemandem, der zum ersten Mal davon hört.",
+      "when": "Wenn die Quellen fachlich sind und die Zuhörerin neu auf dem Gebiet ist.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema",
+          "example": "wie Impfstoffe das Immunsystem trainieren"
+        }
+      ],
+      "prompt": "Erklärt {{topic}} für eine neugierige Zuhörerin ohne Vorwissen. Nutzt Vergleiche aus dem Alltag, vermeidet Fachjargon oder erklärt ihn sofort und baut von den Grundlagen her auf. Bringt eine überraschende Tatsache aus den Quellen ein. Sagt zum Schluss, was man aus den Quellen als Nächstes lesen oder ansehen sollte.",
+      "tip": "Kombiniere das mit dem Prompt für die Video-Zusammenfassung weiter unten, um eine visuelle Version zu bekommen."
+    },
+    {
+      "id": "video-explainer",
+      "title": "Visuelle Erklärung",
+      "dest": "video",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Eine Video-Zusammenfassung, die eine Idee Schritt für Schritt mit einfachen Visualisierungen erklärt.",
+      "when": "Wenn du einen Prozess oder ein System erklärst, das man leichter sieht als liest.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema",
+          "example": "wie ein Gesetz entsteht"
+        },
+        {
+          "key": "audience",
+          "label": "Zielgruppe",
+          "example": "Oberstufenschüler"
+        }
+      ],
+      "prompt": "Erkläre {{topic}} für {{audience}}. Zeige es als Abfolge klarer Schritte, eine Idee pro Folie, mit einem einfachen Diagramm oder beschrifteten Bild für jeden Schritt. Beschränke den Text auf dem Bildschirm auf wenige Wörter. Schließe mit einer Folie, die alle Schritte zusammenfasst.",
+      "tip": "Wenn das Ergebnis zu dicht ist, bitte um weniger Schritte und erstelle es neu."
+    },
+    {
+      "id": "video-case-study",
+      "title": "Fallstudie Schritt für Schritt",
+      "dest": "video",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Geht einen Fall durch: die Ausgangslage, was getan wurde und was passiert ist.",
+      "when": "Für Schulungen, Pitches oder Unterricht rund um ein echtes Beispiel aus deinen Quellen.",
+      "blanks": [
+        {
+          "key": "case",
+          "label": "Fall",
+          "example": "die Blockade des Suezkanals 2021"
+        }
+      ],
+      "prompt": "Geh {{case}} als Fallstudie durch. Aufbau: die Lage vorher, was schiefging oder welche Entscheidung getroffen wurde, was danach passierte (mit Zahlen aus den Quellen) und drei Lehren daraus. Verwende eine Zeitleiste als Visualisierung für den Ablauf der Ereignisse.",
+      "tip": "Füge eine Quelle mit Zahlen hinzu (einen Bericht oder eine Datentabelle), um belastbarere Zahlen zu bekommen."
+    },
+    {
+      "id": "slides-lecture",
+      "title": "Vorlesungsfolien",
+      "dest": "slides",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Eine Unterrichtspräsentation mit einer Idee pro Folie, Beispielen und einer Verständnisfrage.",
+      "when": "Wenn du ein Kapitel oder eine Textsammlung in Folien für den Unterricht verwandeln willst.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema der Vorlesung",
+          "example": "die Ursachen des Ersten Weltkriegs"
+        },
+        {
+          "key": "students",
+          "label": "Zielgruppe",
+          "example": "Studierende im ersten Semester"
+        }
+      ],
+      "prompt": "Erstelle eine Vorlesungspräsentation zu {{topic}} für {{students}}. Eine Idee pro Folie, mit einer klaren Überschrift, die die Kernaussage nennt. Füge zu jedem Konzept ein Beispiel oder eine Bildidee hinzu. Baue alle 5 Folien eine Verständnisfrage für die Gruppe ein. Schließe mit einer Zusammenfassungsfolie und drei Diskussionsfragen.",
+      "tip": "Füge einen Stil aus der Galerie unter dem Prompt hinzu, um ein einheitliches Aussehen zu bekommen."
+    },
+    {
+      "id": "slides-pitch",
+      "title": "Pitch-Deck",
+      "dest": "slides",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Problem, Lösung, Belege und Forderung, aufgebaut aus deiner Recherche.",
+      "when": "Wenn du eine Idee, ein Produkt oder ein Projekt mit Marktrecherche und Notizen aus dem Notebook pitchen willst.",
+      "blanks": [
+        {
+          "key": "idea",
+          "label": "Was du pitchst",
+          "example": "eine Nachhilfe-App für Pflegeschüler"
+        },
+        {
+          "key": "audience",
+          "label": "Zielgruppe",
+          "example": "Seed-Investoren"
+        },
+        {
+          "key": "ask",
+          "label": "Deine Forderung",
+          "example": "250.000 € für die erste Version"
+        }
+      ],
+      "prompt": "Erstelle ein Pitch-Deck für {{idea}}, das sich an {{audience}} richtet. Folien: das Problem (mit einer Zahl aus den Quellen), wer es hat, die Lösung, warum jetzt, Belege und Traktion, Wettbewerb, der Plan und die Forderung: {{ask}}. Überschriften sollen die Kernaussage nennen, nicht das Thema. Halte den Text kurz.",
+      "tip": "Verwende das Format „Präsentationsfolien“ (Presenter slides), wenn du zum Deck sprechen wirst."
+    },
+    {
+      "id": "slides-research-summary",
+      "title": "Präsentation der Forschungsergebnisse",
+      "dest": "slides",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Zeigt, was die Quellen herausgefunden haben, wie sicher die Ergebnisse sind und was als Nächstes zu tun ist.",
+      "when": "Wenn du ein Literaturreview oder Forschungsergebnisse mit einem Team oder deiner Betreuung teilst.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Forschungsfrage",
+          "example": "Beeinflusst Homeoffice die Produktivität?"
+        }
+      ],
+      "prompt": "Erstelle eine Präsentation darüber, was meine Quellen zu folgender Frage sagen: {{question}}. Beginne mit einer Folie, die die Antwort gibt. Dann eine Folie pro zentralem Ergebnis mit den stützenden Quellen, eine Folie dazu, wo sich die Quellen widersprechen, eine zu den Einschränkungen und eine letzte Folie mit empfohlenen nächsten Schritten. Nenne auf jeder Folie die Namen der Quellen.",
+      "tip": "Funktioniert am besten, wenn jede Quelle ein Paper oder Bericht ist, keine Notizen."
+    },
+    {
+      "id": "report-study-guide",
+      "title": "Lernleitfaden",
+      "dest": "report",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Ein strukturierter Lernleitfaden mit Definitionen, Kernideen und Übungsfragen.",
+      "when": "Wenn du Lernmaterial für eine Einheit oder einen Kurs zusammenstellst.",
+      "blanks": [
+        {
+          "key": "unit",
+          "label": "Einheit oder Thema",
+          "example": "Organische Chemie: Reaktionsmechanismen"
+        },
+        {
+          "key": "questions",
+          "label": "Übungsfragen",
+          "example": "10"
+        }
+      ],
+      "prompt": "Schreibe einen Lernleitfaden für {{unit}}. Abschnitte: Schlüsselbegriffe mit einzeiligen Definitionen; die Hauptideen in logischer Reihenfolge; zwei durchgerechnete Beispiele; typische Fehler; und {{questions}} Übungsfragen mit Antworten in einem separaten Abschnitt am Ende. Verwende nur die Quellen und zitiere sie.",
+      "tip": "Erstelle ihn später erneut, jeweils mit anderen angehakten Quellen für jedes Unterthema."
+    },
+    {
+      "id": "report-briefing-doc",
+      "title": "Entscheidungsvorlage",
+      "dest": "report",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Ein einseitiges Briefing: Ausgangslage, Erkenntnisse, Risiken und eine Empfehlung.",
+      "when": "Wenn jemand auf Grundlage eines Stapels von Dokumenten eine Entscheidung treffen muss.",
+      "blanks": [
+        {
+          "key": "decision",
+          "label": "Entscheidung",
+          "example": "welches CRM eingeführt werden soll"
+        },
+        {
+          "key": "reader",
+          "label": "Zielperson",
+          "example": "die Geschäftsführung"
+        }
+      ],
+      "prompt": "Schreibe ein einseitiges Briefing für {{reader}} zur Frage, {{decision}}. Abschnitte: Ausgangslage; Optionen (eine Tabelle, die sie nach Kosten, Risiko und Aufwand vergleicht); Zentrale Erkenntnisse mit Quellenangaben; Risiken; Empfehlung mit der Begründung in einem Satz. Maximal 500 Wörter.",
+      "tip": "Füge die Preisseite jedes Anbieters als Quelle hinzu, um einen fairen Vergleich zu bekommen."
+    },
+    {
+      "id": "report-faq",
+      "title": "FAQ-Dokument",
+      "dest": "report",
+      "jobs": [
+        "Work",
+        "Write"
+      ],
+      "summary": "Macht aus langer Dokumentation die Fragen, die Leute wirklich stellen, samt Antworten.",
+      "when": "Wenn du eine Hilfeseite, einen Onboarding-Leitfaden oder eine FAQ zu Richtlinien aus langen Dokumenten schreibst.",
+      "blanks": [
+        {
+          "key": "audience",
+          "label": "Wer es lesen wird",
+          "example": "neue Mitarbeitende"
+        },
+        {
+          "key": "count",
+          "label": "Anzahl der Fragen",
+          "example": "12"
+        }
+      ],
+      "prompt": "Schreibe eine FAQ für {{audience}} mit {{count}} Fragen, ausschließlich auf Grundlage der Quellen. Wähle die Fragen, die jemand Neues wirklich stellen würde, in der Reihenfolge, in der er sie stellen würde. Beantworte jede in 2 bis 4 Sätzen mit Quellenangabe. Füge als letzte Frage hinzu: „Wohin wende ich mich, wenn meine Frage hier nicht steht?“",
+      "tip": "Füge ein paar echte Fragen von Kolleginnen und Kollegen in den Fokus ein, um die Auswahl zu steuern."
+    },
+    {
+      "id": "flashcards-definitions",
+      "title": "Definitionen und Begriffe",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Karteikarten für das Vokabular eines Kurses: Begriff auf der Vorderseite, Bedeutung auf der Rückseite.",
+      "when": "Zu Beginn eines Kurses oder für Fächer mit viel Fachvokabular (Jura, Biologie, Sprachen).",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema",
+          "example": "Vertragsrecht"
+        }
+      ],
+      "prompt": "Erstelle Karteikarten zu den Schlüsselbegriffen in {{topic}}. Vorderseite: der Begriff. Rückseite: eine Definition in unter 20 Wörtern und ein kurzes Beispiel. Lass Begriffe weg, die in den Quellen nicht definiert oder erklärt werden.",
+      "tip": "Wiederhole die Karten im Abstand von ein paar Tagen; verteiltes Wiederholen schlägt eine lange Lernsitzung."
+    },
+    {
+      "id": "flashcards-cause-effect",
+      "title": "Karten zu Ursache und Wirkung",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Karten, die abfragen, warum etwas passiert, nicht nur, wie es heißt.",
+      "when": "Geschichte, Wirtschaft, Biologie und jedes Fach, in dem es aufs Verstehen von Ursachen ankommt.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema",
+          "example": "die Französische Revolution"
+        }
+      ],
+      "prompt": "Erstelle Karteikarten zu Ursachen und Wirkungen in {{topic}}. Vorderseite: „Was verursachte X?“ oder „Was geschah infolge von Y?“. Rückseite: die Antwort in ein oder zwei Sätzen, die den Mechanismus nennt, nicht nur das Ereignis.",
+      "tip": "Mische sie mit Definitionskarten, um ein vollständiges Set zu bekommen."
+    },
+    {
+      "id": "quiz-exam-style",
+      "title": "Quiz im Prüfungsstil",
+      "dest": "quiz",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Ein Quiz, das dein Prüfungsformat nachbildet, von leicht bis schwer.",
+      "when": "Ein paar Tage vor einer Prüfung, um herauszufinden, was du noch nicht kannst.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema",
+          "example": "Statistik: Hypothesentests"
+        },
+        {
+          "key": "style",
+          "label": "Prüfungsstil",
+          "example": "Anwendungsaufgaben, keine Definitionen"
+        }
+      ],
+      "prompt": "Frag mich zu {{topic}} ab, mit Fragen im Stil von {{style}}. Geh von leicht zu schwer. Verwende plausible falsche Antworten, die typische Missverständnisse widerspiegeln. Erkläre nach jeder Antwort, warum sie richtig ist.",
+      "tip": "Mach das Quiz noch einmal, nachdem du die Erklärungen zu den falsch beantworteten Fragen durchgearbeitet hast."
+    },
+    {
+      "id": "quiz-misconceptions",
+      "title": "Check auf Fehlvorstellungen",
+      "dest": "quiz",
+      "jobs": [
+        "Teach",
+        "Study"
+      ],
+      "summary": "Fragen, die gezielt die Fehler aufdecken, die Lernende üblicherweise machen.",
+      "when": "Für Lehrkräfte, die das Verständnis prüfen, oder für Lernende, die sich vor einer Prüfung selbst testen.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema",
+          "example": "Fotosynthese"
+        }
+      ],
+      "prompt": "Schreibe ein Quiz zu {{topic}}, bei dem jede falsche Antwortmöglichkeit eine echte Fehlvorstellung von Lernenden ist. Konzentriere dich auf Verständnis, nicht auf auswendig gelernte Formulierungen. Erkläre jede richtige Antwort in einem Satz, der die Fehlvorstellung nennt, die sie ausschließt.",
+      "tip": "Teile das Quiz mit einer Klasse, indem du das Notebook teilst."
+    },
+    {
+      "id": "infographic-process",
+      "title": "Prozess-Infografik",
+      "dest": "infographic",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Eine Schritt-für-Schritt-Darstellung, wie etwas funktioniert.",
+      "when": "Wenn du ein Verfahren, eine Methode oder einen natürlichen Prozess in ein einziges Bild verwandeln willst.",
+      "blanks": [
+        {
+          "key": "process",
+          "label": "Prozess",
+          "example": "wie ein Kreditantrag genehmigt wird"
+        }
+      ],
+      "prompt": "Erstelle eine Infografik zu {{process}} als nummerierte Schritte vom Anfang bis zum Ende. Verwende pro Schritt eine kurze Bezeichnung und eine Zeile Erklärung, jeweils mit einem einfachen Symbol. Hebe den Schritt hervor, bei dem am häufigsten etwas schiefgeht.",
+      "tip": "Bitte um Hochformat, wenn sie für ein Smartphone oder ein gedrucktes Handout gedacht ist."
+    },
+    {
+      "id": "infographic-key-stats",
+      "title": "Die wichtigsten Zahlen auf einen Blick",
+      "dest": "infographic",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Die wichtigsten Zahlen aus deinen Quellen in einer teilbaren Grafik.",
+      "when": "Für Berichte, Posts oder Folien, bei denen die Zahlen schnell ankommen müssen.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Thema",
+          "example": "erneuerbare Energien weltweit im Jahr 2025"
+        },
+        {
+          "key": "count",
+          "label": "Wie viele Zahlen",
+          "example": "6"
+        }
+      ],
+      "prompt": "Erstelle eine Infografik mit den {{count}} wichtigsten Zahlen zu {{topic}} aus den Quellen. Jede Zahl groß, mit einer einzeiligen Erklärung und dem Namen der Quelle in kleiner Schrift. Gruppiere zusammengehörige Zahlen und füge eine einzeilige Überschrift hinzu, die die Gesamtaussage formuliert.",
+      "tip": "Prüfe jede Zahl anhand ihrer Quellenangabe, bevor du das Bild teilst."
+    }
+  ],
+  "visualStyleLabel": "Visueller Stil",
+  "styles": {
+    "smart-editorial": "Erstelle eine Präsentation aus meinen Notebook-Quellen im Stil eines scharfen digitalen Wirtschaftsmagazins. Der Folientext muss reiner Text ohne Markdown-Symbole sein. Titelfolie: asymmetrisches Layout im Schweizer Stil, eine Überschrift aus 2 bis 5 Wörtern als visueller Anker und ein kurzer Untertitel, der das Problem der Leserschaft benennt. Farben: weißer oder kühlgrauer Hintergrund, fast schwarzer Text, elektrisch gelbe oder rote Akzente. Überschriften sollen 30 bis 50 % jeder Folie füllen, mit einem Größensprung von 10:1 gegenüber dem Fließtext. Eine Botschaft pro Folie. Verwende freigestellte Fotos und gelbe Textmarker-Hervorhebungen bei wichtigen Zahlen. Stütze jeden Punkt auf meine Quellen.",
+    "architectural-minimal": "Verwandle meine Quellen in eine edle, minimalistische Präsentation. Tonalität: professionell, rasterbasiert, mit viel Weißraum. Farbpalette: hellgrauer oder weißer Grund, schwarze Typografie, optional ganz schwarze Folien zur Betonung. Füge auf jeder Folie ein kleines Abschnittslabel hinzu (Beispiel: 01. EINLEITUNG). Bevorzuge asymmetrische Aufteilungen, übergroße Zahlen neben erzählendem Text, dünne Trennlinien und vertikale Zeitleisten. Serifenlose Überschriften, luftiger Fließtext. Kein Durcheinander. Die Inhalte dürfen nur aus meinen hochgeladenen Quellen stammen.",
+    "yellow-black": "Erstelle Folien aus meinem Notebook in einem kühnen Fashion-Editorial-Stil. Hintergrund: sattes Gelb. Text: Schwarz in einer großen, modernen Serifenschrift. Layout wie eine Magazindoppelseite mit dynamischer Platzierung der Schrift. Verwende ausdrucksstarke Porträtfotografie und kleine handschriftlich wirkende Akzente oder stickerartige Details. Hoher Kontrast, selbstbewusst, bildbetont. Reiner Text auf den Folien, kein Markdown. Nur Inhalte aus den Quellen.",
+    "creative-orange": "Erstelle aus meinen Quellen eine Präsentation, die wie der Pitch einer Top-Kreativagentur aussieht. Weißer Hintergrund, schwarzer Text, blutorangefarbene Akzentfarbe. Kombiniere dynamische Fotografie mit klarer Display-Schrift. Selbstbewusste Abstände, starke Hierarchie, eine Idee pro Folie. Kein Markdown auf den Folien. Halte alle Aussagen an meine Notebook-Materialien gebunden.",
+    "speaker-minimal": "Erstelle aus meinen Quellen eine Präsentation im Konferenzstil mit sehr wenig Text auf den Folien. Weißer Hintergrund, schwarze serifenlose Schrift, Rot als Akzent nur zur Betonung. Eine Überschrift und höchstens zwei kurze Zeilen pro Folie. Verwende pro Folie ein einziges hochwertiges Porträt- oder abstraktes Foto. Lass mich sprechen; die Folien sollen die Erzählung unterstützen, nicht ersetzen. Nur reiner Text. Stütze die Inhalte auf meine Quellen.",
+    "comic-explainer": "Verwandle die Inhalte meines Notebooks in eine Folien-Geschichte im Manga-Stil. Verwende Panel-Layouts, Sprechblasen und einen leichten Erzählbogen, damit man sich die Ideen besser merken kann. Freundlicher Ton, kurze Dialoge, visuelles Tempo zwischen Aufbau und Pointe. Reiner Text in den Sprechblasen. Vermittle die Kernkonzepte aus meinen Quellen durch Szenen und Figuren, nicht durch Aufzählungswüsten.",
+    "dusty-pink": "Stelle meine Quellen als Magazin-Präsentation im Stil „erwachsen-niedlich“ zusammen. Matter altrosa Hintergrund, anthrazitfarbener Text, ein freigestelltes Motivfoto in der Mitte mit Bewegung. Nummerierte Hinweise (NO.1, NO.2) an den Rändern, vertikaler Seitentext, dezente Schnittmarken in den Ecken. Handgezeichnete Sprechblasen für wichtige Zitate. Folien im Querformat, gepflegt und trendig. Nur reiner Text. Inhalte aus meinem Notebook.",
+    "neo-retro-dev": "Erstelle aus meinen Quellen eine Präsentation für Entwickler im Neo-Retro-Editorial-Stil. Heller cremefarbener Karopapier-Hintergrund, dicke schwarze Rahmen, modulare Farbblöcke (Pink, Knallgelb, Cyan). Icons im Pixel-Stil für Agenten, Code, Browser und Tools. Kurze, klare Aussagen, kein Marketing-Geschwafel. Gestapelte Ebenen für Architekturfolien, Entwicklung von links nach rechts für Zeitleisten. Soll wie kommentierte Engineering-Notizen wirken, nicht wie Konzern-PowerPoint.",
+    "pink-street": "Gestalte Folien aus meinem Notebook in einem pinken Street-Pop-Stil. Pinke Hintergründe, weißer und schwarzer Text, flache Illustrationen mit dicken Konturen, weich zugeschnittene Fotoformen. Lockere, verspielte, leicht rebellische Energie. Flache Farben, keine Verläufe. Eine starke Idee pro Folie. Reiner Text auf den Folien. Halte die Fakten an meine Quellen gebunden.",
+    "watercolor": "Erstelle aus meinen Quellen eine künstlerische Präsentation mit nassen Aquarell-Texturen in Königsblau und Rot. Malerische Hintergründe, elegante Schrift, ein Tempo wie in einer Galerie. Lass die Bilder die Emotionen tragen, während der Text knapp und präzise bleibt. Variiere die Pinselintensität von Folie zu Folie. Nur reiner Text. Stütze die Erzählung auf mein Notebook.",
+    "constructivist": "Verwandle meine Quellen in eine konstruktivistische Tech-Art-Präsentation. Hintergrund mit warmer beiger Papiertextur, anthrazitfarbener Text, neongelbe geometrische Akzente, hauchdünne Konstruktionslinien. Monochrome, freigestellte Porträts in Kreisen und Quadraten maskiert. Beschriftungen im Blaupausen-Stil (Abb. 1, Abb. 2), Netzdiagramme mit kräftigen gelben Linien. Intellektuell, strukturiert, zukunftsgewandt. Reiner Folientext. Inhalte aus den Quellen.",
+    "studio-mockup": "Erstelle aus meinen Notebook-Quellen eine hochwertige Produktpräsentation. Hochwertige Geräte-Mockups vor weißen oder hellgrauen Studiohintergründen mit weichen Schatten. Die Bildschirme stehen im Mittelpunkt (70 bis 80 % der Folienfläche). Benutzeroberfläche auf den Bildschirmen: kräftige serifenlose Schrift auf Schwarz oder leuchtenden Verläufen, Akzente in Lila und Neongelb. Großzügige Karten-Layouts, übergroße Zahlen, dünne Trennlinien. Klar, fortschrittlich, bereit für den Launch. Reiner Text auf den Folien. Fakten nur aus meinen Quellen.",
+    "athletic-energy": "Erstelle aus meinen Quellen eine energiegeladene Präsentation im Stil einer Sportübertragung. Asphaltschwarzer Grund, weiße kursive Überschriften, Akzente in Knalllimette und Neonorange. Dynamische Actionfotografie mit Bewegungsunschärfe, diagonale Schnitte, schräge Formen, Kennzahlen im Anzeigetafel-Stil. Leidenschaftlicher, schneller, kämpferischer Ton. Reiner Text auf den Folien. Stütze Statistiken und Aussagen auf mein Notebook.",
+    "anti-gravity": "Erstelle aus meinen Quellen eine ruhige, hochwertige Produkt-Präsentation mit erzählerischem Aufbau. Reinweiße Fläche, breite Ränder, linksbündige Schrift. Weiche Farbverläufe von Blau nach Violett nur an den Folienrändern, nie hinter dem Text. Feine Linien-Icons, abgerundete Karten für Funktionen, realistische UI-Screenshots, wo es hilft. Ton: präzise, selbstbewusst, keine Hype-Wörter. Zeige, wie aus unordentlichem Denken eine klare Struktur wird. Eine Idee pro Folie. Reiner Text. Auf die Quellen gestützt."
+  }
+}

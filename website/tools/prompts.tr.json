@@ -1,0 +1,719 @@
+{
+  "destinations": {
+    "chat": {
+      "label": "Sohbet",
+      "color": "#0b57d0",
+      "where": [
+        "Not defterinizi açın.",
+        "İsteminin kullanması gereken kaynakları işaretleyin.",
+        "İstemi alttaki sohbet kutusuna yapıştırıp gönderin."
+      ]
+    },
+    "audio": {
+      "label": "Sesli Özet",
+      "color": "#7b3fe4",
+      "where": [
+        "Sağdaki Stüdyo (Studio) panelini açın.",
+        "Sesli Özet'teki kalem simgesine (Özelleştir / Customise) tıklayın.",
+        "İstemi odak kutusuna (focus box) yapıştırıp oluşturun."
+      ]
+    },
+    "video": {
+      "label": "Video Özet",
+      "color": "#c5221f",
+      "where": [
+        "Sağdaki Stüdyo (Studio) panelini açın.",
+        "Video Özet'teki kalem simgesine (Özelleştir / Customise) tıklayın.",
+        "İstemi odak kutusuna (focus box) yapıştırıp oluşturun."
+      ]
+    },
+    "slides": {
+      "label": "Slayt destesi",
+      "color": "#e37400",
+      "where": [
+        "Sağdaki Stüdyo (Studio) panelini açın.",
+        "Slayt destesi (Slide deck) kartındaki kalem simgesine (Özelleştir / Customise) tıklayın.",
+        "İstemi \"Slayt destesini açıklayın\" (Describe the slide deck) kutusuna yapıştırıp oluşturun."
+      ]
+    },
+    "report": {
+      "label": "Rapor",
+      "color": "#137333",
+      "where": [
+        "Sağdaki Stüdyo (Studio) panelini açın.",
+        "Raporlar'ı (Reports), ardından Kendiniz oluşturun'u (Create your own) seçin.",
+        "İstemi yapıştırıp oluşturun."
+      ]
+    },
+    "flashcards": {
+      "label": "Bilgi kartları",
+      "color": "#00838f",
+      "where": [
+        "Sağdaki Stüdyo (Studio) panelini açın.",
+        "Bilgi kartları (Flashcards) kartındaki kalem simgesine (Özelleştir / Customise) tıklayın.",
+        "İstemi konu kutusuna yapıştırıp oluşturun."
+      ]
+    },
+    "quiz": {
+      "label": "Test",
+      "color": "#b06000",
+      "where": [
+        "Sağdaki Stüdyo (Studio) panelini açın.",
+        "Test (Quiz) kartındaki kalem simgesine (Özelleştir / Customise) tıklayın.",
+        "İstemi konu kutusuna yapıştırıp oluşturun."
+      ]
+    },
+    "infographic": {
+      "label": "İnfografik",
+      "color": "#d01884",
+      "where": [
+        "Sağdaki Stüdyo (Studio) panelini açın.",
+        "İnfografik (Infographic) kartındaki kalem simgesine (Özelleştir / Customise) tıklayın.",
+        "İstemi açıklama kutusuna yapıştırıp oluşturun."
+      ]
+    }
+  },
+  "jobs": [
+    "Study",
+    "Research",
+    "Summarize",
+    "Write",
+    "Teach",
+    "Work"
+  ],
+  "prompts": [
+    {
+      "id": "exam-cram-sheet",
+      "title": "Sınav öncesi özet kâğıdı",
+      "dest": "chat",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Kendi ders notlarınızdan ve okumalarınızdan hazırlanan, sınavda sorulacakları kapsayan tek sayfa.",
+      "when": "Sınavdan önceki hafta, dersin tüm slaytları ve okumaları tek bir not defterinde toplandığında.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Ders veya konu",
+          "example": "Makroekonomiye Giriş"
+        },
+        {
+          "key": "format",
+          "label": "Sınav biçimi",
+          "example": "kısa cevaplı ve klasik (yazılı) sorular"
+        }
+      ],
+      "prompt": "{{course}} için tek sayfalık bir sınav öncesi özet kâğıdı hazırla. Sınav {{format}} şeklinde.\n\n1. Kaynaklarımda en sık geçen 10 fikri, her birine tek satırlık bir tanımla listele.\n2. Ezberlemem gereken formülleri, tarihleri veya isimleri derli toplu bir tabloda ver.\n3. Çıkması muhtemel 5 sınav sorusu yaz ve güçlü bir cevabın değinmesi gereken ana noktaları belirt.\n4. Öğrencilerin bu konuda sık yaptığı 3 hatayı işaretle.\n\nYalnızca kaynaklarımı kullan ve kaynak göster. Kaynaklarda olmayan bir şeyi ekleme.",
+      "tip": "Göndermeden önce geçen yılın notları gibi sınava dahil olmayan kaynakların işaretini kaldırın."
+    },
+    {
+      "id": "explain-like-a-tutor",
+      "title": "Özel ders hocası gibi anlat",
+      "dest": "chat",
+      "jobs": [
+        "Study",
+        "Teach"
+      ],
+      "summary": "Zor bir kavramın kaynaklarınızla doğrulanmış, sabırlı ve adım adım açıklaması.",
+      "when": "Bir bölüm ya da derste koptuysanız ve tek bir kavramın en baştan anlatılmasını istiyorsanız.",
+      "blanks": [
+        {
+          "key": "concept",
+          "label": "Kavram",
+          "example": "fırsat maliyeti"
+        },
+        {
+          "key": "level",
+          "label": "Seviyeniz",
+          "example": "birinci sınıf öğrencisi"
+        }
+      ],
+      "prompt": "{{concept}} kavramını bana, {{level}} seviyesindeki birine iyi bir özel ders hocasının anlatacağı gibi açıkla.\n\nÖnce tek cümlelik, sade bir Türkçe cevapla başla. Sonra konuyu her biri günlük hayattan bir örnek içeren üç kısa adımda geliştir. İnsanların en çok yanlış anladığı kısmı belirt. Anlayıp anlamadığımı kontrol etmem için iki kısa soruyla bitir ve cevapları en sona koy.\n\nKaynaklarımın dışına çıkma ve kaynak göster.",
+      "tip": "Yeni bir sohbet başlatmak yerine \"2. adımı daha ayrıntılı anlat\" gibi bir devam sorusu sorun; böylece bağlam korunur."
+    },
+    {
+      "id": "literature-themes",
+      "title": "Literatürdeki temalar ve boşluklar",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Makalelerinizi temalara ayırır, nerede çeliştiklerini gösterir ve açık soruları listeler.",
+      "when": "Bir literatür taraması için makaleleriniz tek bir not defterinde ve yazmaya başlamadan önce bir yapı istiyorsunuz.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Araştırma sorusu",
+          "example": "uykunun bellek pekişmesini nasıl etkilediği"
+        },
+        {
+          "key": "themes",
+          "label": "Tema sayısı",
+          "example": "3 ila 5"
+        }
+      ],
+      "prompt": "Araştırma sorum: {{question}}.\n\nKaynaklarımı {{themes}} temaya ayır. Her tema için iki cümlelik bir özet, onu destekleyen kaynakları ve ona karşı çıkan kaynakları ver. Ardından kaynaklarımın açık bıraktığı soruları, araştırabileceğim şekilde ifade ederek listele. Önce okumam gereken üç kaynağı ve nedenini belirterek bitir.\n\nHer iddia için bir kaynak göster. Kaynaklarım bir konuyu kapsamıyorsa tahmin etmek yerine \"kapsanmıyor\" yaz.",
+      "tip": "En iyi beş veya daha fazla makaleyle çalışır; temalar ancak birden çok kaynakta ortaya çıkar."
+    },
+    {
+      "id": "methods-table",
+      "title": "Yöntem karşılaştırma tablosu",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Her çalışmanın nasıl yapıldığını ve ne bulduğunu yan yana gösteren bir tablo.",
+      "when": "Çalışma desenlerini, örneklemleri ve bulguları bir bakışta karşılaştırmanız gerektiğinde.",
+      "blanks": [
+        {
+          "key": "extra",
+          "label": "Ek sütun",
+          "example": "finansman kaynağı"
+        }
+      ],
+      "prompt": "Her kaynak için bir satır ve şu sütunlardan oluşan bir tablo hazırla: Kaynak | Araştırma sorusu | Yöntem | Örneklem | Temel bulgu | Sınırlılık | {{extra}}.\n\nHer hücre 20 kelimeyi geçmesin. Bir kaynak bilgiyi vermiyorsa \"belirtilmemiş\" yaz. Tablonun altına, yöntemlerin ortak yönleri ve farklılıkları hakkında üç cümle ekle.",
+      "tip": "Biçimlendirmeyi korumak için tabloyu eklentinin sohbet dışa aktarma özelliğiyle bir elektronik tabloya kopyalayın."
+    },
+    {
+      "id": "meeting-brief",
+      "title": "Toplantı notlarından özet rapor",
+      "dest": "chat",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Dökümleri ve notları kararlara, sorumlulara ve açık sorulara dönüştürür.",
+      "when": "Bir dizi toplantı veya görüşmeden sonra, dökümler ya da notlar kaynak olarak eklendiğinde.",
+      "blanks": [
+        {
+          "key": "project",
+          "label": "Proje",
+          "example": "3. çeyrekteki web sitesi yenileme projesi"
+        },
+        {
+          "key": "reader",
+          "label": "Kimin için",
+          "example": "yöneticim"
+        }
+      ],
+      "prompt": "Yalnızca bu toplantı notlarına dayanarak {{reader}} için {{project}} hakkında bir özet rapor yaz.\n\nBölümler: Alınan kararlar (tarihleriyle), Yapılacaklar (sorumlu ve teslim tarihi), Açık sorular, Riskler. Madde işaretleri kullan. Sorumlu veya tarih eksikse tahmin etmek yerine \"atanmadı\" ya da \"tarih yok\" yaz. 300 kelimeyi geçme.",
+      "tip": "Sorumluların doğru eşleşmesi için notlardaki kişileri tutarlı biçimde (ilk adlarıyla) yazın."
+    },
+    {
+      "id": "plain-summary",
+      "title": "Sade Türkçe özet",
+      "dest": "chat",
+      "jobs": [
+        "Summarize"
+      ],
+      "summary": "Seçili kaynakların belirli bir okur için hazırlanmış, jargonsuz kısa özeti.",
+      "when": "Yoğun bir makaleyi, raporu veya politikayı alan dışından birine anlatmanız gerektiğinde.",
+      "blanks": [
+        {
+          "key": "reader",
+          "label": "Okur",
+          "example": "fen bilimleri geçmişi olmayan bir veli"
+        },
+        {
+          "key": "length",
+          "label": "Uzunluk",
+          "example": "150 kelime"
+        }
+      ],
+      "prompt": "Seçili kaynakları {{reader}} için yaklaşık {{length}} uzunluğunda özetle.\n\nEn önemli tek çıkarımla başla. Jargonu gündelik kelimelerle değiştir ya da ilk geçtiği yerde parantez içinde tanımla. Somut bir örnek ekle. \"Bu sizin için ne anlama geliyor:\" ifadesi ve tek bir cümleyle bitir.",
+      "tip": "Yalnızca o kaynağın özetini almak için kaynakları tek tek seçin."
+    },
+    {
+      "id": "essay-outline",
+      "title": "Savlı deneme taslağı",
+      "dest": "chat",
+      "jobs": [
+        "Write",
+        "Study"
+      ],
+      "summary": "Bir tez cümlesi ve her nokta için kanıtları içeren bölüm bölüm bir taslak.",
+      "when": "Araştırmanızdan bir deneme veya makale yazmadan önce argümanı planlamak için.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Deneme sorusu",
+          "example": "Matbaa, Reform hareketinin ana nedeni miydi?"
+        },
+        {
+          "key": "words",
+          "label": "Kelime sayısı",
+          "example": "2.000"
+        }
+      ],
+      "prompt": "Şu soruyu yanıtlayan {{words}} kelimelik bir deneme planlamama yardım et: {{question}}\n\nTek cümlelik bir tez öner. Ardından 4 ila 5 bölümlük bir taslak çıkar: her bölüm için savunduğu noktayı, kaynaklarımdaki kanıtı (kaynak göstererek) ve ele alınması gereken bir karşı argümanı yaz. Her bölüme yaklaşık kaç kelime ayrılması gerektiğini öner. Denemenin kendisini yazma.",
+      "tip": "Argümanınızı sınamak için karşı tarafı savunan ikinci bir tez isteyin."
+    },
+    {
+      "id": "lesson-plan",
+      "title": "Kaynaklardan ders planı",
+      "dest": "chat",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Hedefler, etkinlikler ve çıkış sorusu içeren, süreleri belirlenmiş bir ders planı.",
+      "when": "Not defterindeki bir ders kitabı bölümünden, makalelerden veya videolardan ders planlayan öğretmenler için.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Ders konusu",
+          "example": "su döngüsü"
+        },
+        {
+          "key": "students",
+          "label": "Öğrenciler",
+          "example": "7. sınıf (11-12 yaş)"
+        },
+        {
+          "key": "minutes",
+          "label": "Ders süresi (dakika)",
+          "example": "40"
+        }
+      ],
+      "prompt": "Yalnızca kaynaklarımı kullanarak {{students}} için {{topic}} konusunda {{minutes}} dakikalık bir ders planı yaz.\n\nŞunları ekle: 2 ila 3 öğrenme hedefi; 5 dakikalık bir giriş etkinliği; süreleriyle birlikte ana etkinlik; bir eşli veya grup çalışması; öğrencilerin konuyu kavrayıp kavramadığını gösteren bir çıkış sorusu; ve zorlanan öğrenciler için neyin basitleştirileceğine dair bir not.",
+      "tip": "Hedeflerin müfredatla uyumlu olması için okulunuzun müfredat kazanımlarını kaynak olarak ekleyin."
+    },
+    {
+      "id": "devils-advocate",
+      "title": "Şeytanın avukatı incelemesi",
+      "dest": "chat",
+      "jobs": [
+        "Research",
+        "Write"
+      ],
+      "summary": "Taslağınızdaki en zayıf iddiaları ve kaynakların bunlara karşı ne dediğini bulur.",
+      "when": "Kendi taslağınız veya teklifiniz bir kaynaksa ve başkaları görmeden önce sağlamlığını sınamak istiyorsanız.",
+      "blanks": [
+        {
+          "key": "draft",
+          "label": "Taslak kaynağınızın adı",
+          "example": "Teklif v2"
+        }
+      ],
+      "prompt": "\"{{draft}}\" için şüpheci bir hakem gibi davran. Bu not defterindeki diğer kaynakları kullanarak:\n\n1. İçindeki en zayıf 5 iddiayı, her birini alıntılayarak listele.\n2. Her biri için neden zayıf olduğunu ve diğer kaynakların ne dediğini (kaynak göstererek) belirt.\n3. Her iddianın nasıl düzeltilebileceğini veya yumuşatılabileceğini öner.\n\nDoğrudan ol. Taslağı övme.",
+      "tip": "Düzenlemelerden sonra yenileyebilmek için taslağı Google Dokümanı olarak yükleyin."
+    },
+    {
+      "id": "audio-study-walkthrough",
+      "title": "Ders çalışma podcast'i",
+      "dest": "audio",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Konuyu sınav sırasına göre anlatan, tekrar soruları içeren bir Sesli Özet.",
+      "when": "Yolda tekrar yaparken: işe giderken, yürürken veya spor salonunda.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Ders veya konu",
+          "example": "hücre biyolojisi 3. ünite"
+        }
+      ],
+      "prompt": "{{course}} konusunu sınava hazırlanan bir öğrenci için bir çalışma oturumu olarak anlat. Konuları mantıklı bir sırayla ele al, her anahtar terimi ilk geçtiği yerde tanımla ve her fikir için bir örnek kullan. Birkaç dakikada bir durup dinleyiciye bir tekrar sorusu sor, sonra cevabını ver. Akılda tutulması gereken beş şeyle bitir.",
+      "tip": "Odağı kontrol etmek için önce kısa bir sürüm, ardından daha uzununu oluşturun."
+    },
+    {
+      "id": "audio-debate",
+      "title": "İki taraflı tartışma",
+      "dest": "audio",
+      "jobs": [
+        "Research",
+        "Study"
+      ],
+      "summary": "İki sunucu, kaynaklarınızın üzerinde anlaşamadığı bir soruda karşıt tarafları savunur.",
+      "when": "Kaynaklarınızda birbiriyle yarışan görüşler varsa ve ikisinin de iyi savunulduğunu duymak istiyorsanız.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Tartışma sorusu",
+          "example": "Şehirler, merkezlerinde otomobili yasaklamalı mı?"
+        }
+      ],
+      "prompt": "Bunu şu konuda bir tartışmaya dönüştür: {{question}}. Sunuculardan biri lehte, diğeri aleyhte savunsun; ikisi de yalnızca kaynaklardaki kanıtları kullansın. Saygılı ve somut kalsın; kaynaklar verdiğinde sayılar ve örnekler kullanılsın. Her iki tarafta kanıtın en güçlü olduğu noktalar ve hâlâ bilinmeyenlerle bitir.",
+      "tip": "Her iki taraftan da kaynak ekleyin; aksi hâlde tartışma tek taraflı olur."
+    },
+    {
+      "id": "audio-executive-briefing",
+      "title": "Yönetici brifingi",
+      "dest": "audio",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "On dakikası olan biri için kısa, karar odaklı bir Sesli Özet.",
+      "when": "Yoğun bir paydaşı bir rapor, pazar taraması veya bir dizi belge hakkında bilgilendirirken.",
+      "blanks": [
+        {
+          "key": "listener",
+          "label": "Dinleyici",
+          "example": "bir finans direktörü (CFO)"
+        },
+        {
+          "key": "decision",
+          "label": "Vereceği karar",
+          "example": "Almanya pazarına açılıp açılmama"
+        }
+      ],
+      "prompt": "{{decision}} konusunda karar vermesi gereken {{listener}} için bir brifing hazırla. Zaten bildiği arka plan bilgilerini atla. Karar için en önemli üç olguyu, ana riski, ana fırsatı ve hâlâ belirsiz olanları ele al. Kısa ve somut tut; kaynakların desteklediği net bir öneriyle bitir.",
+      "tip": "Gerçek bir 5-10 dakikalık brifing için Sesli Özet ayarlarında en kısa uzunluğu seçin."
+    },
+    {
+      "id": "audio-beginner",
+      "title": "Yeni başlayanlar için açıklama",
+      "dest": "audio",
+      "jobs": [
+        "Summarize",
+        "Teach"
+      ],
+      "summary": "Teknik bir konuyu onu ilk kez duyan birine anlatır.",
+      "when": "Kaynaklar teknik olduğunda ve dinleyici alanda yeni olduğunda.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Konu",
+          "example": "aşıların bağışıklık sistemini nasıl eğittiği"
+        }
+      ],
+      "prompt": "{{topic}} konusunu hiçbir ön bilgisi olmayan meraklı bir dinleyiciye açıkla. Gündelik hayattan benzetmeler kullan, jargondan kaçın ya da hemen açıkla ve temelden başlayarak ilerle. Kaynaklardan şaşırtıcı bir bilgi ekle. Kaynaklar arasından bir sonraki adımda ne okunması veya izlenmesi gerektiğini söyleyerek bitir.",
+      "tip": "Görsel bir sürüm için aşağıdaki Video Özet istemiyle birlikte kullanın."
+    },
+    {
+      "id": "video-explainer",
+      "title": "Görsel açıklama",
+      "dest": "video",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Tek bir fikri basit görsellerle adım adım açıklayan bir Video Özet.",
+      "when": "Okumaktan çok görerek anlaşılan bir süreci veya sistemi açıklarken.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Konu",
+          "example": "bir kanun teklifinin nasıl yasalaştığı"
+        },
+        {
+          "key": "audience",
+          "label": "Hedef kitle",
+          "example": "lise öğrencileri"
+        }
+      ],
+      "prompt": "{{topic}} konusunu {{audience}} için açıkla. Bunu net adımlardan oluşan bir sıra olarak göster; her slaytta bir fikir olsun ve her adım için basit bir diyagram ya da etiketli bir görsel kullan. Ekrandaki metni birkaç kelimeyle sınırla. Tüm adımları özetleyen tek slaytlık bir tekrarla bitir.",
+      "tip": "Sonuç çok yoğunsa daha az adım isteyip yeniden oluşturun."
+    },
+    {
+      "id": "video-case-study",
+      "title": "Vaka çalışması anlatımı",
+      "dest": "video",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Tek bir vakayı ele alır: durum, ne yapıldığı ve ne olduğu.",
+      "when": "Kaynaklarınızdaki gerçek bir örnek üzerine kurulu eğitimler, sunumlar veya dersler için.",
+      "blanks": [
+        {
+          "key": "case",
+          "label": "Vaka",
+          "example": "2021 Süveyş Kanalı tıkanması"
+        }
+      ],
+      "prompt": "{{case}} olayını bir vaka çalışması olarak anlat. Yapı: önceki durum, neyin ters gittiği veya hangi kararın alındığı, sonrasında ne olduğu (kaynaklardaki sayılarla) ve üç ders. Olayların sırası için bir zaman çizelgesi görseli kullan.",
+      "tip": "Daha güçlü sayılar için rakamlar içeren bir kaynak (bir rapor veya veri tablosu) ekleyin."
+    },
+    {
+      "id": "slides-lecture",
+      "title": "Ders sunumu",
+      "dest": "slides",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Her slaytta bir fikir, örnekler ve bir kontrol sorusu içeren bir öğretim sunumu.",
+      "when": "Bir bölümü veya okuma setini derste kullanılacak slaytlara dönüştürürken.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Ders konusu",
+          "example": "Birinci Dünya Savaşı'nın nedenleri"
+        },
+        {
+          "key": "students",
+          "label": "Öğrenciler",
+          "example": "üniversite birinci sınıf öğrencileri"
+        }
+      ],
+      "prompt": "{{students}} için {{topic}} konulu bir ders sunumu oluştur. Her slaytta bir fikir olsun ve ana fikri ifade eden net bir başlık kullan. Her kavram için bir örnek veya görsel fikri ekle. Her 5 slaytta bir sınıfa yönelik bir kontrol sorusu koy. Bir özet slaytı ve üç tartışma sorusuyla bitir.",
+      "tip": "Tutarlı bir görünüm için istemin altındaki galeriden bir stil ekleyin."
+    },
+    {
+      "id": "slides-pitch",
+      "title": "Yatırımcı sunumu",
+      "dest": "slides",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Araştırmanızdan oluşturulan problem, çözüm, kanıt ve talep.",
+      "when": "Not defterindeki pazar araştırması ve notlarla bir fikri, ürünü veya projeyi sunarken.",
+      "blanks": [
+        {
+          "key": "idea",
+          "label": "Ne sunuyorsunuz",
+          "example": "hemşirelik öğrencileri için bir özel ders uygulaması"
+        },
+        {
+          "key": "audience",
+          "label": "Hedef kitle",
+          "example": "tohum aşaması yatırımcıları"
+        },
+        {
+          "key": "ask",
+          "label": "Talebiniz",
+          "example": "ilk sürümü geliştirmek için 250.000 $"
+        }
+      ],
+      "prompt": "{{audience}} hedef kitlesine yönelik, {{idea}} için bir yatırımcı sunumu oluştur. Slaytlar: problem (kaynaklardan bir sayıyla), bu problemi kimlerin yaşadığı, çözüm, neden şimdi, kanıt ve ilerleme, rakipler, plan ve talep: {{ask}}. Başlıklar konuyu değil, ana fikri ifade etsin. Metni kısa tut.",
+      "tip": "Sunumu konuşarak anlatacaksanız \"Sunucu slaytları\" (Presenter slides) biçimini kullanın."
+    },
+    {
+      "id": "slides-research-summary",
+      "title": "Araştırma bulguları sunumu",
+      "dest": "slides",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Kaynakların ne bulduğunu, bundan ne kadar emin olduğumuzu ve sonraki adımları sunar.",
+      "when": "Bir literatür taramasını veya araştırma sonuçlarını bir ekiple ya da danışmanla paylaşırken.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Araştırma sorusu",
+          "example": "Uzaktan çalışma verimliliği etkiler mi?"
+        }
+      ],
+      "prompt": "Kaynaklarımın şu konuda ne söylediğini sunan bir sunum oluştur: {{question}}. Tek slaytlık bir cevapla başla. Ardından destekleyici kaynaklarıyla her temel bulgu için bir slayt, kaynakların çeliştiği noktalar için bir slayt, sınırlılıklar için bir slayt ve önerilen sonraki adımları içeren son bir slayt ekle. Her slayta kaynak adlarını yaz.",
+      "tip": "En iyi, tüm kaynaklar not değil de makale veya rapor olduğunda çalışır."
+    },
+    {
+      "id": "report-study-guide",
+      "title": "Çalışma kılavuzu",
+      "dest": "report",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Tanımlar, ana fikirler ve alıştırma soruları içeren yapılandırılmış bir çalışma kılavuzu.",
+      "when": "Bir ünite veya ders için tekrar materyali hazırlarken.",
+      "blanks": [
+        {
+          "key": "unit",
+          "label": "Ünite veya konu",
+          "example": "organik kimya: tepkime mekanizmaları"
+        },
+        {
+          "key": "questions",
+          "label": "Alıştırma soruları",
+          "example": "10"
+        }
+      ],
+      "prompt": "{{unit}} için bir çalışma kılavuzu yaz. Bölümler: tek satırlık tanımlarıyla anahtar terimler; mantıklı bir sırayla ana fikirler; iki çözümlü örnek; sık yapılan hatalar; ve cevapları en sonda ayrı bir bölümde verilen {{questions}} alıştırma sorusu. Yalnızca kaynakları kullan ve kaynak göster.",
+      "tip": "Daha sonra her alt konu için farklı kaynakları işaretleyerek yeniden oluşturun."
+    },
+    {
+      "id": "report-briefing-doc",
+      "title": "Karar brifingi",
+      "dest": "report",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Tek sayfalık bir brifing: durum, bulgular, riskler ve bir öneri.",
+      "when": "Birinin yığınla belgeye dayanarak karar vermesi gerektiğinde.",
+      "blanks": [
+        {
+          "key": "decision",
+          "label": "Karar",
+          "example": "hangi CRM'nin seçileceği"
+        },
+        {
+          "key": "reader",
+          "label": "Okur",
+          "example": "üst yönetim ekibi"
+        }
+      ],
+      "prompt": "{{decision}} hakkında {{reader}} için tek sayfalık bir brifing yaz. Bölümler: Durum; Seçenekler (maliyet, risk ve emek açısından karşılaştıran bir tablo); Kaynak gösterilerek temel bulgular; Riskler; Gerekçesi tek cümleyle verilen Öneri. En fazla 500 kelime.",
+      "tip": "Adil bir karşılaştırma için her sağlayıcının fiyatlandırma sayfasını kaynak olarak ekleyin."
+    },
+    {
+      "id": "report-faq",
+      "title": "SSS belgesi",
+      "dest": "report",
+      "jobs": [
+        "Work",
+        "Write"
+      ],
+      "summary": "Uzun belgeleri insanların gerçekten sorduğu sorulara ve cevaplarına dönüştürür.",
+      "when": "Uzun belgelerden bir yardım sayfası, işe alışma kılavuzu veya politika SSS'si yazarken.",
+      "blanks": [
+        {
+          "key": "audience",
+          "label": "Kimler okuyacak",
+          "example": "yeni çalışanlar"
+        },
+        {
+          "key": "count",
+          "label": "Soru sayısı",
+          "example": "12"
+        }
+      ],
+      "prompt": "Yalnızca kaynaklara dayanarak {{audience}} için {{count}} sorudan oluşan bir SSS (sıkça sorulan sorular) yaz. Yeni gelen birinin gerçekten soracağı soruları, soracağı sırayla seç. Her birini kaynak göstererek 2 ila 4 cümleyle cevapla. Son bir soru ekle: \"Sorum burada yoksa nereye başvurmalıyım?\"",
+      "tip": "Yönlendirmek için iş arkadaşlarınızdan gelen birkaç gerçek soruyu odak kutusuna yapıştırın."
+    },
+    {
+      "id": "flashcards-definitions",
+      "title": "Tanımlar ve terimler",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Bir dersin terimleri için bilgi kartları: ön yüzde terim, arka yüzde anlamı.",
+      "when": "Bir dersin başında veya çok terim içeren konular için (hukuk, biyoloji, diller).",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Konu",
+          "example": "sözleşmeler hukuku"
+        }
+      ],
+      "prompt": "{{topic}} konusundaki anahtar terimler için bilgi kartları hazırla. Ön yüz: terim. Arka yüz: 20 kelimeyi geçmeyen bir tanım ve kısa bir örnek. Kaynaklarda tanımlanmayan veya açıklanmayan terimleri atla.",
+      "tip": "Kartları birkaç gün arayla tekrar edin; aralıklı tekrar tek uzun bir oturumdan daha etkilidir."
+    },
+    {
+      "id": "flashcards-cause-effect",
+      "title": "Neden-sonuç kartları",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Yalnızca şeylerin adını değil, neden olduklarını da sınayan kartlar.",
+      "when": "Tarih, ekonomi, biyoloji ve nedenleri anlamanın önemli olduğu her konu için.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Konu",
+          "example": "Fransız Devrimi"
+        }
+      ],
+      "prompt": "{{topic}} konusundaki neden-sonuç ilişkileri üzerine bilgi kartları hazırla. Ön yüz: \"X'e ne sebep oldu?\" veya \"Y yüzünden ne oldu?\". Arka yüz: yalnızca olayı değil, mekanizmayı da belirten bir veya iki cümlelik cevap.",
+      "tip": "Eksiksiz bir set için bunları tanım kartlarıyla karıştırın."
+    },
+    {
+      "id": "quiz-exam-style",
+      "title": "Sınav tarzı test",
+      "dest": "quiz",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Sınav biçiminizi kolaydan zora yansıtan bir test.",
+      "when": "Sınavdan birkaç gün önce, henüz bilmediklerinizi bulmak için.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Konu",
+          "example": "istatistik: hipotez testi"
+        },
+        {
+          "key": "style",
+          "label": "Sınav tarzı",
+          "example": "tanım değil, uygulamalı problemler"
+        }
+      ],
+      "prompt": "{{topic}} konusunda beni {{style}} tarzında sorularla test et. Kolaydan zora doğru ilerle. Yaygın yanlış anlamaları yansıtan, akla yatkın yanlış seçenekler kullan. Her cevaptan sonra doğru cevabın neden doğru olduğunu açıkla.",
+      "tip": "Yanlış yaptığınız soruların açıklamalarını çalıştıktan sonra testi yeniden çözün."
+    },
+    {
+      "id": "quiz-misconceptions",
+      "title": "Kavram yanılgısı kontrolü",
+      "dest": "quiz",
+      "jobs": [
+        "Teach",
+        "Study"
+      ],
+      "summary": "Öğrencilerin genellikle yaptığı hataları ortaya çıkarmak için tasarlanmış sorular.",
+      "when": "Anlamayı kontrol eden öğretmenler veya sınavdan önce kendini sınayan öğrenciler için.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Konu",
+          "example": "fotosentez"
+        }
+      ],
+      "prompt": "{{topic}} konusunda, her yanlış seçeneğin öğrencilerde gerçekten görülen bir kavram yanılgısı olduğu bir test yaz. Ezberlenmiş ifadelere değil, anlamaya odaklan. Her doğru cevabı, ele aldığı kavram yanılgısını adıyla belirten tek bir cümleyle açıkla.",
+      "tip": "Testi bir sınıfla paylaşmak için not defterini paylaşın."
+    },
+    {
+      "id": "infographic-process",
+      "title": "Süreç infografiği",
+      "dest": "infographic",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Bir şeyin nasıl işlediğini adım adım gösteren bir görsel.",
+      "when": "Bir prosedürü, yöntemi veya doğal bir süreci tek bir görsele dönüştürürken.",
+      "blanks": [
+        {
+          "key": "process",
+          "label": "Süreç",
+          "example": "bir kredi başvurusunun nasıl onaylandığı"
+        }
+      ],
+      "prompt": "{{process}} için, baştan sona numaralı adımlardan oluşan bir infografik hazırla. Her adım için kısa bir etiket ve tek satırlık bir açıklama kullan, her birine basit bir simge ekle. İşlerin en sık ters gittiği adımı vurgula.",
+      "tip": "Telefon veya basılı bir dağıtım materyali içinse dikey yönlendirme isteyin."
+    },
+    {
+      "id": "infographic-key-stats",
+      "title": "Bir bakışta temel sayılar",
+      "dest": "infographic",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Kaynaklarınızdaki en önemli rakamlar, paylaşılabilir tek bir görselde.",
+      "when": "Sayıların hızla etki bırakması gereken raporlar, gönderiler veya slaytlar için.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Konu",
+          "example": "2025'te dünyada yenilenebilir enerji"
+        },
+        {
+          "key": "count",
+          "label": "Kaç sayı",
+          "example": "6"
+        }
+      ],
+      "prompt": "Kaynaklardan {{topic}} hakkındaki en önemli {{count}} sayıyla bir infografik hazırla. Her sayı büyük yazılsın; yanında tek satırlık bir açıklama ve küçük yazıyla kaynak adı olsun. İlişkili sayıları bir araya grupla ve genel mesajı ifade eden tek satırlık bir başlık ekle.",
+      "tip": "Görseli paylaşmadan önce her sayıyı kaynağıyla karşılaştırarak kontrol edin."
+    }
+  ],
+  "visualStyleLabel": "Görsel stil",
+  "styles": {
+    "smart-editorial": "Not defterimdeki kaynaklardan keskin, dijital bir iş dergisi tarzında bir slayt destesi oluştur. Slayt metinleri, markdown sembolleri olmadan yalnızca düz metin olmalı. Kapak slaytı: asimetrik İsviçre tarzı yerleşim, görsel odak noktası olarak 2-5 kelimelik bir başlık ve okurun sorununu ifade eden kısa bir alt başlık. Renkler: beyaz veya soğuk gri arka plan, siyaha yakın metin, elektrik sarısı veya kırmızı vurgular. Başlıklar her slaytın %30-50'sini kaplamalı ve gövde metnine göre 10:1 boyut farkı olmalı. Her slaytta tek mesaj. Dekupe tarzı fotoğraflar ve önemli sayılarda sarı fosforlu kalem vurguları kullan. Her noktayı kaynaklarıma dayandır.",
+    "architectural-minimal": "Kaynaklarımı zarif, minimal bir sunuma dönüştür. Ton: profesyonel, ızgara tabanlı, bol beyaz alanlı. Renk paleti: açık gri veya beyaz zemin, siyah tipografi, vurgu için isteğe bağlı tamamen siyah slaytlar. Her slayta küçük bir bölüm etiketi ekle (örnek: 01. GİRİŞ). Asimetrik bölünmeleri, anlatı metninin yanında büyük boy sayıları, ince ayırıcı çizgileri ve dikey zaman çizelgelerini tercih et. Sans-serif başlıklar, ferah gövde metni. Kalabalık yok. İçerik yalnızca yüklediğim kaynaklardan gelmeli.",
+    "yellow-black": "Not defterimden cesur bir moda-editoryal tarzında slaytlar oluştur. Arka plan: doygun sarı. Metin: büyük, modern bir serif yazı tipinde siyah. Dinamik yazı yerleşimiyle dergi sayfası gibi bir düzen. Çarpıcı portre fotoğrafları ve küçük el yazısı tarzı vurgular veya çıkartma benzeri detaylar kullan. Yüksek kontrastlı, kendinden emin, görsel öncelikli. Slaytlarda düz metin, markdown yok. Yalnızca kaynaklara dayalı içerik.",
+    "creative-orange": "Kaynaklarımdan, üst düzey bir kreatif ajans sunumu gibi görünen bir slayt destesi oluştur. Beyaz arka plan, siyah metin, kan turuncusu vurgu rengi. Dinamik fotoğrafları temiz, İngilizce başlık tipografisiyle harmanla. Kendinden emin boşluklar, güçlü hiyerarşi, her slaytta tek fikir. Slayt yüzeylerinde markdown yok. İddiaları not defterimdeki materyallere bağlı tut.",
+    "speaker-minimal": "Kaynaklarımdan, slaytlarda çok az metin bulunan konferans tarzı bir sunum oluştur. Beyaz arka plan, siyah sans-serif yazı, yalnızca vurgu için kırmızı. Her slaytta bir başlık ve en fazla iki kısa satır. Her slaytta tek bir yüksek kaliteli portre veya soyut fotoğraf kullan. Konuşmayı bana bırak; slaytlar anlatımın yerini almamalı, onu desteklemeli. Yalnızca düz metin. İçeriği kaynaklarıma dayandır.",
+    "comic-explainer": "Not defterimin içeriğini manga esinli bir slayt hikâyesine dönüştür. Fikirlerin daha kolay akılda kalması için panel tarzı yerleşimler, konuşma balonları ve hafif bir anlatı yayı kullan. Samimi ton, kısa diyaloglar, giriş ile sonuç arasında görsel tempo. Balonlarda düz metin. Kaynaklarımdaki temel kavramları madde yığınlarıyla değil, sahneler ve karakterler aracılığıyla öğret.",
+    "dusty-pink": "Kaynaklarımı olgun-sevimli bir dergi editoryali sunumu olarak derle. Mat pudra pembesi arka plan, kömür grisi metin, ortada hareket hissi veren dekupe bir özne fotoğrafı. Kenar boşluklarında numaralı açıklamalar (NO.1, NO.2), dikey yan metin, köşelerde ince kesim işaretleri. Önemli alıntılar için el çizimi balonlar. Yatay slaytlar, şık ve trend. Yalnızca düz metin. İçerik not defterimden.",
+    "neo-retro-dev": "Kaynaklarımdan neo-retro editoryal tarzda, geliştiricilere yönelik bir slayt destesi oluştur. Açık krem renkli kareli kâğıt arka plan, kalın siyah kenarlıklar, modüler renk blokları (sıcak pembe, parlak sarı, camgöbeği). Ajanlar, kod, tarayıcılar ve araçlar için piksel tarzı simgeler. Kısa, net ifadeler, pazarlama dolgusu yok. Mimari slaytlar için üst üste katmanlar, zaman çizelgeleri için soldan sağa evrim. Kurumsal bir PPT gibi değil, açıklamalı mühendislik notları gibi hissettirmeli.",
+    "pink-street": "Not defterimden pembe sokak-pop tarzında slaytlar tasarla. Pembe arka planlar, beyaz ve siyah metin, kalın konturlu düz illüstrasyonlar, yumuşak kesilmiş fotoğraf şekilleri. Rahat, eğlenceli, biraz asi bir enerji. Düz renkler, gradyan yok. Her slaytta tek cesur fikir. Slaytlarda düz metin. Bilgileri kaynaklarıma bağlı tut.",
+    "watercolor": "Kaynaklarımdan kraliyet mavisi ve kırmızı tonlarında ıslak suluboya dokuları kullanan sanatsal bir slayt destesi oluştur. Resimsel arka planlar, zarif yazı tipi, galeri gibi bir tempo. Duyguyu görseller taşısın, metin ise az ve kesin kalsın. Fırça yoğunluğunu slayttan slayda değiştir. Yalnızca düz metin. Anlatıyı not defterime dayandır.",
+    "constructivist": "Kaynaklarımı konstrüktivist bir teknoloji-sanat sunumuna dönüştür. Sıcak bej kâğıt dokulu arka plan, kömür grisi metin, neon sarı geometrik vurgular, çok ince çizim çizgileri. Daireler ve kareler içine maskelenmiş tek renkli dekupe portreler. Teknik çizim tarzı etiketler (Şek.1, Şek.2), kalın sarı çizgili radar grafikleri. Entelektüel, yapısal, geleceğe dönük. Düz slayt metni. Kaynaklara dayalı içerik.",
+    "studio-mockup": "Not defterimdeki kaynaklardan premium bir ürün sunumu oluştur. Yumuşak gölgeli, beyaz veya açık gri stüdyo arka planlarında yüksek kaliteli cihaz maketleri. Ekranlar başrolde (slayt alanının %70-80'i). Ekranlardaki arayüz: siyah veya canlı gradyanlar üzerinde kalın sans-serif yazı, mor ve asit sarısı vurgular. Ferah kart düzenleri, büyük boy sayılar, ince ayırıcılar. Temiz, ileri düzey, lansmana hazır. Slaytlarda düz metin. Bilgiler yalnızca kaynaklarımdan.",
+    "athletic-energy": "Kaynaklarımdan spor yayını havasında, yüksek enerjili bir slayt destesi oluştur. Koyu asfalt siyahı zemin, beyaz italik başlıklar, şimşek yeşili ve neon turuncu vurgular. Hareket bulanıklığı olan dinamik aksiyon fotoğrafları, çapraz kesimler, eğik şekiller, skor tabelası tarzı metrikler. Tutkulu, hızlı, rekabetçi bir ton. Slaytlarda düz metin. İstatistikleri ve iddiaları not defterime dayandır.",
+    "anti-gravity": "Kaynaklarımdan sakin, premium bir ürün anlatısı sunumu oluştur. Saf beyaz tuval, geniş kenar boşlukları, sola hizalı yazı. Yumuşak maviden mora gradyan vurgular yalnızca slayt kenarlarında olsun, asla metnin arkasında değil. İnce çizgili simgeler, yuvarlatılmış yetenek kartları, gerektiğinde gerçekçi arayüz ekran görüntüleri. Ton: kesin, kendinden emin, abartılı kelimeler yok. Dağınık düşüncenin temiz bir yapıya dönüşmesini göster. Her slaytta tek fikir. Düz metin. Kaynaklara dayalı."
+  }
+}

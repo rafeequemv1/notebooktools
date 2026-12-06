@@ -1,0 +1,719 @@
+{
+  "destinations": {
+    "chat": {
+      "label": "Trò chuyện",
+      "color": "#0b57d0",
+      "where": [
+        "Mở sổ ghi chú của bạn.",
+        "Đánh dấu chọn những nguồn mà câu lệnh cần dùng.",
+        "Dán câu lệnh vào ô trò chuyện ở cuối trang rồi gửi."
+      ]
+    },
+    "audio": {
+      "label": "Tổng quan bằng âm thanh",
+      "color": "#7b3fe4",
+      "where": [
+        "Mở Studio ở bên phải.",
+        "Bấm biểu tượng bút chì trên Tổng quan bằng âm thanh (Audio Overview) để Tùy chỉnh (Customise).",
+        "Dán câu lệnh vào ô trọng tâm rồi tạo."
+      ]
+    },
+    "video": {
+      "label": "Tổng quan bằng video",
+      "color": "#c5221f",
+      "where": [
+        "Mở Studio ở bên phải.",
+        "Bấm biểu tượng bút chì trên Tổng quan bằng video (Video Overview) để Tùy chỉnh (Customise).",
+        "Dán câu lệnh vào ô trọng tâm rồi tạo."
+      ]
+    },
+    "slides": {
+      "label": "Bản trình bày",
+      "color": "#e37400",
+      "where": [
+        "Mở Studio ở bên phải.",
+        "Bấm biểu tượng bút chì trên Bản trình bày (Slide deck) để Tùy chỉnh (Customise).",
+        "Dán câu lệnh vào ô mô tả bản trình bày (\"Describe the slide deck\") rồi tạo."
+      ]
+    },
+    "report": {
+      "label": "Báo cáo",
+      "color": "#137333",
+      "where": [
+        "Mở Studio ở bên phải.",
+        "Chọn Báo cáo (Reports), sau đó chọn Tự tạo (Create your own).",
+        "Dán câu lệnh rồi tạo."
+      ]
+    },
+    "flashcards": {
+      "label": "Thẻ ghi nhớ",
+      "color": "#00838f",
+      "where": [
+        "Mở Studio ở bên phải.",
+        "Bấm biểu tượng bút chì trên Thẻ ghi nhớ (Flashcards) để Tùy chỉnh (Customise).",
+        "Dán câu lệnh vào ô chủ đề rồi tạo."
+      ]
+    },
+    "quiz": {
+      "label": "Bài kiểm tra",
+      "color": "#b06000",
+      "where": [
+        "Mở Studio ở bên phải.",
+        "Bấm biểu tượng bút chì trên Bài kiểm tra (Quiz) để Tùy chỉnh (Customise).",
+        "Dán câu lệnh vào ô chủ đề rồi tạo."
+      ]
+    },
+    "infographic": {
+      "label": "Đồ họa thông tin",
+      "color": "#d01884",
+      "where": [
+        "Mở Studio ở bên phải.",
+        "Bấm biểu tượng bút chì trên Đồ họa thông tin (Infographic) để Tùy chỉnh (Customise).",
+        "Dán câu lệnh vào ô mô tả rồi tạo."
+      ]
+    }
+  },
+  "jobs": [
+    "Study",
+    "Research",
+    "Summarize",
+    "Write",
+    "Teach",
+    "Work"
+  ],
+  "prompts": [
+    {
+      "id": "exam-cram-sheet",
+      "title": "Tờ ôn thi cấp tốc",
+      "dest": "chat",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Một trang tóm gọn những gì đề thi sẽ hỏi, được xây dựng từ chính bài giảng và tài liệu đọc của bạn.",
+      "when": "Tuần trước kỳ thi, khi toàn bộ slide bài giảng và tài liệu đọc của môn học đã nằm trong cùng một sổ ghi chú.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Môn học hoặc chủ đề",
+          "example": "Kinh tế vĩ mô nhập môn"
+        },
+        {
+          "key": "format",
+          "label": "Hình thức thi",
+          "example": "câu hỏi trả lời ngắn và tự luận"
+        }
+      ],
+      "prompt": "Hãy soạn một tờ ôn thi cấp tốc dài một trang cho {{course}}. Hình thức thi là {{format}}.\n\n1. Liệt kê 10 ý xuất hiện nhiều nhất trong các nguồn của tôi, mỗi ý kèm định nghĩa một dòng.\n2. Thêm các công thức, mốc thời gian hoặc tên mà tôi phải nhớ, trình bày gọn trong một bảng.\n3. Viết 5 câu hỏi có khả năng ra thi và các ý chính mà một bài trả lời tốt cần nêu.\n4. Chỉ ra 3 lỗi sai phổ biến mà sinh viên hay mắc ở phần nội dung này.\n\nChỉ dùng các nguồn của tôi và trích dẫn chúng. Nếu điều gì không có trong nguồn, hãy bỏ qua.",
+      "tip": "Trước khi gửi, hãy bỏ chọn những nguồn không thuộc phạm vi thi, chẳng hạn ghi chép của năm trước."
+    },
+    {
+      "id": "explain-like-a-tutor",
+      "title": "Giải thích như một gia sư",
+      "dest": "chat",
+      "jobs": [
+        "Study",
+        "Teach"
+      ],
+      "summary": "Lời giải thích kiên nhẫn, từng bước cho một khái niệm khó, được đối chiếu với các nguồn của bạn.",
+      "when": "Khi một chương sách hay bài giảng khiến bạn mất phương hướng và bạn muốn hiểu một khái niệm từ gốc.",
+      "blanks": [
+        {
+          "key": "concept",
+          "label": "Khái niệm",
+          "example": "chi phí cơ hội"
+        },
+        {
+          "key": "level",
+          "label": "Trình độ của bạn",
+          "example": "sinh viên năm nhất"
+        }
+      ],
+      "prompt": "Hãy giải thích {{concept}} cho tôi, coi tôi là {{level}}, theo cách một gia sư giỏi sẽ làm.\n\nBắt đầu bằng một câu trả lời đơn giản, dễ hiểu. Sau đó xây dựng dần qua ba bước ngắn, mỗi bước kèm một ví dụ đời thường. Chỉ ra phần mà hầu hết mọi người hay hiểu sai. Kết thúc bằng hai câu hỏi nhanh để tôi tự kiểm tra xem mình đã hiểu chưa, và đặt đáp án ở cuối cùng.\n\nChỉ dựa trên các nguồn của tôi và trích dẫn chúng.",
+      "tip": "Hãy hỏi tiếp, ví dụ \"giải thích sâu hơn bước 2\", thay vì mở cuộc trò chuyện mới, để NotebookLM giữ được ngữ cảnh."
+    },
+    {
+      "id": "literature-themes",
+      "title": "Chủ đề và khoảng trống trong tài liệu",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Nhóm các bài báo của bạn theo chủ đề, chỉ ra chỗ chúng mâu thuẫn và liệt kê các câu hỏi còn bỏ ngỏ.",
+      "when": "Bạn đã có đủ bài báo cho phần tổng quan tài liệu trong một sổ ghi chú và muốn có cấu trúc trước khi bắt đầu viết.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Câu hỏi nghiên cứu",
+          "example": "giấc ngủ ảnh hưởng thế nào đến việc củng cố trí nhớ"
+        },
+        {
+          "key": "themes",
+          "label": "Số chủ đề",
+          "example": "3 đến 5"
+        }
+      ],
+      "prompt": "Câu hỏi nghiên cứu của tôi là: {{question}}.\n\nHãy nhóm các nguồn của tôi thành {{themes}} chủ đề. Với mỗi chủ đề, đưa ra bản tóm tắt hai câu, các nguồn ủng hộ chủ đề đó và nguồn nào có quan điểm trái ngược. Sau đó liệt kê những câu hỏi mà các nguồn của tôi còn bỏ ngỏ, diễn đạt sao cho tôi có thể nghiên cứu tiếp. Kết thúc bằng ba nguồn tôi nên đọc trước tiên và lý do.\n\nTrích dẫn nguồn cho mọi nhận định. Nếu các nguồn của tôi không đề cập đến điều gì, hãy ghi \"không được đề cập\" thay vì phỏng đoán.",
+      "tip": "Hiệu quả nhất khi có từ năm bài báo trở lên; các chủ đề chỉ hiện rõ khi có nhiều nguồn."
+    },
+    {
+      "id": "methods-table",
+      "title": "Bảng so sánh phương pháp",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Bảng đặt cạnh nhau cách thực hiện và kết quả của từng nghiên cứu.",
+      "when": "Khi bạn cần so sánh nhanh thiết kế nghiên cứu, mẫu và kết quả.",
+      "blanks": [
+        {
+          "key": "extra",
+          "label": "Cột bổ sung",
+          "example": "nguồn tài trợ"
+        }
+      ],
+      "prompt": "Hãy lập một bảng, mỗi nguồn một hàng, với các cột: Nguồn | Câu hỏi nghiên cứu | Phương pháp | Mẫu | Kết quả chính | Hạn chế | {{extra}}.\n\nMỗi ô không quá 20 từ. Ghi \"không nêu\" khi một nguồn không cung cấp thông tin đó. Bên dưới bảng, thêm ba câu về điểm chung và điểm khác biệt giữa các phương pháp.",
+      "tip": "Sao chép bảng sang bảng tính bằng tính năng xuất cuộc trò chuyện của tiện ích để giữ nguyên định dạng."
+    },
+    {
+      "id": "meeting-brief",
+      "title": "Bản tóm lược từ ghi chú cuộc họp",
+      "dest": "chat",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Biến bản ghi và ghi chú thành các quyết định, người phụ trách và câu hỏi còn mở.",
+      "when": "Sau một loạt cuộc họp hoặc cuộc gọi, khi bản ghi hoặc ghi chú đã được thêm làm nguồn.",
+      "blanks": [
+        {
+          "key": "project",
+          "label": "Dự án",
+          "example": "dự án ra mắt lại website quý 3"
+        },
+        {
+          "key": "reader",
+          "label": "Dành cho ai",
+          "example": "quản lý của tôi"
+        }
+      ],
+      "prompt": "Hãy viết bản tóm lược về {{project}} cho {{reader}}, chỉ dựa trên các ghi chú cuộc họp này.\n\nCác mục: Quyết định đã đưa ra (kèm ngày), Đầu việc (người phụ trách và hạn chót), Câu hỏi còn mở, Rủi ro. Dùng gạch đầu dòng. Nếu thiếu người phụ trách hoặc ngày, hãy ghi \"chưa phân công\" hoặc \"chưa có ngày\" thay vì phỏng đoán. Giữ dưới 300 từ.",
+      "tip": "Gọi tên mọi người trong ghi chú một cách nhất quán (dùng tên riêng) để người phụ trách được ghép đúng."
+    },
+    {
+      "id": "plain-summary",
+      "title": "Tóm tắt bằng ngôn ngữ dễ hiểu",
+      "dest": "chat",
+      "jobs": [
+        "Summarize"
+      ],
+      "summary": "Bản tóm tắt ngắn, không thuật ngữ chuyên môn, về các nguồn đã chọn cho một người đọc cụ thể.",
+      "when": "Khi bạn cần giải thích một bài báo, báo cáo hay chính sách dày đặc cho người ngoài ngành.",
+      "blanks": [
+        {
+          "key": "reader",
+          "label": "Người đọc",
+          "example": "một phụ huynh không có nền tảng khoa học"
+        },
+        {
+          "key": "length",
+          "label": "Độ dài",
+          "example": "150 từ"
+        }
+      ],
+      "prompt": "Hãy tóm tắt các nguồn đã chọn cho {{reader}}, dài khoảng {{length}}.\n\nMở đầu bằng điều quan trọng nhất cần rút ra. Thay thuật ngữ chuyên môn bằng từ ngữ đời thường, hoặc giải thích trong ngoặc ở lần xuất hiện đầu tiên. Thêm một ví dụ cụ thể. Kết thúc bằng \"Điều này có ý nghĩa gì với bạn:\" và một câu.",
+      "tip": "Chỉ chọn một nguồn mỗi lần để có bản tóm tắt riêng cho nguồn đó."
+    },
+    {
+      "id": "essay-outline",
+      "title": "Dàn ý bài luận nghị luận",
+      "dest": "chat",
+      "jobs": [
+        "Write",
+        "Study"
+      ],
+      "summary": "Một luận điểm chính và dàn ý từng phần, kèm bằng chứng cho mỗi ý.",
+      "when": "Trước khi viết bài luận hoặc bài báo từ kết quả tìm hiểu của bạn, để lên kế hoạch lập luận.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Đề bài",
+          "example": "Máy in có phải là nguyên nhân chính của cuộc Cải cách Tin Lành không?"
+        },
+        {
+          "key": "words",
+          "label": "Số từ",
+          "example": "2.000"
+        }
+      ],
+      "prompt": "Hãy giúp tôi lên kế hoạch cho một bài luận {{words}} từ trả lời câu hỏi: {{question}}\n\nĐề xuất một luận điểm chính dài một câu. Sau đó lập dàn ý 4 đến 5 phần: với mỗi phần, nêu ý mà phần đó đưa ra, bằng chứng từ các nguồn của tôi (kèm trích dẫn) và một phản biện cần xử lý. Gợi ý số từ tương đối cho mỗi phần. Không viết bài luận.",
+      "tip": "Yêu cầu thêm một luận điểm thứ hai theo hướng ngược lại để thử thách lập luận của bạn."
+    },
+    {
+      "id": "lesson-plan",
+      "title": "Giáo án từ nguồn tài liệu",
+      "dest": "chat",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Giáo án có phân bổ thời gian, mục tiêu, hoạt động và câu hỏi cuối giờ.",
+      "when": "Giáo viên soạn bài từ một chương sách giáo khoa, bài báo hoặc video trong sổ ghi chú.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề bài học",
+          "example": "vòng tuần hoàn của nước"
+        },
+        {
+          "key": "students",
+          "label": "Học sinh",
+          "example": "lớp 6 (11 đến 12 tuổi)"
+        },
+        {
+          "key": "minutes",
+          "label": "Thời lượng (phút)",
+          "example": "45"
+        }
+      ],
+      "prompt": "Hãy soạn giáo án {{minutes}} phút về {{topic}} cho {{students}}, chỉ dùng các nguồn của tôi.\n\nBao gồm: 2 đến 3 mục tiêu học tập; phần khởi động 5 phút; hoạt động chính có phân bổ thời gian; một nhiệm vụ làm theo cặp hoặc nhóm; một câu hỏi cuối giờ cho thấy học sinh đã hiểu bài hay chưa; và một ghi chú về những gì cần đơn giản hóa cho học sinh gặp khó khăn.",
+      "tip": "Thêm chuẩn chương trình của trường bạn làm nguồn để mục tiêu bài học bám sát chuẩn đó."
+    },
+    {
+      "id": "devils-advocate",
+      "title": "Phản biện kiểu \"luật sư của quỷ\"",
+      "dest": "chat",
+      "jobs": [
+        "Research",
+        "Write"
+      ],
+      "summary": "Tìm những nhận định yếu nhất trong bản nháp của bạn và những gì các nguồn nói ngược lại.",
+      "when": "Khi bản nháp hoặc đề xuất của chính bạn là một nguồn và bạn muốn nó được thử thách trước khi người khác đọc.",
+      "blanks": [
+        {
+          "key": "draft",
+          "label": "Tên nguồn bản nháp của bạn",
+          "example": "Đề xuất v2"
+        }
+      ],
+      "prompt": "Hãy đóng vai một người phản biện hoài nghi đối với \"{{draft}}\". Dựa vào các nguồn khác trong sổ ghi chú này:\n\n1. Liệt kê 5 nhận định yếu nhất trong đó, trích nguyên văn từng nhận định.\n2. Với mỗi nhận định, nói rõ vì sao nó yếu và các nguồn khác nói gì (kèm trích dẫn).\n3. Đề xuất cách sửa hoặc làm mềm từng nhận định.\n\nHãy thẳng thắn. Không khen bản nháp.",
+      "tip": "Tải bản nháp lên dưới dạng Google Doc để có thể làm mới sau khi chỉnh sửa."
+    },
+    {
+      "id": "audio-study-walkthrough",
+      "title": "Podcast ôn bài",
+      "dest": "audio",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Một bản Tổng quan bằng âm thanh dạy lại nội dung theo trình tự ôn thi, kèm câu hỏi ôn tập.",
+      "when": "Ôn bài khi đang di chuyển: trên đường đi học, khi đi bộ hoặc ở phòng tập.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Môn học hoặc chủ đề",
+          "example": "sinh học tế bào chương 3"
+        }
+      ],
+      "prompt": "Hãy dạy {{course}} như một buổi ôn tập cho học sinh đang chuẩn bị thi. Đi qua các chủ đề theo trình tự hợp lý, định nghĩa mọi thuật ngữ quan trọng ở lần đầu xuất hiện và dùng một ví dụ cho mỗi ý. Cứ vài phút, dừng lại hỏi người nghe một câu ôn tập rồi trả lời câu đó. Kết thúc bằng năm điều cần nhớ.",
+      "tip": "Tạo bản ngắn trước để kiểm tra trọng tâm, sau đó mới tạo bản dài hơn."
+    },
+    {
+      "id": "audio-debate",
+      "title": "Tranh luận hai phía",
+      "dest": "audio",
+      "jobs": [
+        "Research",
+        "Study"
+      ],
+      "summary": "Hai người dẫn chương trình đứng ở hai phía đối lập về một câu hỏi mà các nguồn của bạn chưa thống nhất.",
+      "when": "Khi các nguồn của bạn có quan điểm trái ngược và bạn muốn nghe cả hai phía được lập luận chặt chẽ.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Câu hỏi tranh luận",
+          "example": "Các thành phố có nên cấm ô tô vào khu trung tâm không?"
+        }
+      ],
+      "prompt": "Hãy biến nội dung này thành một cuộc tranh luận về: {{question}}. Một người dẫn ủng hộ, người kia phản đối, mỗi người chỉ dùng bằng chứng từ các nguồn. Giữ thái độ tôn trọng và cụ thể, kèm số liệu và ví dụ khi nguồn có cung cấp. Kết thúc bằng việc chỉ ra bằng chứng mạnh nhất của mỗi phía nằm ở đâu và điều gì vẫn chưa rõ.",
+      "tip": "Hãy đưa vào nguồn của cả hai phía, nếu không cuộc tranh luận sẽ bị lệch."
+    },
+    {
+      "id": "audio-executive-briefing",
+      "title": "Bản tóm lược cho lãnh đạo",
+      "dest": "audio",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Một bản Tổng quan bằng âm thanh ngắn, tập trung vào quyết định, cho người chỉ có mười phút.",
+      "when": "Tóm lược cho một bên liên quan bận rộn về một báo cáo, khảo sát thị trường hoặc bộ tài liệu.",
+      "blanks": [
+        {
+          "key": "listener",
+          "label": "Người nghe",
+          "example": "một giám đốc tài chính"
+        },
+        {
+          "key": "decision",
+          "label": "Quyết định họ cần đưa ra",
+          "example": "có nên mở rộng sang thị trường Thái Lan hay không"
+        }
+      ],
+      "prompt": "Hãy tóm lược cho {{listener}}, người phải quyết định {{decision}}. Bỏ qua phần bối cảnh họ đã biết. Trình bày ba dữ kiện quan trọng nhất cho quyết định, rủi ro chính, lợi ích chính và những gì còn chưa chắc chắn. Giữ ngắn gọn, cụ thể và kết thúc bằng một khuyến nghị rõ ràng được các nguồn ủng hộ.",
+      "tip": "Chọn độ dài ngắn nhất trong phần cài đặt Tổng quan bằng âm thanh để có bản tóm lược thực sự chỉ 5 đến 10 phút."
+    },
+    {
+      "id": "audio-beginner",
+      "title": "Giải thích cho người mới bắt đầu",
+      "dest": "audio",
+      "jobs": [
+        "Summarize",
+        "Teach"
+      ],
+      "summary": "Giải thích một chủ đề kỹ thuật cho người lần đầu nghe về nó.",
+      "when": "Khi các nguồn mang tính kỹ thuật và người nghe còn mới với lĩnh vực này.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề",
+          "example": "vắc-xin huấn luyện hệ miễn dịch như thế nào"
+        }
+      ],
+      "prompt": "Hãy giải thích {{topic}} cho một người nghe tò mò nhưng chưa có kiến thức nền. Dùng phép so sánh từ đời sống hằng ngày, tránh thuật ngữ chuyên môn hoặc giải thích ngay khi dùng, và xây dựng từ những điều cơ bản. Đưa vào một sự thật bất ngờ từ các nguồn. Kết thúc bằng gợi ý nên đọc hoặc xem gì tiếp theo trong các nguồn.",
+      "tip": "Kết hợp với câu lệnh Tổng quan bằng video bên dưới để có phiên bản trực quan."
+    },
+    {
+      "id": "video-explainer",
+      "title": "Giải thích bằng hình ảnh",
+      "dest": "video",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Một bản Tổng quan bằng video giải thích một ý tưởng từng bước bằng hình ảnh đơn giản.",
+      "when": "Giải thích một quy trình hoặc hệ thống dễ hiểu khi nhìn hơn là khi đọc.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề",
+          "example": "một dự luật trở thành luật như thế nào"
+        },
+        {
+          "key": "audience",
+          "label": "Đối tượng",
+          "example": "học sinh trung học phổ thông"
+        }
+      ],
+      "prompt": "Hãy giải thích {{topic}} cho {{audience}}. Trình bày thành chuỗi các bước rõ ràng, mỗi slide một ý, mỗi bước kèm một sơ đồ đơn giản hoặc hình ảnh có chú thích. Chữ trên màn hình chỉ vài từ. Kết thúc bằng một slide tóm tắt tất cả các bước.",
+      "tip": "Nếu kết quả quá dày đặc, hãy yêu cầu ít bước hơn và tạo lại."
+    },
+    {
+      "id": "video-case-study",
+      "title": "Phân tích tình huống",
+      "dest": "video",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Đi qua một tình huống: bối cảnh, những gì đã làm và kết quả ra sao.",
+      "when": "Đào tạo, thuyết trình gọi vốn hoặc lớp học xoay quanh một ví dụ thực tế trong các nguồn của bạn.",
+      "blanks": [
+        {
+          "key": "case",
+          "label": "Tình huống",
+          "example": "vụ tắc nghẽn kênh đào Suez năm 2021"
+        }
+      ],
+      "prompt": "Hãy phân tích {{case}} như một nghiên cứu tình huống. Cấu trúc: bối cảnh trước đó, điều gì đã sai hoặc quyết định nào đã được đưa ra, chuyện gì xảy ra tiếp theo (kèm số liệu từ các nguồn), và ba bài học. Dùng hình ảnh dòng thời gian cho chuỗi sự kiện.",
+      "tip": "Thêm một nguồn có số liệu (báo cáo hoặc bảng dữ liệu) để số liệu thuyết phục hơn."
+    },
+    {
+      "id": "slides-lecture",
+      "title": "Bài giảng dạng slide",
+      "dest": "slides",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Bộ slide giảng dạy, mỗi slide một ý, có ví dụ và câu hỏi kiểm tra nhanh.",
+      "when": "Chuyển một chương sách hoặc bộ tài liệu đọc thành slide cho lớp học.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề bài giảng",
+          "example": "nguyên nhân của Chiến tranh thế giới thứ nhất"
+        },
+        {
+          "key": "students",
+          "label": "Học sinh",
+          "example": "sinh viên đại học năm nhất"
+        }
+      ],
+      "prompt": "Hãy tạo bộ slide bài giảng về {{topic}} cho {{students}}. Mỗi slide một ý, có tiêu đề rõ ràng nêu đúng luận điểm. Thêm một ví dụ hoặc ý tưởng hình ảnh cho mỗi khái niệm. Cứ 5 slide, chèn một câu hỏi kiểm tra nhanh cho cả lớp. Kết thúc bằng một slide tổng kết và ba câu hỏi thảo luận.",
+      "tip": "Thêm một phong cách từ thư viện bên dưới câu lệnh để có giao diện nhất quán."
+    },
+    {
+      "id": "slides-pitch",
+      "title": "Bộ slide gọi vốn",
+      "dest": "slides",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Vấn đề, giải pháp, bằng chứng và đề nghị, xây dựng từ kết quả tìm hiểu của bạn.",
+      "when": "Trình bày một ý tưởng, sản phẩm hoặc dự án bằng nghiên cứu thị trường và ghi chú trong sổ ghi chú.",
+      "blanks": [
+        {
+          "key": "idea",
+          "label": "Bạn đang trình bày gì",
+          "example": "một ứng dụng gia sư cho sinh viên ngành điều dưỡng"
+        },
+        {
+          "key": "audience",
+          "label": "Đối tượng",
+          "example": "nhà đầu tư vòng hạt giống"
+        },
+        {
+          "key": "ask",
+          "label": "Đề nghị của bạn",
+          "example": "5 tỷ đồng để xây dựng phiên bản đầu tiên"
+        }
+      ],
+      "prompt": "Hãy tạo bộ slide gọi vốn cho {{idea}} dành cho {{audience}}. Các slide: vấn đề (kèm một con số từ các nguồn), ai đang gặp vấn đề đó, giải pháp, vì sao là lúc này, bằng chứng và mức độ phát triển, đối thủ cạnh tranh, kế hoạch, và đề nghị: {{ask}}. Tiêu đề phải nêu luận điểm, không chỉ nêu chủ đề. Giữ chữ ngắn gọn.",
+      "tip": "Dùng định dạng \"Slide cho người thuyết trình\" (Presenter slides) nếu bạn sẽ nói kèm bộ slide."
+    },
+    {
+      "id": "slides-research-summary",
+      "title": "Bộ slide kết quả nghiên cứu",
+      "dest": "slides",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Trình bày những gì các nguồn đã tìm ra, mức độ chắc chắn và bước tiếp theo.",
+      "when": "Chia sẻ tổng quan tài liệu hoặc kết quả nghiên cứu với nhóm hoặc người hướng dẫn.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Câu hỏi nghiên cứu",
+          "example": "Làm việc từ xa có ảnh hưởng đến năng suất không?"
+        }
+      ],
+      "prompt": "Hãy tạo bộ slide trình bày những gì các nguồn của tôi nói về: {{question}}. Bắt đầu bằng một slide trả lời. Sau đó mỗi kết quả chính một slide kèm các nguồn hỗ trợ, một slide về những chỗ các nguồn bất đồng, một slide về hạn chế và slide cuối với các bước tiếp theo được khuyến nghị. Ghi tên nguồn trên mỗi slide.",
+      "tip": "Hiệu quả nhất khi mọi nguồn đều là bài báo khoa học hoặc báo cáo, không phải ghi chú."
+    },
+    {
+      "id": "report-study-guide",
+      "title": "Đề cương ôn tập",
+      "dest": "report",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Đề cương ôn tập có cấu trúc với định nghĩa, ý chính và câu hỏi luyện tập.",
+      "when": "Soạn tài liệu ôn tập cho một chương hoặc một môn học.",
+      "blanks": [
+        {
+          "key": "unit",
+          "label": "Chương hoặc chủ đề",
+          "example": "hóa hữu cơ: cơ chế phản ứng"
+        },
+        {
+          "key": "questions",
+          "label": "Số câu hỏi luyện tập",
+          "example": "10"
+        }
+      ],
+      "prompt": "Hãy viết đề cương ôn tập cho {{unit}}. Các mục: thuật ngữ quan trọng kèm định nghĩa một dòng; các ý chính theo trình tự hợp lý; hai ví dụ có lời giải; lỗi sai thường gặp; và {{questions}} câu hỏi luyện tập, đáp án đặt trong một mục riêng ở cuối. Chỉ dùng các nguồn và trích dẫn chúng.",
+      "tip": "Sau này hãy tạo lại với một nhóm nguồn khác được chọn cho từng chủ đề nhỏ."
+    },
+    {
+      "id": "report-briefing-doc",
+      "title": "Bản tóm lược ra quyết định",
+      "dest": "report",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Bản tóm lược một trang: tình hình, phát hiện, rủi ro và khuyến nghị.",
+      "when": "Khi ai đó cần ra quyết định từ một đống tài liệu.",
+      "blanks": [
+        {
+          "key": "decision",
+          "label": "Quyết định",
+          "example": "nên áp dụng phần mềm CRM nào"
+        },
+        {
+          "key": "reader",
+          "label": "Người đọc",
+          "example": "ban lãnh đạo"
+        }
+      ],
+      "prompt": "Hãy viết bản tóm lược một trang cho {{reader}} về {{decision}}. Các mục: Tình hình; Các phương án (bảng so sánh về chi phí, rủi ro và công sức); Phát hiện chính kèm trích dẫn; Rủi ro; Khuyến nghị kèm lý do trong một câu. Tối đa 500 từ.",
+      "tip": "Thêm trang báo giá của từng nhà cung cấp làm nguồn để so sánh công bằng."
+    },
+    {
+      "id": "report-faq",
+      "title": "Tài liệu câu hỏi thường gặp (FAQ)",
+      "dest": "report",
+      "jobs": [
+        "Work",
+        "Write"
+      ],
+      "summary": "Biến tài liệu dài thành những câu hỏi mọi người thực sự hay hỏi, kèm câu trả lời.",
+      "when": "Viết trang trợ giúp, hướng dẫn hội nhập hoặc FAQ về chính sách từ các tài liệu dài.",
+      "blanks": [
+        {
+          "key": "audience",
+          "label": "Ai sẽ đọc",
+          "example": "nhân viên mới"
+        },
+        {
+          "key": "count",
+          "label": "Số câu hỏi",
+          "example": "12"
+        }
+      ],
+      "prompt": "Hãy viết một tài liệu FAQ cho {{audience}} gồm {{count}} câu hỏi, chỉ dựa trên các nguồn. Chọn những câu hỏi mà người mới thực sự sẽ hỏi, theo đúng thứ tự họ sẽ hỏi. Trả lời mỗi câu trong 2 đến 4 câu kèm trích dẫn. Thêm câu hỏi cuối cùng: \"Tôi nên hỏi ở đâu nếu câu hỏi của tôi không có ở đây?\"",
+      "tip": "Dán vài câu hỏi thực tế từ đồng nghiệp vào phần trọng tâm để định hướng kết quả."
+    },
+    {
+      "id": "flashcards-definitions",
+      "title": "Định nghĩa và thuật ngữ",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Thẻ ghi nhớ cho từ vựng của một môn học: thuật ngữ ở mặt trước, nghĩa ở mặt sau.",
+      "when": "Giai đoạn đầu của môn học, hoặc với các môn có nhiều từ vựng (luật, sinh học, ngoại ngữ).",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề",
+          "example": "luật hợp đồng"
+        }
+      ],
+      "prompt": "Hãy tạo thẻ ghi nhớ cho các thuật ngữ quan trọng trong {{topic}}. Mặt trước: thuật ngữ. Mặt sau: định nghĩa dưới 20 từ và một ví dụ ngắn. Bỏ qua những thuật ngữ không được định nghĩa hoặc giải thích trong các nguồn.",
+      "tip": "Ôn thẻ cách nhau vài ngày; lặp lại ngắt quãng hiệu quả hơn một buổi học dài."
+    },
+    {
+      "id": "flashcards-cause-effect",
+      "title": "Thẻ nguyên nhân và kết quả",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Những thẻ kiểm tra vì sao sự việc xảy ra, không chỉ tên gọi của chúng.",
+      "when": "Lịch sử, kinh tế, sinh học và bất kỳ môn nào mà việc hiểu nguyên nhân là quan trọng.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề",
+          "example": "Cách mạng Pháp"
+        }
+      ],
+      "prompt": "Hãy tạo thẻ ghi nhớ về nguyên nhân và kết quả trong {{topic}}. Mặt trước: \"Điều gì đã gây ra X?\" hoặc \"Điều gì đã xảy ra do Y?\". Mặt sau: câu trả lời trong một hoặc hai câu, nêu rõ cơ chế chứ không chỉ sự kiện.",
+      "tip": "Kết hợp với thẻ định nghĩa để có bộ thẻ đầy đủ."
+    },
+    {
+      "id": "quiz-exam-style",
+      "title": "Bài kiểm tra theo kiểu đề thi",
+      "dest": "quiz",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Bài kiểm tra mô phỏng hình thức đề thi của bạn, từ dễ đến khó.",
+      "when": "Vài ngày trước kỳ thi, để tìm ra những gì bạn chưa nắm.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề",
+          "example": "thống kê: kiểm định giả thuyết"
+        },
+        {
+          "key": "style",
+          "label": "Kiểu đề thi",
+          "example": "bài toán vận dụng, không phải định nghĩa"
+        }
+      ],
+      "prompt": "Hãy kiểm tra tôi về {{topic}} với các câu hỏi theo kiểu {{style}}. Đi từ dễ đến khó. Dùng các đáp án sai hợp lý, phản ánh những hiểu lầm phổ biến. Sau mỗi câu trả lời, giải thích vì sao đáp án đó đúng.",
+      "tip": "Làm lại bài kiểm tra sau khi đã học phần giải thích của những câu bạn làm sai."
+    },
+    {
+      "id": "quiz-misconceptions",
+      "title": "Kiểm tra hiểu lầm",
+      "dest": "quiz",
+      "jobs": [
+        "Teach",
+        "Study"
+      ],
+      "summary": "Các câu hỏi được thiết kế để làm lộ ra những lỗi người học hay mắc.",
+      "when": "Giáo viên kiểm tra mức độ hiểu bài, hoặc học sinh tự kiểm tra trước kỳ thi.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề",
+          "example": "quang hợp"
+        }
+      ],
+      "prompt": "Hãy soạn một bài kiểm tra về {{topic}}, trong đó mọi phương án sai đều là một hiểu lầm có thật mà người học hay mắc. Tập trung vào sự hiểu, không phải học thuộc câu chữ. Giải thích mỗi đáp án đúng trong một câu, nêu tên hiểu lầm mà nó loại bỏ.",
+      "tip": "Chia sẻ bài kiểm tra với cả lớp bằng cách chia sẻ sổ ghi chú."
+    },
+    {
+      "id": "infographic-process",
+      "title": "Đồ họa thông tin về quy trình",
+      "dest": "infographic",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Hình ảnh trực quan từng bước về cách một việc vận hành.",
+      "when": "Biến một thủ tục, phương pháp hoặc quá trình tự nhiên thành một hình ảnh duy nhất.",
+      "blanks": [
+        {
+          "key": "process",
+          "label": "Quy trình",
+          "example": "một hồ sơ vay vốn được phê duyệt như thế nào"
+        }
+      ],
+      "prompt": "Hãy tạo đồ họa thông tin về {{process}} dưới dạng các bước đánh số từ đầu đến cuối. Mỗi bước có một nhãn ngắn, một dòng giải thích và một biểu tượng đơn giản. Làm nổi bật bước hay xảy ra sai sót nhất.",
+      "tip": "Yêu cầu bố cục dọc nếu dùng cho điện thoại hoặc tài liệu phát tay in ra."
+    },
+    {
+      "id": "infographic-key-stats",
+      "title": "Số liệu chính trong nháy mắt",
+      "dest": "infographic",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Những con số quan trọng nhất từ các nguồn của bạn trong một hình ảnh dễ chia sẻ.",
+      "when": "Báo cáo, bài đăng hoặc slide cần các con số gây ấn tượng nhanh.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Chủ đề",
+          "example": "năng lượng tái tạo toàn cầu năm 2025"
+        },
+        {
+          "key": "count",
+          "label": "Bao nhiêu con số",
+          "example": "6"
+        }
+      ],
+      "prompt": "Hãy tạo đồ họa thông tin với {{count}} con số quan trọng nhất về {{topic}} từ các nguồn. Mỗi con số hiển thị lớn, kèm một dòng giải thích và tên nguồn bằng chữ nhỏ. Nhóm các con số liên quan lại với nhau và thêm một tiêu đề một dòng nêu thông điệp tổng thể.",
+      "tip": "Kiểm tra từng con số với trích dẫn của nó trước khi chia sẻ hình ảnh."
+    }
+  ],
+  "visualStyleLabel": "Phong cách hình ảnh",
+  "styles": {
+    "smart-editorial": "Hãy xây dựng một bộ slide từ các nguồn trong sổ ghi chú của tôi theo phong cách tạp chí kinh doanh số sắc sảo. Chữ trên slide chỉ là văn bản thuần, không có ký hiệu markdown. Slide bìa: bố cục bất đối xứng kiểu Thụy Sĩ, một tiêu đề 2-5 từ làm điểm nhấn thị giác và một phụ đề ngắn nêu vấn đề của người đọc. Màu sắc: nền trắng hoặc xám lạnh, chữ gần đen, điểm nhấn vàng điện hoặc đỏ. Tiêu đề chiếm 30-50% mỗi slide, cỡ chữ lớn gấp 10 lần phần nội dung. Mỗi slide một thông điệp. Dùng ảnh cắt nền và hiệu ứng bút dạ quang vàng trên các con số quan trọng. Mọi ý đều phải dựa trên các nguồn của tôi.",
+    "architectural-minimal": "Hãy biến các nguồn của tôi thành một bài trình bày tối giản tinh tế. Giọng điệu: chuyên nghiệp, dựa trên lưới, nhiều khoảng trắng. Bảng màu: nền xám nhạt hoặc trắng, chữ đen, có thể dùng slide đen hoàn toàn để nhấn mạnh. Thêm một nhãn mục nhỏ trên mỗi slide (ví dụ: 01. GIỚI THIỆU). Ưu tiên bố cục chia bất đối xứng, con số cỡ lớn bên cạnh phần văn bản, đường phân cách mảnh và dòng thời gian dọc. Tiêu đề không chân, phần nội dung thoáng. Không rối mắt. Nội dung chỉ lấy từ các nguồn tôi đã tải lên.",
+    "yellow-black": "Hãy tạo slide từ sổ ghi chú của tôi theo phong cách biên tập thời trang táo bạo. Nền: vàng rực. Chữ: đen, kiểu chữ có chân hiện đại cỡ lớn. Bố cục như trang đôi tạp chí với cách đặt chữ năng động. Dùng ảnh chân dung ấn tượng và các chi tiết nhỏ kiểu chữ viết tay hoặc nhãn dán. Độ tương phản cao, tự tin, ưu tiên hình ảnh. Chữ trên slide là văn bản thuần, không markdown. Nội dung chỉ dựa trên nguồn.",
+    "creative-orange": "Hãy tạo một bộ slide từ các nguồn của tôi trông như bài pitch của một agency sáng tạo hàng đầu. Nền trắng, chữ đen, màu nhấn cam đỏ. Kết hợp ảnh năng động với kiểu chữ tiêu đề gọn gàng. Khoảng cách tự tin, phân cấp rõ ràng, mỗi slide một ý. Không dùng markdown trên mặt slide. Mọi nhận định đều gắn với tài liệu trong sổ ghi chú của tôi.",
+    "speaker-minimal": "Hãy xây dựng một bộ slide kiểu hội thảo từ các nguồn của tôi với rất ít chữ trên slide. Nền trắng, chữ đen không chân, màu đỏ chỉ dùng để nhấn mạnh. Mỗi slide một tiêu đề và tối đa hai dòng ngắn. Dùng một ảnh chân dung hoặc ảnh trừu tượng chất lượng cao cho mỗi slide. Để tôi nói; slide chỉ hỗ trợ chứ không thay thế lời kể. Chỉ dùng văn bản thuần. Nội dung dựa trên các nguồn của tôi.",
+    "comic-explainer": "Hãy biến nội dung sổ ghi chú của tôi thành một câu chuyện slide lấy cảm hứng từ manga. Dùng bố cục khung truyện, bong bóng thoại và một mạch truyện nhẹ nhàng để các ý dễ nhớ hơn. Giọng điệu thân thiện, lời thoại ngắn, nhịp hình ảnh giữa phần dẫn dắt và phần kết quả. Chữ trong bong bóng là văn bản thuần. Dạy các khái niệm cốt lõi từ các nguồn của tôi qua cảnh và nhân vật, không phải những bức tường gạch đầu dòng.",
+    "dusty-pink": "Hãy tổng hợp các nguồn của tôi thành một bộ slide biên tập kiểu tạp chí vừa trưởng thành vừa dễ thương. Nền hồng phấn mờ, chữ xám than, ảnh nhân vật cắt nền đặt giữa đầy chuyển động. Các chú thích đánh số (NO.1, NO.2) ở lề, chữ dọc bên cạnh, dấu xén mờ ở các góc. Bong bóng vẽ tay cho các trích dẫn quan trọng. Slide ngang, trau chuốt và hợp xu hướng. Chỉ dùng văn bản thuần. Nội dung từ sổ ghi chú của tôi.",
+    "neo-retro-dev": "Hãy tạo một bộ slide dành cho lập trình viên từ các nguồn của tôi theo phong cách biên tập neo-retro. Nền giấy kẻ ô màu kem nhạt, viền đen dày, các khối màu dạng mô-đun (hồng đậm, vàng tươi, xanh lơ). Biểu tượng kiểu pixel cho agent, mã nguồn, trình duyệt và công cụ. Câu chữ ngắn, khẳng định, không màu mè tiếp thị. Các lớp xếp chồng cho slide kiến trúc, tiến trình từ trái sang phải cho dòng thời gian. Mang cảm giác như ghi chú kỹ thuật có chú thích, không phải PPT kiểu doanh nghiệp.",
+    "pink-street": "Hãy thiết kế slide từ sổ ghi chú của tôi theo phong cách street-pop màu hồng. Nền hồng, chữ trắng và đen, minh họa phẳng viền dày, ảnh cắt khối mềm mại. Năng lượng phóng khoáng, vui tươi, hơi nổi loạn. Màu phẳng, không chuyển sắc. Mỗi slide một ý táo bạo. Chữ trên slide là văn bản thuần. Mọi dữ kiện đều gắn với các nguồn của tôi.",
+    "watercolor": "Hãy xây dựng một bộ slide nghệ thuật từ các nguồn của tôi với chất liệu màu nước loang màu xanh hoàng gia và đỏ. Nền như tranh vẽ, kiểu chữ thanh lịch, nhịp điệu như phòng trưng bày. Để hình ảnh truyền tải cảm xúc trong khi chữ tối giản và chính xác. Thay đổi độ đậm nét cọ giữa các slide. Chỉ dùng văn bản thuần. Mạch nội dung dựa trên sổ ghi chú của tôi.",
+    "constructivist": "Hãy biến các nguồn của tôi thành một bộ slide nghệ thuật công nghệ theo trường phái kiến tạo. Nền chất liệu giấy màu be ấm, chữ xám than, điểm nhấn hình học màu vàng neon, các đường phác thảo siêu mảnh. Ảnh chân dung đơn sắc cắt nền đặt trong hình tròn và hình vuông. Nhãn kiểu bản vẽ kỹ thuật (Fig.1, Fig.2), biểu đồ radar với đường vẽ vàng đậm. Trí tuệ, có cấu trúc, hướng tới tương lai. Chữ trên slide là văn bản thuần. Nội dung dựa trên nguồn.",
+    "studio-mockup": "Hãy tạo một bộ slide sản phẩm cao cấp từ các nguồn trong sổ ghi chú của tôi. Mockup thiết bị chất lượng cao trên nền studio trắng hoặc xám nhạt với bóng đổ mềm. Màn hình là nhân vật chính (chiếm 70-80% diện tích slide). Giao diện trong màn hình: chữ không chân đậm trên nền đen hoặc chuyển sắc rực rỡ, điểm nhấn tím và vàng chanh. Bố cục thẻ rộng rãi, con số cỡ lớn, đường phân cách mảnh. Gọn gàng, hiện đại, sẵn sàng ra mắt. Chữ trên slide là văn bản thuần. Dữ kiện chỉ lấy từ các nguồn của tôi.",
+    "athletic-energy": "Hãy tạo một bộ slide tràn đầy năng lượng từ các nguồn của tôi với cảm giác như chương trình truyền hình thể thao. Nền đen nhựa đường, tiêu đề chữ nghiêng màu trắng, điểm nhấn xanh chanh và cam neon. Ảnh hành động năng động với hiệu ứng nhòe chuyển động, đường cắt chéo, hình khối xiên và số liệu kiểu bảng tỷ số. Giọng điệu nhiệt huyết, nhanh, cạnh tranh. Chữ trên slide là văn bản thuần. Mọi số liệu và nhận định đều dựa trên sổ ghi chú của tôi.",
+    "anti-gravity": "Hãy xây dựng một bộ slide kể chuyện sản phẩm cao cấp, điềm tĩnh từ các nguồn của tôi. Nền trắng tinh, lề rộng, chữ căn trái. Điểm nhấn chuyển sắc mềm từ xanh dương sang tím chỉ ở mép slide, không bao giờ nằm sau chữ. Biểu tượng nét mảnh, thẻ tính năng bo góc, ảnh chụp giao diện thực tế khi cần. Giọng điệu: chính xác, tự tin, không dùng từ ngữ thổi phồng. Thể hiện quá trình suy nghĩ lộn xộn trở thành cấu trúc rõ ràng. Mỗi slide một ý. Văn bản thuần. Dựa trên nguồn."
+  }
+}

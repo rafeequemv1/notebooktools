@@ -37,7 +37,7 @@
   }
 
   function start() {
-    const main = document.querySelector("main") || document.body;
+    const main = document.body;
     walk(main);
     new MutationObserver((records) => {
       for (const r of records) {

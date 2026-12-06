@@ -1,0 +1,719 @@
+{
+  "destinations": {
+    "chat": {
+      "label": "Chat",
+      "color": "#0b57d0",
+      "where": [
+        "Abre tu cuaderno.",
+        "Marca las fuentes que debe usar el prompt.",
+        "Pega el prompt en el cuadro de chat de abajo y envíalo."
+      ]
+    },
+    "audio": {
+      "label": "Resumen de audio",
+      "color": "#7b3fe4",
+      "where": [
+        "Abre Studio, a la derecha.",
+        "Haz clic en el lápiz de Resumen de audio (Audio Overview) para personalizarlo (Personalizar).",
+        "Pega el prompt en el cuadro de enfoque y genera."
+      ]
+    },
+    "video": {
+      "label": "Resumen de video",
+      "color": "#c5221f",
+      "where": [
+        "Abre Studio, a la derecha.",
+        "Haz clic en el lápiz de Resumen de video (Video Overview) para personalizarlo (Personalizar).",
+        "Pega el prompt en el cuadro de enfoque y genera."
+      ]
+    },
+    "slides": {
+      "label": "Presentación",
+      "color": "#e37400",
+      "where": [
+        "Abre Studio, a la derecha.",
+        "Haz clic en el lápiz de Presentación (Slide deck) para personalizarla (Personalizar).",
+        "Pega el prompt en el cuadro para describir la presentación (\"Describe the slide deck\") y genera."
+      ]
+    },
+    "report": {
+      "label": "Informe",
+      "color": "#137333",
+      "where": [
+        "Abre Studio, a la derecha.",
+        "Elige Informes (Reports) y luego Crear el tuyo (Create your own).",
+        "Pega el prompt y genera."
+      ]
+    },
+    "flashcards": {
+      "label": "Tarjetas de estudio",
+      "color": "#00838f",
+      "where": [
+        "Abre Studio, a la derecha.",
+        "Haz clic en el lápiz de Tarjetas de estudio (Flashcards) para personalizarlas (Personalizar).",
+        "Pega el prompt en el cuadro del tema y genera."
+      ]
+    },
+    "quiz": {
+      "label": "Cuestionario",
+      "color": "#b06000",
+      "where": [
+        "Abre Studio, a la derecha.",
+        "Haz clic en el lápiz de Cuestionario (Quiz) para personalizarlo (Personalizar).",
+        "Pega el prompt en el cuadro del tema y genera."
+      ]
+    },
+    "infographic": {
+      "label": "Infografía",
+      "color": "#d01884",
+      "where": [
+        "Abre Studio, a la derecha.",
+        "Haz clic en el lápiz de Infografía (Infographic) para personalizarla (Personalizar).",
+        "Pega el prompt en el cuadro de descripción y genera."
+      ]
+    }
+  },
+  "jobs": [
+    "Study",
+    "Research",
+    "Summarize",
+    "Write",
+    "Teach",
+    "Work"
+  ],
+  "prompts": [
+    {
+      "id": "exam-cram-sheet",
+      "title": "Hoja de repaso para el examen",
+      "dest": "chat",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Una sola página con lo que preguntará el examen, hecha a partir de tus propias clases y lecturas.",
+      "when": "La semana antes de un examen, cuando ya tienes todas las diapositivas de clase y lecturas de la materia en un mismo cuaderno.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Materia o tema",
+          "example": "Introducción a la macroeconomía"
+        },
+        {
+          "key": "format",
+          "label": "Formato del examen",
+          "example": "preguntas de respuesta corta y de desarrollo"
+        }
+      ],
+      "prompt": "Haz una hoja de repaso de una página para {{course}}. El examen es de {{format}}.\n\n1. Enumera las 10 ideas que más se repiten en mis fuentes, cada una con una definición de una línea.\n2. Añade las fórmulas, fechas o nombres que debo recordar, en una tabla compacta.\n3. Escribe 5 preguntas de examen probables y los puntos clave que tocaría una buena respuesta.\n4. Señala 3 errores comunes que cometen los estudiantes con este material.\n\nUsa solo mis fuentes y cítalas. Si algo no está en las fuentes, déjalo fuera.",
+      "tip": "Antes de enviarlo, desmarca las fuentes que no entran en el examen, como los apuntes del año pasado."
+    },
+    {
+      "id": "explain-like-a-tutor",
+      "title": "Explícalo como un tutor",
+      "dest": "chat",
+      "jobs": [
+        "Study",
+        "Teach"
+      ],
+      "summary": "Una explicación paciente y paso a paso de un concepto difícil, verificada con tus fuentes.",
+      "when": "Cuando un capítulo o una clase te dejó perdido y quieres que te expliquen un concepto desde cero.",
+      "blanks": [
+        {
+          "key": "concept",
+          "label": "Concepto",
+          "example": "el costo de oportunidad"
+        },
+        {
+          "key": "level",
+          "label": "Tu nivel",
+          "example": "un estudiante de primer año"
+        }
+      ],
+      "prompt": "Explícame {{concept}} como si yo fuera {{level}}, como lo haría un buen tutor.\n\nEmpieza con una respuesta de una sola frase en lenguaje sencillo. Luego desarróllala en tres pasos cortos, cada uno con un ejemplo cotidiano. Señala la parte que la mayoría de la gente entiende mal. Termina con dos preguntas rápidas que pueda responder para comprobar que lo entendí, y pon las respuestas al final de todo.\n\nNo te salgas de mis fuentes y cítalas.",
+      "tip": "Haz una pregunta de seguimiento, como \"profundiza en el paso 2\", en lugar de abrir un chat nuevo, para que conserve el contexto."
+    },
+    {
+      "id": "literature-themes",
+      "title": "Temas y vacíos en la literatura",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Agrupa tus artículos por temas, muestra en qué discrepan y enumera las preguntas abiertas.",
+      "when": "Tienes los artículos para una revisión en un cuaderno y quieres una estructura antes de empezar a escribir.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pregunta de investigación",
+          "example": "cómo afecta el sueño a la consolidación de la memoria"
+        },
+        {
+          "key": "themes",
+          "label": "Número de temas",
+          "example": "de 3 a 5"
+        }
+      ],
+      "prompt": "Mi pregunta de investigación es: {{question}}.\n\nAgrupa mis fuentes en {{themes}} temas. Para cada tema, da un resumen de dos frases, las fuentes que lo respaldan y cualquier fuente que discrepe. Después, enumera las preguntas que mis fuentes dejan abiertas, formuladas de modo que yo pudiera investigarlas. Termina con las tres fuentes que debería leer primero y por qué.\n\nCita una fuente para cada afirmación. Si mis fuentes no cubren algo, escribe \"no se aborda\" en lugar de suponer.",
+      "tip": "Funciona mejor con cinco artículos o más; los temas solo aparecen cuando hay varias fuentes."
+    },
+    {
+      "id": "methods-table",
+      "title": "Tabla comparativa de métodos",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Una tabla que compara lado a lado cómo se hizo cada estudio y qué encontró.",
+      "when": "Cuando necesitas comparar de un vistazo diseños de estudio, muestras y resultados.",
+      "blanks": [
+        {
+          "key": "extra",
+          "label": "Columna adicional",
+          "example": "fuente de financiamiento"
+        }
+      ],
+      "prompt": "Haz una tabla con una fila por fuente y estas columnas: Fuente | Pregunta de investigación | Método | Muestra | Resultado principal | Limitación | {{extra}}.\n\nCada celda debe tener menos de 20 palabras. Escribe \"no se indica\" cuando una fuente no dé la información. Debajo de la tabla, añade tres frases sobre lo que los métodos tienen en común y en qué se diferencian.",
+      "tip": "Copia la tabla a una hoja de cálculo con la exportación de chat de la extensión para conservar el formato."
+    },
+    {
+      "id": "meeting-brief",
+      "title": "Resumen ejecutivo de reuniones",
+      "dest": "chat",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Convierte transcripciones y notas en decisiones, responsables y preguntas abiertas.",
+      "when": "Después de una serie de reuniones o llamadas, con las transcripciones o notas añadidas como fuentes.",
+      "blanks": [
+        {
+          "key": "project",
+          "label": "Proyecto",
+          "example": "el relanzamiento del sitio web del tercer trimestre"
+        },
+        {
+          "key": "reader",
+          "label": "Para quién es",
+          "example": "mi jefa"
+        }
+      ],
+      "prompt": "Escribe un resumen ejecutivo sobre {{project}} para {{reader}}, basado únicamente en estas notas de reuniones.\n\nSecciones: Decisiones tomadas (con fechas), Tareas pendientes (responsable y fecha límite), Preguntas abiertas, Riesgos. Usa viñetas. Si falta un responsable o una fecha, escribe \"sin asignar\" o \"sin fecha\" en lugar de suponer. Que no pase de 300 palabras.",
+      "tip": "Nombra a las personas de forma coherente en las notas (por su nombre de pila) para que los responsables se asignen bien."
+    },
+    {
+      "id": "plain-summary",
+      "title": "Resumen en lenguaje sencillo",
+      "dest": "chat",
+      "jobs": [
+        "Summarize"
+      ],
+      "summary": "Un resumen breve y sin jerga de las fuentes seleccionadas, pensado para un lector concreto.",
+      "when": "Cuando necesitas explicar un artículo, informe o política densos a alguien ajeno al campo.",
+      "blanks": [
+        {
+          "key": "reader",
+          "label": "Lector",
+          "example": "una madre sin formación científica"
+        },
+        {
+          "key": "length",
+          "label": "Extensión",
+          "example": "150 palabras"
+        }
+      ],
+      "prompt": "Resume las fuentes seleccionadas para {{reader}} en unas {{length}}.\n\nEmpieza por la conclusión más importante. Sustituye la jerga por palabras cotidianas, o defínela entre paréntesis la primera vez que aparezca. Añade un ejemplo concreto. Termina con \"Qué significa esto para ti:\" y una frase.",
+      "tip": "Selecciona una sola fuente si quieres un resumen solo de esa fuente."
+    },
+    {
+      "id": "essay-outline",
+      "title": "Esquema de ensayo argumentativo",
+      "dest": "chat",
+      "jobs": [
+        "Write",
+        "Study"
+      ],
+      "summary": "Una tesis y un esquema sección por sección con la evidencia de cada punto.",
+      "when": "Antes de escribir un ensayo o artículo a partir de tu investigación, para planificar el argumento.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pregunta del ensayo",
+          "example": "¿Fue la imprenta la causa principal de la Reforma?"
+        },
+        {
+          "key": "words",
+          "label": "Número de palabras",
+          "example": "2000"
+        }
+      ],
+      "prompt": "Ayúdame a planificar un ensayo de {{words}} palabras que responda a: {{question}}\n\nPropón una tesis de una frase. Luego esquematiza de 4 a 5 secciones: para cada una, la idea que defiende, la evidencia de mis fuentes (con citas) y un contraargumento que conviene abordar. Sugiere aproximadamente cuántas palabras debería tener cada sección. No escribas el ensayo.",
+      "tip": "Pide una segunda tesis que defienda la postura contraria para poner a prueba tu argumento."
+    },
+    {
+      "id": "lesson-plan",
+      "title": "Plan de clase a partir de fuentes",
+      "dest": "chat",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Un plan de clase con tiempos, objetivos, actividades y una pregunta de cierre.",
+      "when": "Para docentes que preparan una clase a partir de un capítulo del libro de texto, artículos o videos del cuaderno.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema de la clase",
+          "example": "el ciclo del agua"
+        },
+        {
+          "key": "students",
+          "label": "Estudiantes",
+          "example": "primer año de secundaria (11 a 12 años)"
+        },
+        {
+          "key": "minutes",
+          "label": "Duración de la clase (minutos)",
+          "example": "50"
+        }
+      ],
+      "prompt": "Escribe un plan de clase de {{minutes}} minutos sobre {{topic}} para {{students}}, usando solo mis fuentes.\n\nIncluye: de 2 a 3 objetivos de aprendizaje; una actividad de inicio de 5 minutos; la actividad principal con tiempos; una tarea en parejas o en grupo; una pregunta de cierre que muestre si los estudiantes lo entendieron; y una nota sobre qué simplificar para los estudiantes con más dificultades.",
+      "tip": "Añade como fuente el estándar curricular de tu escuela para que los objetivos se ajusten a él."
+    },
+    {
+      "id": "devils-advocate",
+      "title": "Revisión como abogado del diablo",
+      "dest": "chat",
+      "jobs": [
+        "Research",
+        "Write"
+      ],
+      "summary": "Encuentra las afirmaciones más débiles de tu borrador y lo que dicen las fuentes en su contra.",
+      "when": "Cuando tu propio borrador o propuesta es una fuente y quieres ponerlo a prueba antes de que otros lo vean.",
+      "blanks": [
+        {
+          "key": "draft",
+          "label": "Nombre de la fuente de tu borrador",
+          "example": "Propuesta v2"
+        }
+      ],
+      "prompt": "Actúa como un revisor escéptico de \"{{draft}}\". Usando las demás fuentes de este cuaderno:\n\n1. Enumera las 5 afirmaciones más débiles del texto, citando cada una textualmente.\n2. Para cada una, explica por qué es débil y qué dicen las demás fuentes (con citas).\n3. Sugiere cómo corregir o matizar cada afirmación.\n\nSé directo. No elogies el borrador.",
+      "tip": "Sube el borrador como documento de Google para poder actualizarlo después de editarlo."
+    },
+    {
+      "id": "audio-study-walkthrough",
+      "title": "Pódcast de repaso guiado",
+      "dest": "audio",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Un Resumen de audio que enseña el material en el orden del examen, con preguntas de repaso.",
+      "when": "Para repasar mientras te mueves: en el transporte, caminando o en el gimnasio.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Materia o tema",
+          "example": "biología celular, unidad 3"
+        }
+      ],
+      "prompt": "Enseña {{course}} como una sesión de estudio para un estudiante que se prepara para un examen. Recorre los temas en un orden lógico, define cada término clave la primera vez que aparezca y usa un ejemplo por idea. Cada pocos minutos, haz una pausa para plantearle al oyente una pregunta de repaso y luego respóndela. Termina con las cinco cosas que hay que recordar.",
+      "tip": "Genera primero una versión corta para comprobar el enfoque y luego una más larga."
+    },
+    {
+      "id": "audio-debate",
+      "title": "Debate a dos voces",
+      "dest": "audio",
+      "jobs": [
+        "Research",
+        "Study"
+      ],
+      "summary": "Los dos presentadores defienden posturas opuestas sobre una pregunta en la que tus fuentes discrepan.",
+      "when": "Cuando tus fuentes contienen puntos de vista enfrentados y quieres escuchar ambos bien argumentados.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pregunta del debate",
+          "example": "¿Deberían las ciudades prohibir los coches en el centro?"
+        }
+      ],
+      "prompt": "Convierte esto en un debate sobre: {{question}}. Un presentador argumenta a favor y el otro en contra, cada uno usando solo evidencia de las fuentes. Que sea respetuoso y concreto, con cifras y ejemplos cuando las fuentes los den. Termina explicando dónde es más sólida la evidencia de cada lado y qué sigue sin saberse.",
+      "tip": "Incluye fuentes de ambas posturas o el debate quedará desequilibrado."
+    },
+    {
+      "id": "audio-executive-briefing",
+      "title": "Informe ejecutivo",
+      "dest": "audio",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Un Resumen de audio breve y centrado en la decisión, para alguien que tiene diez minutos.",
+      "when": "Para informar a una persona ocupada sobre un informe, un análisis de mercado o un conjunto de documentos.",
+      "blanks": [
+        {
+          "key": "listener",
+          "label": "Oyente",
+          "example": "una directora financiera"
+        },
+        {
+          "key": "decision",
+          "label": "Decisión que debe tomar",
+          "example": "si expandirse a México"
+        }
+      ],
+      "prompt": "Informa a {{listener}}, que debe decidir {{decision}}. Omite el contexto que ya conoce. Cubre los tres datos que más importan para la decisión, el principal riesgo, la principal ventaja y lo que aún es incierto. Que sea breve y concreto, y termina con una recomendación clara respaldada por las fuentes.",
+      "tip": "Elige la duración más corta en los ajustes del Resumen de audio para un informe real de 5 a 10 minutos."
+    },
+    {
+      "id": "audio-beginner",
+      "title": "Explicación para principiantes",
+      "dest": "audio",
+      "jobs": [
+        "Summarize",
+        "Teach"
+      ],
+      "summary": "Explica un tema técnico a alguien que oye hablar de él por primera vez.",
+      "when": "Cuando las fuentes son técnicas y el oyente es nuevo en el campo.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "cómo entrenan las vacunas al sistema inmunitario"
+        }
+      ],
+      "prompt": "Explica {{topic}} a un oyente curioso sin conocimientos previos. Usa analogías de la vida cotidiana, evita la jerga o explícala de inmediato, y construye desde lo más básico. Incluye un dato sorprendente de las fuentes. Termina diciendo qué leer o ver a continuación entre las fuentes.",
+      "tip": "Combínalo con el prompt de Resumen de video de abajo para tener una versión visual."
+    },
+    {
+      "id": "video-explainer",
+      "title": "Explicación visual",
+      "dest": "video",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Un Resumen de video que explica una idea paso a paso con elementos visuales sencillos.",
+      "when": "Para explicar un proceso o sistema que se entiende mejor viéndolo que leyéndolo.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "cómo un proyecto de ley se convierte en ley"
+        },
+        {
+          "key": "audience",
+          "label": "Público",
+          "example": "estudiantes de secundaria"
+        }
+      ],
+      "prompt": "Explica {{topic}} para {{audience}}. Muéstralo como una secuencia de pasos claros, una idea por diapositiva, con un diagrama sencillo o una imagen rotulada para cada paso. Limita el texto en pantalla a unas pocas palabras. Termina con una diapositiva de resumen de todos los pasos.",
+      "tip": "Si el resultado queda demasiado denso, pide menos pasos y vuelve a generarlo."
+    },
+    {
+      "id": "video-case-study",
+      "title": "Análisis de un caso",
+      "dest": "video",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Recorre un caso: la situación, lo que se hizo y lo que pasó.",
+      "when": "Capacitaciones, presentaciones comerciales o clases basadas en un ejemplo real de tus fuentes.",
+      "blanks": [
+        {
+          "key": "case",
+          "label": "Caso",
+          "example": "el bloqueo del canal de Suez en 2021"
+        }
+      ],
+      "prompt": "Recorre {{case}} como un caso de estudio. Estructura: la situación previa, qué salió mal o qué decisión se tomó, qué pasó después (con cifras de las fuentes) y tres lecciones. Usa una línea de tiempo visual para la secuencia de acontecimientos.",
+      "tip": "Añade una fuente con cifras (un informe o una tabla de datos) para tener números más sólidos."
+    },
+    {
+      "id": "slides-lecture",
+      "title": "Presentación para una clase",
+      "dest": "slides",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Una presentación didáctica con una idea por diapositiva, ejemplos y preguntas de control.",
+      "when": "Para convertir un capítulo o un conjunto de lecturas en diapositivas para una clase.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema de la clase",
+          "example": "las causas de la Primera Guerra Mundial"
+        },
+        {
+          "key": "students",
+          "label": "Estudiantes",
+          "example": "estudiantes universitarios de primer año"
+        }
+      ],
+      "prompt": "Crea una presentación para una clase sobre {{topic}} para {{students}}. Una idea por diapositiva, con un titular claro que enuncie la idea. Añade un ejemplo o una idea de imagen para cada concepto. Cada 5 diapositivas, incluye una pregunta de control para la clase. Termina con una diapositiva de resumen y tres preguntas para debatir.",
+      "tip": "Añade un estilo de la galería que hay debajo del prompt para lograr un aspecto uniforme."
+    },
+    {
+      "id": "slides-pitch",
+      "title": "Presentación para inversores",
+      "dest": "slides",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Problema, solución, evidencia y petición, a partir de tu investigación.",
+      "when": "Para presentar una idea, un producto o un proyecto usando la investigación de mercado y las notas del cuaderno.",
+      "blanks": [
+        {
+          "key": "idea",
+          "label": "Qué estás presentando",
+          "example": "una app de tutorías para estudiantes de enfermería"
+        },
+        {
+          "key": "audience",
+          "label": "Público",
+          "example": "inversores semilla"
+        },
+        {
+          "key": "ask",
+          "label": "Lo que pides",
+          "example": "250 000 USD para construir la primera versión"
+        }
+      ],
+      "prompt": "Crea una presentación comercial (pitch deck) para {{idea}} dirigida a {{audience}}. Diapositivas: el problema (con una cifra de las fuentes), quién lo tiene, la solución, por qué ahora, evidencia y tracción, competencia, el plan y la petición: {{ask}}. Los titulares deben enunciar la idea, no el tema. Que el texto sea breve.",
+      "tip": "Usa el formato \"Diapositivas para presentador\" (Presenter slides) si vas a hablar sobre la presentación."
+    },
+    {
+      "id": "slides-research-summary",
+      "title": "Presentación de resultados de investigación",
+      "dest": "slides",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Presenta lo que encontraron las fuentes, qué grado de certeza hay y qué hacer después.",
+      "when": "Para compartir una revisión de la literatura o resultados de investigación con un equipo o tu director de tesis.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pregunta de investigación",
+          "example": "¿Afecta el teletrabajo a la productividad?"
+        }
+      ],
+      "prompt": "Crea una presentación que muestre lo que dicen mis fuentes sobre: {{question}}. Empieza con una diapositiva con la respuesta. Luego, una diapositiva por cada hallazgo clave con las fuentes que lo respaldan, una diapositiva sobre en qué discrepan las fuentes, otra sobre las limitaciones y una diapositiva final con los próximos pasos recomendados. Pon el nombre de las fuentes en cada diapositiva.",
+      "tip": "Funciona mejor cuando todas las fuentes son artículos o informes, no notas."
+    },
+    {
+      "id": "report-study-guide",
+      "title": "Guía de estudio",
+      "dest": "report",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Una guía de estudio estructurada con definiciones, ideas clave y preguntas de práctica.",
+      "when": "Para crear material de repaso de una unidad o una materia.",
+      "blanks": [
+        {
+          "key": "unit",
+          "label": "Unidad o tema",
+          "example": "química orgánica: mecanismos de reacción"
+        },
+        {
+          "key": "questions",
+          "label": "Preguntas de práctica",
+          "example": "10"
+        }
+      ],
+      "prompt": "Escribe una guía de estudio para {{unit}}. Secciones: términos clave con definiciones de una línea; las ideas principales en un orden lógico; dos ejemplos resueltos; errores comunes; y {{questions}} preguntas de práctica con las respuestas en una sección aparte al final. Usa solo las fuentes y cítalas.",
+      "tip": "Vuelve a generarla más adelante marcando un conjunto distinto de fuentes para cada subtema."
+    },
+    {
+      "id": "report-briefing-doc",
+      "title": "Informe para la toma de decisiones",
+      "dest": "report",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Un informe de una página: situación, hallazgos, riesgos y una recomendación.",
+      "when": "Cuando alguien tiene que tomar una decisión a partir de un montón de documentos.",
+      "blanks": [
+        {
+          "key": "decision",
+          "label": "Decisión",
+          "example": "qué CRM adoptar"
+        },
+        {
+          "key": "reader",
+          "label": "Lector",
+          "example": "el equipo directivo"
+        }
+      ],
+      "prompt": "Escribe un informe de una página para {{reader}} sobre {{decision}}. Secciones: Situación; Opciones (una tabla que las compare en costo, riesgo y esfuerzo); Hallazgos clave con citas; Riesgos; Recomendación, con el motivo en una frase. Máximo 500 palabras.",
+      "tip": "Añade como fuente la página de precios de cada proveedor para una comparación justa."
+    },
+    {
+      "id": "report-faq",
+      "title": "Documento de preguntas frecuentes",
+      "dest": "report",
+      "jobs": [
+        "Work",
+        "Write"
+      ],
+      "summary": "Convierte documentación extensa en las preguntas que la gente realmente hace, ya respondidas.",
+      "when": "Para escribir una página de ayuda, una guía de incorporación o las preguntas frecuentes de una política a partir de documentos extensos.",
+      "blanks": [
+        {
+          "key": "audience",
+          "label": "Quién lo leerá",
+          "example": "los nuevos empleados"
+        },
+        {
+          "key": "count",
+          "label": "Número de preguntas",
+          "example": "12"
+        }
+      ],
+      "prompt": "Escribe unas preguntas frecuentes para {{audience}} con {{count}} preguntas, basadas solo en las fuentes. Elige las preguntas que de verdad haría alguien recién llegado, en el orden en que las haría. Responde cada una en 2 a 4 frases con una cita. Añade una pregunta final: \"¿Adónde acudo si mi pregunta no está aquí?\"",
+      "tip": "Pega en el enfoque algunas preguntas reales de tus compañeros para orientarlo."
+    },
+    {
+      "id": "flashcards-definitions",
+      "title": "Definiciones y términos",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Tarjetas con el vocabulario de una materia: el término en el anverso y el significado en el reverso.",
+      "when": "Al comienzo de una materia, o en asignaturas con mucho vocabulario (derecho, biología, idiomas).",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "derecho de contratos"
+        }
+      ],
+      "prompt": "Haz tarjetas de estudio con los términos clave de {{topic}}. Anverso: el término. Reverso: una definición de menos de 20 palabras y un ejemplo breve. Omite los términos que no se definan ni se expliquen en las fuentes.",
+      "tip": "Repasa las tarjetas con unos días de diferencia; la repetición espaciada funciona mejor que una sola sesión larga."
+    },
+    {
+      "id": "flashcards-cause-effect",
+      "title": "Tarjetas de causa y efecto",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Tarjetas que evalúan por qué ocurren las cosas, no solo cómo se llaman.",
+      "when": "Historia, economía, biología y cualquier asignatura en la que importe entender las causas.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "la Revolución francesa"
+        }
+      ],
+      "prompt": "Haz tarjetas de estudio sobre causas y efectos en {{topic}}. Anverso: \"¿Qué causó X?\" o \"¿Qué ocurrió a raíz de Y?\". Reverso: la respuesta en una o dos frases, nombrando el mecanismo, no solo el acontecimiento.",
+      "tip": "Combínalas con tarjetas de definiciones para tener un conjunto completo."
+    },
+    {
+      "id": "quiz-exam-style",
+      "title": "Cuestionario tipo examen",
+      "dest": "quiz",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Un cuestionario que imita el formato de tu examen, de lo fácil a lo difícil.",
+      "when": "Unos días antes de un examen, para descubrir lo que todavía no sabes.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "estadística: pruebas de hipótesis"
+        },
+        {
+          "key": "style",
+          "label": "Tipo de examen",
+          "example": "problemas aplicados, no definiciones"
+        }
+      ],
+      "prompt": "Hazme un cuestionario sobre {{topic}} con preguntas al estilo de {{style}}. Ve de lo fácil a lo difícil. Usa respuestas incorrectas verosímiles que reflejen confusiones comunes. Después de cada respuesta, explica por qué es correcta.",
+      "tip": "Repite el cuestionario después de estudiar las explicaciones de las preguntas que fallaste."
+    },
+    {
+      "id": "quiz-misconceptions",
+      "title": "Detector de ideas erróneas",
+      "dest": "quiz",
+      "jobs": [
+        "Teach",
+        "Study"
+      ],
+      "summary": "Preguntas diseñadas para sacar a la luz los errores que suelen cometer los estudiantes.",
+      "when": "Para docentes que comprueban la comprensión, o estudiantes que se ponen a prueba antes de un examen.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "la fotosíntesis"
+        }
+      ],
+      "prompt": "Escribe un cuestionario sobre {{topic}} en el que cada opción incorrecta sea una idea errónea real que tienen los estudiantes. Céntrate en la comprensión, no en la redacción memorizada. Explica cada respuesta correcta en una frase que nombre la idea errónea que descarta.",
+      "tip": "Comparte el cuestionario con una clase compartiendo el cuaderno."
+    },
+    {
+      "id": "infographic-process",
+      "title": "Infografía de un proceso",
+      "dest": "infographic",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Una representación visual paso a paso de cómo funciona algo.",
+      "when": "Para convertir un procedimiento, un método o un proceso natural en una sola imagen.",
+      "blanks": [
+        {
+          "key": "process",
+          "label": "Proceso",
+          "example": "cómo se aprueba una solicitud de préstamo"
+        }
+      ],
+      "prompt": "Haz una infografía de {{process}} en pasos numerados de principio a fin. Usa una etiqueta corta y una línea de explicación por paso, con un icono sencillo para cada uno. Destaca el paso en el que las cosas suelen salir mal.",
+      "tip": "Pide orientación vertical si es para un teléfono o un folleto impreso."
+    },
+    {
+      "id": "infographic-key-stats",
+      "title": "Cifras clave de un vistazo",
+      "dest": "infographic",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Las cifras más importantes de tus fuentes en un gráfico fácil de compartir.",
+      "when": "Informes, publicaciones o diapositivas en los que las cifras tienen que entenderse rápido.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Tema",
+          "example": "las energías renovables en el mundo en 2025"
+        },
+        {
+          "key": "count",
+          "label": "Cuántas cifras",
+          "example": "6"
+        }
+      ],
+      "prompt": "Haz una infografía con las {{count}} cifras más importantes sobre {{topic}} según las fuentes. Cada cifra en grande, con una línea de explicación y el nombre de la fuente en letra pequeña. Agrupa las cifras relacionadas y añade un titular de una línea que enuncie el mensaje general.",
+      "tip": "Comprueba cada cifra con su cita antes de compartir la imagen."
+    }
+  ],
+  "visualStyleLabel": "Estilo visual",
+  "styles": {
+    "smart-editorial": "Crea una presentación a partir de las fuentes de mi cuaderno con el estilo de una revista digital de negocios moderna y nítida. El texto de las diapositivas debe ser solo texto plano, sin símbolos de markdown. Diapositiva de portada: diseño asimétrico de estilo suizo, un titular de 2 a 5 palabras como ancla visual y un subtítulo breve que plantee el problema del lector. Colores: fondo blanco o gris frío, texto casi negro, acentos en amarillo eléctrico o rojo. Los titulares deben ocupar entre el 30 % y el 50 % de cada diapositiva, con un salto de tamaño de 10:1 respecto al texto principal. Un mensaje por diapositiva. Usa fotos recortadas y resaltados de marcador amarillo en las cifras clave. Basa cada punto en mis fuentes.",
+    "architectural-minimal": "Convierte mis fuentes en una presentación minimalista y refinada. Tono: profesional, basado en una cuadrícula, con mucho espacio en blanco. Paleta: base gris claro o blanca, tipografía negra y diapositivas completamente negras opcionales para dar énfasis. Añade una pequeña etiqueta de sección en cada diapositiva (por ejemplo: 01. INTRODUCCIÓN). Prioriza divisiones asimétricas, números de gran tamaño junto al texto narrativo, líneas divisorias finas y líneas de tiempo verticales. Títulos en sans serif y texto principal aireado. Sin elementos de relleno. El contenido debe salir solo de mis fuentes subidas.",
+    "yellow-black": "Crea diapositivas a partir de mi cuaderno con un estilo audaz de editorial de moda. Fondo: amarillo saturado. Texto: negro, en una serif moderna de gran tamaño. Diseño como el de una doble página de revista, con una colocación dinámica de la tipografía. Usa fotografías de retrato llamativas y pequeños detalles de estilo manuscrito o tipo pegatina. Alto contraste, seguro, con lo visual en primer plano. Texto plano en las diapositivas, sin markdown. Contenido basado solo en las fuentes.",
+    "creative-orange": "Genera una presentación a partir de mis fuentes que parezca el pitch de una agencia creativa de primer nivel. Fondo blanco, texto negro y color de acento naranja sangre. Combina fotografía dinámica con tipografía de titulares limpia. Espaciado seguro, jerarquía marcada, una idea por diapositiva. Sin markdown en las diapositivas. Mantén las afirmaciones ligadas a los materiales de mi cuaderno.",
+    "speaker-minimal": "Crea una presentación de estilo conferencia a partir de mis fuentes, con muy poco texto en las diapositivas. Fondo blanco, tipografía sans serif negra y un acento rojo solo para dar énfasis. Un titular y, como máximo, dos líneas cortas por diapositiva. Usa una sola foto de retrato o abstracta de alta calidad por diapositiva. Déjame hablar a mí: las diapositivas deben apoyar el relato, no sustituirlo. Solo texto plano. Basa el contenido en mis fuentes.",
+    "comic-explainer": "Convierte el contenido de mi cuaderno en una historia en diapositivas inspirada en el manga. Usa diseños en viñetas, bocadillos de diálogo y un arco narrativo ligero para que las ideas sean más fáciles de recordar. Tono cercano, diálogos breves y un ritmo visual entre el planteamiento y el desenlace. Texto plano en los bocadillos. Enseña los conceptos centrales de mis fuentes mediante escenas y personajes, no con muros de viñetas de texto.",
+    "dusty-pink": "Compila mis fuentes como una presentación editorial de revista con un estilo tierno pero maduro. Fondo rosa empolvado mate, texto gris carbón y la foto recortada de un sujeto centrada y con sensación de movimiento. Llamadas numeradas (NO.1, NO.2) en los márgenes, texto lateral en vertical y sutiles marcas de corte en las esquinas. Bocadillos dibujados a mano para las citas clave. Diapositivas horizontales, pulidas y a la moda. Solo texto plano. Contenido de mi cuaderno.",
+    "neo-retro-dev": "Crea una presentación orientada a desarrolladores a partir de mis fuentes, con un estilo editorial neorretro. Fondo de papel cuadriculado color crema claro, bordes negros gruesos y bloques de color modulares (rosa intenso, amarillo brillante, cian). Iconos de estilo pixel art para agentes, código, navegadores y herramientas. Textos cortos y declarativos, sin palabrería de marketing. Capas apiladas para las diapositivas de arquitectura y evolución de izquierda a derecha para las líneas de tiempo. Que parezcan notas de ingeniería anotadas, no un PowerPoint corporativo.",
+    "pink-street": "Diseña diapositivas a partir de mi cuaderno con un estilo street pop rosa. Fondos rosas, texto blanco y negro, ilustraciones planas con contornos gruesos y fotos recortadas con formas suaves. Energía suelta, juguetona y algo rebelde. Colores planos, sin degradados. Una idea potente por diapositiva. Texto plano en las diapositivas. Mantén los datos ligados a mis fuentes.",
+    "watercolor": "Crea una presentación artística a partir de mis fuentes con texturas de acuarela húmeda en azul real y rojo. Fondos pictóricos, tipografía elegante y un ritmo como el de una galería. Deja que lo visual transmita la emoción mientras el texto se mantiene mínimo y preciso. Varía la intensidad de las pinceladas de una diapositiva a otra. Solo texto plano. Basa el relato en mi cuaderno.",
+    "constructivist": "Convierte mis fuentes en una presentación de arte tecnológico constructivista. Fondo con textura de papel beige cálido, texto gris carbón, acentos geométricos en amarillo neón y líneas de trazado ultrafinas. Retratos recortados en monocromo enmascarados dentro de círculos y cuadrados. Etiquetas de estilo plano técnico (Fig.1, Fig.2) y gráficos de radar con líneas de datos amarillas y gruesas. Intelectual, estructural, con la mirada en el futuro. Texto plano en las diapositivas. Contenido basado en las fuentes.",
+    "studio-mockup": "Crea una presentación de producto premium a partir de las fuentes de mi cuaderno. Mockups de dispositivos de alta calidad sobre fondos de estudio blancos o gris claro con sombras suaves. Las pantallas son las protagonistas (70-80 % del área de la diapositiva). Interfaz dentro de las pantallas: sans serif en negrita sobre negro o degradados vivos, con acentos en morado y amarillo ácido. Diseños amplios con tarjetas, números de gran tamaño y divisores finos. Limpio, avanzado y listo para un lanzamiento. Texto plano en las diapositivas. Datos solo de mis fuentes.",
+    "athletic-energy": "Genera una presentación llena de energía a partir de mis fuentes, con el aire de una retransmisión deportiva. Base negra asfalto oscura, titulares blancos en cursiva y acentos en verde lima eléctrico y naranja neón. Fotografía de acción dinámica con desenfoque de movimiento, cortes diagonales, formas inclinadas y métricas al estilo de un marcador. Tono apasionado, rápido y competitivo. Texto plano en las diapositivas. Basa las estadísticas y las afirmaciones en mi cuaderno.",
+    "anti-gravity": "Crea una presentación narrativa de producto, serena y premium, a partir de mis fuentes. Lienzo blanco puro, márgenes amplios y tipografía alineada a la izquierda. Acentos con un degradado suave de azul a violeta solo en los bordes de las diapositivas, nunca detrás del texto. Iconos de línea fina, tarjetas de funcionalidades con esquinas redondeadas y capturas de pantalla realistas de la interfaz cuando ayuden. Tono: preciso, seguro, sin palabras exageradas. Muestra cómo un pensamiento desordenado se convierte en una estructura limpia. Una idea por diapositiva. Texto plano. Basada en las fuentes."
+  }
+}

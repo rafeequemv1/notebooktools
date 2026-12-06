@@ -1,0 +1,719 @@
+{
+  "destinations": {
+    "chat": {
+      "label": "Chat",
+      "color": "#0b57d0",
+      "where": [
+        "Buka notebook Anda.",
+        "Centang sumber yang perlu dipakai oleh prompt.",
+        "Tempel prompt ke kotak chat di bagian bawah, lalu kirim."
+      ]
+    },
+    "audio": {
+      "label": "Ringkasan Audio",
+      "color": "#7b3fe4",
+      "where": [
+        "Buka panel Studio di sebelah kanan.",
+        "Klik ikon pensil pada Ringkasan Audio (Audio Overview) untuk menyesuaikan (Customise).",
+        "Tempel prompt ke kotak fokus, lalu buat."
+      ]
+    },
+    "video": {
+      "label": "Ringkasan Video",
+      "color": "#c5221f",
+      "where": [
+        "Buka panel Studio di sebelah kanan.",
+        "Klik ikon pensil pada Ringkasan Video (Video Overview) untuk menyesuaikan (Customise).",
+        "Tempel prompt ke kotak fokus, lalu buat."
+      ]
+    },
+    "slides": {
+      "label": "Dek slide",
+      "color": "#e37400",
+      "where": [
+        "Buka panel Studio di sebelah kanan.",
+        "Klik ikon pensil pada Dek slide (Slide deck) untuk menyesuaikan (Customise).",
+        "Tempel prompt ke kotak deskripsi dek slide (\"Describe the slide deck\"), lalu buat."
+      ]
+    },
+    "report": {
+      "label": "Laporan",
+      "color": "#137333",
+      "where": [
+        "Buka panel Studio di sebelah kanan.",
+        "Pilih Laporan (Reports), lalu Buat sendiri (Create your own).",
+        "Tempel prompt, lalu buat."
+      ]
+    },
+    "flashcards": {
+      "label": "Kartu flash",
+      "color": "#00838f",
+      "where": [
+        "Buka panel Studio di sebelah kanan.",
+        "Klik ikon pensil pada Kartu flash (Flashcards) untuk menyesuaikan (Customise).",
+        "Tempel prompt ke kotak topik, lalu buat."
+      ]
+    },
+    "quiz": {
+      "label": "Kuis",
+      "color": "#b06000",
+      "where": [
+        "Buka panel Studio di sebelah kanan.",
+        "Klik ikon pensil pada Kuis (Quiz) untuk menyesuaikan (Customise).",
+        "Tempel prompt ke kotak topik, lalu buat."
+      ]
+    },
+    "infographic": {
+      "label": "Infografis",
+      "color": "#d01884",
+      "where": [
+        "Buka panel Studio di sebelah kanan.",
+        "Klik ikon pensil pada Infografis (Infographic) untuk menyesuaikan (Customise).",
+        "Tempel prompt ke kotak deskripsi, lalu buat."
+      ]
+    }
+  },
+  "jobs": [
+    "Study",
+    "Research",
+    "Summarize",
+    "Write",
+    "Teach",
+    "Work"
+  ],
+  "prompts": [
+    {
+      "id": "exam-cram-sheet",
+      "title": "Lembar ringkasan ujian",
+      "dest": "chat",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Satu halaman yang mencakup materi yang akan diujikan, disusun dari kuliah dan bacaan Anda sendiri.",
+      "when": "Seminggu sebelum ujian, setelah semua slide kuliah dan bacaan mata kuliah ada dalam satu notebook.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Mata kuliah atau topik",
+          "example": "Pengantar Ekonomi Makro"
+        },
+        {
+          "key": "format",
+          "label": "Format ujian",
+          "example": "soal isian singkat dan esai"
+        }
+      ],
+      "prompt": "Buatkan lembar ringkasan satu halaman untuk {{course}}. Ujiannya berupa {{format}}.\n\n1. Sebutkan 10 gagasan yang paling sering muncul di seluruh sumber saya, masing-masing dengan definisi satu baris.\n2. Tambahkan rumus, tanggal, atau nama yang wajib saya ingat dalam tabel yang ringkas.\n3. Tulis 5 soal ujian yang kemungkinan besar keluar beserta poin-poin utama yang harus ada dalam jawaban yang baik.\n4. Tandai 3 kesalahan umum yang sering dibuat mahasiswa pada materi ini.\n\nGunakan hanya sumber saya dan cantumkan kutipannya. Jika sesuatu tidak ada di sumber, jangan dimasukkan.",
+      "tip": "Hapus centang pada sumber yang tidak termasuk materi ujian, misalnya catatan tahun lalu, sebelum mengirim."
+    },
+    {
+      "id": "explain-like-a-tutor",
+      "title": "Jelaskan seperti tutor",
+      "dest": "chat",
+      "jobs": [
+        "Study",
+        "Teach"
+      ],
+      "summary": "Penjelasan yang sabar dan bertahap tentang satu konsep sulit, dicek dengan sumber Anda.",
+      "when": "Saat satu bab atau kuliah membuat Anda bingung dan Anda ingin satu konsep dijelaskan dari dasar.",
+      "blanks": [
+        {
+          "key": "concept",
+          "label": "Konsep",
+          "example": "biaya peluang"
+        },
+        {
+          "key": "level",
+          "label": "Tingkat Anda",
+          "example": "mahasiswa tahun pertama"
+        }
+      ],
+      "prompt": "Jelaskan {{concept}} kepada saya sebagai {{level}}, seperti yang dilakukan tutor yang baik.\n\nMulailah dengan jawaban satu kalimat dalam bahasa sehari-hari. Lalu kembangkan dalam tiga langkah singkat, masing-masing dengan contoh sehari-hari. Tunjukkan bagian yang paling sering disalahpahami orang. Akhiri dengan dua pertanyaan singkat yang bisa saya jawab untuk mengecek pemahaman saya, dan letakkan jawabannya di bagian paling akhir.\n\nTetap berpegang pada sumber saya dan cantumkan kutipannya.",
+      "tip": "Ajukan pertanyaan lanjutan seperti \"jelaskan langkah 2 lebih dalam\" alih-alih memulai chat baru, agar konteksnya tetap terjaga."
+    },
+    {
+      "id": "literature-themes",
+      "title": "Tema dan celah literatur",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Mengelompokkan makalah Anda ke dalam tema, menunjukkan di mana mereka berbeda pendapat, dan mendaftar pertanyaan yang masih terbuka.",
+      "when": "Makalah untuk tinjauan pustaka sudah ada di satu notebook dan Anda ingin punya struktur sebelum mulai menulis.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pertanyaan penelitian",
+          "example": "bagaimana tidur memengaruhi konsolidasi memori"
+        },
+        {
+          "key": "themes",
+          "label": "Jumlah tema",
+          "example": "3 sampai 5"
+        }
+      ],
+      "prompt": "Pertanyaan penelitian saya adalah: {{question}}.\n\nKelompokkan sumber saya ke dalam {{themes}} tema. Untuk setiap tema, berikan ringkasan dua kalimat, sumber yang mendukungnya, dan sumber mana pun yang tidak sependapat. Lalu sebutkan pertanyaan yang belum terjawab oleh sumber saya, dirumuskan sedemikian rupa sehingga bisa saya teliti. Akhiri dengan tiga sumber yang sebaiknya saya baca lebih dulu beserta alasannya.\n\nCantumkan sumber untuk setiap klaim. Jika sumber saya tidak membahas sesuatu, tulis \"tidak dibahas\" alih-alih menebak.",
+      "tip": "Paling efektif dengan lima makalah atau lebih; tema baru terlihat jika ada di beberapa sumber."
+    },
+    {
+      "id": "methods-table",
+      "title": "Tabel perbandingan metode",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Tabel berdampingan tentang cara setiap studi dilakukan dan apa temuannya.",
+      "when": "Saat Anda perlu membandingkan desain studi, sampel, dan temuan dalam sekali lihat.",
+      "blanks": [
+        {
+          "key": "extra",
+          "label": "Kolom tambahan",
+          "example": "sumber pendanaan"
+        }
+      ],
+      "prompt": "Buat tabel dengan satu baris per sumber dan kolom-kolom berikut: Sumber | Pertanyaan penelitian | Metode | Sampel | Temuan utama | Keterbatasan | {{extra}}.\n\nTulis setiap sel kurang dari 20 kata. Tulis \"tidak disebutkan\" jika sumber tidak memberikan informasinya. Di bawah tabel, tambahkan tiga kalimat tentang kesamaan metode-metode tersebut dan perbedaannya.",
+      "tip": "Salin tabel ke spreadsheet dengan fitur ekspor chat dari ekstensi agar formatnya tetap rapi."
+    },
+    {
+      "id": "meeting-brief",
+      "title": "Ringkasan dari catatan rapat",
+      "dest": "chat",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Mengubah transkrip dan catatan menjadi keputusan, penanggung jawab, dan pertanyaan terbuka.",
+      "when": "Setelah serangkaian rapat atau panggilan, dengan transkrip atau catatan yang sudah ditambahkan sebagai sumber.",
+      "blanks": [
+        {
+          "key": "project",
+          "label": "Proyek",
+          "example": "peluncuran ulang situs web kuartal 3"
+        },
+        {
+          "key": "reader",
+          "label": "Untuk siapa",
+          "example": "atasan saya"
+        }
+      ],
+      "prompt": "Tulis ringkasan tentang {{project}} untuk {{reader}}, hanya berdasarkan catatan rapat ini.\n\nBagian: Keputusan yang diambil (dengan tanggal), Tindak lanjut (penanggung jawab dan tenggat), Pertanyaan terbuka, Risiko. Gunakan poin-poin. Jika penanggung jawab atau tanggal tidak ada, tulis \"belum ditentukan\" atau \"tanpa tanggal\" alih-alih menebak. Buat kurang dari 300 kata.",
+      "tip": "Tulis nama orang di catatan secara konsisten (nama depan) agar penanggung jawab dicocokkan dengan benar."
+    },
+    {
+      "id": "plain-summary",
+      "title": "Ringkasan dalam bahasa sederhana",
+      "dest": "chat",
+      "jobs": [
+        "Summarize"
+      ],
+      "summary": "Ringkasan singkat tanpa jargon dari sumber yang dipilih, untuk pembaca tertentu.",
+      "when": "Saat Anda perlu menjelaskan makalah, laporan, atau kebijakan yang padat kepada orang di luar bidangnya.",
+      "blanks": [
+        {
+          "key": "reader",
+          "label": "Pembaca",
+          "example": "orang tua tanpa latar belakang sains"
+        },
+        {
+          "key": "length",
+          "label": "Panjang",
+          "example": "150 kata"
+        }
+      ],
+      "prompt": "Ringkas sumber yang dipilih untuk {{reader}} dalam sekitar {{length}}.\n\nAwali dengan satu poin terpenting. Ganti jargon dengan kata sehari-hari, atau jelaskan artinya dalam tanda kurung saat pertama kali muncul. Tambahkan satu contoh konkret. Akhiri dengan \"Apa artinya bagi Anda:\" dan satu kalimat.",
+      "tip": "Pilih satu sumber saja jika ingin ringkasan khusus untuk sumber tersebut."
+    },
+    {
+      "id": "essay-outline",
+      "title": "Kerangka esai argumentatif",
+      "dest": "chat",
+      "jobs": [
+        "Write",
+        "Study"
+      ],
+      "summary": "Tesis dan kerangka per bagian, lengkap dengan bukti untuk setiap poin.",
+      "when": "Sebelum menulis esai atau artikel dari hasil riset Anda, untuk merencanakan argumennya.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pertanyaan esai",
+          "example": "Apakah mesin cetak menjadi penyebab utama Reformasi Protestan?"
+        },
+        {
+          "key": "words",
+          "label": "Jumlah kata",
+          "example": "2.000"
+        }
+      ],
+      "prompt": "Bantu saya merencanakan esai {{words}} kata yang menjawab: {{question}}\n\nUsulkan tesis satu kalimat. Lalu buat kerangka 4 sampai 5 bagian: untuk masing-masing, poin yang disampaikan, bukti dari sumber saya (dengan kutipan), dan satu argumen tandingan yang perlu ditanggapi. Sarankan kira-kira berapa kata untuk setiap bagian. Jangan tulis esainya.",
+      "tip": "Minta tesis kedua yang membela sisi sebaliknya untuk menguji argumen Anda."
+    },
+    {
+      "id": "lesson-plan",
+      "title": "Rencana pembelajaran dari sumber",
+      "dest": "chat",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Rencana pembelajaran berjadwal dengan tujuan, kegiatan, dan pertanyaan penutup.",
+      "when": "Untuk guru yang merencanakan kelas dari bab buku teks, artikel, atau video di notebook.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik pelajaran",
+          "example": "siklus air"
+        },
+        {
+          "key": "students",
+          "label": "Siswa",
+          "example": "kelas 7 SMP (usia 12 sampai 13 tahun)"
+        },
+        {
+          "key": "minutes",
+          "label": "Durasi pelajaran (menit)",
+          "example": "40"
+        }
+      ],
+      "prompt": "Tulis rencana pembelajaran {{minutes}} menit tentang {{topic}} untuk {{students}}, hanya menggunakan sumber saya.\n\nSertakan: 2 sampai 3 tujuan pembelajaran; kegiatan pembuka 5 menit; kegiatan inti dengan alokasi waktu; satu tugas berpasangan atau kelompok; pertanyaan penutup yang menunjukkan apakah siswa sudah paham; dan catatan tentang apa yang perlu disederhanakan untuk siswa yang kesulitan.",
+      "tip": "Tambahkan standar kurikulum sekolah Anda sebagai sumber agar tujuan pembelajarannya sesuai."
+    },
+    {
+      "id": "devils-advocate",
+      "title": "Tinjauan ala devil's advocate",
+      "dest": "chat",
+      "jobs": [
+        "Research",
+        "Write"
+      ],
+      "summary": "Menemukan klaim terlemah dalam draf Anda dan apa yang dikatakan sumber yang membantahnya.",
+      "when": "Saat draf atau proposal Anda sendiri menjadi sumber dan Anda ingin mengujinya sebelum dilihat orang lain.",
+      "blanks": [
+        {
+          "key": "draft",
+          "label": "Nama sumber draf Anda",
+          "example": "Proposal v2"
+        }
+      ],
+      "prompt": "Bertindaklah sebagai peninjau yang skeptis terhadap \"{{draft}}\". Dengan menggunakan sumber lain di notebook ini:\n\n1. Sebutkan 5 klaim terlemah di dalamnya, kutip masing-masing.\n2. Untuk setiap klaim, jelaskan mengapa lemah dan apa yang dikatakan sumber lain (dengan kutipan).\n3. Sarankan cara memperbaiki atau melunakkan setiap klaim.\n\nBersikaplah lugas. Jangan memuji draf tersebut.",
+      "tip": "Unggah draf sebagai Google Doc agar bisa Anda perbarui setelah diedit."
+    },
+    {
+      "id": "audio-study-walkthrough",
+      "title": "Podcast panduan belajar",
+      "dest": "audio",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Ringkasan Audio yang mengajarkan materi sesuai urutan ujian, dengan pertanyaan ulasan.",
+      "when": "Belajar sambil bepergian: di perjalanan, saat berjalan kaki, atau di pusat kebugaran.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Mata kuliah atau topik",
+          "example": "biologi sel bab 3"
+        }
+      ],
+      "prompt": "Ajarkan {{course}} sebagai sesi belajar untuk mahasiswa yang sedang bersiap menghadapi ujian. Bahas topik-topiknya dalam urutan yang logis, definisikan setiap istilah kunci saat pertama kali muncul, dan gunakan satu contoh untuk setiap gagasan. Setiap beberapa menit, berhentilah sejenak untuk mengajukan pertanyaan ulasan kepada pendengar, lalu jawablah. Akhiri dengan lima hal yang perlu diingat.",
+      "tip": "Buat versi pendek dulu untuk mengecek fokusnya, lalu versi yang lebih panjang."
+    },
+    {
+      "id": "audio-debate",
+      "title": "Debat dua sisi",
+      "dest": "audio",
+      "jobs": [
+        "Research",
+        "Study"
+      ],
+      "summary": "Kedua pembawa acara mengambil posisi berlawanan pada pertanyaan yang diperdebatkan sumber Anda.",
+      "when": "Saat sumber Anda memuat pandangan yang bertentangan dan Anda ingin mendengar keduanya diargumentasikan dengan baik.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pertanyaan debat",
+          "example": "Haruskah kota melarang mobil masuk ke pusat kota?"
+        }
+      ],
+      "prompt": "Jadikan ini debat tentang: {{question}}. Satu pembawa acara mendukung, yang lain menentang, masing-masing hanya menggunakan bukti dari sumber. Jaga agar tetap sopan dan spesifik, dengan angka dan contoh jika sumber menyediakannya. Akhiri dengan di mana bukti paling kuat untuk masing-masing sisi dan apa yang masih belum diketahui.",
+      "tip": "Sertakan sumber dari kedua sisi, atau debatnya akan berat sebelah."
+    },
+    {
+      "id": "audio-executive-briefing",
+      "title": "Briefing eksekutif",
+      "dest": "audio",
+      "jobs": [
+        "Work",
+        "Summarize"
+      ],
+      "summary": "Ringkasan Audio singkat yang berfokus pada keputusan, untuk orang yang hanya punya sepuluh menit.",
+      "when": "Memberi briefing kepada pemangku kepentingan yang sibuk tentang laporan, pemindaian pasar, atau sekumpulan dokumen.",
+      "blanks": [
+        {
+          "key": "listener",
+          "label": "Pendengar",
+          "example": "seorang direktur keuangan"
+        },
+        {
+          "key": "decision",
+          "label": "Keputusan yang dihadapi",
+          "example": "apakah akan berekspansi ke Vietnam"
+        }
+      ],
+      "prompt": "Beri briefing kepada {{listener}} yang harus memutuskan {{decision}}. Lewati latar belakang yang sudah mereka ketahui. Bahas tiga fakta yang paling penting untuk keputusan tersebut, risiko utama, keuntungan utama, dan apa yang masih belum pasti. Buat singkat dan konkret, dan akhiri dengan rekomendasi jelas yang didukung sumber.",
+      "tip": "Pilih durasi terpendek di pengaturan Ringkasan Audio untuk briefing yang benar-benar 5 sampai 10 menit."
+    },
+    {
+      "id": "audio-beginner",
+      "title": "Penjelasan ramah pemula",
+      "dest": "audio",
+      "jobs": [
+        "Summarize",
+        "Teach"
+      ],
+      "summary": "Menjelaskan topik teknis kepada orang yang baru pertama kali mendengarnya.",
+      "when": "Saat sumbernya teknis dan pendengarnya baru di bidang tersebut.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik",
+          "example": "bagaimana vaksin melatih sistem kekebalan tubuh"
+        }
+      ],
+      "prompt": "Jelaskan {{topic}} kepada pendengar yang penasaran tanpa latar belakang apa pun. Gunakan analogi dari kehidupan sehari-hari, hindari jargon atau langsung jelaskan artinya, dan bangun dari dasar. Sertakan satu fakta mengejutkan dari sumber. Akhiri dengan menyebutkan apa yang sebaiknya dibaca atau ditonton selanjutnya dari sumber.",
+      "tip": "Padukan dengan prompt Ringkasan Video di bawah untuk versi visualnya."
+    },
+    {
+      "id": "video-explainer",
+      "title": "Penjelasan visual",
+      "dest": "video",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Ringkasan Video yang menjelaskan satu gagasan langkah demi langkah dengan visual sederhana.",
+      "when": "Menjelaskan proses atau sistem yang lebih mudah dilihat daripada dibaca.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik",
+          "example": "bagaimana rancangan undang-undang menjadi undang-undang"
+        },
+        {
+          "key": "audience",
+          "label": "Penonton",
+          "example": "siswa SMA"
+        }
+      ],
+      "prompt": "Jelaskan {{topic}} untuk {{audience}}. Tampilkan sebagai urutan langkah yang jelas, satu gagasan per slide, dengan diagram sederhana atau gambar berlabel untuk setiap langkah. Batasi teks di layar hanya beberapa kata. Akhiri dengan satu slide rangkuman semua langkah.",
+      "tip": "Jika hasilnya terlalu padat, minta langkah yang lebih sedikit lalu buat ulang."
+    },
+    {
+      "id": "video-case-study",
+      "title": "Pembahasan studi kasus",
+      "dest": "video",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Membahas satu kasus: situasinya, apa yang dilakukan, dan apa yang terjadi.",
+      "when": "Pelatihan, presentasi, atau kelas yang dibangun di sekitar contoh nyata dalam sumber Anda.",
+      "blanks": [
+        {
+          "key": "case",
+          "label": "Kasus",
+          "example": "penyumbatan Terusan Suez tahun 2021"
+        }
+      ],
+      "prompt": "Bahas {{case}} sebagai studi kasus. Struktur: situasi sebelumnya, apa yang salah atau keputusan apa yang diambil, apa yang terjadi selanjutnya (dengan angka dari sumber), dan tiga pelajaran. Gunakan visual linimasa untuk urutan peristiwa.",
+      "tip": "Tambahkan sumber berisi angka (laporan atau tabel data) agar datanya lebih kuat."
+    },
+    {
+      "id": "slides-lecture",
+      "title": "Dek kuliah",
+      "dest": "slides",
+      "jobs": [
+        "Teach"
+      ],
+      "summary": "Dek pengajaran dengan satu gagasan per slide, contoh, dan pertanyaan pengecekan.",
+      "when": "Mengubah satu bab atau sekumpulan bacaan menjadi slide untuk kelas.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik kuliah",
+          "example": "penyebab Perang Dunia I"
+        },
+        {
+          "key": "students",
+          "label": "Siswa",
+          "example": "mahasiswa S1 tahun pertama"
+        }
+      ],
+      "prompt": "Buat dek kuliah tentang {{topic}} untuk {{students}}. Satu gagasan per slide, dengan judul jelas yang menyatakan poinnya. Tambahkan contoh atau ide gambar untuk setiap konsep. Setiap 5 slide, sertakan satu pertanyaan pengecekan untuk kelas. Akhiri dengan slide rangkuman dan tiga pertanyaan diskusi.",
+      "tip": "Tambahkan gaya dari galeri di bawah prompt agar tampilannya konsisten."
+    },
+    {
+      "id": "slides-pitch",
+      "title": "Dek pitch",
+      "dest": "slides",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Masalah, solusi, bukti, dan permintaan, disusun dari riset Anda.",
+      "when": "Mempresentasikan ide, produk, atau proyek menggunakan riset pasar dan catatan di notebook.",
+      "blanks": [
+        {
+          "key": "idea",
+          "label": "Apa yang Anda tawarkan",
+          "example": "aplikasi bimbingan belajar untuk mahasiswa keperawatan"
+        },
+        {
+          "key": "audience",
+          "label": "Audiens",
+          "example": "investor tahap awal"
+        },
+        {
+          "key": "ask",
+          "label": "Permintaan Anda",
+          "example": "Rp4 miliar untuk membangun versi pertama"
+        }
+      ],
+      "prompt": "Buat dek pitch untuk {{idea}} yang ditujukan kepada {{audience}}. Slide: masalahnya (dengan angka dari sumber), siapa yang mengalaminya, solusinya, mengapa sekarang, bukti dan daya tarik, persaingan, rencana, dan permintaan: {{ask}}. Judul harus menyatakan poinnya, bukan topiknya. Buat teksnya singkat.",
+      "tip": "Gunakan format \"Presenter slides\" jika Anda akan berbicara sambil menampilkan dek."
+    },
+    {
+      "id": "slides-research-summary",
+      "title": "Dek temuan penelitian",
+      "dest": "slides",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "Menyajikan temuan sumber, seberapa yakin kita, dan langkah selanjutnya.",
+      "when": "Membagikan tinjauan pustaka atau hasil penelitian kepada tim atau pembimbing.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "Pertanyaan penelitian",
+          "example": "Apakah kerja jarak jauh memengaruhi produktivitas?"
+        }
+      ],
+      "prompt": "Buat dek yang menyajikan apa yang dikatakan sumber saya tentang: {{question}}. Mulai dengan jawaban dalam satu slide. Lalu satu slide per temuan utama dengan sumber pendukungnya, satu slide tentang di mana sumber berbeda pendapat, satu tentang keterbatasan, dan slide terakhir berisi rekomendasi langkah selanjutnya. Cantumkan nama sumber di setiap slide.",
+      "tip": "Paling efektif jika setiap sumber berupa makalah atau laporan, bukan catatan."
+    },
+    {
+      "id": "report-study-guide",
+      "title": "Panduan belajar",
+      "dest": "report",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Panduan belajar terstruktur dengan definisi, gagasan utama, dan soal latihan.",
+      "when": "Menyusun materi pengulangan untuk satu bab atau mata kuliah.",
+      "blanks": [
+        {
+          "key": "unit",
+          "label": "Bab atau topik",
+          "example": "kimia organik: mekanisme reaksi"
+        },
+        {
+          "key": "questions",
+          "label": "Soal latihan",
+          "example": "10"
+        }
+      ],
+      "prompt": "Tulis panduan belajar untuk {{unit}}. Bagian: istilah kunci dengan definisi satu baris; gagasan utama dalam urutan yang logis; dua contoh soal beserta penyelesaiannya; kesalahan umum; dan {{questions}} soal latihan dengan jawaban di bagian terpisah di akhir. Gunakan hanya sumber dan cantumkan kutipannya.",
+      "tip": "Buat lagi nanti dengan kumpulan sumber berbeda yang dicentang untuk setiap subtopik."
+    },
+    {
+      "id": "report-briefing-doc",
+      "title": "Briefing keputusan",
+      "dest": "report",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "Briefing satu halaman: situasi, temuan, risiko, dan rekomendasi.",
+      "when": "Saat seseorang perlu mengambil keputusan dari setumpuk dokumen.",
+      "blanks": [
+        {
+          "key": "decision",
+          "label": "Keputusan",
+          "example": "CRM mana yang akan digunakan"
+        },
+        {
+          "key": "reader",
+          "label": "Pembaca",
+          "example": "tim pimpinan"
+        }
+      ],
+      "prompt": "Tulis briefing satu halaman untuk {{reader}} tentang {{decision}}. Bagian: Situasi; Pilihan (tabel yang membandingkannya dari segi biaya, risiko, dan upaya); Temuan utama dengan kutipan; Risiko; Rekomendasi beserta alasannya dalam satu kalimat. Maksimal 500 kata.",
+      "tip": "Tambahkan halaman harga setiap vendor sebagai sumber agar perbandingannya adil."
+    },
+    {
+      "id": "report-faq",
+      "title": "Dokumen FAQ",
+      "dest": "report",
+      "jobs": [
+        "Work",
+        "Write"
+      ],
+      "summary": "Mengubah dokumentasi panjang menjadi pertanyaan yang benar-benar diajukan orang, lengkap dengan jawabannya.",
+      "when": "Menulis halaman bantuan, panduan orientasi, atau FAQ kebijakan dari dokumen yang panjang.",
+      "blanks": [
+        {
+          "key": "audience",
+          "label": "Siapa yang akan membacanya",
+          "example": "karyawan baru"
+        },
+        {
+          "key": "count",
+          "label": "Jumlah pertanyaan",
+          "example": "12"
+        }
+      ],
+      "prompt": "Tulis FAQ untuk {{audience}} dengan {{count}} pertanyaan, hanya berdasarkan sumber. Pilih pertanyaan yang benar-benar akan diajukan pendatang baru, sesuai urutan mereka akan menanyakannya. Jawab masing-masing dalam 2 sampai 4 kalimat dengan kutipan. Tambahkan pertanyaan terakhir: \"Ke mana saya harus bertanya jika pertanyaan saya tidak ada di sini?\"",
+      "tip": "Tempel beberapa pertanyaan nyata dari rekan kerja ke kotak fokus untuk mengarahkannya."
+    },
+    {
+      "id": "flashcards-definitions",
+      "title": "Definisi dan istilah",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Kartu flash untuk kosakata mata kuliah: istilah di depan, artinya di belakang.",
+      "when": "Di awal mata kuliah, atau untuk mata pelajaran dengan banyak kosakata (hukum, biologi, bahasa).",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik",
+          "example": "hukum perjanjian"
+        }
+      ],
+      "prompt": "Buat kartu flash untuk istilah-istilah kunci dalam {{topic}}. Depan: istilahnya. Belakang: definisi kurang dari 20 kata dan satu contoh singkat. Lewati istilah yang tidak didefinisikan atau dijelaskan dalam sumber.",
+      "tip": "Ulangi kartu dengan jeda beberapa hari; pengulangan berjarak lebih efektif daripada satu sesi panjang."
+    },
+    {
+      "id": "flashcards-cause-effect",
+      "title": "Kartu sebab dan akibat",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Kartu yang menguji mengapa sesuatu terjadi, bukan sekadar apa namanya.",
+      "when": "Sejarah, ekonomi, biologi, dan mata pelajaran apa pun yang menuntut pemahaman sebab-akibat.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik",
+          "example": "Revolusi Prancis"
+        }
+      ],
+      "prompt": "Buat kartu flash tentang sebab dan akibat dalam {{topic}}. Depan: \"Apa penyebab X?\" atau \"Apa yang terjadi akibat Y?\". Belakang: jawaban dalam satu atau dua kalimat, yang menyebutkan mekanismenya, bukan hanya peristiwanya.",
+      "tip": "Campurkan dengan kartu definisi untuk set yang lengkap."
+    },
+    {
+      "id": "quiz-exam-style",
+      "title": "Kuis gaya ujian",
+      "dest": "quiz",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Kuis yang meniru format ujian Anda, dari mudah ke sulit.",
+      "when": "Beberapa hari sebelum ujian, untuk menemukan apa yang belum Anda kuasai.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik",
+          "example": "statistika: uji hipotesis"
+        },
+        {
+          "key": "style",
+          "label": "Gaya ujian",
+          "example": "soal penerapan, bukan definisi"
+        }
+      ],
+      "prompt": "Uji saya tentang {{topic}} dengan soal bergaya {{style}}. Mulai dari yang mudah ke yang sulit. Gunakan pilihan jawaban salah yang masuk akal dan mencerminkan kesalahpahaman umum. Setelah setiap jawaban, jelaskan mengapa jawaban itu benar.",
+      "tip": "Ulangi kuis setelah mempelajari penjelasan untuk soal yang Anda jawab salah."
+    },
+    {
+      "id": "quiz-misconceptions",
+      "title": "Cek miskonsepsi",
+      "dest": "quiz",
+      "jobs": [
+        "Teach",
+        "Study"
+      ],
+      "summary": "Soal yang dirancang untuk mengungkap kesalahan yang biasa dibuat pelajar.",
+      "when": "Guru yang mengecek pemahaman, atau siswa yang menguji diri sendiri sebelum ujian.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik",
+          "example": "fotosintesis"
+        }
+      ],
+      "prompt": "Tulis kuis tentang {{topic}} di mana setiap pilihan yang salah adalah miskonsepsi nyata yang dimiliki pelajar. Fokus pada pemahaman, bukan hafalan kata-kata. Jelaskan setiap jawaban benar dalam satu kalimat yang menyebutkan miskonsepsi yang dibantahnya.",
+      "tip": "Bagikan kuis ke kelas dengan membagikan notebook-nya."
+    },
+    {
+      "id": "infographic-process",
+      "title": "Infografis proses",
+      "dest": "infographic",
+      "jobs": [
+        "Teach",
+        "Summarize"
+      ],
+      "summary": "Visual langkah demi langkah tentang cara kerja sesuatu.",
+      "when": "Mengubah prosedur, metode, atau proses alami menjadi satu gambar.",
+      "blanks": [
+        {
+          "key": "process",
+          "label": "Proses",
+          "example": "bagaimana pengajuan pinjaman disetujui"
+        }
+      ],
+      "prompt": "Buat infografis tentang {{process}} sebagai langkah-langkah bernomor dari awal hingga akhir. Gunakan label singkat dan satu baris penjelasan per langkah, dengan ikon sederhana untuk masing-masing. Soroti langkah yang paling sering bermasalah.",
+      "tip": "Minta orientasi potret jika untuk ponsel atau selebaran cetak."
+    },
+    {
+      "id": "infographic-key-stats",
+      "title": "Angka kunci dalam sekilas",
+      "dest": "infographic",
+      "jobs": [
+        "Work",
+        "Research"
+      ],
+      "summary": "Angka-angka terpenting dari sumber Anda dalam satu grafik yang mudah dibagikan.",
+      "when": "Laporan, unggahan, atau slide yang membutuhkan angka agar cepat dipahami.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topik",
+          "example": "energi terbarukan di Indonesia tahun 2025"
+        },
+        {
+          "key": "count",
+          "label": "Berapa banyak angka",
+          "example": "6"
+        }
+      ],
+      "prompt": "Buat infografis berisi {{count}} angka terpenting tentang {{topic}} dari sumber. Setiap angka ditampilkan besar, dengan penjelasan satu baris dan nama sumber dalam teks kecil. Kelompokkan angka-angka yang saling terkait dan tambahkan judul satu baris yang menyatakan pesan keseluruhannya.",
+      "tip": "Periksa setiap angka dengan kutipannya sebelum Anda membagikan gambar."
+    }
+  ],
+  "visualStyleLabel": "Gaya visual",
+  "styles": {
+    "smart-editorial": "Buat dek slide dari sumber notebook saya dengan gaya majalah bisnis digital yang tajam. Teks slide harus berupa teks biasa tanpa simbol markdown. Slide sampul: tata letak asimetris bergaya Swiss, judul 2-5 kata sebagai jangkar visual, dan subjudul singkat yang menyatakan masalah pembaca. Warna: latar belakang putih atau abu-abu sejuk, teks hampir hitam, aksen kuning elektrik atau merah. Judul harus mengisi 30-50% setiap slide dengan lonjakan ukuran 10:1 dibanding teks isi. Satu pesan per slide. Gunakan foto bergaya potongan (cutout) dan sorotan stabilo kuning pada angka-angka penting. Dasarkan setiap poin pada sumber saya.",
+    "architectural-minimal": "Ubah sumber saya menjadi presentasi minimalis yang elegan. Nuansa: profesional, berbasis grid, banyak ruang kosong. Palet: dasar abu-abu muda atau putih, tipografi hitam, slide hitam penuh opsional untuk penekanan. Tambahkan label bagian kecil di setiap slide (contoh: 01. PENDAHULUAN). Utamakan pembagian asimetris, angka berukuran besar di samping teks naratif, garis pemisah tipis, dan linimasa vertikal. Judul sans-serif, teks isi yang lapang. Tanpa kesan berantakan. Konten hanya boleh berasal dari sumber yang saya unggah.",
+    "yellow-black": "Buat slide dari notebook saya dengan gaya editorial fesyen yang berani. Latar belakang: kuning pekat. Teks: hitam dengan huruf serif modern berukuran besar. Tata letak seperti halaman majalah dengan penempatan huruf yang dinamis. Gunakan fotografi potret yang mencolok dan aksen kecil bergaya tulisan tangan atau detail seperti stiker. Kontras tinggi, percaya diri, mengutamakan visual. Teks biasa di slide, tanpa markdown. Konten hanya berdasarkan sumber.",
+    "creative-orange": "Buat dek slide dari sumber saya yang terlihat seperti pitch agensi kreatif papan atas. Latar belakang putih, teks hitam, warna aksen oranye darah. Padukan fotografi dinamis dengan huruf display Latin yang bersih. Jarak yang mantap, hierarki yang kuat, satu gagasan per slide. Tanpa markdown di tampilan slide. Pastikan klaim tetap terkait dengan materi notebook saya.",
+    "speaker-minimal": "Buat dek bergaya konferensi dari sumber saya dengan sangat sedikit teks di slide. Latar belakang putih, huruf sans-serif hitam, aksen merah hanya untuk penekanan. Satu judul dan paling banyak dua baris pendek per slide. Gunakan satu foto potret atau abstrak berkualitas tinggi per slide. Biarkan saya yang berbicara; slide harus mendukung narasi, bukan menggantikannya. Hanya teks biasa. Dasarkan konten pada sumber saya.",
+    "comic-explainer": "Ubah konten notebook saya menjadi cerita slide yang terinspirasi manga. Gunakan tata letak bergaya panel, balon percakapan, dan alur cerita ringan agar gagasan lebih mudah diingat. Nada ramah, dialog singkat, tempo visual antara pembukaan dan puncaknya. Teks biasa di dalam balon. Ajarkan konsep inti dari sumber saya melalui adegan dan karakter, bukan deretan poin.",
+    "dusty-pink": "Susun sumber saya sebagai dek editorial majalah yang dewasa sekaligus manis. Latar belakang merah muda pudar (dusty pink) yang doff, teks abu-abu arang, foto subjek potongan di tengah dengan kesan bergerak. Keterangan bernomor (NO.1, NO.2) di margin, teks samping vertikal, tanda potong (crop marks) halus di sudut-sudut. Balon gambar tangan untuk kutipan penting. Slide lanskap, rapi dan kekinian. Hanya teks biasa. Konten dari notebook saya.",
+    "neo-retro-dev": "Buat dek slide yang berfokus pada developer dari sumber saya dengan gaya editorial neo-retro. Latar belakang kertas grid krem muda, bingkai hitam tebal, blok warna modular (merah muda menyala, kuning cerah, sian). Ikon bergaya piksel untuk agen, kode, browser, dan alat. Teks deklaratif yang singkat, tanpa basa-basi pemasaran. Lapisan bertumpuk untuk slide arsitektur, evolusi dari kiri ke kanan untuk linimasa. Terasa seperti catatan teknik beranotasi, bukan PPT korporat.",
+    "pink-street": "Rancang slide dari notebook saya dengan gaya street-pop merah muda. Latar belakang merah muda, teks putih dan hitam, ilustrasi datar dengan garis tepi tebal, bentuk foto berpotongan lembut. Energi santai, jenaka, sedikit memberontak. Warna datar, tanpa gradien. Satu gagasan berani per slide. Teks biasa di slide. Pastikan fakta tetap terkait dengan sumber saya.",
+    "watercolor": "Buat dek slide artistik dari sumber saya menggunakan tekstur cat air basah berwarna biru royal dan merah. Latar belakang bernuansa lukisan, huruf yang elegan, tempo seperti galeri. Biarkan visual membawa emosi sementara teks tetap minimal dan tepat. Variasikan intensitas sapuan kuas dari slide ke slide. Hanya teks biasa. Dasarkan narasi pada notebook saya.",
+    "constructivist": "Ubah sumber saya menjadi dek seni-teknologi bergaya konstruktivis. Latar belakang bertekstur kertas krem hangat, teks abu-abu arang, aksen geometris kuning neon, garis rancangan ultra-tipis. Potret potongan monokrom yang dibingkai dalam lingkaran dan persegi. Label bergaya cetak biru (Fig.1, Fig.2), diagram radar dengan garis plot kuning tebal. Intelektual, struktural, berorientasi masa depan. Teks slide biasa. Konten berdasarkan sumber.",
+    "studio-mockup": "Buat dek produk premium dari sumber notebook saya. Mockup perangkat berkualitas tinggi di latar belakang studio putih atau abu-abu muda dengan bayangan lembut. Layar adalah bintang utamanya (70-80% area slide). UI di dalam layar: sans-serif tebal di atas hitam atau gradien cerah, aksen ungu dan kuning asam. Tata letak kartu yang lapang, angka berukuran besar, pemisah tipis. Bersih, canggih, siap diluncurkan. Teks biasa di slide. Fakta hanya dari sumber saya.",
+    "athletic-energy": "Buat dek slide berenergi tinggi dari sumber saya dengan nuansa siaran olahraga. Dasar hitam aspal gelap, judul miring berwarna putih, aksen hijau limau terang dan oranye neon. Fotografi aksi dinamis dengan efek gerak kabur (motion blur), potongan diagonal, bentuk miring, metrik bergaya papan skor. Nada penuh semangat, cepat, kompetitif. Teks biasa di slide. Dasarkan statistik dan klaim pada notebook saya.",
+    "anti-gravity": "Buat dek narasi produk premium yang tenang dari sumber saya. Kanvas putih bersih, margin lebar, teks rata kiri. Aksen gradien lembut biru ke ungu hanya di tepi slide, tidak pernah di belakang teks. Ikon garis tipis, kartu kemampuan bersudut bulat, tangkapan layar UI yang realistis jika membantu. Nada: tepat, percaya diri, tanpa kata-kata berlebihan. Tunjukkan pemikiran yang berantakan menjadi struktur yang rapi. Satu gagasan per slide. Teks biasa. Berdasarkan sumber."
+  }
+}
