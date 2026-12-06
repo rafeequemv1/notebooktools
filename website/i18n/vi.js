@@ -113,7 +113,7 @@ window.NT_UI = {
     "Signal": "Tín hiệu",
     "Editorial point of view": "Góc nhìn biên tập",
     "Creative studio orange": "Cam studio sáng tạo",
-    "Agency pitch look with blood-orange accents and clean type.": "Phong cách pitch của agency với điểm nhấn cam đỏ và chữ gọn gàng.",
+    "Agency pitch look with blood-orange accents and clean type.": "Phong cách bài pitch của agency sáng tạo, điểm nhấn cam đỏ, chữ gọn gàng.",
     "Pitch": "Thuyết trình",
     "Launch": "Ra mắt",
     "Creative direction": "Định hướng sáng tạo",

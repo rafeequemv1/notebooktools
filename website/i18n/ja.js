@@ -1,6 +1,8 @@
 /* Japanese UI table (日本語). Keys are the English source strings from en.js; only the right-hand sides are translated. */
 window.NT_UI = {
   exact: {
+    // a sentence end left after bold text (e.g. the Edge note)
+    ".": "。",
     // tools.js
     "Copied": "コピーしました",
     // pdf-kit.js

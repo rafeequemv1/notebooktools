@@ -1,6 +1,8 @@
 /* Simplified Chinese (zh) UI translations. Keys and patterns match en.js; only the right-hand sides are translated. */
 window.NT_UI = {
   exact: {
+    // a sentence end left after bold text (e.g. the Edge note)
+    ".": "。",
     // tools.js
     "Copied": "已复制",
     // pdf-kit.js

@@ -1,6 +1,8 @@
 /* Traditional Chinese (Taiwan) UI translations (zh-tw), from the English source en.js. */
 window.NT_UI = {
   exact: {
+    // a sentence end left after bold text (e.g. the Edge note)
+    ".": "。",
     // tools.js
     "Copied": "已複製",
     // pdf-kit.js
