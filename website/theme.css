@@ -2641,3 +2641,39 @@ a {
 .plan-compare .pc-yes { color: #137333; font-weight: 600; }
 .plan-compare .pc-no { color: #9aa0a6; }
 @media (max-width: 640px) { .plan-compare td { white-space: normal; } .plan-compare th, .plan-compare td { padding: 10px 12px; } }
+/* Language menu */
+.nav-lang-btn { gap: 5px; }
+.nav-lang-btn > svg:first-child { opacity: 0.8; }
+.nav-lang-btn span { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.nav-lang-panel { left: auto; min-width: 200px; right: 0; transform: translate(0, -4px); grid-template-columns: 1fr; }
+.nav-menu.nav-lang.is-open .nav-lang-panel, .nav-menu.nav-lang:focus-within .nav-lang-panel { transform: translate(0, 0); }
+@media (hover: hover) and (min-width: 861px) { .nav-menu.nav-lang:hover .nav-lang-panel { transform: translate(0, 0); } }
+.nav-lang-item { padding: 8px 12px; }
+.nav-lang-item strong { font-weight: 500; }
+.nav-lang-item[aria-current] { background: var(--accent-soft, #e8f0fe); }
+.nav-lang-item[aria-current] strong { font-weight: 700; }
+@media (max-width: 860px) { .nav-lang-panel { grid-template-columns: 1fr 1fr; transform: none; } }
+/* Mid widths: the language menu shows only its globe; Support moves to the footer */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .nav-lang-btn span, .nav-lang-btn .nav-menu-caret { display: none; }
+  .site-nav > a[href="/support"] { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1020px) {
+  .site-nav > a[href="/blog"] { display: none; }
+}
+/* Translated pages: longer "Sign in" labels, so compact a little earlier */
+@media (min-width: 861px) and (max-width: 1360px) {
+  html:not([lang="en"]) .nav-lang-btn span, html:not([lang="en"]) .nav-lang-btn .nav-menu-caret { display: none; }
+  html:not([lang="en"]) .site-nav > a[href="/support"] { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  html:not([lang="en"]) .site-nav > a[href="/blog"] { display: none; }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  html:not([lang="en"]) .site-nav > a[href="/#pricing"] { display: none; }
+}
+@media (max-width: 860px) {
+  .nav-lang-btn { font-size: 20px; gap: 10px; justify-content: flex-start; }
+  .nav-lang-btn span { font-size: 18px; }
+  .nav-lang-btn .nav-menu-caret { margin-left: auto; }
+}

@@ -1597,3 +1597,24 @@
 .se-start-error a { color: #a50e0e; font-weight: 500; white-space: nowrap; }
 .se-ghost-stage.is-tall { aspect-ratio: 1080 / 1414; height: 100%; width: auto; }
 .se-ghost-stage img, .se-thumb.is-tall img { display: block; height: 100%; object-fit: cover; width: 100%; }
+/* Restyle and brand kit */
+.se-pop:has(.se-bk) { max-height: min(72vh, 640px); max-width: 340px; overflow-y: auto; width: 340px; }
+.se-bk-themes { display: grid; gap: 6px; grid-template-columns: repeat(4, 1fr); margin: 0 4px 6px; }
+.se-bk-theme { align-items: center; background: none; border: 1px solid transparent; border-radius: 10px; color: var(--se-ink); cursor: pointer; display: grid; gap: 3px; justify-items: center; padding: 4px 2px; }
+.se-bk-theme:hover, .se-bk-theme.is-on { border-color: var(--se-accent); }
+.se-bk-theme small { font-size: 11px; }
+.se-bk-sw { border: 1px solid var(--se-line); border-radius: 8px; display: grid; font-size: 15px; font-weight: 700; height: 34px; place-items: center; position: relative; width: 52px; }
+.se-bk-sw i { border-radius: 2px; bottom: 5px; height: 3px; left: 14px; position: absolute; right: 14px; }
+.se-bk-row { align-items: center; display: flex; gap: 8px; margin: 0 4px 8px; }
+.se-bk-row > label { display: grid; flex: 1; gap: 4px; min-width: 0; }
+.se-bk-row > label > span { color: var(--se-muted); font-size: 12px; }
+.se-bk-row select, .se-bk-logo select, .se-bk-find input { background: var(--se-btn); border: 1px solid transparent; border-radius: 8px; color: var(--se-ink); font: inherit; font-size: 13px; min-width: 0; padding: 6px 8px; width: 100%; box-sizing: border-box; }
+.se-bk-row .se-btn { flex: 1; justify-content: center; }
+.se-bk-row > .se-pop-item { flex: 1; margin: 0; }
+.se-bk-col { align-items: center; display: flex !important; flex-direction: column; gap: 3px; }
+.se-bk-col input, .se-bk-inline { background: none; border: 1px solid var(--se-line); border-radius: 8px; cursor: pointer; height: 30px; padding: 2px; width: 100%; }
+.se-bk-inline { height: 24px; margin-left: auto; width: 40px; }
+.se-bk-logo { align-items: center; display: grid; gap: 6px; grid-template-columns: auto auto 1fr; margin: 0 4px 8px; }
+.se-bk-logo .se-btn img { height: 18px; max-width: 48px; object-fit: contain; }
+.se-bk-logo input[type="range"] { grid-column: 1 / -1; width: 100%; }
+.se-bk-pro { background: #e8f0fe; border-radius: 999px; color: #0b57d0; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; margin-left: 6px; padding: 1px 7px; text-transform: none; }

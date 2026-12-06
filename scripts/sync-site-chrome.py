@@ -57,6 +57,34 @@ EDITORS = [
     ("/tools/edit-notebooklm-infographic", "Infographic editor", "infographic", "Fix text, move cards and icons, download PNG", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/>'),
 ]
 
+# Homepages in other languages (website/<dir>/index.html), for the language menu
+LANGS = [
+    ("", "en", "English"), ("es", "es", "Español"), ("pt", "pt-BR", "Português"), ("zh", "zh-Hans", "简体中文"),
+    ("vi", "vi", "Tiếng Việt"), ("id", "id", "Bahasa Indonesia"), ("de", "de", "Deutsch"), ("fr", "fr", "Français"), ("ja", "ja", "日本語"),
+]
+GLOBE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>'
+
+
+def lang_of(rel: str) -> str:
+    first = rel.split("/")[0] if "/" in rel else ""
+    return first if first in [d for d, _c, _n in LANGS if d] else ""
+
+
+def lang_menu(rel: str) -> str:
+    cur = lang_of(rel)
+    code = next(c for d, c, _n in LANGS if d == cur).split("-")[0].upper()
+    items = "\n".join(
+        f'              <a class="nav-menu-item nav-lang-item" href="/{d + "/" if d else ""}" hreflang="{c}" lang="{c}"{" aria-current=\"true\"" if d == cur else ""}>'
+        f'<span class="nav-menu-text"><strong>{n}</strong></span></a>'
+        for d, c, n in LANGS)
+    return f"""          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language">{GLOBE}<span>{code}</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+{items}
+            </div>
+          </div>"""
+
+
 NAV = [
     ("/features", "Features", "features"),
     ("@editors", "Editors", None),
@@ -107,6 +135,7 @@ def header_html(rel: str) -> str:
             continue
         attr = ' aria-current="page"' if key and key == current else ""
         links.append(f'          <a href="{href}"{attr}>{label}</a>')
+    links.append(lang_menu(rel))
     nav = "\n".join(links)
     return f"""<header class="site-header">
       <div class="site-header-inner">
@@ -199,10 +228,27 @@ STYLESHEET_RE = re.compile(r'<link rel="stylesheet" href="[^"]*(styles|features)
 LOCALIZED_DIRS = ("de/", "es/", "fr/", "it/", "nl/", "pt/")
 
 
+LANG_BLOCK_RE = re.compile(r'\n\s*<div class="nav-menu nav-lang">.*?\n          </div>(?=\n)', re.S)
+
+
+def add_lang_menu(path: Path, rel: str) -> bool:
+    """A translated page keeps its own header; only the language menu is put in (or refreshed)."""
+    src = path.read_text(encoding="utf-8")
+    out = LANG_BLOCK_RE.sub("", src)
+    m = re.search(r'\n\s*<div class="site-nav-actions">', out)
+    if not m or 'class="site-header"' not in out:
+        return False
+    out = out[:m.start()] + "\n" + lang_menu(rel) + out[m.start():]
+    if out != src:
+        path.write_text(out, encoding="utf-8")
+        return True
+    return False
+
+
 def sync(path: Path) -> bool:
     rel = path.relative_to(SITE).as_posix()
     if rel.startswith(LOCALIZED_DIRS):
-        return False
+        return add_lang_menu(path, rel)
     src = path.read_text(encoding="utf-8")
     out = src
 

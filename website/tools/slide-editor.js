@@ -80,6 +80,7 @@
           <span class="se-sep"></span>
           <button type="button" class="se-btn" data-act="original" title="Compare with the original slide">${ico("eye")}<span>Original</span></button>
           <button type="button" class="se-btn" data-pop="translate" title="Translate the slides into another language">${ico("globe")}<span>Translate</span></button>
+          <button type="button" class="se-btn" data-pop="restyle" title="Restyle every slide: theme, fonts, colours, your logo, find and replace">${ico("palette")}<span>Restyle</span></button>
         </div>
         <div class="se-bar-group">
           <button type="button" class="se-btn" data-act="present" title="Present from this slide (F5)">${ico("play")}<span>Present</span></button>
@@ -224,6 +225,7 @@
       alM: '<path d="M3 12h18M7 6v12h4V6zM14 8.5v7h4v-7z"/>',
       alB: '<path d="M3 20h18M7 4v12h4V4zM14 9v7h4V9z"/>',
       spacing: '<path d="M11 6h9M11 12h9M11 18h9M5 4v16M3 6l2-2 2 2M3 18l2 2 2-2"/>',
+      palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10" cy="7.5" r="1.2"/><circle cx="14.5" cy="7.5" r="1.2"/>',
       globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
       motion: '<path d="M4 17c3-8 7-8 9-3s5 5 7-3"/><circle cx="20" cy="8" r="1.4" fill="currentColor"/>',
       design: '<path d="M4 20 15 9M14 4l6 6M12.5 5.5l6 6"/><path d="M4 20l1-4 3 3z"/>',
@@ -1191,6 +1193,260 @@
     }
   }
 
+  /* ---------- Restyle and brand kit ---------- */
+  // One click restyles every slide: fonts, text and card colours, a background colour, your logo
+  // in a corner, the NotebookLM mark covered, and find & replace. A brand kit (saved on this
+  // computer) applies all of it to any deck; saving and reusing it, and the cover, are Pro.
+  const THEMES = [
+    { id: "clean", name: "Clean", head: "Arial", body: "Arial", ink: "#1f1f1f", text: "#3c4043", accent: "#0b57d0", card: "#f1f4f9", bg: "#ffffff" },
+    { id: "navy", name: "Navy", head: "Georgia", body: "Arial", ink: "#14213d", text: "#3a4560", accent: "#1d4ed8", card: "#e8eefc", bg: "#f7f9fc" },
+    { id: "paper", name: "Paper", head: "Georgia", body: "Georgia", ink: "#2b2118", text: "#4a3f35", accent: "#b45309", card: "#f3e9d8", bg: "#fbf7ef" },
+    { id: "forest", name: "Forest", head: "Trebuchet MS", body: "Verdana", ink: "#14342b", text: "#33524a", accent: "#2f7d5b", card: "#e3f1ea", bg: "#f6faf7" },
+    { id: "coral", name: "Coral", head: "Trebuchet MS", body: "Arial", ink: "#2d1b2e", text: "#4b3a4c", accent: "#e4572e", card: "#fde7df", bg: "#fffaf7" },
+    { id: "mono", name: "Mono", head: "Helvetica", body: "Helvetica", ink: "#111111", text: "#444444", accent: "#111111", card: "#eeeeee", bg: "#ffffff" },
+    { id: "night", name: "Night", head: "Verdana", body: "Verdana", ink: "#ffffff", text: "#d6dbe6", accent: "#8ab4f8", card: "#243049", bg: "#141b2d", bgOn: true }
+  ];
+  const KIT_KEY = "ntBrandKit";
+  const loadKit = () => { try { return JSON.parse(localStorage.getItem(KIT_KEY) || "null"); } catch (_e) { return null; } };
+  // What the panel holds between openings (the logo picked, the last settings)
+  const brand = { theme: "", head: "Arial", body: "Arial", ink: "#1f1f1f", text: "#3c4043", accent: "#0b57d0", card: "#f1f4f9", bg: "#ffffff", bgOn: false, shapes: true, logo: null, corner: "tr", size: 12, cover: false, scope: "all" };
+  const hexOk = (c) => /^#[0-9a-f]{6}$/i.test(c || "");
+  const lumOf = (c) => { const n = parseInt(String(c).slice(1), 16); return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
+  const within = (o, el, pad = 6) => el.x >= o.x - pad && el.y >= o.y - pad && el.x + el.w <= o.x + o.w + pad && el.y + el.h <= o.y + o.h + pad;
+
+  // Brightness behind a box: a shape under it, else the background colour, else the slide picture
+  const probe = document.createElement("canvas");
+  probe.width = probe.height = 6;
+  const probeCtx = probe.getContext("2d", { willReadFrequently: true });
+  function averageOf(s, x, y, w, h) {
+    const src = s.bgMode === "color" ? null : s.clean || s.original;
+    if (!src) return s.bgMode === "color" ? s.bgColor : "#ffffff";
+    probeCtx.clearRect(0, 0, 6, 6);
+    probeCtx.drawImage(src, Math.max(0, x), Math.max(0, y), Math.max(1, Math.min(w, s.w - x)), Math.max(1, Math.min(h, s.h - y)), 0, 0, 6, 6);
+    const d = probeCtx.getImageData(0, 0, 6, 6).data;
+    let r = 0, g = 0, b = 0;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    const n = d.length / 4, hx = (v) => Math.round(v / n).toString(16).padStart(2, "0");
+    return `#${hx(r)}${hx(g)}${hx(b)}`;
+  }
+  function behindLum(s, el) {
+    const at = s.elements.indexOf(el);
+    for (let k = at - 1; k >= 0; k -= 1) {
+      const o = s.elements[k];
+      if (isShape(o) && hexOk(o.fill) && within(o, el)) return lumOf(o.fill);
+      if (o.type === "image" && within(o, el)) return null; // on a picture: leave its colour alone
+    }
+    return lumOf(averageOf(s, el.x, el.y, el.w, el.h));
+  }
+  // A colour that reads on what's behind it
+  function readable(c, behind, darkFallback, lightFallback) {
+    if (behind === null) return null;
+    if (behind < 0.5 && lumOf(c) < 0.62) return lightFallback;
+    if (behind >= 0.5 && lumOf(c) > 0.55) return darkFallback;
+    return c;
+  }
+
+  function restyleSlide(s, o) {
+    const texts = s.elements.filter((e) => e.type === "text" && String(e.text).trim());
+    const sizes = texts.map((e) => e.fontSize).sort((a, b) => a - b);
+    const max = sizes[sizes.length - 1] || 0, median = sizes[Math.floor(sizes.length / 2)] || 0;
+    const headCut = texts.length > 1 ? Math.max(max * 0.72, median * 1.35) : 40;
+    if (o.bgOn) Object.assign(s, { bgMode: "color", bgColor: o.bg });
+    if (o.shapes) {
+      for (const e of s.elements) {
+        if (!isShape(e) || !hexOk(e.fill) || e.brand) continue;
+        if (e.w * e.h < s.w * s.h * 0.02) continue; // small marks and chart bars keep their colour
+        e.fill = lumOf(e.fill) > 0.82 ? o.card : o.accent;
+      }
+    }
+    for (const e of texts) {
+      const head = e.fontSize >= headCut;
+      e.fontFamily = head ? o.head : o.body;
+      const bl = behindLum(s, e);
+      // (text that was in a strong colour, a kicker or a highlight, takes the accent)
+      const vivid = hexOk(e.color) && (() => { const n = parseInt(e.color.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; return Math.max(r, g, b) - Math.min(r, g, b) > 90; })();
+      const c = readable(vivid ? o.accent : head ? o.ink : o.text, bl, head ? "#1f1f1f" : "#3c4043", head ? "#ffffff" : "#e8eaed");
+      if (!c) continue;
+      e.color = c;
+      const accent = readable(o.accent, bl, c, c) || c;
+      if (e.labelColor) e.labelColor = accent;
+      if (e.runs) e.runs = e.runs.map((r) => (r.color ? { ...r, color: accent } : r));
+      delete e._lines;
+    }
+  }
+
+  // The NotebookLM mark in the bottom-right corner: its text box or picture goes; anything left in
+  // the slide picture is covered with a patch in the colour around it.
+  function coverMark(s) {
+    let n = 0;
+    s.elements = s.elements.filter((e) => {
+      const corner = e.y > s.h * 0.82 && e.x > s.w * 0.55 && !e.brand;
+      const mark = corner && ((e.type === "text" && /notebook\s*lm/i.test(e.text) && e.text.length < 30) || (e.type === "image" && e.detected && e.w < s.w * 0.22 && e.h < s.h * 0.12));
+      if (mark) n += 1;
+      return !mark;
+    });
+    s.elements = s.elements.filter((e) => e.brand !== "cover");
+    const src = s.bgMode === "color" ? null : s.clean || s.original;
+    if (!src) return n;
+    const rx = Math.round(s.w * 0.72), ry = Math.round(s.h * 0.86), rw = s.w - rx, rh = s.h - ry;
+    const d = src.getContext("2d", { willReadFrequently: true }).getImageData(rx, ry, rw, rh).data;
+    // the colour around it: the corner region's own edge
+    const edge = [];
+    for (let x = 0; x < rw; x += 3) edge.push(4 * x, 4 * ((rh - 1) * rw + x));
+    for (let y = 0; y < rh; y += 3) edge.push(4 * (y * rw), 4 * (y * rw + rw - 1));
+    const med = [0, 1, 2].map((c) => edge.map((i) => d[i + c]).sort((a, b) => a - b)[edge.length >> 1]);
+    const off = (i) => Math.abs(d[i] - med[0]) + Math.abs(d[i + 1] - med[1]) + Math.abs(d[i + 2] - med[2]);
+    if (edge.filter((i) => off(i) > 36).length > edge.length * 0.12) return n; // a busy corner: leave it
+    let x0 = rw, y0 = rh, x1 = -1, y1 = -1;
+    for (let y = 2; y < rh - 2; y += 1) for (let x = 2; x < rw - 2; x += 1) if (off(4 * (y * rw + x)) > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0 || x1 - x0 > s.w * 0.25 || y1 - y0 > s.h * 0.1) return n;
+    const pad = Math.round(s.h * 0.01);
+    const hx = (v) => v.toString(16).padStart(2, "0");
+    s.elements.unshift({ id: S.id(), type: "rect", brand: "cover", x: rx + x0 - pad, y: ry + y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad, fill: `#${hx(med[0])}${hx(med[1])}${hx(med[2])}`, radius: 0, opacity: 1, stroke: "#1f1f1f", strokeWidth: 0 });
+    return n + 1;
+  }
+
+  function placeLogo(s, logo, corner, size) {
+    s.elements = s.elements.filter((e) => e.brand !== "logo");
+    if (!logo) return;
+    const w = Math.round(s.w * size / 100), h = Math.round(w * logo.h / logo.w), m = Math.round(s.w * 0.025);
+    const x = corner.includes("l") ? m : s.w - w - m, y = corner.includes("t") ? m : s.h - h - m;
+    s.elements.push({ id: S.id(), type: "image", brand: "logo", src: logo.src, x, y, w, h, opacity: 1, keepRatio: true });
+  }
+
+  // Pro: in the extension its upgrade dialog; on the website the account's plan
+  async function proOk() {
+    if (window.NotebookToolsPlan?.requirePro) return window.NotebookToolsPlan.requirePro("brand-kit");
+    if (!onWeb) return true;
+    let pro = false;
+    try { pro = (await window.NTAuth?.getProfile())?.plan === "pro"; } catch (_e) { pro = false; }
+    if (!pro) {
+      closePop();
+      statusWithButton("Saving your brand kit, applying it to any deck, and covering the NotebookLM mark are part of Pro: $49 once, for life.", "Get Pro", () => { location.href = "/account"; });
+      track("Brand kit upgrade shown", {});
+    }
+    return pro;
+  }
+
+  function readBrandForm() {
+    const v = (id) => $(`#${id}`)?.value;
+    Object.assign(brand, {
+      head: v("seBkHead") || brand.head, body: v("seBkBody") || brand.body,
+      ink: v("seBkInk") || brand.ink, text: v("seBkText") || brand.text, accent: v("seBkAccent") || brand.accent,
+      bgOn: !!$("#seBkBgOn")?.checked, bg: v("seBkBg") || brand.bg, shapes: !!$("#seBkShapes")?.checked,
+      corner: v("seBkCorner") || brand.corner, size: Number(v("seBkSize")) || brand.size, cover: !!$("#seBkCover")?.checked,
+      scope: $('input[name="seBkScope"]:checked')?.value || "all"
+    });
+    const t = THEMES.find((x) => x.id === brand.theme);
+    if (t) brand.card = t.card;
+  }
+
+  async function applyBrand({ kit = false } = {}) {
+    if (brand.cover && !(await proOk())) return;
+    await queue.catch(() => {});
+    const targets = brand.scope === "one" && !kit ? [slide()] : deck.slides.slice();
+    commit();
+    let covered = 0;
+    for (const s of targets) {
+      restyleSlide(s, brand);
+      placeLogo(s, brand.logo, brand.corner, brand.size);
+      if (brand.cover) covered += coverMark(s);
+    }
+    selected = null;
+    renderAll();
+    scheduleSave();
+    status(`Restyled ${targets.length} slide${targets.length === 1 ? "" : "s"}${brand.logo ? " with your logo" : ""}${brand.cover ? `; NotebookLM mark covered on ${covered}` : ""}. Ctrl+Z undoes it.`, "ok");
+    track("Deck restyled", { theme: brand.theme || "custom", slides: targets.length, logo: brand.logo ? "yes" : "no", cover: brand.cover ? "yes" : "no", kit: kit ? "yes" : "no" });
+  }
+
+  function replaceEverywhere(find, repl, matchCase) {
+    if (!find) return status("Type the words to find first.");
+    const re = new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), matchCase ? "g" : "gi");
+    let boxes = 0, hits = 0;
+    const changes = [];
+    for (const s of deck.slides) {
+      for (const el of s.elements) {
+        if (el.type !== "text" || !re.test(el.text)) continue;
+        re.lastIndex = 0;
+        hits += (el.text.match(re) || []).length;
+        // (without Match case, "Sleep" → "Rest" and "SLEEP" → "REST": the found word's case is kept)
+        changes.push([el, el.text.replace(re, (m) => matchCase || !repl ? repl : m === m.toUpperCase() && m.length > 1 ? repl.toUpperCase() : m[0] === m[0].toUpperCase() ? repl[0].toUpperCase() + repl.slice(1) : repl)]);
+      }
+    }
+    if (!changes.length) return status(`“${find}” isn't on any slide.`);
+    commit();
+    for (const [el, text] of changes) {
+      if (el.runs) el.runs = S.remapRuns(el.text, text, el.runs);
+      el.text = text;
+      delete el._lines;
+      boxes += 1;
+    }
+    renderAll();
+    scheduleSave();
+    status(`Replaced ${hits} time${hits === 1 ? "" : "s"} in ${boxes} text box${boxes === 1 ? "" : "es"}. Ctrl+Z undoes it.`, "ok");
+    track("Deck find and replace", { hits, boxes });
+  }
+
+  function restylePop() {
+    const kit = loadKit();
+    const fontOpts = (cur) => FONTS.map((f) => `<option${f === cur ? " selected" : ""}>${esc(f)}</option>`).join("");
+    const colour = (id, label, value) => `<label class="se-bk-col"><input type="color" id="${id}" value="${value}"><span>${label}</span></label>`;
+    return `<div class="se-bk">
+      <p class="se-pop-title">Restyle every slide</p>
+      <div class="se-bk-themes">${THEMES.map((t) => `<button type="button" class="se-bk-theme${brand.theme === t.id ? " is-on" : ""}" data-act="bk-theme" data-theme="${t.id}" title="${t.name}: ${t.head} headings"><span class="se-bk-sw" style="background:${t.bg};color:${t.ink};font-family:${S.cssFamily(t.head).replace(/"/g, "'")}">Aa<i style="background:${t.accent}"></i></span><small>${t.name}</small></button>`).join("")}</div>
+      <p class="se-pop-sub">Fonts</p>
+      <div class="se-bk-row"><label><span>Headings</span><select id="seBkHead">${fontOpts(brand.head)}</select></label><label><span>Text</span><select id="seBkBody">${fontOpts(brand.body)}</select></label></div>
+      <p class="se-pop-sub">Colours</p>
+      <div class="se-bk-row">${colour("seBkInk", "Headings", brand.ink)}${colour("seBkText", "Text", brand.text)}${colour("seBkAccent", "Accent", brand.accent)}</div>
+      <label class="se-pop-item"><input type="checkbox" id="seBkShapes"${brand.shapes ? " checked" : ""}> Recolour cards and boxes</label>
+      <label class="se-pop-item"><input type="checkbox" id="seBkBgOn"${brand.bgOn ? " checked" : ""}> Plain background <input type="color" id="seBkBg" value="${brand.bg}" class="se-bk-inline"></label>
+      <p class="se-pop-sub">Your logo</p>
+      <div class="se-bk-logo">
+        <button type="button" class="se-btn" data-act="bk-logo">${brand.logo ? `<img src="${brand.logo.src}" alt="">Change` : `${ico("image")}<span>Choose logo</span>`}</button>
+        ${brand.logo ? '<button type="button" class="se-btn is-icon" data-act="bk-logo-clear" title="No logo">×</button>' : ""}
+        <select id="seBkCorner" title="Corner">${[["tr", "Top right"], ["tl", "Top left"], ["br", "Bottom right"], ["bl", "Bottom left"]].map(([v, l]) => `<option value="${v}"${brand.corner === v ? " selected" : ""}>${l}</option>`).join("")}</select>
+        <input type="range" id="seBkSize" min="5" max="25" value="${brand.size}" title="Logo size">
+      </div>
+      <label class="se-pop-item"><input type="checkbox" id="seBkCover"${brand.cover ? " checked" : ""}> Cover the NotebookLM mark <span class="se-bk-pro">Pro</span></label>
+      <div class="se-seg se-tr-scope"><label><input type="radio" name="seBkScope" value="all"${brand.scope !== "one" ? " checked" : ""}>All slides</label><label><input type="radio" name="seBkScope" value="one"${brand.scope === "one" ? " checked" : ""}>This slide</label></div>
+      <button type="button" class="se-btn is-primary se-tr-go" data-act="bk-apply">${ico("palette")}<span>Apply</span></button>
+      <p class="se-pop-sub">My brand kit <span class="se-bk-pro">Pro</span></p>
+      <div class="se-bk-row">
+        <button type="button" class="se-btn" data-act="bk-save">Save as my kit</button>
+        <button type="button" class="se-btn" data-act="bk-use"${kit ? "" : " disabled"} title="${kit ? "Apply your saved fonts, colours and logo to every slide" : "Save a kit first"}">Apply my kit</button>
+      </div>
+      <p class="se-pop-sub">Find and replace</p>
+      <div class="se-bk-row se-bk-find"><input type="text" id="seBkFind" placeholder="Find"><input type="text" id="seBkRepl" placeholder="Replace with"></div>
+      <div class="se-bk-row"><label class="se-pop-item"><input type="checkbox" id="seBkCase"> Match case</label><button type="button" class="se-btn" data-act="bk-replace">Replace all</button></div>
+      <p class="se-pop-note">Fonts and colours stay editable, and carry into the PowerPoint. Ctrl+Z undoes any of it.</p>
+    </div>`;
+  }
+
+  const logoInput = document.createElement("input");
+  logoInput.type = "file";
+  logoInput.accept = "image/png,image/jpeg,image/webp,image/svg+xml";
+  logoInput.id = "seBkLogoInput";
+  logoInput.hidden = true;
+  app.append(logoInput);
+  logoInput.addEventListener("change", async () => {
+    const file = logoInput.files?.[0];
+    logoInput.value = "";
+    if (!file) return;
+    const src = await new Promise((resolve) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file); });
+    const im = new Image();
+    im.src = src;
+    await im.decode().catch(() => {});
+    brand.logo = { src, w: im.naturalWidth || 400, h: im.naturalHeight || 200 };
+    reopenRestyle();
+  });
+  function reopenRestyle(read = true) {
+    const btn = app.querySelector('[data-pop="restyle"]');
+    if (!btn) return;
+    if (read) readBrandForm();
+    closePop();
+    openPop(btn);
+  }
+
   /* ---------- Popovers (colours, shapes, arrange) ---------- */
   let popFor = null; // { kind, prop }
   function closePop() {
@@ -1240,6 +1496,10 @@
     }
     if (kind === "translate") {
       html = translatePop();
+      popFor = { kind, btn };
+    }
+    if (kind === "restyle") {
+      html = restylePop();
       popFor = { kind, btn };
     }
     pop.innerHTML = html;
@@ -1755,6 +2015,34 @@
     },
     original: (btn) => { showOriginal = !showOriginal; btn.classList.toggle("is-on", showOriginal); selected = null; renderStage(); renderPanels(); },
     present: () => present(cur),
+    "bk-theme": (b) => {
+      const t = THEMES.find((x) => x.id === b.dataset.theme);
+      if (!t) return;
+      readBrandForm();
+      Object.assign(brand, { theme: t.id, head: t.head, body: t.body, ink: t.ink, text: t.text, accent: t.accent, card: t.card, bg: t.bg, bgOn: !!t.bgOn || brand.bgOn && t.bgOn !== false });
+      reopenRestyle(false);
+      void applyBrand();
+    },
+    "bk-apply": () => { readBrandForm(); brand.theme = brand.theme || "custom"; void applyBrand(); },
+    "bk-logo": () => { readBrandForm(); logoInput.click(); },
+    "bk-logo-clear": () => { brand.logo = null; reopenRestyle(); },
+    "bk-save": async () => {
+      readBrandForm();
+      if (!(await proOk())) return;
+      const { scope: _s, ...kit } = brand;
+      try { localStorage.setItem(KIT_KEY, JSON.stringify(kit)); } catch (_e) { return status("Couldn't save the kit (the logo may be too large).", "error"); }
+      reopenRestyle();
+      status("Saved as your brand kit. Use “Apply my kit” on any deck.", "ok");
+      track("Brand kit saved", { logo: brand.logo ? "yes" : "no" });
+    },
+    "bk-use": async () => {
+      const kit = loadKit();
+      if (!kit || !(await proOk())) return;
+      Object.assign(brand, kit, { scope: "all" });
+      closePop();
+      void applyBrand({ kit: true });
+    },
+    "bk-replace": () => replaceEverywhere($("#seBkFind")?.value || "", $("#seBkRepl")?.value || "", !!$("#seBkCase")?.checked),
     "translate-go": () => {
       const to = $("#seTrTo")?.value;
       const scope = app.querySelector('#sePop input[name="seTrScope"]:checked')?.value || "all";

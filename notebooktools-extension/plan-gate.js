@@ -45,6 +45,7 @@
     "notebook-merge": "Compare, merge and copy sources between notebooks",
     "source-notes": "Highlights and notes on sources",
     "hub-bulk": "Bulk actions in the notebooks dashboard",
+    "brand-kit": "Brand kit: your fonts, colours and logo on every deck",
   };
 
   function storageGet(keys) {

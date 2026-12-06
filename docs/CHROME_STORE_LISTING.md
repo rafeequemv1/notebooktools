@@ -1,4 +1,4 @@
-# Chrome Web Store listing: NotebookTools v0.16.1
+# Chrome Web Store listing: NotebookTools v0.16.2
 
 NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so this is an
 **update**: upload the new package, then update the listing text, images and privacy tab.
@@ -9,7 +9,7 @@ NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so t
 bash scripts/build-extension-zip.sh
 ```
 
-Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.16.1).
+Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.16.2).
 
 ## Images
 
@@ -42,6 +42,7 @@ FREE
 • Highlights: right-click selected text → Add to NotebookLM
 • Bulk import queue and a source-limit meter on every notebook
 • Slide editor: open a NotebookLM slide deck, fix any word, move pictures, translate it into 36 languages, and download an editable PowerPoint or PDF
+• Restyle a deck in one click: themes, fonts, colours, your logo on every slide, find and replace (Pro: save your brand kit and reuse it on any deck)
 • Infographic editor: an "Edit infographic" button on NotebookLM infographics: fix any word, move cards and icons, download PNG
 • Flashcards and quizzes: export to Anki, Quizlet, Kahoot, Wayground (Quizizz), Moodle, CSV or a printable sheet
 • Notebooks dashboard: every notebook in one place with search, pins and favorites
