@@ -1,0 +1,470 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 匯出 PDF：3 種儲存對話的方法</title>
+    <meta
+      name="description"
+      content="NotebookLM 沒有一鍵匯出對話的功能。你可以把回答存成筆記、將筆記匯出到 Google 文件、列印成 PDF，或使用 Chrome 擴充功能匯出 PDF、Word 和 Markdown。"
+    >
+    <meta name="keywords" content="NotebookLM 匯出 PDF, 儲存 NotebookLM 對話, 下載 NotebookLM 筆記, NotebookLM 轉 Word, NotebookLM 轉 PDF Chrome 擴充功能, 匯出 NotebookLM 對話">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh-tw/blog/export-notebooklm-to-pdf">
+    <link rel="alternate" type="text/markdown" href="/blog/export-notebooklm-to-pdf.md">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/export-notebooklm-to-pdf">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/export-notebooklm-to-pdf">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="NotebookLM 匯出 PDF：3 種儲存對話的方法">
+    <meta property="og:description" content="NotebookLM 原生能儲存什麼、複製貼上和列印成 PDF 的替代做法，以及如何把整段對話或最後一則回答匯出為 PDF、Word 或 Markdown。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh-tw/blog/export-notebooklm-to-pdf">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/export-notebooklm-to-pdf.jpg">
+    <meta property="article:published_time" content="2026-11-19">
+    <meta property="article:modified_time" content="2026-11-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 匯出 PDF：3 種儲存對話的方法">
+    <meta name="twitter:description" content="NotebookLM 原生能儲存什麼、複製貼上和列印成 PDF 的替代做法，以及如何把整段對話或最後一則回答匯出為 PDF、Word 或 Markdown。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/export-notebooklm-to-pdf.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "inLanguage": "zh-Hant",
+          "headline": "如何將 NotebookLM 匯出為 PDF、Word 或 Markdown",
+          "description": "NotebookLM 沒有一鍵匯出對話的功能。你可以把回答存成筆記、將筆記匯出到 Google 文件、列印成 PDF，或使用 Chrome 擴充功能匯出 PDF、Word 和 Markdown。",
+          "datePublished": "2026-11-19",
+          "dateModified": "2026-11-19",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/export-notebooklm-to-pdf.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh-tw/blog/export-notebooklm-to-pdf"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "部落格",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教學",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM 匯出 PDF",
+              "item": "https://www.notebooktools.com/zh-tw/blog/export-notebooklm-to-pdf"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "可以匯出 NotebookLM 的對話嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "就 Google 公開的說明頁面來看，沒有內建按鈕可以匯出。你可以複製回覆、把回覆存成筆記，再將筆記匯出到 Google 文件。像 NotebookTools 這樣的 Chrome 擴充功能，則能把整段對話匯出為 Markdown、純文字、JSON、CSV、HTML 或 PDF。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何把 NotebookLM 對話存成 PDF？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "把回答存成筆記，將筆記匯出到 Google 文件，然後在文件中選擇「檔案」、「下載」、「PDF 文件」。把網頁列印成 PDF 也可以，但會連側邊面板和按鈕一起印出來。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何把 NotebookLM 匯出成 Word？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "將筆記匯出到 Google 文件，再下載為 Microsoft Word (.docx)；或使用 NotebookTools 的最後回答匯出功能，直接儲存成 Word 檔。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以下載 NotebookLM 的筆記嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以從筆記選單把筆記匯出到 Google 文件，再從 Google 文件下載成 PDF、Word 或其他格式。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "有能把 NotebookLM 轉成 PDF 的 Chrome 擴充功能嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "有。NotebookTools 是一款獨立的 Chrome 擴充功能，能在 NotebookLM 中加入「匯出對話」和最後回答匯出功能。匯入功能免費；對話匯出包含在一次性 $49 的 Pro 方案中。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "匯出後還會保留 NotebookLM 的引用嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "存成筆記時，NotebookLM 內的行內引用會保留下來。匯出到 NotebookLM 以外的檔案則會失去可點選的引用，如果你需要引用，請要求 NotebookLM 在內文中寫出來源名稱。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog" aria-current="page">Blog</a>
+          <a href="/tools">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/export-notebooklm-to-pdf" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="導覽路徑">
+        <a href="/blog">部落格</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/category/tutorials">教學</a>
+        <span aria-hidden="true">/</span>
+        <span>NotebookLM 匯出 PDF</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">教學</span>
+          <h1>如何將 NotebookLM 匯出為 PDF、Word 或 Markdown</h1>
+          <div class="blog-article-byline">
+            <span>更新於 <time datetime="2026-11-19">2026 年 11 月 19 日</time></span>
+            <span class="blog-article-dot">·</span>
+            <span>閱讀時間 8 分鐘</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/export-notebooklm-to-pdf.webp" alt="如何將 NotebookLM 匯出為 PDF、Word 或 Markdown" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">簡短回答</p>
+            <p><strong>NotebookLM 沒有公開說明過任何能把整段對話匯出成 PDF 或 Word 的按鈕。</strong> 原生功能方面，你可以複製回覆、用 <strong>「儲存至筆記」</strong>把回覆存成筆記，再把筆記傳送到 Google 文件，在那裡透過 <em>「檔案」&rarr;「下載」</em> 取得 PDF 或 Word (.docx)。如果想一鍵匯出整段對話或乾淨的單則回答，可以使用 NotebookTools 這類 Chrome 擴充功能，匯出成 PDF、Word 或 Markdown。</p>
+          </div>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">一鍵匯出 NotebookLM 對話</p>
+              <p>匯入功能免費。Pro（$49 一次付費，終身使用）加入將對話匯出為 PDF、Word 和 Markdown 的功能，還有筆記本儀表板、來源管理工具（重複項目掃描、Drive 重新整理）、Studio 檔案、部落格和輪播圖產生器、快照，以及支援 / 指令的提示詞庫。</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免費加到 Chrome</a>
+              <a class="post-cta-link" href="/features/chat-export">查看對話匯出 &rarr;</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <p>
+            NotebookLM（現名 Gemini Notebook）很擅長根據你的來源回答問題，但要把這些回答 <em>帶出來</em> 就難多了。老師想要可以列印的學習單，學生想要 PDF 格式的複習筆記，研究人員想把對話存下來當作紀錄。本指南介紹 NotebookLM 本身能做到的事、兩種手動替代做法，以及一鍵完成的方法。
+          </p>
+
+          <h2 id="options">各種方法一覽</h2>
+          <div class="post-table-wrap">
+            <table class="post-table">
+              <thead>
+                <tr><th>方法</th><th>你會得到什麼</th><th>格式</th><th>工作量</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>複製回覆</th><td>單則回答，貼到你想要的地方</td><td>取決於你貼上的應用程式</td><td>單則回答很輕鬆，長對話就很費工</td></tr>
+                <tr><th>存成筆記，再匯出到文件</th><td>每則筆記一則回答，保留格式</td><td>Google 文件，再從文件下載 PDF 或 .docx</td><td>中等</td></tr>
+                <tr><th>用瀏覽器列印成 PDF</th><td>頁面上看得到的所有內容</td><td>PDF</td><td>低，但輸出很雜亂</td></tr>
+                <tr><th>NotebookTools 對話匯出（Pro）</th><td>整段對話，或只有最後一則回答</td><td>對話：Markdown、純文字、JSON、CSV、HTML、PDF。最後回答：PDF、Word、Markdown</td><td>一鍵完成</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="native">NotebookLM 原生能做什麼</h2>
+          <p>
+            Google 的說明頁面介紹了三種在 NotebookLM 內保留回答的方法，但都無法把完整對話匯出成檔案。
+          </p>
+          <ul>
+            <li><strong>複製回覆。</strong> 對話中的每則回答都有複製選項。你可以把它貼到文件、Word 或電子郵件中，但引用不會以可用的連結形式一起帶過去。</li>
+            <li><strong>儲存至筆記。</strong> 在你喜歡的回答下方選擇 <strong>「儲存至筆記」</strong>。Google 表示，筆記會保留原本的格式，包括表格和行內引用。筆記會放在筆記本中，就在你的 Studio 產出旁邊。</li>
+            <li><strong>將筆記轉換為來源。</strong> 儲存的筆記可以轉換成來源，讓 NotebookLM 在之後的回答和 Studio 產出中引用它。這能把回答保留在筆記本裡，但不會給你一個檔案。</li>
+          </ul>
+          <p>
+            Google 的說明也提到筆記選單中有一個 <strong>「匯出至文件」</strong> 選項，會在新分頁中把筆記開成一份新的 Google 文件。你在文件中做的修改不會同步回筆記。就 Google 公開的說明文件來看，沒有內建匯出完整對話紀錄的功能。另外要注意，複製筆記本時會複製來源和 Studio 內容，但不會複製對話紀錄或筆記，所以對話很容易遺失。
+          </p>
+
+          <h2 id="docs-route">替代做法 1：存成筆記，再從 Google 文件下載</h2>
+          <p>如果只有幾則回答，這是最乾淨的免費做法，能得到真正的 PDF 或 Word 檔。</p>
+          <ol>
+            <li>在 NotebookLM 對話中提問，等待完整的回答。</li>
+            <li>在回答下方選擇 <strong>「儲存至筆記」</strong> 。</li>
+            <li>開啟筆記，打開它的選單（三個點），然後選擇 <strong>「匯出至文件」</strong>。新的 Google 文件會在新分頁中開啟。</li>
+            <li>視需要在 Google 文件中整理版面：標題、分頁符號、文件名稱。</li>
+            <li>選擇 <em>「檔案」&rarr;「下載」</em> ，然後選擇 <em>「PDF 文件」</em> 或 <em>「Microsoft Word (.docx)」</em>。</li>
+          </ol>
+          <p>
+            每則回答都要重複一次。如果對話有二十則回答，就是二十則筆記和二十份文件，或是要大量複製貼上到同一份文件中。如果你帳戶中的選單看起來不一樣，可能是 Google 的說明撰寫後選項名稱有所變更，但做法是一樣的。
+          </p>
+
+          <h2 id="print">替代做法 2：把網頁列印成 PDF</h2>
+          <p>
+            所有桌面瀏覽器都能把目前的網頁存成 PDF。在 Chrome 中按下 <kbd>Ctrl</kbd>+<kbd>P</kbd> (<kbd>&#8984;</kbd>+<kbd>P</kbd> 適用於 Mac) 並選擇 <em>「另存為 PDF」</em> 作為目的地。
+          </p>
+          <p>
+            緊急時可以應急，但結果很少能直接當講義使用。NotebookLM 是三欄式的應用程式：PDF 常常會包含「來源」和 Studio 面板、長對話只會印出螢幕上看得到的部分，而且會保留按鈕和引用標籤。需要快速留個紀錄時再用，不適合用來製作乾淨的文件。
+          </p>
+
+          <h2 id="notebooktools">一鍵完成：NotebookTools 對話匯出</h2>
+          <p>
+            NotebookTools 是一款獨立的 NotebookLM 專用 Chrome 擴充功能。它的 Pro 方案在 NotebookLM 頁面中加入兩種匯出工具。 <a href="/features/chat-export">將 NotebookLM 對話匯出為 PDF</a> 功能頁面展示了這兩種工具的實際操作。
+          </p>
+          <h3>匯出整段對話</h3>
+          <ol>
+            <li>從 Chrome Web Store 安裝 NotebookTools，並在 NotebookLM 中開啟一本筆記本。</li>
+            <li>點選 <strong>「匯出對話」</strong>，這是 NotebookTools 加在對話框上方的按鈕。</li>
+            <li>選擇格式：Markdown、純文字、JSON、CSV、HTML 或 PDF。</li>
+            <li>檔案會以筆記本名稱命名並下載。選擇 PDF 時，會開啟一個可直接列印的頁面；選擇 <em>「另存為 PDF」</em>。</li>
+          </ol>
+          <h3>只匯出最後一則回答</h3>
+          <p>
+            製作考卷或學習單的老師，通常只需要一則排成頁面的回答。最後回答匯出功能會保留標題、編號清單、表格和粗體字，並略去引用標籤、按鈕和你的提示詞。你可以存成：
+          </p>
+          <ul>
+            <li><strong>PDF</strong>：一個可直接列印的檢視畫面，用瀏覽器的 <em>「另存為 PDF」</em>儲存。在列印對話框中關閉「頁首和頁尾」，頁面會更乾淨。</li>
+            <li><strong>Word</strong>：Word（以及 Google 文件）能開啟並編輯的 .doc 檔。</li>
+            <li><strong>Markdown</strong>：適用於 Obsidian、Notion、GitHub 或任何筆記應用程式。</li>
+          </ul>
+
+          <h2 id="which">該選哪種格式？</h2>
+          <div class="post-table-wrap">
+            <table class="post-table">
+              <thead>
+                <tr><th>你想要&hellip;</th><th>最佳格式</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>列印學習單或講義</th><td>PDF（最後回答）</td></tr>
+                <tr><th>分享前先編輯文字</th><td>Word，或「匯出至文件」</td></tr>
+                <tr><th>在 Obsidian 或 Notion 中保存筆記</th><td>Markdown</td></tr>
+                <tr><th>保存完整的研究紀錄</th><td>整段對話匯出為 PDF 或 HTML</td></tr>
+                <tr><th>在試算表中分析問題和回答</th><td>CSV 或 JSON</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="tips">讓匯出結果更乾淨的技巧</h2>
+          <ul>
+            <li><strong>直接要求你想要的版面。</strong> 「請把這個整理成學習單，包含編號題目，並在最後附上解答」，這樣得到的頁面會比事後整理更好。我們的 <a href="/blog/best-notebooklm-prompts">NotebookLM 提示詞指南</a> 有更多範例。</li>
+            <li><strong>盡量要求用表格呈現。</strong> 表格匯出成 Word 和 PDF 時能完整保留，也方便快速瀏覽。</li>
+            <li><strong>清除對話前先匯出。</strong> 對話一旦刪除，除非你已經存成筆記，否則回答就會消失。</li>
+            <li><strong>留意引用。</strong> 匯出到 NotebookLM 以外的內容會失去可點選的引用。如果你需要說明某個論點的出處，請要求 NotebookLM 在內文中寫出來源名稱。</li>
+            <li><strong>會重複使用的回答就存成筆記。</strong> 存成筆記後再轉換成來源，之後的回答就能以它為基礎。</li>
+          </ul>
+          <p>
+            學生可以搭配 <a href="/blog/how-to-use-notebooklm-to-study">如何用 NotebookLM 讀書</a>中的學習流程：在對話中產生讀書指南或測驗，再匯出成 PDF 離線複習。
+          </p>
+
+          <h2 id="faq">常見問題</h2>
+          <h3>可以匯出 NotebookLM 的對話嗎？</h3>
+          <p>就 Google 公開的說明頁面來看，沒有內建按鈕可以匯出。你可以複製回覆、把回覆存成筆記，再將筆記匯出到 Google 文件。像 NotebookTools 這樣的 Chrome 擴充功能，則能把整段對話匯出為 Markdown、純文字、JSON、CSV、HTML 或 PDF。</p>
+          <h3>如何把 NotebookLM 對話存成 PDF？</h3>
+          <p>把回答存成筆記，將筆記匯出到 Google 文件，然後在文件中選擇「檔案」、「下載」、「PDF 文件」。把網頁列印成 PDF 也可以，但會連側邊面板和按鈕一起印出來。</p>
+          <h3>如何把 NotebookLM 匯出成 Word？</h3>
+          <p>將筆記匯出到 Google 文件，再下載為 Microsoft Word (.docx)；或使用 NotebookTools 的最後回答匯出功能，直接儲存成 Word 檔。</p>
+          <h3>可以下載 NotebookLM 的筆記嗎？</h3>
+          <p>可以從筆記選單把筆記匯出到 Google 文件，再從 Google 文件下載成 PDF、Word 或其他格式。</p>
+          <h3>有能把 NotebookLM 轉成 PDF 的 Chrome 擴充功能嗎？</h3>
+          <p>有。NotebookTools 是一款獨立的 Chrome 擴充功能，能在 NotebookLM 中加入「匯出對話」和最後回答匯出功能。匯入功能免費；對話匯出包含在一次性 $49 的 Pro 方案中。</p>
+          <h3>匯出後還會保留 NotebookLM 的引用嗎？</h3>
+          <p>存成筆記時，NotebookLM 內的行內引用會保留下來。匯出到 NotebookLM 以外的檔案則會失去可點選的引用，如果你需要引用，請要求 NotebookLM 在內文中寫出來源名稱。</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 取得" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            延伸閱讀： <a href="/features/chat-export">對話匯出</a> ·
+            <a href="/blog/how-to-use-notebooklm-to-study">用 NotebookLM 讀書</a> ·
+            <a href="/blog/best-notebooklm-prompts">NotebookLM 提示詞</a> ·
+            <a href="/blog/notebooklm-tutorial-beginners">新手教學</a> ·
+            <a href="/blog/category/tutorials">教學</a> ·
+            <a href="/blog">所有部落格文章</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="安裝 NotebookTools">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>一鍵匯入 NotebookLM</h2>
+            <p>免費的 Chrome 擴充功能。把 YouTube、網頁、X 貼文和畫線重點匯入你的筆記本。</p>
+            <ul class="blog-cta-features">
+              <li>YouTube 觀看頁按鈕</li>
+              <li>右鍵點選任何畫線重點</li>
+              <li>使用你的 Google 登入</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 取得" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">免費 · 不需額外帳號</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 13 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>
