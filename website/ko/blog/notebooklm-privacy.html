@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM은 내 데이터로 학습할까? 아니요: 개인정보 규칙 정리</title>
+    <meta
+      name="description"
+      content="아니요. Google은 일반적인 사용에서 NotebookLM이 내 소스, 채팅, 업로드 자료로 모델을 학습시키지 않는다고 밝힙니다. 피드백은 예외이며, Workspace는 보호 수준이 더 높습니다."
+    >
+    <meta name="keywords" content="NotebookLM 개인정보, NotebookLM 데이터 학습, NotebookLM 데이터, Google NotebookLM 학습, NotebookLM Workspace 개인정보 보호">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/ko/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/notebooklm-privacy">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-privacy">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:title" content="NotebookLM은 내 데이터로 학습할까? 아니요: 개인정보 규칙 정리">
+    <meta property="og:description" content="아니요. Google은 일반적인 사용에서 NotebookLM이 내 소스, 채팅, 업로드 자료로 모델을 학습시키지 않는다고 밝힙니다. 피드백은 예외이며, Workspace는 보호 수준이 더 높습니다.">
+    <meta property="og:url" content="https://www.notebooktools.com/ko/blog/notebooklm-privacy">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg">
+    <meta property="article:published_time" content="2026-08-23">
+    <meta property="article:modified_time" content="2026-11-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM은 내 데이터로 학습할까? 아니요: 개인정보 규칙 정리">
+    <meta name="twitter:description" content="NotebookLM 학습, 피드백, Workspace 보호에 대해 Google이 밝힌 내용.">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "NotebookLM 개인정보: Google은 내 데이터로 AI를 학습시킬까?",
+      "description": "Google은 일반적인 NotebookLM 콘텐츠가 기반 생성형 AI 모델 학습에 사용되지 않는다고 밝힙니다. 피드백은 예외입니다. Workspace 사용자는 더 강력한 보호를 받습니다.",
+      "datePublished": "2026-08-23",
+      "author": {
+        "@type": "Organization",
+        "name": "NotebookTools"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotebookTools",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.notebooktools.com/assets/blog/og/notebooklm-privacy.jpg"
+        }
+      },
+      "mainEntityOfPage": "https://www.notebooktools.com/ko/blog/notebooklm-privacy",
+      "dateModified": "2026-11-19",
+      "inLanguage": "ko"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://www.notebooktools.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NotebookLM 팁",
+          "item": "https://www.notebooktools.com/blog/category/notebooklm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "NotebookLM 개인정보",
+          "item": "https://www.notebooktools.com/ko/blog/notebooklm-privacy"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "NotebookLM은 내 데이터로 학습하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google에 따르면, 일반적인 사용 중에는 NotebookLM 콘텐츠가 Google의 기반 생성형 AI 모델 학습에 직접 사용되지 않습니다. 중요한 예외는 피드백입니다. 좋아요 또는 싫어요를 누르면 관련 콘텐츠가 검토되어 Google 제품과 머신러닝 기술 개선에 사용될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLM은 비공개인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대체로 그렇지만, 두 가지 주의할 점이 있습니다. Google은 일반적인 사용 중에는 노트북 콘텐츠가 기반 AI 모델 학습에 사용되지 않는다고 말합니다. 하지만 개인 계정에서는 제출한 피드백과 관련 콘텐츠가 교육받은 팀에 의해 검토될 수 있으며, Google 계정과 분리된 상태로 최대 3년간 보관될 수 있습니다. 또한 노트북을 공유하면 다른 사람이 그 내용에 접근할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기밀 문서에 NotebookLM을 써도 안전한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google의 현재 정책은 일반적인 연구와 공부에는 안심할 만하지만, 개인정보 보호와 기밀 유지는 서로 다른 문제입니다. 기밀 파일을 업로드하기 전에 소속 기관의 AI 정책을 확인하고, 해당 자료를 업로드할 권한이 있는지 확인하고, 가능하면 관리형 Workspace 계정을 사용하고, 민감한 내용을 피드백으로 제출하지 마세요. 노트북을 공유하면 다른 사람이 그 내용에 접근할 수도 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google Workspace를 쓰면 NotebookLM 개인정보 보호가 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. Google은 Google Workspace 및 Workspace for Education 사용자의 노트북 업로드, 질문, 모델 응답은 피드백을 제공한 경우에도 사람 검토자가 검토하지 않으며 AI 모델 학습에도 사용되지 않는다고 밝힙니다. Google Cloud 사용자는 프로젝트 수준의 추가 보호를 받습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "업무용 리서치에 개인 Gmail 계정을 써도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파일이 기밀이라면 관리형 Workspace 계정과 소속 기관이 승인한 도구를 사용하는 것이 좋습니다. 개인 계정의 피드백 규칙은 보호 수준이 더 낮습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookTools로 가져오면 이 내용이 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. NotebookTools는 이미 로그인된 NotebookLM / Google 세션으로 소스를 보낼 뿐입니다. 노트북 자체에는 여전히 Google의 NotebookLM 개인정보 보호 약관이 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google의 현재 정책은 어디에서 볼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gemini Notebook의 '개인정보 보호 및 이용약관' 페이지부터 확인하세요. 정책은 바뀔 수 있으니 민감한 파일을 업로드하기 전에 꼭 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/ko/" aria-label="NotebookTools 홈">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
+          <a href="/ko/features">기능</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">편집기<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/ko/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>슬라이드 편집기</strong><small>PDF 슬라이드를 편집 가능한 PowerPoint로 변환</small></span></a>
+              <a class="nav-menu-item" href="/ko/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>인포그래픽 편집기</strong><small>텍스트 수정, 카드와 아이콘 이동, PNG 다운로드</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">사용 대상<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/ko/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>학생</strong><small>학습 가이드, 플래시카드, 복습용 팟캐스트</small></span></a>
+              <a class="nav-menu-item" href="/ko/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>교사</strong><small>수업 계획, 퀴즈, 수업 자료</small></span></a>
+              <a class="nav-menu-item" href="/ko/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>연구자</strong><small>문헌 검토와 체계적인 출처 관리</small></span></a>
+              <a class="nav-menu-item" href="/ko/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>콘텐츠 크리에이터</strong><small>리서치, 대본, 게시물, 캐러셀</small></span></a>
+            </div>
+          </div>
+          <a href="/ko/#pricing">요금</a>
+          <a href="/ko/blog" aria-current="page">블로그</a>
+          <a href="/ko/tools">무료 도구</a>
+          <a href="/support">지원</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="언어"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>KO</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-privacy" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-privacy" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-privacy" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-privacy" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-privacy" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/blog/notebooklm-privacy" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/blog/notebooklm-privacy" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/blog/notebooklm-privacy" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/blog/notebooklm-privacy" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/blog/notebooklm-privacy" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/blog/notebooklm-privacy" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/blog/notebooklm-privacy" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/blog/notebooklm-privacy" hreflang="ko" lang="ko" aria-current="true"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Chrome에 추가 — 무료</a>
+            <a class="button button-ghost" href="/ko/#pricing">Pro 구매 — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Chrome에 추가</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="메뉴 열기">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="이동 경로">
+        <a href="/ko/blog">블로그</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/category/notebooklm">NotebookLM 팁</a>
+        <span aria-hidden="true">/</span>
+        <span>개인정보</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">NotebookLM 팁</span>
+          <h1>NotebookLM 개인정보: Google은 내 데이터로 AI를 학습시킬까?</h1>
+          <div class="blog-article-byline">
+            <span><time datetime="2026-11-19">2026년 11월 19일</time> 업데이트</span>
+            <span class="blog-article-dot">·</span>
+            <span>7분 읽기</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/notebooklm-privacy.webp" alt="NotebookLM 개인정보: Google은 내 데이터로 AI를 학습시킬까?" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">짧은 답변</p>
+            <p><strong>아니요, 일반적인 사용에서는 아닙니다. Google은 <a href="/blog/what-is-notebooklm">NotebookLM</a>(현재 Gemini Notebook)에 추가한 소스, 질문, 노트북 콘텐츠가 기반 생성형 AI 모델 학습에 사용되지 않는다고 밝힙니다.</strong> 예외는 피드백입니다. 개인 계정에서 좋아요 또는 싫어요를 누르면 관련 콘텐츠가 검토되어 Google 제품 개선에 사용될 수 있습니다. Workspace 및 Workspace for Education 계정의 경우, 피드백을 남기더라도 노트북 콘텐츠를 사람이 검토하거나 AI 모델 학습에 사용하지 않는다고 Google은 말합니다.</p>
+          </div>
+
+          <h2>NotebookLM은 내 데이터로 학습할까?</h2>
+          <p>
+            <strong>Google에 따르면, 일반적인 사용 중에는 NotebookLM 콘텐츠가 Google의 기반
+            생성형 AI 모델 학습에 직접 사용되지 않습니다.</strong>
+          </p>
+          <p>
+            업로드한 소스, 질문, 노트북 콘텐츠는 NotebookLM이 <em>내</em> 소스를 바탕으로 질문에 답하고
+            결과물을 만들어 내는 데 쓰입니다. 이는 제품이 설계대로 작동하는 것일 뿐,
+            내 파일을 공개 모델 학습 데이터에 추가하는 것과는 다릅니다.
+          </p>
+          <p>
+            다만 중요한 예외가 하나 있습니다. 바로 <strong>피드백</strong>입니다.
+          </p>
+          <p>
+            좋아요 또는 싫어요를 누르면, 관련 콘텐츠가 특별히 교육받은 팀에 의해 검토되어
+            Google 제품과 머신러닝 기술 개선에 사용될 수 있다고 Google은 밝힙니다.
+            여기에는 프롬프트, 업로드 자료, 소스, 모델 응답, 생성된 콘텐츠가 포함될 수 있습니다.
+          </p>
+          <p>
+            개인 계정의 경우, 검토된 피드백과 관련 콘텐츠는 Google 계정과 분리된 상태로
+            최대 3년간 보관될 수 있다고 Google은 말합니다.
+          </p>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">브라우저 안에서 작동하는 확장 프로그램</p>
+              <p>NotebookTools는 내 Google 로그인을 그대로 사용해 NotebookLM에 가져오기, 정리, 내보내기 기능을 더해 줍니다. 노트북은 계속 내 Google 계정에 남아 있습니다.</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Chrome에 무료로 추가</a>
+              <a class="post-cta-link" href="/privacy">개인정보 처리방침 읽기 →</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <h2>Google Workspace는 어떨까?</h2>
+          <p>
+            Google은 Google Workspace 및 Workspace for Education 사용자에게 더 강력한 보호를 제공합니다.
+          </p>
+          <p>
+            Google에 따르면 이 사용자들의 노트북 업로드, 질문, 모델 응답은 피드백을 제공한 경우에도
+            <strong>사람 검토자가 검토하지 않으며 AI 모델 학습에도 사용되지 않습니다</strong>.
+          </p>
+          <p>
+            Google Cloud 사용자도 추가 보호를 받습니다. Google은 업로드한 파일이 해당 Google Cloud
+            프로젝트 안에 머무르며, 파일, 채팅, 모델 출력은 사람 검토자가 검토하지 않고
+            생성형 AI 모델 개선에도 사용되지 않는다고 밝힙니다.
+          </p>
+          <p>
+            학교나 회사에서 일한다면, 개인 Gmail 계정으로 로그인했는지 관리형 Workspace 계정으로
+            로그인했는지 확인하세요. 적용되는 규칙이 다릅니다.
+          </p>
+
+          <h2>NotebookLM은 연구에 써도 안전할까?</h2>
+          <p>
+            일반적인 연구와 공부라면 Google의 현재 정책은 안심할 만합니다. 일반적인 NotebookLM 사용 중에는
+            내 문서가 기반 AI 모델 학습에 직접 사용되지 않습니다.
+          </p>
+          <p>
+            그래도 개인정보 보호와 기밀 유지는 서로 다른 문제입니다.
+          </p>
+          <p>
+            미발표 연구, 회사 파일, 개인정보 등 기밀 자료를 업로드하기 전에는
+            소속 기관의 AI 정책을 확인하고, 해당 정보를 처리할 권한이 있는지 확인하세요.
+            또한
+            <strong>노트북을 공유하면 다른 사람이 그 내용에 접근할 수 있다</strong>는 점도 기억하세요.
+          </p>
+          <p>
+            NotebookTools는 <em>내</em> NotebookLM 계정으로 소스를 가져오는 Chrome 확장 프로그램입니다.
+            노트북 파일을 저장하는 백엔드를 운영하지 않습니다. 확장 프로그램이 어떻게 작동하는지는
+            <a href="/privacy">개인정보 처리방침</a>에서 확인하세요.
+          </p>
+
+          <h2>기밀 연구 자료는 어떻게 해야 할까?</h2>
+          <p>
+            매우 민감한 자료라면 일반 소비자용 정책에만 의존하지 마세요.
+            먼저 다음 다섯 가지를 확인하세요.
+          </p>
+          <ol>
+            <li>이 자료를 업로드해도 되는 권한이 애초에 있나요?</li>
+            <li>소속 기관에서 이 작업에 NotebookLM(또는 Gemini Notebook) 사용을 허용하나요?</li>
+            <li>개인 Google 계정을 쓰고 있나요, 관리형 Workspace 계정을 쓰고 있나요?</li>
+            <li>파일에 기밀 정보나 개인정보가 들어 있나요?</li>
+            <li>그 민감한 내용이 포함된 피드백을 제출할 가능성이 있나요?</li>
+          </ol>
+          <p>
+            Google은 피드백을 제출할 때 기밀 정보나 민감한 정보를 포함하지 말라고 분명히 권고합니다.
+            응답을 평가해야 한다면 먼저 식별 가능한 정보를 지우거나,
+            아예 피드백을 남기지 마세요.
+          </p>
+
+          <h2>한 줄 요약</h2>
+          <p>
+            <strong>NotebookLM은 내 데이터로 학습할까?</strong>
+          </p>
+          <p>
+            일반적인 사용에서는 <strong>Google의 답은 '아니요'입니다. NotebookLM 콘텐츠는 기반
+            생성형 AI 모델 학습에 직접 사용되지 않습니다.</strong>
+          </p>
+          <p>
+            중요한 예외는 <strong>피드백</strong>입니다. 좋아요 또는 싫어요를 제출하면
+            관련 콘텐츠가 검토되어 Google 제품과 머신러닝
+            기술 개선에 사용될 수 있습니다.
+          </p>
+          <p>
+            Workspace 및 Workspace for Education 사용자의 경우, 노트북 콘텐츠를 사람 검토자가
+            검토하지 않으며 AI 모델 학습에도 사용하지 않는다고 Google은 밝힙니다.
+          </p>
+          <p>
+            Google의 제품 이름과 정책은 바뀔 수 있으며, 최신 도움말 페이지에서는
+            <em>Gemini Notebook</em>이라는 이름을 쓸 수도 있습니다. 매우 민감한 정보에 NotebookLM을 쓰기 전에는
+            공식 문서를 확인하세요.
+          </p>
+
+          <h2>출처</h2>
+          <ul>
+            <li>
+              Google, Gemini Notebook 개인정보 보호 및 이용약관 —
+              <a href="https://support.google.com/gemininotebook/answer/17004255" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/17004255</a>
+            </li>
+            <li>
+              Google, Gemini Notebook 알아보기 —
+              <a href="https://support.google.com/gemininotebook/answer/16164461" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/16164461</a>
+            </li>
+            <li>
+              Google, Gemini 앱의 노트북 —
+              <a href="https://support.google.com/gemininotebook/answer/17003757" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/17003757</a>
+            </li>
+            <li>
+              Google, Google Cloud용 Gemini Notebook —
+              <a href="https://support.google.com/gemininotebook/answer/16213268" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/16213268</a>
+            </li>
+            <li>
+              Google, NotebookLM이 이제 Gemini Notebook이 됩니다 —
+              <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/" target="_blank" rel="noopener noreferrer">blog.google</a>
+            </li>
+          </ul>
+          <p>마지막 확인: 2026년 8월 23일.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <h3>NotebookLM은 내 데이터로 학습하나요?</h3>
+          <p>Google에 따르면, 일반적인 사용 중에는 NotebookLM 콘텐츠가 Google의 기반 생성형 AI 모델 학습에 직접 사용되지 않습니다. 중요한 예외는 피드백입니다. 좋아요 또는 싫어요를 누르면 관련 콘텐츠가 검토되어 Google 제품과 머신러닝 기술 개선에 사용될 수 있습니다.</p>
+          <h3>NotebookLM은 비공개인가요?</h3>
+          <p>대체로 그렇지만, 두 가지 주의할 점이 있습니다. Google은 일반적인 사용 중에는 노트북 콘텐츠가 기반 AI 모델 학습에 사용되지 않는다고 말합니다. 하지만 개인 계정에서는 제출한 피드백과 관련 콘텐츠가 교육받은 팀에 의해 검토될 수 있으며, Google 계정과 분리된 상태로 최대 3년간 보관될 수 있습니다. 또한 노트북을 공유하면 다른 사람이 그 내용에 접근할 수 있습니다.</p>
+          <h3>기밀 문서에 NotebookLM을 써도 안전한가요?</h3>
+          <p>Google의 현재 정책은 일반적인 연구와 공부에는 안심할 만하지만, 개인정보 보호와 기밀 유지는 서로 다른 문제입니다. 기밀 파일을 업로드하기 전에 소속 기관의 AI 정책을 확인하고, 해당 자료를 업로드할 권한이 있는지 확인하고, 가능하면 관리형 Workspace 계정을 사용하고, 민감한 내용을 피드백으로 제출하지 마세요. 노트북을 공유하면 다른 사람이 그 내용에 접근할 수도 있습니다.</p>
+          <h3>Google Workspace를 쓰면 NotebookLM 개인정보 보호가 달라지나요?</h3>
+          <p>네. Google은 Google Workspace 및 Workspace for Education 사용자의 노트북 업로드, 질문, 모델 응답은 피드백을 제공한 경우에도 사람 검토자가 검토하지 않으며 AI 모델 학습에도 사용되지 않는다고 밝힙니다. Google Cloud 사용자는 프로젝트 수준의 추가 보호를 받습니다.</p>
+          <h3>업무용 리서치에 개인 Gmail 계정을 써도 되나요?</h3>
+          <p>파일이 기밀이라면 관리형 Workspace 계정과 소속 기관이 승인한 도구를 사용하는 것이 좋습니다. 개인 계정의 피드백 규칙은 보호 수준이 더 낮습니다.</p>
+          <h3>NotebookTools로 가져오면 이 내용이 달라지나요?</h3>
+          <p>아니요. NotebookTools는 이미 로그인된 NotebookLM / Google 세션으로 소스를 보낼 뿐입니다. 노트북 자체에는 여전히 Google의 NotebookLM 개인정보 보호 약관이 적용됩니다.</p>
+          <h3>Google의 현재 정책은 어디에서 볼 수 있나요?</h3>
+          <p><a href="https://support.google.com/gemininotebook/answer/17004255" target="_blank" rel="noopener noreferrer">Gemini Notebook 개인정보 보호 및 이용약관</a> 페이지부터 확인하세요. 정책은 바뀔 수 있으니 민감한 파일을 업로드하기 전에 꼭 확인하세요.</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="Chrome Web Store에서 다운로드" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            더 보기: <a href="/blog/what-is-notebooklm">NotebookLM이란?</a> ·
+            <a href="/privacy">NotebookTools 개인정보 처리방침</a> ·
+            <a href="/ko/blog/is-notebooklm-free">NotebookLM은 무료일까?</a> ·
+            <a href="/blog/notebooklm-review-2026">NotebookLM 리뷰</a> ·
+            <a href="/support">지원</a> ·
+            <a href="/ko/blog">전체 블로그 글</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="NotebookTools 설치">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>클릭 한 번으로 NotebookLM에 가져오기</h2>
+            <p>무료 Chrome 확장 프로그램. YouTube, 웹페이지, X 게시물, 하이라이트를 노트북으로 가져오세요.</p>
+            <ul class="blog-cta-features">
+              <li>YouTube 시청 페이지 버튼</li>
+              <li>하이라이트에서 바로 우클릭</li>
+              <li>Google 로그인 그대로 사용</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="Chrome Web Store에서 다운로드" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">무료 · 별도 계정 불필요</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/ko/" aria-label="NotebookTools 홈">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>NotebookLM을 위한 Chrome 확장 프로그램. 더 빠르게 가져오고, 모든 노트북을 정리하고, 리서치를 더 알차게 활용하세요. 무료로 시작하고, Pro는 평생 이용.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Chrome에 추가</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>제품</h2>
+            <a href="/ko/features">기능</a>
+            <a href="/ko/students">학생용</a>
+            <a href="/ko/teachers">교사용</a>
+            <a href="/ko/researchers">연구자용</a>
+            <a href="/ko/creators">콘텐츠 크리에이터용</a>
+            <a href="/ko/#how-it-works">작동 방식</a>
+            <a href="/ko/#pricing">요금</a>
+            <a href="/ko/#install">설치</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>리소스</h2>
+            <a href="/ko/blog">블로그</a>
+            <a href="/blog/what-is-notebooklm">NotebookLM이란?</a>
+            <a href="/ko/blog/best-notebooklm-prompts">NotebookLM 프롬프트</a>
+            <a href="/notebooklm-slide-styles">슬라이드 스타일</a>
+            <a href="/ko/blog/notebooklm-tutorial-beginners">초보자 튜토리얼</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>무료 도구</h2>
+            <a href="/ko/edit-notebooklm-slides">NotebookLM 슬라이드 편집 (PPTX)</a>
+            <a href="/ko/tools/split-pdf-for-notebooklm">NotebookLM용 PDF 분할</a>
+            <a href="/ko/tools/merge-pdf">PDF 병합</a>
+            <a href="/ko/tools/pdf-to-text">PDF를 텍스트로</a>
+            <a href="/ko/tools/image-to-text-ocr">이미지를 텍스트로 (OCR)</a>
+            <a href="/ko/tools/notebooklm-prompts">NotebookLM 프롬프트 라이브러리</a>
+            <a href="/ko/tools">무료 도구 13종 전체 보기 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>회사</h2>
+            <a href="/support">지원</a>
+            <a href="/privacy">개인정보처리방침</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM을 위한 독립 도구입니다. Google과 제휴 관계가 없습니다.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>
