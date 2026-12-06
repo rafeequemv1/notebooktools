@@ -21,10 +21,10 @@
   const svg = (name, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.chat}</svg>`;
 
   const root = $("#plApp");
+  const dir = (location.pathname.match(/^\/(es|pt|zh|zh-tw|vi|id|de|fr|ja|it|tr|ko)\//) || [])[1];
   let data;
   try {
     // translated pages (/es/..., /zh-tw/...) load their own copy of the prompts, if there is one
-    const dir = (location.pathname.match(/^\/(es|pt|zh|zh-tw|vi|id|de|fr|ja|it|tr|ko)\//) || [])[1];
     const local = dir && await fetch(`/tools/prompts.${dir}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     data = local || await (await fetch("/tools/prompts.json")).json();
   } catch (_error) {
@@ -162,7 +162,7 @@
       ${p.dest === "slides" ? stylePicker() : ""}
       <div class="tool-actions">
         <button type="button" class="tool-btn is-primary" data-act="copy">Copy prompt</button>
-        <a class="tool-btn" href="/tools/notebooklm-prompts/${esc(p.id)}">Open prompt page</a>
+        <a class="tool-btn" href="${dir ? `/${dir}` : ""}/tools/notebooklm-prompts/${esc(p.id)}">Open prompt page</a>
       </div>
       <div class="pl-where">
         <strong>Paste it here</strong>
