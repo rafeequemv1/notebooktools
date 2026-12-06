@@ -394,6 +394,25 @@ def add_lang_menu(path: Path, rel: str) -> bool:
         return True
     return False
 
+UI_SCRIPT_RE = re.compile(r'[ \t]*<script src="/i18n/[\w-]+\.js"></script>\n')
+
+
+def ui_scripts(html: str, lang: str) -> str:
+    """Translated pages whose scripts build English text get the UI translation table
+    (/i18n/<lang>.js) and the translator (/i18n/ui.js) just before site.js."""
+    out = UI_SCRIPT_RE.sub("", html)
+    if not lang or not re.search(r'src="/(?:script\.js|tools/)', out):
+        return out
+    # the infographic editor shares the slide editor's interface translations
+    if 'src="/tools/slide-editor.js"' in out and 'src="/tools/editor-i18n.js"' not in out:
+        out = out.replace('<script src="/tools/slide-editor.js">', '<script src="/tools/editor-i18n.js"></script>\n    <script src="/tools/slide-editor.js">', 1)
+    m = re.search(r'([ \t]*)<script src="/site\.js"', out)
+    if not m or not (SITE / "i18n" / f"{lang}.js").exists():
+        return out
+    ind = m.group(1)
+    tags = f'{ind}<script src="/i18n/{lang}.js"></script>\n{ind}<script src="/i18n/ui.js"></script>\n'
+    return out[:m.start()] + tags + out[m.start():]
+
 
 def sync(path: Path) -> bool:
     rel = path.relative_to(SITE).as_posix()
@@ -401,7 +420,7 @@ def sync(path: Path) -> bool:
     if is_legacy(rel):
         changed = add_lang_menu(path, rel)
         src = path.read_text(encoding="utf-8")
-        out = localize_links(src, lang)
+        out = ui_scripts(localize_links(src, lang), lang)
         if out != src:
             path.write_text(out, encoding="utf-8")
             return True
@@ -448,6 +467,7 @@ def sync(path: Path) -> bool:
     if SITE_JS not in out:
         i = out.rfind("</body>")
         out = out[:i] + "  " + SITE_JS + "\n  " + out[i:]
+    out = ui_scripts(out, lang)
 
     if out != src:
         path.write_text(out, encoding="utf-8")

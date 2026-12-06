@@ -23,7 +23,10 @@
   const root = $("#plApp");
   let data;
   try {
-    data = await (await fetch("/tools/prompts.json")).json();
+    // translated pages (/es/..., /zh-tw/...) load their own copy of the prompts, if there is one
+    const dir = (location.pathname.match(/^\/(es|pt|zh|zh-tw|vi|id|de|fr|ja|it|tr|ko)\//) || [])[1];
+    const local = dir && await fetch(`/tools/prompts.${dir}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    data = local || await (await fetch("/tools/prompts.json")).json();
   } catch (_error) {
     root.innerHTML = '<p class="tool-empty">Could not load the prompts. Refresh the page.</p>';
     return;
@@ -116,7 +119,7 @@
     });
     if (p.dest === "slides") {
       const style = styles.find((s) => s.id === state.style);
-      if (style) text += `\n\nVisual style: ${style.prompt}`;
+      if (style) text += `\n\n${data.visualStyleLabel || "Visual style"}: ${data.styles?.[style.id] || style.prompt}`;
     }
     return text;
   }
