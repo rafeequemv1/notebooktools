@@ -209,7 +209,7 @@ window.NT_UI = {
     "Your PowerPoint is downloading. Next time, skip the PDF download.": "Seu PowerPoint está sendo baixado. Da próxima vez, pule o download do PDF.",
     "Your download has started. Next time, skip the PDF download.": "Seu download começou. Da próxima vez, pule o download do PDF.",
     "With the free NotebookTools extension, an": "Com a extensão grátis NotebookTools, um botão",
-    "Edit deck": "Edit deck",
+    "Edit deck": "Editar apresentação",
     "button appears on every slide deck in NotebookLM and opens it straight in this editor, with your edits saved. It also adds one-click import and flashcard export.": "aparece em cada apresentação do NotebookLM e a abre direto neste editor, com suas edições salvas. Ela também adiciona importação com um clique e exportação de cartões didáticos.",
     "Add to Edge, free": "Adicionar ao Edge, grátis",
     "Rectangle": "Retângulo",
