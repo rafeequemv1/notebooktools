@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 链接列表清理器：提取并去重网址</title>
+    <meta name="description" content="免费的链接清理工具：粘贴任意文本或 HTML，即可得到一份干净、去重的网址和 YouTube 链接列表，自动去除跟踪参数，并对照 NotebookLM 50 个来源的上限计数。">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/tools/link-list-cleaner">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/link-list-cleaner">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/link-list-cleaner">
+    <link rel="alternate" type="text/markdown" href="/tools/link-list-cleaner.md" title="Markdown version">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="NotebookLM 链接列表清理器：提取并去重网址">
+    <meta property="og:description" content="免费的链接清理工具：粘贴任意文本或 HTML，即可得到一份干净、去重的网址和 YouTube 链接列表，自动去除跟踪参数，并对照 NotebookLM 50 个来源的上限计数。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/tools/link-list-cleaner">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 链接列表清理器：提取并去重网址">
+    <meta name="twitter:description" content="免费的链接清理工具：粘贴任意文本或 HTML，即可得到一份干净、去重的网址和 YouTube 链接列表，自动去除跟踪参数，并对照 NotebookLM 50 个来源的上限计数。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/tools/tools.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "链接列表清理器",
+      "inLanguage": "zh-Hans",
+      "url": "https://www.notebooktools.com/zh/tools/link-list-cleaner",
+      "description": "免费的链接清理工具：粘贴任意文本或 HTML，即可得到一份干净、去重的网址和 YouTube 链接列表，自动去除跟踪参数，并对照 NotebookLM 50 个来源的上限计数。",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "任意（在浏览器中运行）",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "dateModified": "2026-11-22",
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotebookTools",
+        "url": "https://www.notebooktools.com"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "如何使用链接列表清理器",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "粘贴包含链接的文本或 HTML。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "保持“去除跟踪参数”开启，并选择全部链接、仅 YouTube 或仅网页。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "对照 NotebookLM 每个笔记本 50 个来源的上限检查数量。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "复制或下载列表，然后把链接添加到你的笔记本。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "一个 NotebookLM 笔记本可以添加多少个链接？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每个链接算一个来源。免费方案每个笔记本最多 50 个来源；Google AI Plus 为 100 个，Google AI Pro 为 300 个，Ultra 为 500 个以上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会去除重复链接吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "会。指向同一页面的链接只保留一个，同一视频的 YouTube 短链接（youtu.be）和完整观看链接也算作重复。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会去除哪些跟踪参数？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常见的跟踪参数，例如 utm_source、utm_medium、fbclid、gclid 等。链接的其余部分会保留。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我的文本会被上传吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。所有操作都在你的浏览器中运行，任何内容都不会离开你的设备。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "免费工具",
+          "item": "https://www.notebooktools.com/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "链接列表清理器",
+          "item": "https://www.notebooktools.com/zh/tools/link-list-cleaner"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog">Blog</a>
+          <a href="/tools" aria-current="page">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/tools/link-list-cleaner" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="tools-main">
+      <nav class="blog-breadcrumb" aria-label="面包屑导航"><a href="/">首页</a> <span aria-hidden="true">/</span> <a href="/tools">免费工具</a> <span aria-hidden="true">/</span> <span>链接列表清理器</span></nav>
+      <section class="tools-hero">
+        <p class="eyebrow">免费工具</p>
+        <h1>NotebookLM 链接列表清理器</h1>
+        <div class="post-answer"><p class="post-answer-label">简短回答</p><p>粘贴任何包含链接的内容（笔记、聊天导出、电子邮件、HTML），本工具会提取每一个网址，去除重复项和跟踪参数，统一 YouTube 链接格式，并对照 NotebookLM 免费方案每个笔记本 50 个来源的上限计数。你可以复制列表，或下载为 .txt 文件。</p></div>
+        <div class="tools-badges">
+          <span class="tools-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>免费，无需注册</span>
+          <span class="tools-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>在浏览器中运行，不上传任何内容。</span>
+          <span class="tools-badge">更新于 <time datetime="2026-11-22">2026 年 11 月 22 日</time></span>
+        </div>
+      </section>
+
+      <section class="tool-app" aria-label="链接列表清理器">
+      <div class="tool-pane">
+        <div class="tool-pane-head"><h2>粘贴文本或 HTML</h2><button type="button" class="tool-btn" id="llcSample">试用示例</button></div>
+        <textarea id="llcInput" placeholder="粘贴笔记、阅读清单、电子邮件或 HTML…" aria-label="包含链接的文本"></textarea>
+        <div class="tool-checks">
+          <label><input type="checkbox" id="llcTracking" checked> 去除跟踪参数（utm、fbclid…）</label>
+          <label><input type="checkbox" id="llcAnchors" checked> 去掉 #锚点</label>
+        </div>
+        <div class="tool-field"><label for="llcOnly">保留</label>
+          <select id="llcOnly"><option value="all">全部链接</option><option value="youtube">仅 YouTube</option><option value="web">仅网页</option></select></div>
+      </div>
+      <div class="tool-pane">
+        <div class="tool-pane-head"><h2>干净的链接</h2><span class="tool-stats" id="llcStats"></span></div>
+        <textarea id="llcOutput" class="is-output" readonly aria-label="干净的链接列表"></textarea>
+        <p class="tool-note" id="llcNote" hidden></p>
+        <div class="tool-actions"><button type="button" class="tool-btn is-primary" id="llcCopy" disabled>复制链接</button><button type="button" class="tool-btn" id="llcDownload" disabled>下载 .txt</button></div>
+      </div>
+      </section>
+
+      <aside class="tool-cta" aria-label="NotebookTools Chrome 扩展程序">
+        <p><strong>一键导入整个列表。</strong> NotebookTools 可以把粘贴的链接、已打开的标签页或 YouTube 播放列表全部添加到你选择的笔记本。免费。</p>
+        <a class="button" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">免费添加到 Chrome</a>
+      </aside>
+
+      <article class="tools-copy">
+        <h2 id="how-to">使用方法</h2>
+        <ol><li>粘贴包含链接的文本或 HTML。</li><li>保持“去除跟踪参数”开启，并选择全部链接、仅 YouTube 或仅网页。</li><li>对照 NotebookLM 每个笔记本 50 个来源的上限检查数量。</li><li>复制或下载列表，然后把链接添加到你的笔记本。</li></ol>
+        <h2 id="faq">常见问题</h2>
+        <h3>一个 NotebookLM 笔记本可以添加多少个链接？</h3><p>每个链接算一个来源。免费方案每个笔记本最多 50 个来源；Google AI Plus 为 100 个，Google AI Pro 为 300 个，Ultra 为 500 个以上。</p><h3>会去除重复链接吗？</h3><p>会。指向同一页面的链接只保留一个，同一视频的 YouTube 短链接（youtu.be）和完整观看链接也算作重复。</p><h3>会去除哪些跟踪参数？</h3><p>常见的跟踪参数，例如 utm_source、utm_medium、fbclid、gclid 等。链接的其余部分会保留。</p><h3>我的文本会被上传吗？</h3><p>不会。所有操作都在你的浏览器中运行，任何内容都不会离开你的设备。</p>
+        <h2 id="related">相关指南</h2>
+        <ul><li><a href="/features/bulk-import">批量导入到 NotebookLM</a></li><li><a href="/blog/notebooklm-source-limits">NotebookLM 来源限制</a></li><li><a href="/blog/youtube-to-notebooklm">把 YouTube 导入 NotebookLM</a></li><li><a href="/blog/best-ways-import-content-notebooklm">把内容导入 NotebookLM 的方法</a></li></ul>
+        <p>本页另有 <a href="/tools/link-list-cleaner.md">Markdown</a> 版本。</p>
+      </article>
+
+      <section class="tools-more" aria-label="更多免费工具">
+        <h2>更多免费工具</h2>
+        <div class="tools-grid">
+          <a class="tool-card" href="/tools/notebooklm-prompts">
+            <span class="tool-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z"/><path d="M9 9h6M9 12h4"/></svg></span>
+            <h2>NotebookLM 提示词库</h2>
+            <p>27 个填空式提示词，适用于聊天、音频概览和视频概览、演示文稿、报告、闪卡、测验和信息图。</p>
+          </a>
+          <a class="tool-card" href="/tools/text-splitter">
+            <span class="tool-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M4 12h16" stroke-dasharray="2 2"/></svg></span>
+            <h2>NotebookLM 文本拆分器</h2>
+            <p>内容太长，一个来源放不下？把转录稿或书籍拆分成符合 NotebookLM 50 万词上限的多个部分。</p>
+          </a>
+          <a class="tool-card" href="/tools/notebooklm-answer-cleaner">
+            <span class="tool-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 10h16M4 14h12M4 18h8"/><path d="m16 16 4 4M20 16l-4 4"/></svg></span>
+            <h2>NotebookLM 回答清理器</h2>
+            <p>从 NotebookLM 复制了回答？去掉引用编号和 … 标记，得到干净的文本或 Markdown。</p>
+          </a>
+          <a class="tool-card" href="/tools/edit-notebooklm-slides">
+            <span class="tool-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/><path d="m15.5 9.5 2 2-3 3h-2v-2z"/></svg></span>
+            <h2>NotebookLM 幻灯片编辑器（PDF 转 PPTX）</h2>
+            <p>让 NotebookLM 演示文稿变得可编辑：OCR 把文字转成真正的文本框。编辑、演示，并下载 PowerPoint。</p>
+          </a>
+          <a class="tool-card" href="/tools/edit-notebooklm-infographic">
+            <span class="tool-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/><path d="m15.5 9.5 2 2-3 3h-2v-2z"/></svg></span>
+            <h2>NotebookLM 信息图编辑器</h2>
+            <p>让 NotebookLM 信息图变得可编辑：修正错别字、修改任意文字、移动卡片和图标，然后下载 PNG、PDF 或 PowerPoint。</p>
+          </a>
+          <a class="tool-card" href="/tools/split-pdf-for-notebooklm">
+            <span class="tool-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4"/><path d="M3 13h18" stroke-dasharray="2.5 2"/></svg></span>
+            <h2>为 NotebookLM 拆分 PDF</h2>
+            <p>书或 PDF 太大，一个来源放不下？可以平均拆成几份、每 N 页一份、按页码范围拆，或按大小上限拆分。</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 13 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/tools/tools.js"></script>
+    <script src="/tools/link-list-cleaner.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

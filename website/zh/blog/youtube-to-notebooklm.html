@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>把 YouTube 导入 NotebookLM：添加视频和播放列表（2026）</title>
+    <meta
+      name="description"
+      content="要把 YouTube 视频添加到 NotebookLM，只需将链接粘贴为来源。视频必须公开且带字幕。本文介绍如何添加播放列表、总结视频以及排除错误。"
+    >
+    <meta name="keywords" content="YouTube 导入 NotebookLM, 把 YouTube 视频添加到 NotebookLM, YouTube 播放列表导入 NotebookLM, YouTube 导入 NotebookLM Chrome 扩展, NotebookLM 总结 YouTube 视频">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/youtube-to-notebooklm">
+    <link rel="alternate" type="text/markdown" href="/blog/youtube-to-notebooklm.md">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/youtube-to-notebooklm">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/youtube-to-notebooklm">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="把 YouTube 导入 NotebookLM：添加视频和播放列表（2026）">
+    <meta property="og:description" content="把单个 YouTube 视频、整个播放列表或整个频道添加到 NotebookLM，再用可直接复制的提示词进行总结。附限制说明和问题解决方法。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/youtube-to-notebooklm">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/youtube-to-notebooklm.jpg">
+    <meta property="article:published_time" content="2026-11-19">
+    <meta property="article:modified_time" content="2026-11-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="把 YouTube 导入 NotebookLM：添加视频和播放列表（2026）">
+    <meta name="twitter:description" content="把单个 YouTube 视频、整个播放列表或整个频道添加到 NotebookLM，再用可直接复制的提示词进行总结。附限制说明和问题解决方法。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/youtube-to-notebooklm.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "把 YouTube 导入 NotebookLM：如何添加视频和播放列表（2026）",
+      "description": "要把 YouTube 视频添加到 NotebookLM，只需将链接粘贴为来源。视频必须公开且带字幕。本文介绍如何添加播放列表、总结视频以及排除错误。",
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "author": {
+        "@type": "Organization",
+        "name": "NotebookTools"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotebookTools",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.notebooktools.com/assets/logo-mark.png"
+        }
+      },
+      "image": "https://www.notebooktools.com/assets/blog/og/youtube-to-notebooklm.jpg",
+      "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/youtube-to-notebooklm",
+      "inLanguage": "zh-Hans"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://www.notebooktools.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "YouTube",
+          "item": "https://www.notebooktools.com/blog/category/youtube"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "把 YouTube 导入 NotebookLM",
+          "item": "https://www.notebooktools.com/zh/blog/youtube-to-notebooklm"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "可以把 YouTube 视频添加到 NotebookLM 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。打开一个笔记本，添加来源，选择 YouTube 并粘贴视频链接。视频必须公开且带字幕，因为 NotebookLM 导入的是字幕文本。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以把整个 YouTube 播放列表添加到 NotebookLM 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仅凭播放列表链接不行。NotebookLM 每个链接只添加一个视频。要一次性添加整个播放列表或频道，请使用 NotebookTools 等 Chrome 扩展，其播放列表导入功能免费。每个视频仍算作一个来源。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一个笔记本能放多少个 YouTube 视频？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每个视频算一个来源，因此免费版每个笔记本最多 50 个，Google AI Plus 为 100 个，Google AI Pro 为 300 个，Google AI Ultra 为 500 个以上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么我的 YouTube 视频无法导入 NotebookLM？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常见原因有：视频没有字幕；视频为私享、不公开或有年龄限制；或者笔记本已达到来源数量上限。带字幕的公开视频都能稳定导入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLM 是观看视频，还是只读取字幕？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它读取的是字幕文本。画面上显示但没有说出来的内容（例如幻灯片或代码）不属于来源。请把这些资料作为单独的来源添加。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有把 YouTube 导入 NotebookLM 的 Chrome 扩展吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有，而且不止一个。NotebookTools 会在 YouTube 的观看页、播放列表页和频道页上添加一个 NotebookLM 按钮。它是一款独立工具，与 Google 没有关联。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hans"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog" aria-current="page">Blog</a>
+          <a href="/tools">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/youtube-to-notebooklm" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="面包屑导航">
+        <a href="/blog">博客</a> <span aria-hidden="true">/</span> <a href="/blog/category/youtube">YouTube</a> <span aria-hidden="true">/</span> <span>把 YouTube 导入 NotebookLM</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">YouTube</span>
+          <h1>把 YouTube 导入 NotebookLM：如何添加视频和播放列表（2026）</h1>
+          <div class="blog-article-byline">
+            <span>更新于 <time datetime="2026-11-19">2026 年 11 月 19 日</time></span> <span class="blog-article-dot">·</span> <span>阅读约 6 分钟</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/youtube-to-notebooklm.webp" alt="把 YouTube 导入 NotebookLM：如何添加视频和播放列表（2026）" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">简短回答</p>
+            <p><strong>要把 YouTube 视频添加到 NotebookLM，请打开一个笔记本，选择添加来源，选中 YouTube 并粘贴视频链接。</strong>视频必须公开且带字幕（上传的字幕或自动生成的字幕均可），因为 NotebookLM 导入的是字幕文本，而不是画面。每个视频算作<strong>一个来源</strong>，因此一个免费笔记本最多可容纳 <strong>50 个视频</strong>。NotebookLM 没有播放列表导入功能；NotebookTools 等 Chrome 扩展可以一次性添加整个播放列表或频道。</p>
+          </div>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">一键添加整个播放列表</p>
+              <p>NotebookTools 会在每个 YouTube 视频页、播放列表页和频道页上放置一个 NotebookLM 按钮。所有导入功能均免费。Pro（$49 一次性买断，终身使用）新增笔记本仪表板、带重复项扫描和 Drive 刷新的来源管理器、Studio 文件、博客和轮播图生成器、快照、支持 / 命令的提示词库，以及将对话导出为 PDF 或 Word。</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免费添加到 Chrome</a> <a class="post-cta-link" href="/features/add-youtube">查看 YouTube 导入 →</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <p>
+            NotebookLM（现名 Gemini Notebook）可以读取 YouTube 视频并回答相关问题，引用会指回字幕文本。本指南是完整版：用内置方式添加单个视频、你会遇到的限制、如何导入整个播放列表或频道、用于总结导入内容的提示词，以及视频无法加载时的解决方法。
+          </p>
+
+          <h2 id="native">如何把 YouTube 视频添加到 NotebookLM（内置方式）</h2>
+          <p>添加单个视频不需要任何额外工具。NotebookLM 本身就支持把 YouTube 链接作为来源类型。</p>
+          <ol>
+            <li><strong>复制视频链接。</strong>使用观看页的地址（包含 <code>watch?v=</code>）或分享链接（<code>youtu.be/...</code>）。</li>
+            <li><strong>打开 NotebookLM</strong>（notebooklm.google.com），打开一个笔记本，或新建一个。</li>
+            <li><strong>添加来源。</strong>在“来源”面板中选择添加来源，然后选择 YouTube 选项。</li>
+            <li><strong>粘贴链接并确认。</strong>NotebookLM 会抓取字幕文本。短视频几秒钟就能就绪，长讲座则需要更久。</li>
+            <li><strong>开始提问。</strong>来源出现在面板中后，就可以使用聊天。回答会引用其所依据的字幕片段。</li>
+          </ol>
+          <p>
+            每个视频重复以上步骤。两三个视频还好，二十个就太慢了。<a href="#playlists">播放列表</a>一节介绍了更快的方法。
+          </p>
+
+          <h2 id="what-imports">NotebookLM 实际从视频中导入了什么</h2>
+          <p>
+            NotebookLM 读取的是视频的<strong>字幕文本</strong>：创作者上传的字幕，或 YouTube 自动生成的字幕。它不会“观看”画面。这带来三个实际影响：
+          </p>
+          <ul>
+            <li><strong>没有字幕，就没有来源。</strong>没有任何字幕轨道的视频无法作为 YouTube 来源导入。</li>
+            <li><strong>纯视觉内容会丢失。</strong>屏幕上的代码、讲者从未念出的幻灯片、图表和屏幕文字都不在字幕中，因此 NotebookLM 看不到它们。</li>
+            <li><strong>自动字幕会带着错误。</strong>人名、专业术语和口音有时会被转写错。如果回答中引用了奇怪的词，请回到视频对应位置核对。</li>
+          </ul>
+
+          <h2 id="limits">NotebookLM 中的 YouTube：限制一览</h2>
+          <div class="post-table-wrap">
+            <table class="post-table">
+              <thead>
+                <tr><th>规则</th><th>对 YouTube 意味着什么</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>视频可见性</th><td>仅限公开视频。私享视频会失败；不公开和有年龄限制的视频也常常失败。</td></tr>
+                <tr><th>字幕</th><td>必需。上传的字幕和自动生成的字幕均可。</td></tr>
+                <tr><th>计数方式</th><td>每个视频算 1 个来源。播放列表不算一个来源；其中每个视频都是独立的来源。</td></tr>
+                <tr><th>每个笔记本的来源数</th><td>免费版 50 个，Google AI Plus 100 个，Google AI Pro 300 个，Google AI Ultra 500 个以上。</td></tr>
+                <tr><th>笔记本数</th><td>免费版 100 个，Google AI Pro 500 个。</td></tr>
+                <tr><th>单个来源的大小</th><td>所有方案均为最多 500,000 字或 200 MB。超长视频可能需要较长的处理时间。</td></tr>
+                <tr><th>播放列表或频道导入</th><td>不内置。可以逐个添加视频，或使用扩展。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="post-note">各方案的完整说明见我们的 <a href="/blog/notebooklm-source-limits">NotebookLM 来源数量上限指南</a>。</p>
+
+          <h2 id="playlists">如何把 YouTube 播放列表或频道添加到 NotebookLM</h2>
+          <p>
+            如果你粘贴播放列表链接，NotebookLM 不会展开其中的视频。要把整门课程、系列讲座或整个频道放进一个笔记本，你要么手动粘贴每个视频链接，要么使用能替你完成这件事的扩展。NotebookTools 的 <a href="/features/add-youtube">YouTube 导入 NotebookLM 扩展</a>可以做到，而且批量导入包含在免费版中。
+          </p>
+          <ol>
+            <li>从 Chrome Web Store <strong>安装 NotebookTools</strong>，并在同一个 Chrome 个人资料中保持登录 NotebookLM。</li>
+            <li>在 YouTube 上<strong>打开播放列表页面</strong>，或频道的“视频”页面。</li>
+            <li><strong>点击扩展添加到页面上的 NotebookLM 按钮。</strong>视频会被加载到导入队列中。</li>
+            <li><strong>选择一个笔记本</strong>，或输入名称新建一个。</li>
+            <li><strong>开始导入。</strong>队列会把每个视频作为独立来源添加，并显示进度。它会跟踪笔记本的来源数量上限，因此一个 70 个视频的播放列表不会悄无声息地超出 50 个来源的笔记本。</li>
+          </ol>
+          <p>
+            对于单个视频，每个观看页的“赞”和“分享”旁边都有同样的按钮。点击它，选择一个笔记本，无需离开 YouTube 就能添加视频。如果要把视频与网页、已打开的标签页或粘贴的链接列表混合导入，请使用<a href="/features/bulk-import">批量导入队列</a>。
+          </p>
+          <p>
+            <strong>大型播放列表：</strong>一个免费笔记本可容纳 50 个来源。可以把一门 120 个视频的课程按模块拆成三个笔记本，或只保留你需要的讲座。没有字幕的视频仍会导入失败，所以导入结束后请检查队列中的失败项。
+          </p>
+
+          <h2 id="summarize">如何在 NotebookLM 中总结 YouTube 视频</h2>
+          <p>
+            视频进入笔记本后，直接提出你的需求即可。简单的提示词就很好用。下面五个可以直接复制。如果笔记本中有多个视频，请在“来源”面板中只勾选你想要的那个，或在提示词中写明视频名称。
+          </p>
+          <div class="blog-prompt-block">
+            <p class="blog-prompt-label">提示词</p>
+            <p class="blog-prompt-text">用 7 个要点总结这个视频。先写出核心论点，再按讲者讲述的顺序列出支撑论点。</p>
+            <button type="button" class="blog-prompt-copy">复制提示词</button>
+          </div>
+          <div class="blog-prompt-block">
+            <p class="blog-prompt-label">提示词</p>
+            <p class="blog-prompt-text">列出这个视频中提到的每个工具、产品、人物、书籍和日期，每项附一行背景说明。</p>
+            <button type="button" class="blog-prompt-copy">复制提示词</button>
+          </div>
+          <div class="blog-prompt-block">
+            <p class="blog-prompt-label">提示词</p>
+            <p class="blog-prompt-text">把这场讲座整理成学习笔记：每个主题一个标题，关键定义加粗，最后附 5 道复习题。</p>
+            <button type="button" class="blog-prompt-copy">复制提示词</button>
+          </div>
+          <div class="blog-prompt-block">
+            <p class="blog-prompt-label">提示词</p>
+            <p class="blog-prompt-text">讲者提出了哪些没有给出证据的论断？请引用字幕中的相关部分。</p>
+            <button type="button" class="blog-prompt-copy">复制提示词</button>
+          </div>
+          <div class="blog-prompt-block">
+            <p class="blog-prompt-label">提示词</p>
+            <p class="blog-prompt-text">比较这些视频对 [主题] 的观点。用表格呈现，列为：视频、核心论点、证据、分歧之处。</p>
+            <button type="button" class="blog-prompt-copy">复制提示词</button>
+          </div>
+          <p>
+            你还可以打开 Studio，根据这些视频生成音频概览、思维导图、学习指南、闪卡或测验。更多现成的提示词，请参阅我们的<a href="/blog/best-notebooklm-prompts">最佳 NotebookLM 提示词</a>。
+          </p>
+
+          <h2 id="why">为什么用 NotebookLM 处理 YouTube 视频</h2>
+          <ul>
+            <li><strong>用提问代替重看。</strong>在两小时的讲座中找到你需要的那一点，无需来回拖动进度条。</li>
+            <li><strong>回答有据可查。</strong>NotebookLM 根据你的来源作答并给出引用，你可以对照字幕核实每个论断。</li>
+            <li><strong>混合多种格式。</strong>把视频与幻灯片 PDF、视频中讨论的论文以及你自己的笔记放在一起，然后跨所有资料提问。</li>
+            <li><strong>学得更快。</strong>一个课程播放列表可以变成提纲、闪卡和练习测验。我们的指南<a href="/blog/how-to-use-notebooklm-to-study">《如何用 NotebookLM 学习》</a>展示了完整的工作流程。</li>
+          </ul>
+
+          <h2 id="troubleshooting">问题排查：YouTube 视频无法导入</h2>
+          <div class="post-table-wrap">
+            <table class="post-table">
+              <thead>
+                <tr><th>问题</th><th>可能原因</th><th>解决方法</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>导入失败或来源为空</th><td>视频没有字幕</td><td>查看 YouTube 上的 CC 按钮。如果没有字幕，可以通过其他方式获取字幕文本并作为粘贴文本添加，或把音频作为音频来源上传。</td></tr>
+                <tr><th>能观看的链接却提示“无法导入”</th><td>视频为私享、不公开或仅限会员观看</td><td>只有公开视频可以导入。请视频所有者将其设为公开，或改用字幕文本。</td></tr>
+                <tr><th>有年龄限制的视频导入失败</th><td>YouTube 需要登录才能显示该视频</td><td>按私享视频处理：改用字幕文本或音频。</td></tr>
+                <tr><th>刚上传的视频导入失败</th><td>字幕可能还没生成</td><td>等到 YouTube 视频上出现字幕后再试一次。</td></tr>
+                <tr><th>无法添加更多视频</th><td>笔记本已达到来源数量上限（免费版为 50 个）</td><td>删除部分来源，把主题拆分到另一个笔记本，或升级你的 Google AI 方案。</td></tr>
+                <tr><th>播放列表链接没有添加任何有用内容</th><td>NotebookLM 不会展开播放列表</td><td>逐个添加视频，或用扩展导入播放列表。</td></tr>
+                <tr><th>回答遗漏了屏幕上显示的内容</th><td>只导入了字幕文本</td><td>把幻灯片或截图作为单独的来源添加。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            如果没有出现 NotebookTools 按钮，请确认你所在的是观看页、播放列表页或频道页（而不是 YouTube 首页推荐），并且已在 Chrome 中登录 NotebookLM。其他情况请查看我们的<a href="/support">支持页面</a>。
+          </p>
+
+          <h2 id="other-sources">YouTube 之外</h2>
+          <p>
+            YouTube 只是多种来源类型之一。NotebookLM 还支持 PDF、Google 文档、幻灯片和表格、网页、音频文件以及粘贴的文本。我们的指南<a href="/blog/best-ways-import-content-notebooklm">《将内容导入 NotebookLM 的最佳方法》</a>比较了每种方式。
+          </p>
+
+          <h2 id="faq">常见问题</h2>
+          <h3>可以把 YouTube 视频添加到 NotebookLM 吗？</h3>
+          <p>可以。打开一个笔记本，添加来源，选择 YouTube 并粘贴视频链接。视频必须公开且带字幕，因为 NotebookLM 导入的是字幕文本。</p>
+          <h3>可以把整个 YouTube 播放列表添加到 NotebookLM 吗？</h3>
+          <p>仅凭播放列表链接不行。NotebookLM 每个链接只添加一个视频。要一次性添加整个播放列表或频道，请使用 NotebookTools 等 Chrome 扩展，其播放列表导入功能免费。每个视频仍算作一个来源。</p>
+          <h3>一个笔记本能放多少个 YouTube 视频？</h3>
+          <p>每个视频算一个来源，因此免费版每个笔记本最多 50 个，Google AI Plus 为 100 个，Google AI Pro 为 300 个，Google AI Ultra 为 500 个以上。</p>
+          <h3>为什么我的 YouTube 视频无法导入 NotebookLM？</h3>
+          <p>常见原因有：视频没有字幕；视频为私享、不公开或有年龄限制；或者笔记本已达到来源数量上限。带字幕的公开视频都能稳定导入。</p>
+          <h3>NotebookLM 是观看视频，还是只读取字幕？</h3>
+          <p>它读取的是字幕文本。画面上显示但没有说出来的内容（例如幻灯片或代码）不属于来源。请把这些资料作为单独的来源添加。</p>
+          <h3>有把 YouTube 导入 NotebookLM 的 Chrome 扩展吗？</h3>
+          <p>有，而且不止一个。NotebookTools 会在 YouTube 的观看页、播放列表页和频道页上添加一个 NotebookLM 按钮。它是一款独立工具，与 Google 没有关联。</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 获取" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            更多：<a href="/features/add-youtube">YouTube 导入</a> · <a href="/blog/notebooklm-source-limits">来源数量上限</a> · <a href="/blog/best-notebooklm-prompts">NotebookLM 提示词</a> · <a href="/blog/best-ways-import-content-notebooklm">内容导入指南</a> · <a href="/blog/category/youtube">YouTube</a> · <a href="/blog">全部博客文章</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="安装 NotebookTools">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>一键导入 NotebookLM</h2>
+            <p>免费 Chrome 扩展。将 YouTube、网页、X 帖子和划线内容导入你的笔记本。</p>
+            <ul class="blog-cta-features">
+              <li>YouTube 观看页按钮</li>
+              <li>右键导入任意划线内容</li>
+              <li>使用你的 Google 账号登录即可</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 获取" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">免费 · 无需额外注册账号</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 13 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>
