@@ -97,9 +97,13 @@ LANG_DIRS = [d for d, _c, _n in LANGS if d]
 SHORT = {"zh-tw": "TW"}
 # Pages translated under the same path in each language folder (es/students.html ...)
 MIRRORED = ["index.html", "features/index.html", "students.html", "teachers.html", "researchers.html", "creators.html"]
-# The slide editor has its own translated slugs (made by build-tools-pages.py)
-EDIT_GROUP = {"": "tools/edit-notebooklm-slides.html", "es": "es/editar-diapositivas-notebooklm.html",
-              "pt": "pt/editar-slides-notebooklm.html", "zh-tw": "zh-tw/edit-notebooklm-slides.html"}
+# The slide editor has its own translated slugs (scripts/editor_locales.py, built by build-tools-pages.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from editor_locales import EDITOR_LOCALES  # noqa: E402
+EDIT_GROUP = {"": "tools/edit-notebooklm-slides.html"}
+for _loc in EDITOR_LOCALES:
+    _rel = _loc["path"].lstrip("/") + ".html"
+    EDIT_GROUP[_rel.split("/")[0]] = _rel
 BASE = "https://www.notebooktools.com"
 
 
@@ -119,13 +123,25 @@ def split_lang(rel: str) -> tuple[str, str]:
     return (first, rel[len(first) + 1:]) if first in LANG_DIRS else ("", rel)
 
 
+def is_legacy(rel: str) -> bool:
+    """Older hand-translated pages (es/es-notebooklm-gratis.html ...) keep their own header and have no English twin."""
+    lang, base = split_lang(rel)
+    return bool(lang) and rel.startswith(LOCALIZED_DIRS) and "/" not in base and base not in MIRRORED and rel not in EDIT_GROUP.values()
+
+
+def has_twin(rel: str) -> bool:
+    """A page that exists in English under the same path (e.g. es/blog/x.html <-> blog/x.html)."""
+    lang, base = split_lang(rel)
+    return rel not in EDIT_GROUP.values() and not is_legacy(rel) and (SITE / base).exists()
+
+
 def equivalents(rel: str) -> dict[str, str]:
     """The same page in every language that has it: {dir: rel}."""
-    _lang, base = split_lang(rel)
-    if base in MIRRORED and rel not in EDIT_GROUP.values():
-        group = {d: (f"{d}/" if d else "") + base for d, _c, _n in LANGS}
-    elif rel in EDIT_GROUP.values():
+    if rel in EDIT_GROUP.values():
         group = dict(EDIT_GROUP)
+    elif has_twin(rel):
+        base = split_lang(rel)[1]
+        group = {d: (f"{d}/" if d else "") + base for d, _c, _n in LANGS}
     else:
         return {}
     return {d: r for d, r in group.items() if (SITE / r).exists()}
@@ -138,10 +154,13 @@ def url_map(lang: str) -> dict[str, str]:
     """English path -> this language's path, for every page translated into it."""
     if lang not in _URLMAP:
         m = {}
-        for rel in MIRRORED + [EDIT_GROUP[""]]:
-            eq = equivalents(rel)
-            if lang in eq:
-                m[url_of(rel)] = url_of(eq[lang])
+        if lang and (SITE / lang).is_dir():
+            for f in (SITE / lang).rglob("*.html"):
+                rel = f.relative_to(SITE).as_posix()
+                if has_twin(rel):
+                    m[url_of(split_lang(rel)[1])] = url_of(rel)
+        if lang in EDIT_GROUP and (SITE / EDIT_GROUP[lang]).exists():
+            m[url_of(EDIT_GROUP[""])] = url_of(EDIT_GROUP[lang])
         _URLMAP[lang] = m
     return _URLMAP[lang]
 
@@ -174,7 +193,7 @@ HREFLANG_LINE_RE = re.compile(r'[ \t]*<link rel="alternate" hreflang="[^"]*" hre
 def set_hreflang(html: str, rel: str) -> str:
     """Translated pages list every language version (and English as x-default)."""
     eq = equivalents(rel)
-    if split_lang(rel)[1] not in MIRRORED or len(eq) < 2 or rel in EDIT_GROUP.values():
+    if not has_twin(rel) or len(eq) < 2:
         return html
     lines = [f'    <link rel="alternate" hreflang="{c}" href="{BASE}{url_of(eq[d])}">' for d, c, _n in LANGS if d in eq]
     lines.append(f'    <link rel="alternate" hreflang="x-default" href="{BASE}{url_of(eq[""])}">' if "" in eq else "")
@@ -222,8 +241,8 @@ NAV = [
 
 def section_of(rel: str) -> str | None:
     lang, base = split_lang(rel)
-    if base in MIRRORED:
-        rel = base
+    if lang and (has_twin(rel) or rel in EDIT_GROUP.values()):
+        rel = EDIT_GROUP[""] if rel in EDIT_GROUP.values() else base
     if rel == "tools/edit-notebooklm-infographic.html":
         return "infographic"
     if rel == "tools/edit-notebooklm-slides.html" or rel.startswith(("es/editar-", "pt/editar-", "zh-tw/edit-")):
@@ -379,7 +398,7 @@ def add_lang_menu(path: Path, rel: str) -> bool:
 def sync(path: Path) -> bool:
     rel = path.relative_to(SITE).as_posix()
     lang, base = split_lang(rel)
-    if rel.startswith(LOCALIZED_DIRS) and base not in MIRRORED:
+    if is_legacy(rel):
         changed = add_lang_menu(path, rel)
         src = path.read_text(encoding="utf-8")
         out = localize_links(src, lang)
