@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookTools：免費的 NotebookLM 工具 Chrome 擴充功能（Gemini Notebook）</title>
+    <meta name="description" content="NotebookTools 把一整套免費的 NotebookLM 工具裝進一個 Chrome 擴充功能，適用於 NotebookLM（現為 Gemini Notebook）：批次匯入 YouTube、網頁和 AI 對話，用表格整理筆記本，掌握來源數量上限並匯出回答。">
+    <meta name="keywords" content="NotebookLM, Chrome 擴充功能, 將 YouTube 匯入 NotebookLM, NotebookTools, 批次匯入, Podcast 播放器, NotebookLM 提示詞">
+    <meta name="author" content="NotebookTools">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="msvalidate.01" content="BB34D0E61DCE1D6AF62F55EDCD6C4E40">
+    <link rel="canonical" href="https://www.notebooktools.com/zh-tw/">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/">
+    <link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/">
+    <link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/">
+    <link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/">
+    <link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/">
+    <link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/">
+    <link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/">
+    <link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/">
+    <link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/">
+    <link rel="sitemap" type="application/xml" href="https://www.notebooktools.com/sitemap.xml">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="NotebookTools：免費的 NotebookLM 工具 Chrome 擴充功能（Gemini Notebook）">
+    <meta property="og:description" content="NotebookTools（Notebook Tools）是 NotebookLM（現為 Gemini Notebook）的免費 Chrome 擴充功能：批次匯入 YouTube、網頁和 AI 對話，用表格整理筆記本、匯出回答，還有更多功能。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh-tw/">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookTools：免費的 NotebookLM 工具 Chrome 擴充功能（Gemini Notebook）">
+    <meta name="twitter:description" content="NotebookTools（Notebook Tools）是 NotebookLM（現為 Gemini Notebook）的免費 Chrome 擴充功能：批次匯入 YouTube、網頁和 AI 對話，用表格整理筆記本、匯出回答，還有更多功能。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <meta name="theme-color" content="#faf9f7">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/home-flow.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.notebooktools.com/#website",
+          "name": "NotebookTools",
+          "alternateName": ["Notebook Tools", "NotebookLM Tools", "NotebookTools for NotebookLM"],
+          "url": "https://www.notebooktools.com/",
+          "description": "用來匯入和管理 Gemini Notebook（前身為 NotebookLM）筆記本的 Chrome 擴充功能。提供免費方案；Pro 終身授權 $49 美元。",
+          "inLanguage": "zh-Hant"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.notebooktools.com/#organization",
+          "name": "NotebookTools",
+          "alternateName": "Notebook Tools",
+          "url": "https://www.notebooktools.com/",
+          "logo": "https://www.notebooktools.com/assets/logo-mark.png",
+          "sameAs": ["https://github.com/rafeequemv1/notebooktools"]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "NotebookTools",
+          "alternateName": ["Notebook Tools", "NotebookLM Tools"],
+          "publisher": { "@id": "https://www.notebooktools.com/#organization" },
+          "applicationCategory": "BrowserApplication",
+          "operatingSystem": "Chrome",
+          "offers": [{ "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" }, { "@type": "Offer", "name": "Pro (lifetime)", "price": "49", "priceCurrency": "USD" }],
+          "description": "透過批次匯入、筆記本中心、重複來源清理、Podcast 播放器、Studio 工具和提示詞庫，匯入、整理並擴充 NotebookLM。",
+          "url": "https://www.notebooktools.com/",
+          "downloadUrl": "https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj",
+          "featureList": [
+            "匯入 YouTube、網頁、X 和文字",
+            "支援播放清單的批次匯入佇列",
+            "從文章內容擷取連結",
+            "具備資料夾、釘選和收藏的筆記本中心",
+            "來源資料夾、批次操作、重複掃描",
+            "Google Drive 來源更新",
+            "跨筆記本 Podcast 播放器",
+            "Studio 產生與匯出",
+            "支援斜線指令的提示詞庫",
+            "從 NotebookLM 匯出對話"
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="checkout-success" class="checkout-success" hidden role="status">
+      <div class="checkout-success-inner">
+        <p><strong>感謝你的購買！</strong>請到電子郵件信箱查看 Dodo Payments 的收據。接著，從 Chrome Web Store 安裝擴充功能。</p>
+        <a class="button button-primary button-sm" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">安裝擴充功能</a>
+        <button type="button" class="checkout-success-dismiss" aria-label="關閉">&times;</button>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主選單">
+          <a href="/zh-tw/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">編輯器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>簡報編輯器</strong><small>將 PDF 簡報轉為可編輯的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>資訊圖表編輯器</strong><small>修改文字、移動卡片和圖示、下載 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">適用對象<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>學生</strong><small>學習指南、字卡和複習 Podcast</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教師</strong><small>教案、測驗和課堂教材</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人員</strong><small>文獻回顧與井然有序的資料來源</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>內容創作者</strong><small>研究、腳本、貼文和輪播圖</small></span></a>
+            </div>
+          </div>
+          <a href="/zh-tw/#pricing">價格</a>
+          <a href="/blog">部落格</a>
+          <a href="/tools">免費工具</a>
+          <a href="/support">支援</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="語言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>TW</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>加到 Chrome — 免費</a>
+            <a class="button button-ghost" href="/zh-tw/#pricing">取得 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <p class="hero-kicker"><img src="/assets/gemini-notebook-mark-64.png" alt="" width="20" height="20">Gemini Notebook（前身為 NotebookLM）的必備工具組</p>
+            <h1>讓 Gemini Notebook 發揮 <span class="grad">100 倍效益</span></h1>
+            <p class="lead">Google 沒做的 NotebookLM 工具，這裡都有：批次匯入任何內容、整理每一本筆記本，並透過 Studio、提示詞和 Podcast 更快產出成果。全部集中在一個免費的 Chrome 擴充功能裡。</p>
+            <div class="hero-actions">
+              <a class="button button-primary button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免費加到 Chrome</a>
+              <a class="button button-ghost button-lg" href="/zh-tw/features">看看實際操作</a>
+            </div>
+            <a class="hero-try" href="/zh-tw/edit-notebooklm-slides"><span class="hero-try-badge">免安裝</span><span class="hero-try-text">直接在瀏覽器免費編輯 Gemini Notebook 簡報</span><span class="hero-try-arrow" aria-hidden="true">→</span></a>
+            <p class="hero-fine">匯入免費 · Pro 終身授權 $49</p>
+          </div>
+          <figure class="hero-shot">
+            <picture><source media="(max-width: 600px)" srcset="/assets/hero-notebook-mobile.webp" width="1000" height="915"><img src="/assets/hero-notebook-1440.webp" srcset="/assets/hero-notebook-1440.webp 1440w, /assets/hero-notebook.webp 2880w" sizes="(max-width: 960px) 94vw, 1100px" width="2880" height="1800" alt="Chrome 中的 Gemini Notebook（NotebookLM）筆記本，NotebookTools 工具列加在來源、對話和 Studio 上方：管理與篩選來源、資料夾與標籤、收藏、複製、提示詞佇列、提示詞和匯出。" fetchpriority="high"></picture>
+          </figure>
+          <div class="hero-works">
+              <span class="hero-works-label">匯入來源</span>
+              <ul><li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg></span>YouTube</li><li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#1a73e8" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-5.6-3.6-9s1-6.4 3.6-9z" fill="none" stroke="#1a73e8" stroke-width="1.6"/></svg></span>網頁</li><li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0f1419"/><path d="M13.3 10.8 18.5 5h-1.2l-4.5 5-3.6-5H5l5.4 7.6L5 19h1.2l4.8-5.3 3.8 5.3H19z" fill="#fff"/></svg></span>X</li><li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h16v2H4z" fill="#fbbc04"/><path d="M14.6 3.6 19 8l-8.5 8.5H6.1v-4.4z" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linejoin="round"/></svg></span>醒目標示文字</li><li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#0066da" d="m3.4 18.3.9 1.6c.2.3.5.6.8.7l3.3-5.7H1.8c0 .4.1.7.3 1z"/><path fill="#00ac47" d="M12 8.9 8.7 3.2c-.3.2-.6.5-.8.8L1.9 14.4c-.2.3-.3.7-.3 1h6.6z"/><path fill="#ea4335" d="M19.2 20.6c.3-.2.6-.4.8-.7l.4-.7 1.8-3.1c.2-.3.3-.7.3-1h-6.6l1.4 2.8z"/><path fill="#00832d" d="M12 8.9l3.3-5.7c-.3-.2-.7-.3-1.1-.3H9.8c-.4 0-.8.1-1.1.3z"/><path fill="#2684fc" d="M15.9 15.1H8.1l-3.3 5.7c.3.2.7.3 1.1.3h12.2c.4 0 .8-.1 1.1-.3z"/><path fill="#ffba00" d="M19.2 9.3 16.2 4c-.2-.3-.5-.6-.8-.8l-3.3 5.7 3.9 6.2h6.6c0-.4-.1-.7-.3-1z"/></svg></span>Drive</li></ul>
+            </div>
+        </div>
+      </section>
+
+      <section class="flow" id="how-it-works-map" aria-labelledby="flow-title">
+        <div class="flow-head">
+          <p class="eyebrow">整體運作方式</p>
+          <h2 id="flow-title">所有內容流進你的筆記本，也能再流出來</h2>
+          <p>NotebookTools 從任何地方帶入來源，讓每本筆記本井然有序，並把 Gemini Notebook 產出的內容變成你能直接使用的檔案。</p>
+        </div>
+        <div class="flow-map">
+          <div class="flow-col flow-in">
+            <p class="flow-col-label">帶進來</p>
+            <a class="flow-card" href="/features/add-youtube" aria-label="匯入 YouTube 影片"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg></span><span class="flow-name">YouTube<small>影片、播放清單、頻道</small></span></span><span class="flow-panel fp-video"></span></a>
+            <a class="flow-card" href="/features/add-webpage" aria-label="匯入網頁和分頁"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-5.6-3.6-9s1-6.4 3.6-9z"/></svg></span><span class="flow-name">網頁與已開啟的分頁<small>單一頁面或一次匯入所有分頁</small></span></span><span class="flow-panel fp-page"><i></i><i></i><i></i></span></a>
+            <a class="flow-card" href="/features/ai-chats" aria-label="匯入 AI 對話"><span class="flow-card-top"><span class="flow-ico"><span style="display:flex;gap:2px"><img src="/assets/logos/chatgpt.svg" alt="" width="14" height="14" style="width:14px;height:14px"><img src="/assets/logos/claude.svg" alt="" width="14" height="14" style="width:14px;height:14px"></span></span><span class="flow-name">AI 對話<small>ChatGPT, Claude, Gemini, Perplexity</small></span></span><span class="flow-panel fp-chat"><i></i><i></i></span></a>
+            <a class="flow-card" href="/features/bulk-import" aria-label="批次匯入 PDF、文件和連結"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#fff" stroke="#ea4335" stroke-width="1.6"/><text x="12" y="15.5" font-size="7" font-weight="700" text-anchor="middle" fill="#ea4335" font-family="Arial">PDF</text></svg></span><span class="flow-name">PDF、文件和連結<small>一次排入數十個</small></span></span><span class="flow-panel "><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i></span></a>
+            <a class="flow-card" href="/features/x-twitter" aria-label="匯入 X 討論串和 Reddit"><span class="flow-card-top"><span class="flow-ico"><img src="/assets/logos/x.svg" alt="" width="20" height="20"></span><span class="flow-name">X 討論串和 Reddit<small>整串內容存成一個來源</small></span></span><span class="flow-panel "><i style="width:40%"></i><i style="width:90%"></i><i style="width:75%"></i></span></a>
+          </div>
+          <div class="flow-hub">
+            <div class="flow-hub-card">
+              <span class="flow-hub-logo"><img src="/assets/logo-mark.png" alt="" width="36" height="36"></span>
+              <h3>NotebookTools</h3>
+              <p class="flow-hub-sub">內建於 <img src="/assets/gemini-notebook-mark-64.png" alt="" width="14" height="14"> Gemini Notebook</p>
+              <ul class="flow-chips"><li>資料夾</li><li>標籤</li><li>搜尋</li><li>提示詞</li><li>提示詞佇列</li><li>快照</li></ul>
+            </div>
+            <p class="flow-hub-note">直接在你原本使用的筆記本中運作</p>
+          </div>
+          <div class="flow-col flow-out">
+            <p class="flow-col-label">帶出去</p>
+            <a class="flow-card" href="/zh-tw/edit-notebooklm-slides" aria-label="編輯簡報並下載 PowerPoint"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#fbbc04"/><rect x="6" y="8" width="12" height="8" rx="1" fill="#fff"/></svg></span><span class="flow-name">簡報轉 PowerPoint<small>編輯文字、翻譯、下載</small></span></span><span class="flow-panel fp-slide"><i></i><i></i></span></a>
+            <a class="flow-card" href="/features/flashcards-export" aria-label="匯出閃卡和測驗"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2.5" fill="#34a853"/><rect x="8" y="3" width="13" height="15" rx="2.5" fill="#81c995" stroke="#fff" stroke-width="1.2"/></svg></span><span class="flow-name">閃卡和測驗<small>Anki, Quizlet, Kahoot, Moodle</small></span></span><span class="flow-panel fp-cards"><b></b><b></b><b></b></span></a>
+            <a class="flow-card" href="/features/carousel" aria-label="將簡報轉成輪播貼文"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="6" height="12" rx="2" fill="#d7aefb"/><rect x="9" y="4" width="6" height="16" rx="2" fill="#a142f4"/><rect x="16" y="6" width="6" height="12" rx="2" fill="#d7aefb"/></svg></span><span class="flow-name">輪播貼文<small>LinkedIn 和 Instagram 貼文</small></span></span><span class="flow-panel fp-squares"><b></b><b></b><b></b></span></a>
+            <a class="flow-card" href="/features/chat-export" aria-label="匯出對話和筆記"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="#1e8e3e"/><path d="M8.5 13h7M8.5 16.5h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="flow-name">對話和筆記<small>Markdown、PDF、文件，附引用來源</small></span></span><span class="flow-panel "><i style="width:85%"></i><i style="width:65%"></i><i style="width:75%"></i></span></a>
+            <a class="flow-card" href="/features/studio-podcasts" aria-label="播放所有語音摘要"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#4285f4"/><path d="M8 10v4M11 7.5v9M14 9.5v5M17 11v2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="flow-name">Podcast<small>所有語音摘要集中在一個播放器</small></span></span><span class="flow-panel fp-wave"><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 22 C20 10 30 34 50 22 S80 6 100 20 130 36 150 20 180 10 200 20" fill="none" stroke="#4285f4" stroke-width="2"/><path d="M0 24 C15 30 25 8 40 20 S60 36 75 14 95 30 110 18 140 4 160 24 185 30 200 18" fill="none" stroke="#a8a3f7" stroke-width="1.6"/></svg></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="works-with" id="works-with" aria-labelledby="works-with-title">
+        <p class="eyebrow">支援你常用的其他 AI 對話</p>
+        <h2 id="works-with-title">把 ChatGPT、Claude 和 Gemini 的對話帶進你的筆記本</h2>
+        <p class="ww-lead">在任何對話上點一下「匯入」，它就會以一個乾淨、可引用的來源出現在 Gemini Notebook 中。</p>
+        <ul class="ww-logos"><li><img src="/assets/logos/chatgpt.svg" alt="" width="28" height="28" loading="lazy"><span>ChatGPT</span></li><li><img src="/assets/logos/claude.svg" alt="" width="28" height="28" loading="lazy"><span>Claude</span></li><li><img src="/assets/logos/gemini.svg" alt="" width="28" height="28" loading="lazy"><span>Gemini</span></li><li><img src="/assets/logos/perplexity.svg" alt="" width="28" height="28" loading="lazy"><span>Perplexity</span></li><li><img src="/assets/logos/grok.svg" alt="" width="28" height="28" loading="lazy"><span>Grok</span></li><li><img src="/assets/logos/kimi.svg" alt="" width="28" height="28" loading="lazy"><span>Kimi</span></li></ul>
+        <p class="ww-more"><span>也能匯入</span><span class="ww-mini"><img src="/assets/logos/youtube.svg" alt="" width="16" height="16" loading="lazy">YouTube</span><span class="ww-mini"><img src="/assets/logos/x.svg" alt="" width="16" height="16" loading="lazy">X</span><span class="ww-mini"><img src="/assets/logos/reddit.svg" alt="" width="16" height="16" loading="lazy">Reddit</span><span class="ww-mini"><img src="/assets/logos/googledocs.svg" alt="" width="16" height="16" loading="lazy">Google Docs</span><span class="ww-mini">LinkedIn</span><span class="ww-mini">任何網頁</span></p>
+      </section>
+
+      <section class="showcase" id="features">
+        <div class="section-head center">
+          <p class="eyebrow">你可以做到的事</p>
+          <h2>NotebookLM 缺少的功能，一個擴充功能全部補齊</h2>
+        </div>
+        <div class="show-rows">
+          <div class="show-row">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg></span>
+              <h3>從任何地方匯入</h3>
+              <p>在 YouTube、任何網頁、X 討論串或你醒目標示的文字上點一下就好。一次排入數十個來源。</p>
+              <a class="show-link" href="/features/add-youtube">觀看示範 <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-youtube.webp" width="1400" height="1129" loading="lazy" alt="YouTube 影片下方的「Send to NotebookLM」按鈕，筆記本選擇器已展開"></figure>
+          </div>
+          <div class="show-row is-reverse" id="notebooks-app">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z" fill="#0b57d0"/></svg></span>
+              <h3>整理每一本筆記本</h3>
+              <p>在同一個中心釘選、加星號、分資料夾和加標籤，清理重複項目並更新 Drive 來源。</p>
+              <a class="show-link" href="/features/notebooks-hub">查看筆記本中心 <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-hub.webp" width="1400" height="858" loading="lazy" alt="NotebookTools 筆記本中心的卡片檢視，含資料夾、標籤、一本已釘選的筆記本和收藏"></figure>
+          </div>
+          <div class="show-row">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 5v2h10V9zm0 4v2h7v-2z" fill="#1e8e3e"/></svg></span>
+              <h3>直接在 NotebookLM 裡工作</h3>
+              <p>輸入 / 叫出已儲存的提示詞，把任何回答存成 PDF 或 Word、連同引用來源一起複製、匯出整段對話，還能把簡報變成部落格文章。</p>
+              <a class="show-link" href="/features/chat-export">查看對話匯出 <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-export.webp" width="1400" height="1129" loading="lazy" alt="Gemini Notebook 內 NotebookTools 工具列的匯出選單：最後一則回答可存成 PDF、Word、Markdown 或附引用來源，整段對話可存成 Markdown、純文字、JSON、CSV 或 HTML"></figure>
+          </div>
+          <div class="show-row is-reverse">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h2v4H4zm4-3h2v10H8zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z" fill="#a142f4"/></svg></span>
+              <h3>邊聽邊創作</h3>
+              <p>批次產生 Studio 成果，並在一個會記住播放進度的播放器中收聽所有語音摘要。</p>
+              <a class="show-link" href="/features/studio-podcasts">查看 Studio 與 Podcast <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-podcasts.webp" width="1400" height="858" loading="lazy" alt="Podcast 分頁列出所有筆記本的語音摘要"></figure>
+          </div>
+          <div class="show-row">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#fbbc04"/><rect x="6" y="8" width="12" height="8" rx="1" fill="#fff"/></svg></span>
+              <h3>編輯並翻譯簡報</h3>
+              <p>開啟 Gemini Notebook 簡報，文字就會變成真正的文字方塊。修正用字、移動圖片、把每張投影片翻譯成 36 種語言之一，再下載 PowerPoint。</p>
+              <a class="show-link" href="/zh-tw/edit-notebooklm-slides">試用簡報編輯器 <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-editor.webp" width="1400" height="889" loading="lazy" alt="NotebookTools 簡報編輯器已開啟一份簡報，選取了標題，翻譯選單設為西班牙文"></figure>
+          </div>
+          <div class="show-row is-reverse">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2.5" fill="#34a853"/><rect x="8" y="3" width="13" height="15" rx="2.5" fill="#81c995" stroke="#fff" stroke-width="1.2"/></svg></span>
+              <h3>隨時隨地用閃卡讀書</h3>
+              <p>把 Studio 的閃卡和測驗傳送到 Anki、Quizlet、Kahoot、Wayground 或 Moodle，或連同解答一起列印。完全免費。</p>
+              <a class="show-link" href="/features/flashcards-export">查看閃卡匯出 <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-study.webp" width="1400" height="1088" loading="lazy" alt="Gemini Notebook 內的閃卡和測驗視窗，提供 Kahoot、Wayground、Moodle、Anki、CSV 和列印選項"></figure>
+          </div>
+          <div class="show-row">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v2H4zm0 6h11v2H4zm0 6h7v2H4zm12-2 5 3-5 3z" fill="#0b57d0"/></svg></span>
+              <h3>一次問完一整串問題，不必守在電腦前</h3>
+              <p>最多排入 25 個提示詞，提示詞佇列會在上一則回答完成後自動送出下一個。最後再一次複製或下載所有回答。</p>
+              <a class="show-link" href="/features/prompt-queue">查看提示詞佇列 <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-queue.webp" width="1400" height="1088" loading="lazy" alt="Gemini Notebook 中的提示詞佇列面板，兩個提示詞已回答、兩個等待中"></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" id="how-it-works">
+        <h2 class="more-title">還有更多功能</h2>
+        <ul class="more-grid"><li><a href="/features/bulk-import"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h14v2H3zm0 4h14v2H3zm0 4h9v2H3zm13 1 5 3-5 3z" fill="currentColor"/></svg></span>批次匯入佇列</a></li><li><a href="/features/drive-refresh"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 0 1 7.7 6h-2.1A6 6 0 1 0 18 14h2.1A8 8 0 1 1 12 4zm8-1v6h-6z" fill="currentColor"/></svg></span>Drive 更新</a></li><li><a href="/features/manage-sources"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8zM4 7h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="currentColor"/></svg></span>重複掃描</a></li><li><a href="/features/snapshots"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l2 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3zm3 5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z" fill="currentColor"/></svg></span>快照</a></li><li><a href="/features/highlights"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4zm10.6-15.4L19 8l-8.5 8.5H6v-4.4z" fill="currentColor"/></svg></span>醒目標示文字</a></li><li><a href="/features/x-twitter"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 10.8 18.5 5h-1.2l-4.5 5-3.6-5H5l5.4 7.6L5 19h1.2l4.8-5.3 3.8 5.3H19z" fill="currentColor"/></svg></span>X / Twitter 討論串</a></li><li><a href="/features/prompts"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 13 6-8h-2l-6 8z" fill="currentColor"/></svg></span>提示詞庫</a></li><li><a href="/features/slides-to-blog"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zm2 2v8h14V6zm3 12h8v2H8z" fill="currentColor"/></svg></span>簡報轉部落格</a></li><li><a href="/features/carousel"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h6v12H2zm7-2h6v16H9zm7 2h6v12h-6z" fill="currentColor"/></svg></span>簡報輪播貼文</a></li><li><a href="/features/ai-chats"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H8l-4 4zm4 5v2h8V9z" fill="currentColor"/></svg></span>AI 對話轉為來源</a></li><li><a href="/features/notebook-tools"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3zm0 5h18v3H3zm0 5h12v3H3z" fill="currentColor"/></svg></span>筆記本工具列</a></li></ul>
+        <p class="more-guides">第一次用 NotebookLM？<a href="/blog/what-is-notebooklm">認識 NotebookLM</a> · <a href="/blog/notebooklm-tutorial-beginners">新手教學</a> · <a href="/blog/best-notebooklm-prompts">最佳提示詞</a> · <a href="/blog">所有指南 →</a></p>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <div class="section-head center">
+          <p class="eyebrow">價格方案</p>
+          <h2>幾乎所有功能都免費。升級即可終身無限使用。</h2>
+          <p class="section-lead">所有匯入、簡報編輯器和閃卡匯出都免費且無限制。儀表板、匯出、提示詞和各種產生器每天都能免費使用，但有次數限制。Pro 只要一次付款 $49，就能解除所有限制。</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <p class="plan-name">免費版</p>
+            <p class="plan-price">$0 <span>永久免費</span></p>
+            <p class="plan-desc">入門所需的一切，每天都能體驗每一項工具。</p>
+            <a class="button button-ghost button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>加到 Chrome</a>
+            <p class="plan-group">無限制</p>
+            <ul class="plan-features"><li>所有匯入：YouTube、網頁、X、Reddit、AI 對話、醒目標示文字、批次佇列</li><li>簡報編輯器，可下載 PowerPoint 並翻譯</li><li>閃卡和測驗匯出到 Anki、Quizlet 和 Kahoot</li><li>筆記本儀表板，含搜尋、釘選和收藏</li></ul>
+            <p class="plan-group">免費但有限制</p>
+            <ul class="plan-features is-limited"><li>3 個資料夾和 5 個標籤</li><li>每天 5 次對話匯出</li><li>10 個已儲存提示詞，提示詞佇列 3 個</li><li>每天 5 張快照</li><li>每月 3 篇部落格文章或輪播貼文</li></ul>
+          </article>
+          <article class="plan is-pro">
+            <span class="plan-badge">終身授權</span>
+            <p class="plan-name">Pro</p>
+            <p class="plan-price">$49 <span>一次付清</span></p>
+            <p class="plan-desc">所有功能都沒有限制，現在如此，未來推出的新工具也一樣。</p>
+            <a class="button button-primary button-lg" href="https://checkout.dodopayments.com/buy/pdt_0NqwhiU4r4xHT1O5izA99?quantity=1&amp;metadata_app=notebooktools&amp;redirect_url=https%3A%2F%2Fwww.notebooktools.com%2F%3Fcheckout%3Dsuccess%23pricing" target="_blank" rel="noopener noreferrer">取得 Pro，一次 $49</a>
+            <ul class="plan-features">
+              <li>無限資料夾和標籤，還能批次移動、加標籤和刪除</li>
+              <li>無限對話匯出：PDF、Word、Markdown，附引用來源</li>
+              <li>無限已儲存提示詞，提示詞佇列 25 個</li>
+              <li>來源管理員：批次刪除和 Drive 更新</li>
+              <li>無限快照、部落格文章和輪播貼文，無浮水印</li>
+              <li>整本筆記本匯出、比較和合併</li>
+              <li>匯入時自動產生 Studio 成果</li>
+              <li>所有未來的 Pro 功能，不必訂閱</li>
+            </ul>
+          </article>
+        </div>
+        <div class="plan-compare">
+          <table>
+            <caption>免費版與 Pro 並排比較</caption>
+            <thead><tr><th scope="col">功能</th><th scope="col">免費版</th><th scope="col">Pro</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">所有匯入：YouTube、網頁、X、Reddit、AI 對話、醒目標示文字、批次佇列</th><td>無限制</td><td>無限制</td></tr>
+              <tr><th scope="row">簡報編輯器和 PowerPoint 下載</th><td>無限制</td><td>無限制</td></tr>
+              <tr><th scope="row">閃卡和測驗匯出到 Anki、Quizlet、Kahoot、Moodle</th><td>無限制</td><td>無限制</td></tr>
+              <tr><th scope="row">筆記本儀表板，含搜尋、釘選和收藏</th><td class="pc-yes"><span aria-label="包含">✓</span></td><td class="pc-yes"><span aria-label="包含">✓</span></td></tr>
+              <tr><th scope="row">資料夾和標籤</th><td>3 個資料夾、5 個標籤</td><td>無限制</td></tr>
+              <tr><th scope="row">批次移動、加標籤或刪除筆記本</th><td class="pc-no"><span aria-label="不包含">—</span></td><td class="pc-yes"><span aria-label="包含">✓</span></td></tr>
+              <tr><th scope="row">對話匯出：PDF、Word、Markdown、連同引用來源複製</th><td>每天 5 次</td><td>無限制</td></tr>
+              <tr><th scope="row">已儲存提示詞和 / 選單</th><td>10 個提示詞</td><td>無限制</td></tr>
+              <tr><th scope="row">提示詞佇列</th><td>每次 3 個提示詞</td><td>每次 25 個提示詞</td></tr>
+              <tr><th scope="row">來源管理員：重複項目和 Drive 更新</th><td>掃描 + 每天 3 次更新</td><td>批次刪除和更新</td></tr>
+              <tr><th scope="row">快照</th><td>每天 5 張</td><td>無限制</td></tr>
+              <tr><th scope="row">部落格產生器和輪播貼文產生器</th><td>每月 3 次</td><td>無限制，無浮水印</td></tr>
+              <tr><th scope="row">整本筆記本 ZIP 匯出</th><td>每月 1 次</td><td>無限制</td></tr>
+              <tr><th scope="row">比較和合併筆記本、匯入時產生 Studio 成果</th><td class="pc-no"><span aria-label="不包含">—</span></td><td class="pc-yes"><span aria-label="包含">✓</span></td></tr>
+              <tr><th scope="row">未來的 Pro 功能</th><td class="pc-no"><span aria-label="不包含">—</span></td><td>終身包含</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="plans-note">請在擴充功能和本網站使用同一個帳號登入（Google 或電子郵件）。付款完成後 Pro 會自動啟用，我們也會寄確認信給你。由 Dodo Payments 提供安全結帳。</p>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="section-head center">
+          <p class="eyebrow">常見問題</p>
+          <h2>大家常問的問題</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>NotebookTools 是什麼？</summary>
+            <div class="faq-answer">
+              <p>NotebookTools 是一款 Chrome 擴充功能，幫你把內容匯入 Google NotebookLM，並在專屬的應用程式中管理筆記本，包括批次匯入、整理、清理重複項目、Drive 更新、Studio 工具、Podcast 播放和提示詞。一次購買即享終身授權。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>NotebookTools 免費嗎？</summary>
+            <div class="faq-answer">
+              <p>是的。<strong>所有匯入、簡報編輯器和閃卡匯出都免費且無限制</strong>；筆記本儀表板、對話匯出、已儲存提示詞、快照，以及部落格和輪播貼文產生器每天都能免費使用，但有次數限制（例如每天 5 次對話匯出、3 個資料夾）。<strong>Pro</strong> 只要一次付清 <strong>$49 美元</strong>，就能終身解除所有限制，並加入批次操作、筆記本合併和所有未來的 Pro 功能。不必訂閱。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>這和直接在 NotebookLM 裡匯入有什麼不同？</summary>
+            <div class="faq-answer">
+              <p>NotebookLM 內建的匯入功能有限，大量匯入時也很慢。NotebookTools 加入了批次佇列、YouTube 播放清單匯入、連結擷取、筆記本資料夾、重複掃描、Podcast 播放器、提示詞庫等功能，而且全部都能在你瀏覽網頁時直接從 Chrome 操作。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>「更新來源」有什麼作用？</summary>
+            <div class="faq-answer">
+              <p>對於 Google Drive 來源（文件、簡報、試算表、PDF），NotebookLM 能偵測原始檔案是否有變更。NotebookTools 會顯示<strong>「有可用的更新」</strong>標記，讓你一鍵重新同步。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>要怎麼從網頁擷取連結？</summary>
+            <div class="faq-answer">
+              <p>在網頁任何位置按右鍵，選擇<strong>「Extract links to Notebook」</strong>。系統會從主要文章內容擷取連結，並在「批次」分頁中開啟，讓你在匯入前先檢查。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>為什麼 Pro 是一次付清 $49，而不是訂閱制？</summary>
+            <div class="faq-answer">
+              <p>許多 NotebookLM 輔助工具每年收費約 <strong>$59</strong>，終身方案則接近 <strong>$99</strong>，而免費工具往往會限制匯入次數或功能。NotebookTools 讓你免費使用每一項功能，Pro 則是簡單的一次付清 <strong>$49</strong>，沒有定期扣款。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>NotebookTools 會收集我的資料嗎？</summary>
+            <div class="faq-answer">
+              <p>沒有任何後端伺服器會儲存你的筆記本或來源。匯入內容會透過你的登入工作階段，直接從瀏覽器送到 NotebookLM。詳見我們的<a href="/privacy">隱私權政策</a>。</p>
+            </div>
+          </details>
+        </div>
+        <p class="faq-more">閱讀我們的 <a href="/blog/notebooklm-vs-gemini">NotebookLM 與 Gemini 比較</a>，或瀏覽<a href="/blog">所有部落格文章</a>。</p>
+      </section>
+
+      <section class="install" id="install">
+        <div class="cta-band">
+          <div class="cta-copy">
+            <p class="eyebrow">開始使用</p>
+            <h2>免費開始，隨時升級</h2>
+            <p>從 Chrome Web Store 安裝，開啟 NotebookLM 登入一次，接著匯入你的第一部影片、第一個網頁或一批連結。想升級時，隨時一次付清 $49 即可取得 Pro。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-light button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免費加到 Chrome</a>
+            <a class="button button-outline-light button-lg" href="/zh-tw/#pricing">取得 Pro — $49</a>
+            <p class="cta-note">需要 Chrome 和已登入的 NotebookLM 帳號 · <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noopener noreferrer">在 GitHub 上查看</a> · <a href="/privacy">隱私權</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>專為 NotebookLM 打造的 Chrome 擴充功能。更快匯入、整理每本筆記本，讓你的研究事半功倍。免費開始，Pro 終身使用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>產品</h2>
+            <a href="/zh-tw/features">功能</a>
+            <a href="/zh-tw/students">給學生</a>
+            <a href="/zh-tw/teachers">給教師</a>
+            <a href="/zh-tw/researchers">給研究人員</a>
+            <a href="/zh-tw/creators">給內容創作者</a>
+            <a href="/zh-tw/#how-it-works">運作方式</a>
+            <a href="/zh-tw/#pricing">價格</a>
+            <a href="/zh-tw/#install">安裝</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>資源</h2>
+            <a href="/blog">部落格</a>
+            <a href="/blog/what-is-notebooklm">什麼是 NotebookLM？</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM 提示詞</a>
+            <a href="/notebooklm-slide-styles">簡報風格</a>
+            <a href="/blog/notebooklm-tutorial-beginners">新手教學</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免費工具</h2>
+            <a href="/zh-tw/edit-notebooklm-slides">編輯 NotebookLM 簡報 (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">為 NotebookLM 分割 PDF</a>
+            <a href="/tools/merge-pdf">合併 PDF</a>
+            <a href="/tools/pdf-to-text">PDF 轉文字</a>
+            <a href="/tools/image-to-text-ocr">圖片轉文字 (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>
+            <a href="/tools">全部 13 款免費工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/support">支援</a>
+            <a href="/privacy">隱私權政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的獨立工具，與 Google 無任何關聯。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+    <script src="/home-flow.js" defer></script>
+  </body>
+</html>

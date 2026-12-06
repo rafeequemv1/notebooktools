@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f7">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/features/features.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;icon_names=add,apps,arrow_back,arrow_forward,arrow_upward,auto_fix,bar_chart,brush,chat_bubble,chevron_right,close,content_copy,dark_mode,data_usage,delete,dock_to_left,dock_to_right,edit,expand_more,extension,favorite,feedback,flowchart,folder,format_list_bulleted,forum,grid_view,help,home,info,ios_share,keep,language,license,light_mode,mail,more_vert,notifications,open_in_new,picture_as_pdf,play_arrow,quiz,refresh,repeat,search,settings,share,side_navigation,sort,stacked_bar_chart,star,subdirectory_arrow_right,thumb_down,thumb_up,trending_up,tune,videocam,view_list&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="/features/nlm/nlm-ui.css">
+    <link rel="stylesheet" href="/features/surfaces/surfaces.css">
+    <link rel="stylesheet" href="/features/stage/stage.css">
+    <link rel="stylesheet" href="/theme.css">
+    <title>NotebookTools 功能：为 NotebookLM 导入、整理与导出</title>
+    <meta name="description" content="NotebookTools 全部功能及实时演示：一键从 YouTube、AI 对话和网页导入，批量导入，笔记本表格，演示文稿编辑器，云端硬盘刷新，Studio 文件，提示词，导出，演示文稿转博客，轮播图和截图快照。">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/features">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/features">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/features">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/features">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/features">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/features">
+    <link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/features">
+    <link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/features">
+    <link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/features">
+    <link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/features">
+    <link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/features">
+    <link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/features">
+    <link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/features">
+    <link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/features">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/features">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:title" content="NotebookTools 功能：为 NotebookLM 导入、整理与导出">
+    <meta property="og:description" content="NotebookTools 全部功能及实时演示：一键从 YouTube、AI 对话和网页导入，批量导入，笔记本表格，演示文稿编辑器，云端硬盘刷新，Studio 文件，提示词，导出，演示文稿转博客，轮播图和截图快照。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/features">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="robots" content="index, follow">
+  </head>
+  <body class="feature-page feature-master" data-initial-feature="overview">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/zh/features" aria-current="page">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">编辑器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>幻灯片编辑器</strong><small>将 PDF 幻灯片转为可编辑的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>信息图编辑器</strong><small>修改文字、移动卡片和图标、下载 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">适用人群<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学习指南、抽认卡和复习播客</small></span></a>
+              <a class="nav-menu-item" href="/zh/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教师</strong><small>教案、测验和课堂材料</small></span></a>
+              <a class="nav-menu-item" href="/zh/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人员</strong><small>文献综述与井然有序的来源管理</small></span></a>
+              <a class="nav-menu-item" href="/zh/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>内容创作者</strong><small>调研、脚本、帖子和轮播图</small></span></a>
+            </div>
+          </div>
+          <a href="/zh/#pricing">价格</a>
+          <a href="/blog">博客</a>
+          <a href="/tools">免费工具</a>
+          <a href="/support">支持</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ZH</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/features" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/features" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/features" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/features" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/features" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/features" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/features" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/features" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/features" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/features" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/features" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/features" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/features" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>添加到 Chrome — 免费</a>
+            <a class="button button-ghost" href="/zh/#pricing">获取 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="md-main">
+      <nav class="feature-breadcrumb" aria-label="面包屑导航" id="features-breadcrumb">
+        <a href="/zh/">首页</a>
+        <span class="feature-breadcrumb-sep" aria-hidden="true">/</span>
+        <span>功能</span>
+      </nav>
+      <div class="md-mobile-select-wrap">
+        <label class="md-mobile-label" for="md-feature-select">功能</label>
+        <select id="md-feature-select" class="md-mobile-select" aria-label="选择一项功能">
+          <option value="overview" selected>概览</option>
+          <option value="add-youtube">添加 YouTube</option>
+          <option value="ai-chats">AI 对话和帖子</option>
+          <option value="bulk-import">批量导入</option>
+          <option value="notebooks-hub">笔记本中心</option>
+          <option value="manage-sources">管理来源</option>
+          <option value="drive-refresh">云端硬盘刷新</option>
+          <option value="studio-podcasts">Studio 和播客</option>
+          <option value="prompts">提示词库</option>
+          <option value="add-webpage">添加网页</option>
+          <option value="x-twitter">X / Twitter</option>
+          <option value="highlights">划线摘录</option>
+          <option value="prompt-queue">提示词队列</option>
+          <option value="flashcards-export">闪卡和测验导出</option>
+          <option value="notebook-tools">笔记本内工具</option>
+          <option value="chat-export">对话导出</option>
+          <option value="slide-editor">演示文稿编辑器</option>
+          <option value="slides-to-blog">演示文稿转博客</option>
+          <option value="carousel">轮播图制作</option>
+          <option value="snapshots">截图快照</option>
+        </select>
+      </div>
+      <div class="md-layout">
+<aside class="md-sidebar" aria-label="功能">
+        <div class="md-sidebar-head">
+          <p class="eyebrow">功能</p>
+          <h2 class="md-sidebar-title">探索</h2>
+        </div>
+        <nav class="md-nav" id="features-nav">
+          <a class="md-nav-item md-nav-overview is-active" aria-current="page" href="/zh/features" data-feature="overview">
+            <span class="md-nav-icon md-icon-overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">概览</span>
+              <span class="md-nav-desc">所有功能一览</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/add-youtube" data-feature="add-youtube">
+            <span class="md-nav-icon md-icon-yt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l5-2.5-5-2.5z" fill="currentColor"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">添加 YouTube</span>
+              <span class="md-nav-desc">在任意视频页点一下，视频就进入你的笔记本。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/ai-chats" data-feature="ai-chats">
+            <span class="md-nav-icon md-icon-aichats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v6A2.5 2.5 0 0116.5 15H11l-4 3.5V15h0A2 2 0 015 13V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5h6M9 12h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">AI 对话和帖子</span>
+              <span class="md-nav-desc">ChatGPT、Gemini、Claude、Reddit 等，一键导入。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/bulk-import" data-feature="bulk-import">
+            <span class="md-nav-icon md-icon-bulk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19" cy="17" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">批量导入</span>
+              <span class="md-nav-desc">一键导入所有打开的标签页、播放列表和页面中的链接。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/notebooks-hub" data-feature="notebooks-hub">
+            <span class="md-nav-icon md-icon-hub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">笔记本中心</span>
+              <span class="md-nav-desc">所有笔记本集中在一张表里：文件夹、标签、合并。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/manage-sources" data-feature="manage-sources">
+            <span class="md-nav-icon md-icon-manage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="15" y="15" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">管理来源</span>
+              <span class="md-nav-desc">全选、删除，并把来源和 Studio 文件整理进文件夹。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/drive-refresh" data-feature="drive-refresh">
+            <span class="md-nav-icon md-icon-drive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4l8 14H4L12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">云端硬盘刷新</span>
+              <span class="md-nav-desc">文档、幻灯片、表格和云端硬盘 PDF 有更新时会提示你。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/studio-podcasts" data-feature="studio-podcasts">
+            <span class="md-nav-icon md-icon-studio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h2l2-5 3 10 2-5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">Studio 和播客</span>
+              <span class="md-nav-desc">生成音频概览，并播放所有笔记本中的播客。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/prompts" data-feature="prompts">
+            <span class="md-nav-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10M7 12h7M7 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15.5l4 2.5v-9l-4 2.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">提示词库</span>
+              <span class="md-nav-desc">在 NotebookLM 对话中输入 /，调用现成的提示词。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/prompt-queue" data-feature="prompt-queue">
+            <span class="md-nav-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15l4 3-4 3z" fill="currentColor"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">提示词队列</span>
+              <span class="md-nav-desc">多条提示词自动依次发送。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/flashcards-export" data-feature="flashcards-export">
+            <span class="md-nav-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 4h11a2 2 0 0 1 2 2v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 12h5M7 15.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">闪卡和测验导出</span>
+              <span class="md-nav-desc">导出到 Anki、Quizlet、Kahoot、Wayground 和 Moodle。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/add-webpage" data-feature="add-webpage">
+            <span class="md-nav-icon md-icon-webpage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18M8 4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">添加网页</span>
+              <span class="md-nav-desc">一键把正在阅读的网页添加到任意笔记本。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/x-twitter" data-feature="x-twitter">
+            <span class="md-nav-icon md-icon-xtwitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">X / Twitter</span>
+              <span class="md-nav-desc">把帖子和串文作为干净的文本来源发送。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/highlights" data-feature="highlights">
+            <span class="md-nav-icon md-icon-highlights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19l3.5-1L19 7.5 16.5 5 5 16.5V19z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 7l2.5 2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">划线摘录</span>
+              <span class="md-nav-desc">选中文字 → 右键 → 添加到 NotebookLM。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/notebook-tools" data-feature="notebook-tools">
+            <span class="md-nav-icon md-icon-ribbon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 14h4v5H5zM11 14h8v5h-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">笔记本内工具</span>
+              <span class="md-nav-desc">每个 NotebookLM 笔记本里都有的工具栏。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/chat-export" data-feature="chat-export">
+            <span class="md-nav-icon md-icon-chatexport"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v7A2.5 2.5 0 0116.5 16H10l-4 3v-3H7.5A2.5 2.5 0 015 13.5v-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">对话导出</span>
+              <span class="md-nav-desc">导出单条回答、整段对话或整个笔记本。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/slide-editor" data-feature="slide-editor">
+            <span class="md-nav-icon md-icon-slideeditor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 20.5l5-5 1.5 1.5-5 5h-1.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">演示文稿编辑器</span>
+              <span class="md-nav-desc">编辑 NotebookLM 演示文稿中的文字，保存为 PowerPoint。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/slides-to-blog" data-feature="slides-to-blog">
+            <span class="md-nav-icon md-icon-slidestoblog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h4M7 12h10M7 15h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 7l3 2-3 2V7z" fill="currentColor"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">演示文稿转博客</span>
+              <span class="md-nav-desc">把 NotebookLM 演示文稿变成带图片的博客或指南。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/carousel" data-feature="carousel">
+            <span class="md-nav-icon md-icon-carousel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="4.5" width="10" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7v9M20.5 7v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">轮播图制作</span>
+              <span class="md-nav-desc">把演示文稿做成 LinkedIn 或 Instagram 轮播图。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/snapshots" data-feature="snapshots">
+            <span class="md-nav-icon md-icon-snapshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">截图快照</span>
+              <span class="md-nav-desc">截取屏幕区域、添加标注，并汇总导出为 PDF 或指南。</span>
+            </span>
+          </a>
+        </nav>
+        <div class="md-sidebar-cta">
+          <a class="button button-primary button-sm" href="/zh/#pricing">获取 Pro — $49</a>
+        </div>
+      </aside>
+        <div class="md-detail" id="features-detail" role="region" aria-live="polite">
+        <article class="md-panel is-active" data-panel="overview" id="panel-overview">
+          <div class="md-panel-intro">
+            <p class="eyebrow">NotebookTools</p>
+            <h1>查看所有主要功能</h1>
+            <p class="lead">NotebookTools 为 NotebookLM 增加的一切：一键从 YouTube、AI 对话和任意网页导入，管理所有笔记本的仪表板，演示文稿编辑器，以及各种制作和导出工具。在左侧选择一项功能，观看它的实际演示。</p>
+            <div class="feature-hero-cta">
+              <a class="button button-primary button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免费添加到 Chrome</a>
+              <a class="button button-ghost button-lg" href="/zh/#pricing">查看价格</a>
+            </div>
+          </div>
+          <div class="md-overview-grid">
+            <button type="button" class="md-overview-card" data-feature="add-youtube" data-action="select-feature">
+              <span class="md-overview-icon md-icon-yt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l5-2.5-5-2.5z" fill="currentColor"/></svg></span>
+              <span class="md-overview-body">
+                <strong>把 YouTube 添加到 NotebookLM</strong>
+                <span>在任意视频页点一下，视频就进入笔记本的来源。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="ai-chats" data-action="select-feature">
+              <span class="md-overview-icon md-icon-aichats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v6A2.5 2.5 0 0116.5 15H11l-4 3.5V15h0A2 2 0 015 13V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5h6M9 12h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>把 AI 对话发送到 NotebookLM</strong>
+                <span>ChatGPT、Gemini、Claude、Perplexity、Grok、Kimi、Reddit、LinkedIn 和 Google 文档，各自一键导入。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="bulk-import" data-action="select-feature">
+              <span class="md-overview-icon md-icon-bulk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19" cy="17" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="md-overview-body">
+                <strong>批量导入</strong>
+                <span>一键导入所有打开的标签页、YouTube 播放列表，以及页面上的每个链接，并实时显示进度。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="notebooks-hub" data-action="select-feature">
+              <span class="md-overview-icon md-icon-hub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <span class="md-overview-body">
+                <strong>笔记本中心</strong>
+                <span>所有笔记本集中在一张表里：文件夹、标签、搜索、比较与合并，以及已保存的演示文稿。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="manage-sources" data-action="select-feature">
+              <span class="md-overview-icon md-icon-manage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="15" y="15" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="md-overview-body">
+                <strong>管理来源</strong>
+                <span>全选、删除，并把来源和 Studio 文件整理进文件夹。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="drive-refresh" data-action="select-feature">
+              <span class="md-overview-icon md-icon-drive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4l8 14H4L12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>Google 云端硬盘来源刷新</strong>
+                <span>文档、幻灯片、表格和云端硬盘 PDF 有更新时显示提示，一键重新同步。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="studio-podcasts" data-action="select-feature">
+              <span class="md-overview-icon md-icon-studio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h2l2-5 3 10 2-5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>Studio 和播客</strong>
+                <span>生成音频概览，用一个播放器播放所有笔记本中的播客。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="prompts" data-action="select-feature">
+              <span class="md-overview-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10M7 12h7M7 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15.5l4 2.5v-9l-4 2.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>提示词库</strong>
+                <span>在 NotebookLM 对话中输入 /，调用现成的提示词和演示文稿模板。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="prompt-queue" data-action="select-feature">
+              <span class="md-overview-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15l4 3-4 3z" fill="currentColor"/></svg></span>
+              <span class="md-overview-body">
+                <strong>提示词队列</strong>
+                <span>排好多条提示词；NotebookLM 每答完一条，就自动发送下一条。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="flashcards-export" data-action="select-feature">
+              <span class="md-overview-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 4h11a2 2 0 0 1 2 2v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 12h5M7 15.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>闪卡和测验导出</strong>
+                <span>把 NotebookLM 的闪卡和测验发送到 Anki、Quizlet、Kahoot、Wayground、Moodle，或直接打印。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="add-webpage" data-action="select-feature">
+              <span class="md-overview-icon md-icon-webpage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18M8 4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>添加网页</strong>
+                <span>在弹出窗口中添加正在阅读的网页：任何文章或文档页面都可以。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="x-twitter" data-action="select-feature">
+              <span class="md-overview-icon md-icon-xtwitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>X / Twitter 导入</strong>
+                <span>一键把帖子和串文作为干净的文本来源发送。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="highlights" data-action="select-feature">
+              <span class="md-overview-icon md-icon-highlights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19l3.5-1L19 7.5 16.5 5 5 16.5V19z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 7l2.5 2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <span class="md-overview-body">
+                <strong>划线摘录</strong>
+                <span>选中文字 → 右键 → 添加到 NotebookLM，保存为干净的文本来源。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="notebook-tools" data-action="select-feature">
+              <span class="md-overview-icon md-icon-ribbon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 14h4v5H5zM11 14h8v5h-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>笔记本内工具</strong>
+                <span>在 NotebookLM 里直接管理和筛选来源与 Studio 文件，复制对话，使用提示词和文件夹。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="chat-export" data-action="select-feature">
+              <span class="md-overview-icon md-icon-chatexport"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v7A2.5 2.5 0 0116.5 16H10l-4 3v-3H7.5A2.5 2.5 0 015 13.5v-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>对话导出</strong>
+                <span>导出最近一条回答、整段对话，或把所有来源和笔记打包成 ZIP。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="slide-editor" data-action="select-feature">
+              <span class="md-overview-icon md-icon-slideeditor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 20.5l5-5 1.5 1.5-5 5h-1.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>编辑 NotebookLM 演示文稿</strong>
+                <span>幻灯片变成真正的文本框和图片。编辑后下载为 PowerPoint 或 PDF。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="slides-to-blog" data-action="select-feature">
+              <span class="md-overview-icon md-icon-slidestoblog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h4M7 12h10M7 15h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 7l3 2-3 2V7z" fill="currentColor"/></svg></span>
+              <span class="md-overview-body">
+                <strong>演示文稿转博客</strong>
+                <span>把 Studio 演示文稿变成带幻灯片图片的博客或指南，并支持多种导出格式。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="carousel" data-action="select-feature">
+              <span class="md-overview-icon md-icon-carousel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="4.5" width="10" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7v9M20.5 7v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>轮播图制作</strong>
+                <span>把演示文稿做成 LinkedIn PDF 或 Instagram 图片，每页都带上你的账号名。</span>
+              </span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="snapshots" data-action="select-feature">
+              <span class="md-overview-icon md-icon-snapshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="md-overview-body">
+                <strong>截图快照</strong>
+                <span>截取屏幕区域（Alt+Shift+S）、添加标注，并汇总导出为 PDF 或指南。</span>
+              </span>
+            </button>
+          </div>
+          <section class="feature-cta-band md-inline-cta">
+            <div class="feature-cta-inner">
+              <h2>所有功能，免费开始</h2>
+              <p>所有导入功能都免费。Pro 一次性付费 <strong>$49</strong>，终身解锁仪表板、制作工具和其他所有工具。</p>
+              <div class="feature-cta-actions">
+                <a class="button button-primary button-lg" href="/zh/#pricing">获取 Pro — $49</a>
+                <a class="button button-ghost button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免费添加到 Chrome</a>
+              </div>
+            </div>
+          </section>
+        </article>
+        </div>
+      </div>
+      <noscript class="md-noscript-seo">
+        <ul>
+          <li><h2>把 YouTube 添加到 NotebookLM</h2><p>用播放器下方的“发送到 NotebookLM”按钮，把 YouTube 视频、播放列表和频道发送到 NotebookLM。</p></li>
+          <li><h2>把 AI 对话发送到 NotebookLM</h2><p>把 ChatGPT、Gemini、Claude、Perplexity、Grok 和 Kimi 的对话，以及 Reddit 帖子、LinkedIn 动态和 Google 文档，作为干净的文本来源发送到 NotebookLM。</p></li>
+          <li><h2>批量导入</h2><p>一键添加所有打开的标签页，勾选 YouTube 播放列表中的视频，或用“提取链接到笔记本”把页面上的每个链接加入队列。</p></li>
+          <li><h2>笔记本中心</h2><p>所有 NotebookLM 笔记本集中在一张表里，支持文件夹、标签、收藏、搜索、批量删除、比较与合并、来源划线和笔记，以及已保存的演示文稿。</p></li>
+          <li><h2>管理来源</h2><p>全选、删除、按类型筛选，并把来源和 Studio 文件整理进文件夹。</p></li>
+          <li><h2>Google 云端硬盘来源刷新</h2><p>Google 文档、幻灯片、表格和云端硬盘 PDF 有更新时显示提示，一键重新同步。</p></li>
+          <li><h2>Studio 和播客</h2><p>生成音频概览，用一个播放器播放所有笔记本中的播客。</p></li>
+          <li><h2>提示词库</h2><p>在 NotebookLM 对话中输入 /，调用现成的提示词和演示文稿模板；演示文稿对话框中还有风格卡片。</p></li><li><h2>提示词队列</h2><p>排好多条提示词；NotebookLM 每答完一条，NotebookTools 就自动发送下一条。<a href="/features/prompt-queue">提示词队列</a></p></li><li><h2>闪卡和测验导出</h2><p>把 NotebookLM 的闪卡和测验发送到 Anki、Quizlet、Kahoot、Wayground 或 Moodle，或直接打印。<a href="/features/flashcards-export">闪卡导出</a></p></li>
+          <li><h2>添加网页</h2><p>在 NotebookTools 弹出窗口中，把正在阅读的网页添加到任意笔记本。</p></li>
+          <li><h2>X / Twitter 导入</h2><p>把 X 帖子、串文和文章作为干净的文本来源发送到 NotebookLM。</p></li>
+          <li><h2>划线摘录</h2><p>选中文字，右键选择“添加到 NotebookLM”，保存为文本来源。</p></li>
+          <li><h2>笔记本内工具</h2><p>每个 NotebookLM 笔记本里都有一个工具栏：管理和筛选来源与 Studio 文件，把对话复制为 Markdown，插入和保存提示词，创建、导出，并把笔记本归入文件夹和标签。</p></li>
+          <li><h2>对话导出</h2><p>导出最近一条回答、整段对话，或把笔记本的所有来源和笔记打包成 ZIP。</p></li>
+          <li><h2>演示文稿编辑器</h2><p>编辑 NotebookLM 演示文稿：文字变成真正的文本框，图片单独分离。可下载为 PowerPoint、PDF 或图片。</p></li>
+          <li><h2>演示文稿转博客</h2><p>把 Studio 演示文稿变成博客文章或指南，幻灯片图片保留在原位。</p></li>
+          <li><h2>轮播图制作</h2><p>把演示文稿做成 LinkedIn PDF 轮播图或 Instagram 图片，每页都带上你的账号名。</p></li>
+          <li><h2>截图快照</h2><p>截取屏幕区域（Alt+Shift+S）并添加标注，让 NotebookLM 用你的图片写一篇博客或教程。</p></li>
+        </ul>
+      </noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>专为 NotebookLM 打造的 Chrome 扩展程序。更快导入，整理每个笔记本，让你的研究事半功倍。免费开始，Pro 终身可用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>产品</h2>
+            <a href="/zh/features">功能</a>
+            <a href="/zh/students">学生版</a>
+            <a href="/zh/teachers">教师版</a>
+            <a href="/zh/researchers">研究人员版</a>
+            <a href="/zh/creators">内容创作者版</a>
+            <a href="/zh/#how-it-works">使用方法</a>
+            <a href="/zh/#pricing">价格</a>
+            <a href="/zh/#install">安装</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>资源</h2>
+            <a href="/blog">博客</a>
+            <a href="/blog/what-is-notebooklm">什么是 NotebookLM？</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM 提示词</a>
+            <a href="/notebooklm-slide-styles">幻灯片风格</a>
+            <a href="/blog/notebooklm-tutorial-beginners">新手教程</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免费工具</h2>
+            <a href="/tools/edit-notebooklm-slides">编辑 NotebookLM 幻灯片 (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">为 NotebookLM 拆分 PDF</a>
+            <a href="/tools/merge-pdf">合并 PDF</a>
+            <a href="/tools/pdf-to-text">PDF 转文本</a>
+            <a href="/tools/image-to-text-ocr">图片转文字 (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM 提示词库</a>
+            <a href="/tools">全部 13 款免费工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/support">支持</a>
+            <a href="/privacy">隐私政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的独立工具，与 Google 无关联。</p>
+        </div>
+      </div>
+    </footer>
+    <script src="/features/nlm/nlm-config.js"></script>
+    <script src="/features/nlm/nlm-shell.js"></script>
+    <script src="/features/app/screens.js"></script>
+    <script src="/features/surfaces/surfaces.js"></script>
+    <script src="/features/demo.js"></script>
+    <script src="/features/stage/stage.js" defer></script>
+    <script src="/features/demo-scenes.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

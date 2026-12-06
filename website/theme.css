@@ -2661,19 +2661,27 @@ a {
 @media (min-width: 861px) and (max-width: 1020px) {
   .site-nav > a[href="/blog"] { display: none; }
 }
-/* Translated pages: longer "Sign in" labels, so compact a little earlier */
-@media (min-width: 861px) and (max-width: 1360px) {
+/* Translated pages: longer labels, so compact earlier (links point at /xx/..., hence the $= selectors) */
+@media (min-width: 861px) {
   html:not([lang="en"]) .nav-lang-btn span, html:not([lang="en"]) .nav-lang-btn .nav-menu-caret { display: none; }
-  html:not([lang="en"]) .site-nav > a[href="/support"] { display: none; }
+  html:not([lang="en"]) .site-nav > a[href$="/support"] { display: none; }
 }
-@media (min-width: 861px) and (max-width: 1100px) {
-  html:not([lang="en"]) .site-nav > a[href="/blog"] { display: none; }
+@media (min-width: 861px) and (max-width: 1240px) {
+  html:not([lang="en"]) .site-nav > a[href$="/blog"] { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1080px) {
+  html:not([lang="en"]) .site-nav > a[href$="#pricing"] { display: none; }
 }
 @media (min-width: 861px) and (max-width: 960px) {
-  html:not([lang="en"]) .site-nav > a[href="/#pricing"] { display: none; }
+  html:not([lang="en"]) .site-nav > a[href$="/tools"] { display: none; }
 }
 @media (max-width: 860px) {
   .nav-lang-btn { font-size: 20px; gap: 10px; justify-content: flex-start; }
   .nav-lang-btn span { font-size: 18px; }
   .nav-lang-btn .nav-menu-caret { margin-left: auto; }
+}
+/* Narrow phones, translated pages: longer "Sign in" / "Add to Chrome" labels */
+@media (max-width: 430px) {
+  html:not([lang="en"]) .header-actions { gap: 6px; }
+  html:not([lang="en"]) .header-actions .header-cta { padding-left: 10px; padding-right: 10px; }
 }
