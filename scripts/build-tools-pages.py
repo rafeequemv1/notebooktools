@@ -1018,72 +1018,114 @@ def blank_text(p: dict, examples: bool = False) -> str:
     return out
 
 
-def prompt_faq(p: dict, dest: dict) -> list:
+# Text of the per-prompt pages. Translations: scripts/prompt_pages_i18n.json (same keys),
+# with the prompts themselves in website/tools/prompts.<dir>.json.
+PP_EN = {
+    "title": "{title}: NotebookLM {dest} Prompt",
+    "description": "{summary} A free, fill-in-the-blank NotebookLM {dest_lower} prompt with where to paste it and a worked example.",
+    "answer": "{summary} Copy the prompt below, replace the [blanks] with your own details, and paste it in NotebookLM: {where}",
+    "replace_first": "Replace the [blanks] first.",
+    "faq_where_q": "Where do I paste a NotebookLM {dest_lower} prompt?",
+    "faq_brackets_q": "What do the [brackets] mean?",
+    "faq_brackets_a": "They are blanks. Replace each one with your own words before you paste the prompt, or fill them in the prompt library, which shows them as fields inside the text.",
+    "faq_gemini_q": "Does this prompt work in Gemini Notebook?",
+    "faq_gemini_a": "Yes. Gemini Notebook is the new name for NotebookLM, and the chat and Studio work the same way.",
+    "howto": "How to use the {title} prompt in NotebookLM",
+    "home": "Home", "free_tools": "Free tools", "library_long": "NotebookLM Prompt Library", "library_short": "Prompt library",
+    "breadcrumb_label": "Breadcrumb",
+    "eyebrow": "NotebookLM {dest} prompt", "short_answer": "Short answer", "the_prompt": "The prompt",
+    "copy_prompt": "Copy prompt", "fill_in_library": "Fill the blanks in the library",
+    "cta": "<strong>Skip the copy-paste.</strong> With NotebookTools, your prompts are one / away in the NotebookLM chat. Free Chrome extension.",
+    "cta_button": "Add to Chrome, free", "cta_label": "NotebookTools Chrome extension",
+    "badge_free": "Free, no sign-up", "badge_private": "Runs in your browser. Nothing is uploaded.", "badge_updated": "Updated", "updated_label": UPDATED_LABEL,
+    "h_where": "Where to paste it", "h_when": "When to use it", "tip": "Tip.", "h_example": "Example, filled in", "h_faq": "FAQ", "h_more": "More prompts",
+    "all_prompts": "All {n} prompts in the library", "markdown": "Also available as <a href=\"{md}\">Markdown</a>.",
+}
+
+
+def prompt_faq(p: dict, dest: dict, S: dict = PP_EN) -> list:
     where = " ".join(dest["where"])
     return [
-        (f"Where do I paste a NotebookLM {dest['label'].lower()} prompt?", where),
-        ("What do the [brackets] mean?", "They are blanks. Replace each one with your own words before you paste the prompt, or fill them in the prompt library, which shows them as fields inside the text."),
-        ("Does this prompt work in Gemini Notebook?", "Yes. Gemini Notebook is the new name for NotebookLM, and the chat and Studio work the same way."),
+        (S["faq_where_q"].format(dest_lower=dest["label"].lower()), where),
+        (S["faq_brackets_q"], S["faq_brackets_a"]),
+        (S["faq_gemini_q"], S["faq_gemini_a"]),
     ]
 
 
-def prompt_page(p: dict, data: dict) -> str:
+def prompt_page(p: dict, data: dict, loc: dict | None = None) -> str:
+    """English page, or with loc = {"dir", "lang", "og", "S", "alternates"} a translated one."""
+    S = loc["S"] if loc else PP_EN
+    pre = f"/{loc['dir']}" if loc else ""
     dest = data["destinations"][p["dest"]]
-    path = f"/tools/notebooklm-prompts/{p['id']}"
-    title = f"{p['title']}: NotebookLM {dest['label']} Prompt"
-    description = f"{p['summary']} A free, fill-in-the-blank NotebookLM {dest['label'].lower()} prompt with where to paste it and a worked example."
-    answer = f"{p['summary']} Copy the prompt below, replace the [blanks] with your own details, and paste it in NotebookLM: {' '.join(dest['where'])}"
-    faq = prompt_faq(p, dest)
-    steps = [*dest["where"][:-1], f"{dest['where'][-1]} Replace the [blanks] first."]
+    path = f"{pre}/tools/notebooklm-prompts/{p['id']}"
+    dl = dest["label"] if loc and loc["lang"] in ("de",) else dest["label"].lower()
+    title = S["title"].format(title=p["title"], dest=dest["label"])
+    description = S["description"].format(summary=p["summary"], dest_lower=dl)
+    answer = S["answer"].format(summary=p["summary"], where=" ".join(dest["where"]))
+    faq = prompt_faq(p, {**dest, "label": dl if loc else dest["label"]}, S) if loc else prompt_faq(p, dest)
+    steps = [*dest["where"][:-1], f"{dest['where'][-1]} {S['replace_first']}"]
     related = [q for q in data["prompts"] if q["dest"] == p["dest"] and q["id"] != p["id"]][:3]
     related += [q for q in data["prompts"] if q["dest"] != p["dest"] and set(q["jobs"]) & set(p["jobs"])][: 4 - len(related) if len(related) < 4 else 0]
+    work = {"@type": "CreativeWork", "name": title, "headline": title, "description": description, "text": blank_text(p),
+            "url": f"{BASE}{path}", "dateModified": UPDATED, "isAccessibleForFree": True,
+            "publisher": {"@type": "Organization", "name": "NotebookTools", "url": BASE}}
+    if loc:
+        work["inLanguage"] = loc["lang"]
     schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CreativeWork", "name": title, "headline": title, "description": description, "text": blank_text(p),
-         "url": f"{BASE}{path}", "dateModified": UPDATED, "isAccessibleForFree": True,
-         "publisher": {"@type": "Organization", "name": "NotebookTools", "url": BASE}},
-        {"@type": "HowTo", "name": f"How to use the {p['title']} prompt in NotebookLM", "step": [
+        work,
+        {"@type": "HowTo", "name": S["howto"].format(title=p["title"]), "step": [
             {"@type": "HowToStep", "position": i + 1, "text": s} for i, s in enumerate(steps)]},
         faq_schema(faq),
-        breadcrumb([("Home", "/"), ("Free tools", "/tools"), ("NotebookLM Prompt Library", "/tools/notebooklm-prompts"), (p["title"], path)]),
+        breadcrumb([(S["home"], f"{pre}/"), (S["free_tools"], f"{pre}/tools"), (S["library_long"], f"{pre}/tools/notebooklm-prompts"), (p["title"], path)]),
     ]}
-    rel_html = "".join(f'<li><a href="/tools/notebooklm-prompts/{q["id"]}">{E(q["title"])}</a> ({E(data["destinations"][q["dest"]]["label"])})</li>' for q in related)
+    rel_html = "".join(f'<li><a href="{pre}/tools/notebooklm-prompts/{q["id"]}">{E(q["title"])}</a> ({E(data["destinations"][q["dest"]]["label"])})</li>' for q in related)
     faq_html = "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in faq)
-    return f"""{head(title, description, path, schema)}
+    badges = f"""<div class="tools-badges">
+          <span class="tools-badge">{CHECK}{E(S["badge_free"])}</span>
+          <span class="tools-badge">{LOCK}{E(S["badge_private"])}</span>
+          <span class="tools-badge">{E(S["badge_updated"])} <time datetime="{UPDATED}">{E(S["updated_label"])}</time></span>
+        </div>"""
+    cta_html = f"""<aside class="tool-cta" aria-label="{E(S["cta_label"])}">
+        <p>{S["cta"]}</p>
+        <a class="button" href="{CHROME_STORE}" target="_blank" rel="noopener noreferrer">{E(S["cta_button"])}</a>
+      </aside>"""
+    hd = head(title, description, path, schema, loc["lang"], loc["og"], loc["alternates"], None) if loc else head(title, description, path, schema)
+    md_line = "" if loc else f'\n        <p>{S["markdown"].format(md=path + ".md")}</p>'
+    return f"""{hd}
   <body>
     <header class="site-header"></header>
 
     <main class="tools-main">
-      <nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools">Free tools</a> <span aria-hidden="true">/</span> <a href="/tools/notebooklm-prompts">Prompt library</a> <span aria-hidden="true">/</span> <span>{E(p['title'])}</span></nav>
+      <nav class="blog-breadcrumb" aria-label="{E(S['breadcrumb_label'])}"><a href="{pre}/">{E(S['home'])}</a> <span aria-hidden="true">/</span> <a href="{pre}/tools">{E(S['free_tools'])}</a> <span aria-hidden="true">/</span> <a href="{pre}/tools/notebooklm-prompts">{E(S['library_short'])}</a> <span aria-hidden="true">/</span> <span>{E(p['title'])}</span></nav>
       <section class="tools-hero">
-        <p class="eyebrow">NotebookLM {E(dest['label'])} prompt</p>
+        <p class="eyebrow">{E(S['eyebrow'].format(dest=dest['label']))}</p>
         <h1>{E(p['title'])}</h1>
-        <div class="post-answer"><p class="post-answer-label">Short answer</p><p>{E(answer)}</p></div>
-        {BADGES}
+        <div class="post-answer"><p class="post-answer-label">{E(S['short_answer'])}</p><p>{E(answer)}</p></div>
+        {badges}
       </section>
 
-      <section aria-label="The prompt">
+      <section aria-label="{E(S['the_prompt'])}">
         <pre class="pp-prompt" id="ppPrompt">{blank_html(p)}</pre>
         <div class="tool-actions" style="margin-top:12px">
-          <button type="button" class="tool-btn is-primary" data-copy-prompt>Copy prompt</button>
-          <a class="tool-btn" href="/tools/notebooklm-prompts#{p['id']}">Fill the blanks in the library</a>
+          <button type="button" class="tool-btn is-primary" data-copy-prompt>{E(S['copy_prompt'])}</button>
+          <a class="tool-btn" href="{pre}/tools/notebooklm-prompts#{p['id']}">{E(S['fill_in_library'])}</a>
         </div>
       </section>
 
-      {cta("<strong>Skip the copy-paste.</strong> With NotebookTools, your prompts are one / away in the NotebookLM chat. Free Chrome extension.")}
+      {cta_html}
 
       <article class="tools-copy">
-        <h2 id="how-to">Where to paste it</h2>
+        <h2 id="how-to">{E(S['h_where'])}</h2>
         <ol>{"".join(f"<li>{E(s)}</li>" for s in steps)}</ol>
-        <h2 id="when">When to use it</h2>
+        <h2 id="when">{E(S['h_when'])}</h2>
         <p>{E(p['when'])}</p>
-        {f"<p><strong>Tip.</strong> {E(p['tip'])}</p>" if p.get('tip') else ""}
-        <h2 id="example">Example, filled in</h2>
+        {f"<p><strong>{E(S['tip'])}</strong> {E(p['tip'])}</p>" if p.get('tip') else ""}
+        <h2 id="example">{E(S['h_example'])}</h2>
         <pre class="pp-prompt">{E(blank_text(p, True))}</pre>
-        <h2 id="faq">FAQ</h2>
+        <h2 id="faq">{E(S['h_faq'])}</h2>
         {faq_html}
-        <h2 id="more">More prompts</h2>
-        <ul>{rel_html}<li><a href="/tools/notebooklm-prompts">All {len(data['prompts'])} prompts in the library</a></li></ul>
-        <p>Also available as <a href="{path}.md">Markdown</a>.</p>
+        <h2 id="more">{E(S['h_more'])}</h2>
+        <ul>{rel_html}<li><a href="{pre}/tools/notebooklm-prompts">{E(S['all_prompts'].format(n=len(data['prompts'])))}</a></li></ul>{md_line}
       </article>
     </main>
 
@@ -1184,6 +1226,20 @@ def main() -> None:
     for p in data["prompts"]:
         (PROMPT_DIR / f"{p['id']}.html").write_text(prompt_page(p, data), encoding="utf-8")
         (PROMPT_DIR / f"{p['id']}.md").write_text(prompt_md(p, data), encoding="utf-8")
+    # Translated prompt pages: /<dir>/tools/notebooklm-prompts/<id> (sync-site-chrome.py adds hreflang)
+    i18n_file = ROOT / "scripts" / "prompt_pages_i18n.json"
+    locales = json.loads(i18n_file.read_text(encoding="utf-8")) if i18n_file.exists() else {}
+    for d, cfg in locales.items():
+        local = OUT / f"prompts.{d}.json"
+        if not local.exists():
+            continue
+        ldata = json.loads(local.read_text(encoding="utf-8"))
+        out_dir = SITE / d / "tools" / "notebooklm-prompts"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for lp in ldata["prompts"]:
+            url = f"{BASE}/{d}/tools/notebooklm-prompts/{lp['id']}"
+            loc = {"dir": d, "lang": cfg["lang"], "og": cfg["og"], "S": {**PP_EN, **cfg["S"]}, "alternates": [(cfg["lang"], url)]}
+            (out_dir / f"{lp['id']}.html").write_text(prompt_page(lp, ldata, loc), encoding="utf-8")
     lib_md = OUT / "notebooklm-prompts.md"
     lib_md.write_text(lib_md.read_text(encoding="utf-8") + "\n## All prompts\n" + library_md_index(data) + "\n", encoding="utf-8")
     print(f"Built /tools, {len(TOOLS)} tool pages and {len(data['prompts'])} prompt pages (HTML + Markdown)")
