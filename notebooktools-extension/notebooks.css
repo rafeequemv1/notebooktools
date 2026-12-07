@@ -4063,6 +4063,8 @@ html[data-theme="dark"] .src-refresh-btn.is-stale {
 /* ==========================================================================
    Presentations tab: decks being edited, saved on this computer
    ========================================================================== */
+.pres-head-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.pres-import-status { margin: 10px 0 4px; }
 .pres-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .pres-card { background: var(--nt-surface); border: 1px solid var(--nt-line); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; }
 .pres-card:hover { border-color: var(--nt-line-strong); }
