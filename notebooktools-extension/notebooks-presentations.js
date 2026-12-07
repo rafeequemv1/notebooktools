@@ -163,11 +163,22 @@ window.NotebookToolsPresentations = (() => {
   async function importAll() {
     if (imp.running) return;
     const store = window.NTDeckStore;
-    const notebooks = (ctx?.notebooks || []).filter((n) => n.id);
     if (!store || !api()) { imp.done = "Import isn't available here. Reload this page and try again."; return void render(); }
-    if (!notebooks.length) { imp.done = "No notebooks found. Open the Notebooks tab first so the list loads, then try again."; return void render(); }
+    // The page's current account and notebook list (read now: they load after this tab opens)
+    if (ctx?.getAuthOptions) ctx.authOptions = ctx.getAuthOptions() || {};
+    let notebooks = ((ctx?.getNotebooks ? ctx.getNotebooks() : ctx?.notebooks) || []).filter((n) => n.id);
     imp.running = true;
     imp.done = "";
+    if (!notebooks.length) {
+      imp.text = "Loading your notebooks…";
+      void render();
+      try { notebooks = ((await api().listNotebookLmNotebooks(ctx?.authOptions || {})) || []).filter((n) => n.id); } catch (_error) { notebooks = []; }
+    }
+    if (!notebooks.length) {
+      imp.running = false;
+      imp.done = "Couldn't load your notebooks. Check that you're signed in to NotebookLM with the Google account picked above, then try again.";
+      return void render();
+    }
     imp.text = `Looking for slide decks… 0 of ${notebooks.length} notebooks`;
     void render();
     const found = [];
@@ -177,7 +188,7 @@ window.NotebookToolsPresentations = (() => {
       while (work.length) {
         const nb = work.shift();
         try {
-          const records = await api().listNotebookLmArtifactRecords(nb.id, ctx.authOptions);
+          const records = await api().listNotebookLmArtifactRecords(nb.id, ctx?.authOptions || {});
           records.map((r) => api().parseSlideDeckArtifact(r)).filter(Boolean).forEach((deck) => found.push({ deck, nb }));
         } catch (_error) { scanFailed += 1; }
         scanned += 1;

@@ -734,7 +734,7 @@ function setListScreen(screen) {
 
   if (screen === "presentations") {
     NotebookToolsPodcast.close();
-    window.NotebookToolsPresentations?.open({ notebooks, authOptions: authUserOption(activeAccount) });
+    window.NotebookToolsPresentations?.open({ getNotebooks: () => notebooks, getAuthOptions: () => authUserOption(activeAccount) });
     return;
   }
 
