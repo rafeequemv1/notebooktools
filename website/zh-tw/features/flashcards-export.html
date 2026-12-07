@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f7">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/features/features.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;icon_names=add,apps,arrow_back,arrow_forward,arrow_upward,auto_fix,bar_chart,brush,chat_bubble,chevron_right,close,content_copy,dark_mode,data_usage,delete,dock_to_left,dock_to_right,edit,expand_more,extension,favorite,feedback,flowchart,folder,format_list_bulleted,forum,grid_view,help,home,info,ios_share,keep,language,license,light_mode,mail,more_vert,notifications,open_in_new,picture_as_pdf,play_arrow,quiz,refresh,repeat,search,settings,share,side_navigation,sort,stacked_bar_chart,star,subdirectory_arrow_right,thumb_down,thumb_up,trending_up,tune,videocam,view_list&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="/features/nlm/nlm-ui.css">
+    <link rel="stylesheet" href="/features/surfaces/surfaces.css">
+    <link rel="stylesheet" href="/features/stage/stage.css">
+    <link rel="stylesheet" href="/theme.css">
+    <title>把 NotebookLM 閃卡與測驗匯出到 Anki、Quizlet、Kahoot | NotebookTools</title>
+    <meta name="description" content="把 NotebookLM 的閃卡和測驗傳送到 Anki、Quizlet、Kahoot、Wayground（Quizizz）或 Moodle，或存成 CSV、Markdown，或附解答的可列印學習單。 免費 Chrome 擴充功能。">
+    <link rel="canonical" href="https://www.notebooktools.com/zh-tw/features/flashcards-export">
+    <link rel="alternate" type="text/markdown" href="/features/flashcards-export.md">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:title" content="把 NotebookLM 閃卡與測驗匯出到 Anki、Quizlet、Kahoot | NotebookTools">
+    <meta property="og:description" content="把 NotebookLM 的閃卡和測驗傳送到 Anki、Quizlet、Kahoot、Wayground（Quizizz）或 Moodle，或存成 CSV、Markdown，或附解答的可列印學習單。 免費 Chrome 擴充功能。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh-tw/features/flashcards-export">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="把 NotebookLM 閃卡與測驗匯出到 Anki、Quizlet、Kahoot | NotebookTools">
+    <meta name="twitter:description" content="把 NotebookLM 的閃卡和測驗傳送到 Anki、Quizlet、Kahoot、Wayground（Quizizz）或 Moodle，或存成 CSV、Markdown，或附解答的可列印學習單。 免費 Chrome 擴充功能。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "NotebookTools",
+          "applicationCategory": "BrowserApplication",
+          "operatingSystem": "Chrome",
+          "url": "https://www.notebooktools.com/zh-tw/features/flashcards-export",
+          "downloadUrl": "https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj",
+          "description": "一鍵把 X（Twitter）貼文或整串討論以乾淨的來源加入 NotebookLM（Gemini Notebook）。免費 Chrome 擴充功能。",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "免費版",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "name": "Pro（終身版）",
+              "price": "49",
+              "priceCurrency": "USD"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "功能",
+              "item": "https://www.notebooktools.com/features"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "閃卡與測驗匯出",
+              "item": "https://www.notebooktools.com/zh-tw/features/flashcards-export"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "可以把 NotebookLM 閃卡匯出到 Anki 嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以。選擇 Anki，NotebookTools 會儲存一個已設定好牌組名稱和卡片欄位的文字檔；在 Anki 中選擇「檔案」→「匯入」並選取該檔案即可。答案中的換行和格式都會保留。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以把 NotebookLM 測驗放進 Kahoot 或 Wayground 嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以。選擇 Kahoot 或 Wayground（Quizizz），就會得到符合該應用程式匯入格式的試算表，並標好正確答案。Kahoot 只允許四個選項和較短的文字，所以較長的題目會被縮短，並告訴你縮短了幾題。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "那 Quizlet 呢？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Quizlet 是用貼上的方式匯入。選擇 Quizlet，卡片會以 Tab 分隔詞彙與定義後複製下來；在 Quizlet 中選擇「建立」→「匯入」並貼上。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "這是免費的嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "是的，閃卡與測驗匯出完全免費。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="feature-page feature-master feature-flashcards-export" data-initial-feature="flashcards-export">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features" aria-current="page">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog">Blog</a>
+          <a href="/tools">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/features/flashcards-export" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="md-main">
+      <nav class="feature-breadcrumb" aria-label="導覽路徑" id="features-breadcrumb">
+        <a href="/">首頁</a>
+        <span class="feature-breadcrumb-sep" aria-hidden="true">/</span>
+        <span>功能</span>
+      </nav>
+      <div class="md-mobile-select-wrap">
+        <label class="md-mobile-label" for="md-feature-select">功能</label>
+        <select id="md-feature-select" class="md-mobile-select" aria-label="選擇功能">
+          <option value="overview">總覽</option>
+          <option value="add-youtube">新增 YouTube</option>
+          <option value="ai-chats">AI 對話與貼文</option>
+          <option value="bulk-import">批次匯入</option>
+          <option value="notebooks-hub">筆記本中心</option>
+          <option value="manage-sources">管理來源</option>
+          <option value="drive-refresh">Drive 更新</option>
+          <option value="studio-podcasts">Studio 與 Podcast</option>
+          <option value="prompts">提示詞庫</option>
+          <option value="add-webpage">新增網頁</option>
+          <option value="x-twitter">X / Twitter</option>
+          <option value="highlights">醒目標示文字</option>
+          <option value="prompt-queue">提示詞佇列</option>
+          <option value="flashcards-export" selected>閃卡與測驗匯出</option>
+          <option value="notebook-tools">筆記本內建工具</option>
+          <option value="chat-export">對話匯出</option>
+          <option value="slide-editor">簡報編輯器</option>
+          <option value="slides-to-blog">簡報轉部落格</option>
+          <option value="carousel">輪播貼文產生器</option>
+          <option value="snapshots">快照</option>
+        </select>
+      </div>
+      <div class="md-layout">
+<aside class="md-sidebar" aria-label="功能">
+        <div class="md-sidebar-head">
+          <p class="eyebrow">功能</p>
+          <h2 class="md-sidebar-title">探索</h2>
+        </div>
+        <nav class="md-nav" id="features-nav">
+          <a class="md-nav-item md-nav-overview" href="/features" data-feature="overview">
+            <span class="md-nav-icon md-icon-overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">總覽</span>
+              <span class="md-nav-desc">一眼看完所有功能</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/add-youtube" data-feature="add-youtube">
+            <span class="md-nav-icon md-icon-yt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l5-2.5-5-2.5z" fill="currentColor"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">新增 YouTube</span>
+              <span class="md-nav-desc">在任何影片頁面點一下，影片就會進到你的筆記本…</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/ai-chats" data-feature="ai-chats">
+            <span class="md-nav-icon md-icon-aichats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v6A2.5 2.5 0 0116.5 15H11l-4 3.5V15h0A2 2 0 015 13V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5h6M9 12h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">AI 對話與貼文</span>
+              <span class="md-nav-desc">ChatGPT、Gemini、Claude、Reddit 等，一鍵匯入。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/bulk-import" data-feature="bulk-import">
+            <span class="md-nav-icon md-icon-bulk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19" cy="17" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">批次匯入</span>
+              <span class="md-nav-desc">一鍵匯入已開啟的分頁、播放清單、網頁上的連結。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/notebooks-hub" data-feature="notebooks-hub">
+            <span class="md-nav-icon md-icon-hub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">筆記本中心</span>
+              <span class="md-nav-desc">所有筆記本集中在一張表格：資料夾、標籤、合併。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/manage-sources" data-feature="manage-sources">
+            <span class="md-nav-icon md-icon-manage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="15" y="15" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">管理來源</span>
+              <span class="md-nav-desc">全選、刪除，並把來源和 Studio 整理到資料夾中。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/drive-refresh" data-feature="drive-refresh">
+            <span class="md-nav-icon md-icon-drive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4l8 14H4L12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">Drive 更新</span>
+              <span class="md-nav-desc">在文件、簡報、試算表和 Drive PDF 上看到「有可用的更新」…</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/studio-podcasts" data-feature="studio-podcasts">
+            <span class="md-nav-icon md-icon-studio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h2l2-5 3 10 2-5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">Studio 與 Podcast</span>
+              <span class="md-nav-desc">產生語音摘要，並跨所有筆記本播放 Podcast…</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/prompts" data-feature="prompts">
+            <span class="md-nav-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10M7 12h7M7 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15.5l4 2.5v-9l-4 2.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">提示詞庫</span>
+              <span class="md-nav-desc">在 NotebookLM 對話中輸入 / 叫出現成提示詞。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/prompt-queue" data-feature="prompt-queue">
+            <span class="md-nav-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15l4 3-4 3z" fill="currentColor"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">提示詞佇列</span>
+              <span class="md-nav-desc">自動依序執行多個提示詞。</span>
+            </span>
+          </a>
+          <a class="md-nav-item is-active" aria-current="page" href="/features/flashcards-export" data-feature="flashcards-export">
+            <span class="md-nav-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 4h11a2 2 0 0 1 2 2v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 12h5M7 15.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">閃卡與測驗匯出</span>
+              <span class="md-nav-desc">匯出到 Anki、Quizlet、Kahoot、Wayground 和 Moodle。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/add-webpage" data-feature="add-webpage">
+            <span class="md-nav-icon md-icon-webpage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18M8 4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">新增網頁</span>
+              <span class="md-nav-desc">一鍵把正在閱讀的網頁加入任何筆記本。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/x-twitter" data-feature="x-twitter">
+            <span class="md-nav-icon md-icon-xtwitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">X / Twitter</span>
+              <span class="md-nav-desc">把貼文和討論串存成乾淨的文字來源。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/highlights" data-feature="highlights">
+            <span class="md-nav-icon md-icon-highlights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19l3.5-1L19 7.5 16.5 5 5 16.5V19z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 7l2.5 2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">醒目標示文字</span>
+              <span class="md-nav-desc">選取文字 → 按右鍵 → Add to NotebookLM。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/notebook-tools" data-feature="notebook-tools">
+            <span class="md-nav-icon md-icon-ribbon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 14h4v5H5zM11 14h8v5h-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">筆記本內建工具</span>
+              <span class="md-nav-desc">每本 NotebookLM 筆記本裡的功能列。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/chat-export" data-feature="chat-export">
+            <span class="md-nav-icon md-icon-chatexport"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v7A2.5 2.5 0 0116.5 16H10l-4 3v-3H7.5A2.5 2.5 0 015 13.5v-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">對話匯出</span>
+              <span class="md-nav-desc">匯出單一回答、整段對話或整本筆記本。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/slide-editor" data-feature="slide-editor">
+            <span class="md-nav-icon md-icon-slideeditor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 20.5l5-5 1.5 1.5-5 5h-1.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">簡報編輯器</span>
+              <span class="md-nav-desc">編輯 NotebookLM 投影片上的文字，存成 PowerPoint。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/slides-to-blog" data-feature="slides-to-blog">
+            <span class="md-nav-icon md-icon-slidestoblog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h4M7 12h10M7 15h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 7l3 2-3 2V7z" fill="currentColor"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">簡報轉部落格</span>
+              <span class="md-nav-desc">把 NotebookLM 簡報變成附圖片的部落格文章或指南。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/carousel" data-feature="carousel">
+            <span class="md-nav-icon md-icon-carousel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="4.5" width="10" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7v9M20.5 7v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">輪播貼文產生器</span>
+              <span class="md-nav-desc">把簡報變成 LinkedIn 或 Instagram 輪播貼文。</span>
+            </span>
+          </a>
+          <a class="md-nav-item" href="/features/snapshots" data-feature="snapshots">
+            <span class="md-nav-icon md-icon-snapshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text">
+              <span class="md-nav-title">快照</span>
+              <span class="md-nav-desc">擷取畫面區域、加上註解，組合成 PDF 或指南匯出。</span>
+            </span>
+          </a>
+        </nav>
+        <div class="md-sidebar-cta">
+          <a class="button button-primary button-sm" href="/#pricing">取得 Pro — $49</a>
+        </div>
+      </aside>
+        <div class="md-detail" id="features-detail" role="region" aria-live="polite">
+        <article class="md-panel is-active" data-panel="flashcards-export" id="panel-flashcards-export">
+          <h1 class="sr-only">閃卡與測驗匯出</h1>
+          <section class="feature-demo-section md-demo">
+<div class="md-demo-toolbar">
+            <button type="button" class="button button-ghost button-sm demo-play-btn" data-action="play-demo">播放示範</button>
+          </div>
+        <div class="demo-shell" data-scene="study">
+          <div class="br-window" data-surface="browser" data-tabs='[{"title": "生物學 101 — 第 3 章 - NotebookLM", "url": "notebooklm.google.com/notebook/b10c3", "icon": "nlm", "active": true}]'>
+            <div class="br-page"><div class="nlm-lite" data-s="nlm-page">
+              <div class="nlm-lite-head"><span class="nlm-lite-logo"></span><b>生物學 101 — 第 3 章</b></div>
+              <div class="app-ribbon-host" data-app-screen="nlm-ribbon"></div>
+              <div class="nlm-lite-row">
+                <section class="nlm-lite-panel"><b>來源</b><i></i><i></i><i></i><i class="s"></i></section>
+                <section class="nlm-lite-panel is-chat"><span class="nlm-lite-q">為第 3 章製作閃卡和測驗</span><i></i><i></i><i class="s"></i><span class="nlm-lite-box">開始輸入…</span></section>
+                <section class="nlm-lite-panel"><b>Studio</b>
+                  <div class="nst-tiles">
+                    <div class="nst-tile" data-s="tile-cards" hidden><span class="nst-ic is-cards"></span><span><b>細胞分裂閃卡</b><em>閃卡 · 24 張</em></span></div>
+                    <div class="nst-tile" data-s="tile-quiz" hidden><span class="nst-ic is-quiz">?</span><span><b>第 3 章測驗</b><em>測驗 · 12 題</em></span></div>
+                  </div>
+                </section>
+              </div>
+              <div class="nlm-study-host" data-s="study-cards" data-app-screen="study-export-cards" hidden></div>
+              <div class="nlm-study-host" data-s="study-quiz" data-app-screen="study-export" hidden></div>
+              <div class="nst-result" data-s="anki" hidden>
+                <p class="nst-result-head"><span class="nst-file">TXT</span><span><b>細胞分裂閃卡 (Anki).txt</b><em>在 Anki 中：檔案 → 匯入 → 已將 24 張卡片加入牌組</em></span></p>
+                <div class="nst-card" data-s="anki-card"><div class="nst-card-face"><small>正面</small>什麼是有絲分裂？</div><div class="nst-card-face is-back"><small>背面</small>產生兩個相同細胞的細胞分裂。</div></div>
+                <p class="nst-result-foot">保留換行和格式 · 牌組以該組卡片命名</p>
+              </div>
+              <div class="nst-result is-wide" data-s="kahoot" hidden>
+                <p class="nst-result-head"><span class="nst-file is-xlsx">XLSX</span><span><b>第 3 章測驗 (Kahoot).xlsx</b><em>在 Kahoot 中：新增題目 → 匯入試算表</em></span></p>
+                <table class="nst-sheet">
+                  <thead><tr><th>#</th><th>題目</th><th>選項 1</th><th>選項 2</th><th>選項 3</th><th>選項 4</th><th>時間</th><th>正解</th></tr></thead>
+                  <tbody>
+                    <tr data-s="row1"><td>1</td><td>哪個胞器產生大部分的 ATP？</td><td>細胞核</td><td class="is-ok">粒線體</td><td>核糖體</td><td>高基氏體</td><td>30</td><td>2</td></tr>
+                    <tr data-s="row2"><td>2</td><td>減數分裂會產生幾個細胞？</td><td>2</td><td class="is-ok">4</td><td>8</td><td>1</td><td>30</td><td>2</td></tr>
+                    <tr data-s="row3"><td>3</td><td>染色體在哪個時期排列在中央？</td><td>前期</td><td class="is-ok">中期</td><td>後期</td><td>末期</td><td>30</td><td>2</td></tr>
+                  </tbody>
+                </table>
+                <p class="nst-result-foot">另有：Wayground（Quizizz）試算表 · Moodle GIFT · CSV · 附解答的可列印學習單</p>
+              </div>
+              <p class="nst-cap" data-s="cap"><span class="nst-cap-n" data-s="cap-n">1</span><span data-s="cap-t">在 NotebookLM 的 Studio 中製作閃卡和測驗</span></p>
+              <div class="nlm-lite-toast" data-s="toast" hidden>已儲存</div>
+            </div></div>
+          </div>
+          <button type="button" class="demo-reset" data-action="scene-replay" hidden>重播示範</button>
+        </div>
+          </section>
+<section class="feature-how">
+        <div class="section-head center">
+          <p class="eyebrow">使用方式</p>
+          <h2>從安裝到完成</h2>
+        </div>
+        <ol class="how-steps">
+          <li class="how-step"><span class="how-num">1</span><div><strong>在 NotebookLM 中製作</strong><p>照常在 Studio 面板中，用你的來源建立閃卡或測驗。</p></div></li><li class="how-step"><span class="how-num">2</span><div><strong>點選「閃卡」</strong><p>位於 Studio 上方的 NotebookTools 功能列中。你的牌組和測驗都會列出來。</p></div></li><li class="how-step"><span class="how-num">3</span><div><strong>選擇格式</strong><p>Anki、Quizlet、Kahoot、Wayground、Moodle、CSV、Markdown，或列印。</p></div></li><li class="how-step"><span class="how-num">4</span><div><strong>匯入</strong><p>在該應用程式中開啟檔案；對話框會告訴你匯入按鈕在哪裡。</p></div></li>
+        </ol>
+      </section>
+        <section class="feature-seo" aria-labelledby="seo-flashcards-export">
+          <div class="feature-seo-inner">
+            <h2 id="seo-flashcards-export">匯出 NotebookLM 閃卡與測驗</h2>
+            <p class="feature-seo-lead">NotebookLM 能用你的來源做出很好的閃卡和測驗，卻只能留在 NotebookLM 裡。NotebookTools 把它們送到你讀書和教學的地方：閃卡送到 <b>Anki</b> 或 <b>Quizlet</b>，測驗送到 <b>Kahoot</b>、<b>Wayground（Quizizz）</b>或 <b>Moodle</b>，任何一組都能存成 CSV 或 Markdown，也能做成可列印的對折卡片，或附解答的測驗學習單。它會完全照 NotebookLM 產生的樣子讀取卡片和題目，包括每個答案的解說，而且在你的瀏覽器中執行。</p>
+            <h3>使用步驟</h3>
+            <ol class="feature-seo-steps">
+              <li>在 NotebookLM 筆記本中，於 Studio 面板建立閃卡或測驗。</li>
+              <li>點選 NotebookTools 功能列中的<b>閃卡</b>（位於 Studio 群組）。筆記本中的牌組和測驗會連同卡片數或題數一起列出。</li>
+              <li>先選一組，再選格式。閃卡：Anki、Quizlet、CSV、Markdown、列印或 PDF。測驗：Kahoot、Wayground、Moodle、Anki、CSV、列印或 PDF。</li>
+              <li>匯入檔案：Anki 選「檔案」→「匯入」；Quizlet 選「建立」→「匯入」後貼上；Kahoot 選「新增題目」→「匯入試算表」；Wayground 選「從試算表匯入」；Moodle 選「題庫」→「匯入」→ GIFT。</li>
+              <li>在筆記本中心的 Studio 分頁中，每副閃卡和每份測驗也都有<b>匯出</b>按鈕。</li>
+            </ol>
+            <h3>為什麼好用</h3>
+            <p>在 Anki 做間隔重複、在 Kahoot 進行課堂遊戲，或在 Moodle 出一份要計分的測驗，都可以從你在 NotebookLM 裡已有的題目開始。重新打字比製作它們還花時間。有了匯出功能，一副 40 張的閃卡或一份 20 題的測驗，幾秒內就能送進你使用的應用程式，正確答案已標好，解說也會保留。</p>
+            <p class="feature-seo-plan"><strong>免費。</strong>NotebookTools 的閃卡與測驗匯出完全免費。 <a href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">加到 Chrome</a></p>
+            <h3>相關內容</h3>
+            <ul class="feature-seo-links">
+              <li><a href="/blog/notebooklm-prompts-for-studying">讀書用的 NotebookLM 提示詞</a></li>
+              <li><a href="/students">給學生的 NotebookTools</a></li>
+              <li><a href="/teachers">給老師的 NotebookTools</a></li>
+            </ul>
+            <h2 class="feature-seo-faq-title">閃卡與測驗匯出：常見問題</h2>
+            <div class="feature-seo-q">
+              <h3>可以把 NotebookLM 閃卡匯出到 Anki 嗎？</h3>
+              <p>可以。選擇 Anki，NotebookTools 會儲存一個已設定好牌組名稱和卡片欄位的文字檔；在 Anki 中選擇「檔案」→「匯入」並選取該檔案即可。答案中的換行和格式都會保留。</p>
+            </div>
+            <div class="feature-seo-q">
+              <h3>可以把 NotebookLM 測驗放進 Kahoot 或 Wayground 嗎？</h3>
+              <p>可以。選擇 Kahoot 或 Wayground（Quizizz），就會得到符合該應用程式匯入格式的試算表，並標好正確答案。Kahoot 只允許四個選項和較短的文字，所以較長的題目會被縮短，並告訴你縮短了幾題。</p>
+            </div>
+            <div class="feature-seo-q">
+              <h3>那 Quizlet 呢？</h3>
+              <p>Quizlet 是用貼上的方式匯入。選擇 Quizlet，卡片會以 Tab 分隔詞彙與定義後複製下來；在 Quizlet 中選擇「建立」→「匯入」並貼上。</p>
+            </div>
+            <div class="feature-seo-q">
+              <h3>這是免費的嗎？</h3>
+              <p>是的，閃卡與測驗匯出完全免費。</p>
+            </div>
+          </div>
+        </section>
+        </article>
+        </div>
+      </div>
+      <noscript class="md-noscript-seo">
+        <ul>
+          <li><h2>把 YouTube 加入 NotebookLM</h2><p>用播放器下方的「Send to NotebookLM」按鈕，把 YouTube 影片、播放清單和頻道傳送到 NotebookLM。</p></li>
+          <li><h2>把 AI 對話傳送到 NotebookLM</h2><p>把 ChatGPT、Gemini、Claude、Perplexity、Grok 和 Kimi 的對話、Reddit 討論串、LinkedIn 貼文和 Google 文件，以乾淨的文字來源傳送到 NotebookLM。</p></li>
+          <li><h2>批次匯入</h2><p>一鍵加入所有已開啟的分頁、勾選 YouTube 播放清單中的影片，或用「Extract links to Notebook」把網頁上的每個連結排入佇列。</p></li>
+          <li><h2>筆記本中心</h2><p>所有 NotebookLM 筆記本集中在一張表格，提供資料夾、標籤、收藏、搜尋、批次刪除、比較與合併、來源醒目標示與筆記，以及已儲存的簡報。</p></li>
+          <li><h2>管理來源</h2><p>全選、刪除、依類型篩選，並把來源和 Studio 檔案整理到資料夾中。</p></li>
+          <li><h2>Google Drive 來源更新</h2><p>在 Google 文件、簡報、試算表和 Drive PDF 上看到「有可用的更新」，一鍵重新同步。</p></li>
+          <li><h2>Studio 與 Podcast</h2><p>產生語音摘要，並在同一個播放器中收聽所有筆記本的 Podcast。</p></li>
+          <li><h2>提示詞庫</h2><p>在 NotebookLM 對話中輸入 /，叫出現成的提示詞和簡報範本，簡報對話框中還有風格卡片可選。</p></li><li><h2>提示詞佇列</h2><p>排入多個提示詞；NotebookLM 每完成一則回答，NotebookTools 就會送出下一個。<a href="/features/prompt-queue">提示詞佇列</a></p></li><li><h2>閃卡與測驗匯出</h2><p>把 NotebookLM 的閃卡和測驗傳送到 Anki、Quizlet、Kahoot、Wayground 或 Moodle，或直接列印。<a href="/features/flashcards-export">閃卡匯出</a></p></li>
+          <li><h2>新增網頁</h2><p>從 NotebookTools 彈出視窗，把正在閱讀的網頁加入任何筆記本。</p></li>
+          <li><h2>X / Twitter 匯入</h2><p>把 X 的貼文、討論串和文章，以乾淨的文字來源傳送到 NotebookLM。</p></li>
+          <li><h2>醒目標示文字</h2><p>選取文字、按右鍵並選擇「Add to NotebookLM」，即可存成文字來源。</p></li>
+          <li><h2>筆記本內建工具</h2><p>每本 NotebookLM 筆記本裡都有一條功能列：管理與篩選來源和 Studio 檔案、把對話複製成 Markdown、插入和儲存提示詞、建立與匯出內容，並把筆記本歸入資料夾和標籤。</p></li>
+          <li><h2>對話匯出</h2><p>匯出最後一則回答、整段對話，或把筆記本的所有來源和筆記打包成 ZIP。</p></li>
+          <li><h2>簡報編輯器</h2><p>編輯 NotebookLM 簡報：文字會變成真正的文字方塊，圖片也會分離出來。可下載 PowerPoint、PDF 或圖片。</p></li>
+          <li><h2>簡報轉部落格</h2><p>把 Studio 簡報變成部落格文章或指南，投影片圖片會放在對應位置。</p></li>
+          <li><h2>輪播貼文產生器</h2><p>把簡報變成 LinkedIn PDF 輪播貼文或 Instagram 圖片，每一頁都印上你的帳號名稱。</p></li>
+          <li><h2>快照</h2><p>擷取畫面區域（Alt+Shift+S）並加上註解，再讓 NotebookLM 搭配你的圖片寫出部落格文章或教學。</p></li>
+        </ul>
+      </noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 13 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="/features/nlm/nlm-config.js"></script>
+    <script src="/features/nlm/nlm-shell.js"></script>
+    <script src="/features/app/screens.js"></script>
+    <script src="/features/surfaces/surfaces.js"></script>
+    <script src="/features/demo.js"></script>
+    <script src="/features/stage/stage.js" defer></script>
+    <script src="/features/demo-scenes.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

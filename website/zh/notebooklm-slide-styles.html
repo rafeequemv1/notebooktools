@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 幻灯片风格：14 个带预览的提示词 | NotebookTools</title>
+    <meta name="description" content="14 个可直接粘贴的 NotebookLM（Gemini Notebook）幻灯片风格提示词，均附预览：杂志编辑、极简、漫画、水彩、霓虹科技等。复制到 Studio，或用 / 插入。">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/notebooklm-slide-styles">
+    <link rel="alternate" type="text/markdown" href="/notebooklm-slide-styles.md">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:title" content="NotebookLM 幻灯片风格：14 个带预览的提示词 | NotebookTools">
+    <meta property="og:description" content="14 个可直接粘贴的 NotebookLM（Gemini Notebook）幻灯片风格提示词，均附预览：杂志编辑、极简、漫画、水彩、霓虹科技等。复制到 Studio，或用 / 插入。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/notebooklm-slide-styles">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-slide-prompts.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <style>
+.pl-preview {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+}
+.pl-preview-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: flex-end;
+  padding: 14px;
+  position: relative;
+}
+.pl-preview-kicker {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+.pl-preview-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-top: 4px;
+}
+.pl-preview-sub {
+  font-size: 9px;
+  line-height: 1.35;
+  margin-top: 6px;
+  max-width: 72%;
+  opacity: 0.85;
+}
+.pl-preview-accent {
+  border-radius: 2px;
+  height: 3px;
+  left: 14px;
+  position: absolute;
+  top: 14px;
+  width: 28px;
+}
+.pl-preview--editorial {
+  background: #f5f5f5;
+  color: #111;
+}
+.pl-preview--editorial .pl-preview-accent {
+  background: #ffcc00;
+}
+.pl-preview--minimal {
+  background: #ececec;
+  color: #111;
+}
+.pl-preview--minimal .pl-preview-kicker {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+}
+.pl-preview--minimal .pl-preview-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pl-preview--yellow-black {
+  background: #f5d000;
+  color: #111;
+}
+.pl-preview--yellow-black .pl-preview-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+}
+.pl-preview--agency {
+  background: #fff;
+  color: #111;
+}
+.pl-preview--agency .pl-preview-accent {
+  background: #e85d04;
+  width: 40px;
+}
+.pl-preview--seminar {
+  background: #fff;
+  color: #111;
+}
+.pl-preview--seminar .pl-preview-title {
+  font-size: 20px;
+}
+.pl-preview--seminar .pl-preview-accent {
+  background: #d93025;
+}
+.pl-preview--manga {
+  background: #fff8ef;
+  color: #222;
+}
+.pl-preview--manga::after {
+  background: #111;
+  border-radius: 10px 10px 10px 2px;
+  color: #fff;
+  content: "Let's learn this!";
+  font-size: 8px;
+  padding: 5px 7px;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.pl-preview--magazine {
+  background: #e8d4d0;
+  color: #333;
+}
+.pl-preview--magazine .pl-preview-kicker {
+  background: #fff;
+  display: inline-block;
+  padding: 2px 5px;
+}
+.pl-preview--retro-dev {
+  background:
+    linear-gradient(#f3efe4 1px, transparent 1px),
+    linear-gradient(90deg, #f3efe4 1px, transparent 1px),
+    #faf7ef;
+  background-size: 12px 12px;
+  color: #111;
+}
+.pl-preview--retro-dev .pl-preview-accent {
+  background: #ff4fa3;
+  height: 18px;
+  width: 18px;
+}
+.pl-preview--street-pop {
+  background: #f4a9c8;
+  color: #111;
+}
+.pl-preview--street-pop .pl-preview-title {
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+.pl-preview--watercolor {
+  background: linear-gradient(135deg, #1e3a8a 0%, #7f1d1d 55%, #dbeafe 100%);
+  color: #fff;
+}
+.pl-preview--neon-tech {
+  background: #e8e6d8;
+  color: #333;
+}
+.pl-preview--neon-tech::before {
+  background: #dfff00;
+  border-radius: 50%;
+  content: "";
+  height: 36px;
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 36px;
+}
+.pl-preview--mockup {
+  background: linear-gradient(180deg, #f5f5f7 0%, #fff 100%);
+  color: #111;
+}
+.pl-preview--mockup::after {
+  background: #111;
+  border-radius: 6px;
+  bottom: 12px;
+  content: "";
+  height: 42%;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 58%;
+}
+.pl-preview--sports {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.75)), #222;
+  color: #fff;
+}
+.pl-preview--sports .pl-preview-title {
+  font-style: italic;
+  text-transform: uppercase;
+}
+.pl-preview--sports .pl-preview-accent {
+  background: #ccff00;
+}
+.pl-preview--calm-product {
+  background: #fff;
+  color: #111;
+}
+.pl-preview--calm-product::before {
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.18), rgba(142, 68, 173, 0.14));
+  border-radius: 0 0 0 40px;
+  content: "";
+  height: 55%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45%;
+}
+.pl-preview {
+  aspect-ratio: 16 / 9;
+}
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.notebooktools.com/zh/notebooklm-slide-styles",
+      "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles",
+      "name": "NotebookLM 幻灯片风格：14 个带预览的提示词",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "NotebookTools",
+        "url": "https://www.notebooktools.com"
+      },
+      "inLanguage": "zh-Hans"
+    },
+    {
+      "@type": "ItemList",
+      "name": "NotebookLM 幻灯片风格",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "智能杂志风幻灯片",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#smart-editorial"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "建筑作品集",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#architectural-minimal"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "黄黑专题",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#yellow-black"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "创意工作室橙",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#creative-orange"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "演讲极简",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#speaker-minimal"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "漫画讲解",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#comic-explainer"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "灰粉杂志风",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#dusty-pink"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "新复古开发者",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#neo-retro-dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "粉色街头拼贴",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#pink-street"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "宝蓝与红色晕染",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#watercolor"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "构成主义拼贴",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#constructivist"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "影棚设备展示",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#studio-mockup"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "运动活力",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#athletic-energy"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "反重力式清爽",
+          "url": "https://www.notebooktools.com/zh/notebooklm-slide-styles#anti-gravity"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "幻灯片风格",
+          "item": "https://www.notebooktools.com/zh/notebooklm-slide-styles"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "如何更改 NotebookLM 幻灯片的风格？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在笔记本中打开 Studio，选择“幻灯片”，再点击自定义（铅笔）选项，在生成之前把本页的风格提示词粘贴到描述框中。安装 NotebookTools 扩展后，你也可以在对话框中输入 / 并选择一种风格。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "这些提示词会改变幻灯片的内容吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。每个提示词只描述外观（颜色、字体、版式），并要求 Gemini Notebook 从你自己的来源中获取所有事实，因此内容仍然来自你的笔记本。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "这些幻灯片风格可以免费使用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。幻灯片属于 NotebookLM 免费版的功能（在使用限额内），这些提示词也可以免费复制。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以把做好的幻灯片变成博客文章或轮播图吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。NotebookTools 能把做好的幻灯片变成一篇博客文章（每张幻灯片作为一张图片），或者变成 LinkedIn 或 Instagram 轮播图。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hans"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog">Blog</a>
+          <a href="/tools">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/notebooklm-slide-styles" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="uc-page ss-page">
+      <section class="uc-hero">
+        <p class="eyebrow">幻灯片风格</p>
+        <h1>NotebookLM 幻灯片风格， <span class="grad">直接粘贴即用</span></h1>
+        <p class="uc-lead">14 个适用于 Gemini Notebook（原 NotebookLM）幻灯片的风格提示词，每个都附有预览。复制到 Studio，或使用免费的 NotebookTools 扩展通过 / 插入。幻灯片中的所有事实仍然来自你自己的来源。</p>
+        <div class="uc-actions">
+          <a class="button button-primary button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">免费添加到 Chrome</a>
+          <a class="button button-ghost button-lg" href="/blog/notebooklm-slide-prompts">如何使用幻灯片提示词</a>
+        </div>
+      </section>
+
+      <section class="uc-section ss-how">
+        <ol class="uc-flow">
+          <li><span class="uc-flow-n">1</span><b>打开 Studio</b><span>在笔记本中选择“幻灯片”，并打开自定义选项。</span></li>
+          <li><span class="uc-flow-n">2</span><b>粘贴风格</b><span>把下面的提示词复制到描述框中。使用 NotebookTools 时，直接输入 / 即可。</span></li>
+          <li><span class="uc-flow-n">3</span><b>生成</b><span>幻灯片会采用这种外观，内容则来自你的来源。</span></li>
+          <li><span class="uc-flow-n">4</span><b>编辑并再利用</b><span>用 <a href="/tools/edit-notebooklm-slides">免费幻灯片编辑器</a>把它变成可编辑的 PowerPoint，或者变成博客文章或 LinkedIn 轮播图。</span></li>
+        </ol>
+      </section>
+
+      <div class="uc-section">
+          <aside class="post-cta tool-cta" aria-label="免费幻灯片编辑器">
+            <span class="tool-cta-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span>
+            <div class="post-cta-text">
+              <p class="post-cta-title">做好了幻灯片？以 PowerPoint 形式编辑它</p>
+              <p>NotebookLM 会把幻灯片保存为扁平图片。免费的 NotebookTools 幻灯片编辑器会把每张幻灯片转换成真正的文本框和独立的图片，然后下载为可编辑的 PowerPoint。它在你的浏览器中运行，不会上传任何内容。</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="/tools/edit-notebooklm-slides">打开免费幻灯片编辑器</a>
+              <a class="post-cta-link" href="/features/slide-editor">了解原理 →</a>
+            </div>
+          </aside>
+      </div>
+
+      <nav class="ss-cats" aria-label="风格分类"><a href="#business">商务 <span>5</span></a><a href="#pop">流行与大胆 <span>4</span></a><a href="#artistic">艺术 <span>2</span></a><a href="#premium">高级 <span>3</span></a></nav>
+      
+        <section class="ss-group" id="business">
+          <h2>商务</h2>
+          <div class="ss-grid">
+            <article class="ss-card" id="smart-editorial">
+              <div class="pl-preview pl-preview--editorial pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">封面</span><span class="pl-preview-title">观点</span><span class="pl-preview-sub">为什么现在很重要</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>智能杂志风幻灯片</h3><span class="ss-badge">商业媒体</span></div>
+                <p>不对称封面、黄色点缀、杂志风标题。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>根据我的笔记本来源制作一份幻灯片，采用犀利的数字商业杂志风格。幻灯片文字必须是纯文本，不要使用任何 markdown 符号。封面页：不对称的瑞士风格版式，以 2-5 个词的标题作为视觉焦点，并配一句点明读者痛点的简短副标题。配色：白色或冷灰色背景，近黑色文字，电光黄或红色点缀。标题应占每页 30-50% 的面积，字号是正文的 10 倍。每页只传达一个信息。使用抠图风格的照片，并用黄色荧光笔效果突出关键数字。每个观点都要以我的来源为依据。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="architectural-minimal">
+              <div class="pl-preview pl-preview--minimal pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">01. 引言</span><span class="pl-preview-title">概览</span><span class="pl-preview-sub">清晰结构</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>建筑作品集</h3><span class="ss-badge">极简</span></div>
+                <p>网格留白、章节标签、超大数字。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>把我的来源做成一份精致的极简风演示文稿。基调：专业、基于网格、大量留白。配色：浅灰或白色底色，黑色字体，可选用全黑页面来强调重点。每页加一个小的章节标签（例如：01. 引言）。多用不对称分栏、叙述文字旁配超大数字、细分隔线和纵向时间线。无衬线标题，正文疏朗。不要杂乱。内容只能来自我上传的来源。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="yellow-black">
+              <div class="pl-preview pl-preview--yellow-black pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">专题</span><span class="pl-preview-title">信号</span><span class="pl-preview-sub">编辑视角</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>黄黑专题</h3><span class="ss-badge">杂志编辑</span></div>
+                <p>大胆的时尚杂志式对比，搭配动感衬线字体。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>用我的笔记本制作大胆的时尚杂志风幻灯片。背景：饱和的黄色。文字：黑色大号现代衬线字体。版式像杂志跨页，文字排布富有动感。使用醒目的人像摄影，并加入小的手写风点缀或贴纸式细节。高对比、自信、视觉优先。幻灯片上只用纯文本，不要 markdown。内容只能基于来源。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="creative-orange">
+              <div class="pl-preview pl-preview--agency pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">提案</span><span class="pl-preview-title">发布</span><span class="pl-preview-sub">创意方向</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>创意工作室橙</h3><span class="ss-badge">创意代理</span></div>
+                <p>创意代理提案风格，血橙色点缀，字体简洁。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>根据我的来源生成一份幻灯片，看起来像顶级创意代理公司的提案。白色背景，黑色文字，血橙色作为强调色。把动感摄影与简洁的英文展示字体结合起来。留白自信，层级分明，每页一个观点。幻灯片页面上不要出现 markdown。所有论点都要与我的笔记本资料对应。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="speaker-minimal">
+              <div class="pl-preview pl-preview--seminar pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">演讲</span><span class="pl-preview-title">聚焦</span><span class="pl-preview-sub">一个清晰的信息</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>演讲极简</h3><span class="ss-badge">研讨会</span></div>
+                <p>屏幕文字极少的会议幻灯片。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>根据我的来源制作一份会议风格的幻灯片，页面文字要极少。白色背景，黑色无衬线字体，红色仅用于强调。每页一个标题，最多两行短句。每页只用一张高质量的人像或抽象照片。让我来讲；幻灯片应辅助讲述，而不是取代讲述。只用纯文本。内容以我的来源为依据。</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="ss-group" id="pop">
+          <h2>流行与大胆</h2>
+          <div class="ss-grid">
+            <article class="ss-card" id="comic-explainer">
+              <div class="pl-preview pl-preview--manga pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">场景 1</span><span class="pl-preview-title">故事</span><span class="pl-preview-sub">通过分镜学习</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>漫画讲解</h3><span class="ss-badge">漫画</span></div>
+                <p>分镜版式和对话气泡，让教学更难忘。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>把我的笔记本内容做成受漫画启发的幻灯片故事。使用分镜式版式、对话气泡和轻松的叙事线，让观点更容易记住。语气友好，对话简短，在铺垫与揭晓之间把握视觉节奏。气泡里只用纯文本。通过场景和角色来讲解我来源中的核心概念，而不是堆砌要点列表。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="dusty-pink">
+              <div class="pl-preview pl-preview--magazine pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">No.1</span><span class="pl-preview-title">编辑</span><span class="pl-preview-sub">潮流笔记</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>灰粉杂志风</h3><span class="ss-badge">杂志</span></div>
+                <p>成熟可爱的杂志版式，带编号标注。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>把我的来源整理成一份成熟可爱的杂志编辑风幻灯片。哑光灰粉色背景，炭灰色文字，居中放置富有动感的抠图主体照片。页边加编号标注（NO.1、NO.2），侧边竖排文字，四角加细微的裁切标记。关键引语使用手绘气泡。横版幻灯片，精致而时尚。只用纯文本。内容来自我的笔记本。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="neo-retro-dev">
+              <div class="pl-preview pl-preview--retro-dev pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">构建</span><span class="pl-preview-title">智能体</span><span class="pl-preview-sub">系统分层</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>新复古开发者</h3><span class="ss-badge">开发者幻灯片</span></div>
+                <p>网格纸、像素图标、模块化色块，适合技术主题。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>根据我的来源制作一份面向开发者的幻灯片，采用新复古编辑风格。浅奶油色网格纸背景，粗黑边框，模块化色块（亮粉、亮黄、青色）。用像素风图标表示智能体、代码、浏览器和工具。文案简短、直陈，不要营销腔。架构页用堆叠分层表示，时间线用从左到右的演进表示。感觉像带批注的工程笔记，而不是企业 PPT。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="pink-street">
+              <div class="pl-preview pl-preview--street-pop pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">流行</span><span class="pl-preview-title">氛围</span><span class="pl-preview-sub">街头能量</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>粉色街头拼贴</h3><span class="ss-badge">街头流行</span></div>
+                <p>俏皮的粉色街头风格，搭配扁平插画。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>用我的笔记本设计粉色街头流行风格的幻灯片。粉色背景，黑白文字，粗轮廓扁平插画，边缘柔和裁切的照片。随性、俏皮、带点叛逆的能量。纯色平涂，不用渐变。每页一个大胆的观点。幻灯片上只用纯文本。所有事实都要与我的来源对应。</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="ss-group" id="artistic">
+          <h2>艺术</h2>
+          <div class="ss-grid">
+            <article class="ss-card" id="watercolor">
+              <div class="pl-preview pl-preview--watercolor pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">艺术</span><span class="pl-preview-title">情绪</span><span class="pl-preview-sub">绘画叙事</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>宝蓝与红色晕染</h3><span class="ss-badge">水彩</span></div>
+                <p>绘画质感，搭配简约优雅的字体。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>根据我的来源制作一份艺术风幻灯片，使用宝蓝色和红色的湿水彩质感。绘画感背景，优雅字体，像画廊一样的节奏。让画面承载情绪，文字保持简洁精准。每页的笔触浓淡有所变化。只用纯文本。叙事以我的笔记本为依据。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="constructivist">
+              <div class="pl-preview pl-preview--neon-tech pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Fig.1</span><span class="pl-preview-title">模型</span><span class="pl-preview-sub">结构图</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>构成主义拼贴</h3><span class="ss-badge">霓虹科技</span></div>
+                <p>米色纸张、霓虹黄几何图形、蓝图式标注。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>把我的来源做成一份构成主义科技艺术风幻灯片。温暖的米色纸张纹理背景，炭灰色文字，霓虹黄几何点缀，极细的草图线条。黑白抠图人像嵌在圆形和方形遮罩中。蓝图式标签（Fig.1、Fig.2），雷达图使用醒目的黄色数据线。理性、有结构感、面向未来。幻灯片只用纯文本。内容基于来源。</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="ss-group" id="premium">
+          <h2>高级</h2>
+          <div class="ss-grid">
+            <article class="ss-card" id="studio-mockup">
+              <div class="pl-preview pl-preview--mockup pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">产品</span><span class="pl-preview-title">影棚</span><span class="pl-preview-sub">设备展示</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>影棚设备展示</h3><span class="ss-badge">样机</span></div>
+                <p>影棚背景上的高级设备样机。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>根据我的笔记本来源制作一份高级产品幻灯片。在白色或浅灰色影棚背景上放置高质量的设备样机，带柔和阴影。屏幕是主角（占幻灯片面积的 70-80%）。屏幕内的界面：黑色或鲜艳渐变底上的粗体无衬线字体，紫色和酸性黄点缀。宽松的卡片布局，超大数字，细分隔线。简洁、先进、可直接用于发布。幻灯片上只用纯文本。事实只能来自我的来源。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="athletic-energy">
+              <div class="pl-preview pl-preview--sports pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">直播</span><span class="pl-preview-title">冲刺</span><span class="pl-preview-sub">高强度</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>运动活力</h3><span class="ss-badge">运动</span></div>
+                <p>高能量体育转播风格，搭配粗斜体标题。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>根据我的来源生成一份高能量的幻灯片，带有体育转播的感觉。深沥青黑底色，白色斜体标题，闪电青柠绿和霓虹橙点缀。带动态模糊的动感运动摄影，斜向切割，倾斜形状，记分牌式的数据展示。语气激昂、快速、充满竞争感。幻灯片上只用纯文本。数据和论点都以我的笔记本为依据。</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="anti-gravity">
+              <div class="pl-preview pl-preview--calm-product pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">流程</span><span class="pl-preview-title">成果</span><span class="pl-preview-sub">沉静清晰</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>反重力式清爽</h3><span class="ss-badge">沉静产品</span></div>
+                <p>通透的白色画布，搭配柔和的渐变点缀。</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>风格提示词</span><button type="button" class="uc-copy" data-copy>复制</button></div>
+                  <pre>根据我的来源制作一份沉静、高级的产品叙事幻灯片。纯白画布，宽页边距，文字左对齐。柔和的蓝到紫渐变点缀只出现在幻灯片边缘，绝不放在文字后面。细线图标，圆角功能卡片，必要时使用真实的界面截图。基调：精准、自信，不用夸张词汇。展现杂乱的思考如何变成清晰的结构。每页一个观点。只用纯文本。以来源为依据。</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      <section class="uc-section uc-faq">
+        <div class="section-head center"><h2>常见问题</h2></div>
+        <details class="uc-faq-item"><summary>如何更改 NotebookLM 幻灯片的风格？</summary><p>在笔记本中打开 Studio，选择“幻灯片”，再点击自定义（铅笔）选项，在生成之前把本页的风格提示词粘贴到描述框中。安装 NotebookTools 扩展后，你也可以在对话框中输入 / 并选择一种风格。</p></details><details class="uc-faq-item"><summary>这些提示词会改变幻灯片的内容吗？</summary><p>不会。每个提示词只描述外观（颜色、字体、版式），并要求 Gemini Notebook 从你自己的来源中获取所有事实，因此内容仍然来自你的笔记本。</p></details><details class="uc-faq-item"><summary>这些幻灯片风格可以免费使用吗？</summary><p>可以。幻灯片属于 NotebookLM 免费版的功能（在使用限额内），这些提示词也可以免费复制。</p></details><details class="uc-faq-item"><summary>可以把做好的幻灯片变成博客文章或轮播图吗？</summary><p>可以。NotebookTools 能把做好的幻灯片变成一篇博客文章（每张幻灯片作为一张图片），或者变成 LinkedIn 或 Instagram 轮播图。</p></details>
+      </section>
+
+      <section class="uc-section">
+        <div class="uc-cta">
+          <div>
+            <h2>每种风格，一键即达</h2>
+            <p>NotebookTools 把这些风格放进了 Gemini Notebook：输入 / 即可选择。免费 Chrome 扩展。</p>
+          </div>
+          <a class="button button-primary button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">免费添加到 Chrome</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 13 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-copy]");
+        if (!button) return;
+        const text = button.closest(".uc-prompt").querySelector("pre").textContent;
+        try { await navigator.clipboard.writeText(text); button.textContent = "已复制"; }
+        catch (_) { button.textContent = "请选中后复制"; }
+        setTimeout(() => { button.textContent = "复制"; }, 1600);
+      });
+    </script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

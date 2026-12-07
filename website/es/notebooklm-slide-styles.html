@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estilos de presentaciones de NotebookLM: 14 prompts con vista previa | NotebookTools</title>
+    <meta name="description" content="14 prompts de estilo listos para pegar para presentaciones de NotebookLM (Gemini Notebook), con vista previa: editorial, minimalista, manga, acuarela, neón tecnológico y más. Copia uno en Studio o insértalo con /.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/es/notebooklm-slide-styles">
+    <link rel="alternate" type="text/markdown" href="/notebooklm-slide-styles.md">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:title" content="Estilos de presentaciones de NotebookLM: 14 prompts con vista previa | NotebookTools">
+    <meta property="og:description" content="14 prompts de estilo listos para pegar para presentaciones de NotebookLM (Gemini Notebook), con vista previa: editorial, minimalista, manga, acuarela, neón tecnológico y más. Copia uno en Studio o insértalo con /.">
+    <meta property="og:url" content="https://www.notebooktools.com/es/notebooklm-slide-styles">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-slide-prompts.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <style>
+.pl-preview {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+}
+.pl-preview-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: flex-end;
+  padding: 14px;
+  position: relative;
+}
+.pl-preview-kicker {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+.pl-preview-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-top: 4px;
+}
+.pl-preview-sub {
+  font-size: 9px;
+  line-height: 1.35;
+  margin-top: 6px;
+  max-width: 72%;
+  opacity: 0.85;
+}
+.pl-preview-accent {
+  border-radius: 2px;
+  height: 3px;
+  left: 14px;
+  position: absolute;
+  top: 14px;
+  width: 28px;
+}
+.pl-preview--editorial {
+  background: #f5f5f5;
+  color: #111;
+}
+.pl-preview--editorial .pl-preview-accent {
+  background: #ffcc00;
+}
+.pl-preview--minimal {
+  background: #ececec;
+  color: #111;
+}
+.pl-preview--minimal .pl-preview-kicker {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+}
+.pl-preview--minimal .pl-preview-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pl-preview--yellow-black {
+  background: #f5d000;
+  color: #111;
+}
+.pl-preview--yellow-black .pl-preview-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+}
+.pl-preview--agency {
+  background: #fff;
+  color: #111;
+}
+.pl-preview--agency .pl-preview-accent {
+  background: #e85d04;
+  width: 40px;
+}
+.pl-preview--seminar {
+  background: #fff;
+  color: #111;
+}
+.pl-preview--seminar .pl-preview-title {
+  font-size: 20px;
+}
+.pl-preview--seminar .pl-preview-accent {
+  background: #d93025;
+}
+.pl-preview--manga {
+  background: #fff8ef;
+  color: #222;
+}
+.pl-preview--manga::after {
+  background: #111;
+  border-radius: 10px 10px 10px 2px;
+  color: #fff;
+  content: "Let's learn this!";
+  font-size: 8px;
+  padding: 5px 7px;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.pl-preview--magazine {
+  background: #e8d4d0;
+  color: #333;
+}
+.pl-preview--magazine .pl-preview-kicker {
+  background: #fff;
+  display: inline-block;
+  padding: 2px 5px;
+}
+.pl-preview--retro-dev {
+  background:
+    linear-gradient(#f3efe4 1px, transparent 1px),
+    linear-gradient(90deg, #f3efe4 1px, transparent 1px),
+    #faf7ef;
+  background-size: 12px 12px;
+  color: #111;
+}
+.pl-preview--retro-dev .pl-preview-accent {
+  background: #ff4fa3;
+  height: 18px;
+  width: 18px;
+}
+.pl-preview--street-pop {
+  background: #f4a9c8;
+  color: #111;
+}
+.pl-preview--street-pop .pl-preview-title {
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+.pl-preview--watercolor {
+  background: linear-gradient(135deg, #1e3a8a 0%, #7f1d1d 55%, #dbeafe 100%);
+  color: #fff;
+}
+.pl-preview--neon-tech {
+  background: #e8e6d8;
+  color: #333;
+}
+.pl-preview--neon-tech::before {
+  background: #dfff00;
+  border-radius: 50%;
+  content: "";
+  height: 36px;
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 36px;
+}
+.pl-preview--mockup {
+  background: linear-gradient(180deg, #f5f5f7 0%, #fff 100%);
+  color: #111;
+}
+.pl-preview--mockup::after {
+  background: #111;
+  border-radius: 6px;
+  bottom: 12px;
+  content: "";
+  height: 42%;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 58%;
+}
+.pl-preview--sports {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.75)), #222;
+  color: #fff;
+}
+.pl-preview--sports .pl-preview-title {
+  font-style: italic;
+  text-transform: uppercase;
+}
+.pl-preview--sports .pl-preview-accent {
+  background: #ccff00;
+}
+.pl-preview--calm-product {
+  background: #fff;
+  color: #111;
+}
+.pl-preview--calm-product::before {
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.18), rgba(142, 68, 173, 0.14));
+  border-radius: 0 0 0 40px;
+  content: "";
+  height: 55%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45%;
+}
+.pl-preview {
+  aspect-ratio: 16 / 9;
+}
+    </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.notebooktools.com/es/notebooklm-slide-styles", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles", "name": "Estilos de presentaciones de NotebookLM: 14 prompts con vista previa", "isPartOf": {"@type": "WebSite", "name": "NotebookTools", "url": "https://www.notebooktools.com"}}, {"@type": "ItemList", "name": "Estilos de presentaciones de NotebookLM", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Presentación editorial inteligente", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#smart-editorial"}, {"@type": "ListItem", "position": 2, "name": "Portafolio arquitectónico", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#architectural-minimal"}, {"@type": "ListItem", "position": 3, "name": "Reportaje en amarillo y negro", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#yellow-black"}, {"@type": "ListItem", "position": 4, "name": "Estudio creativo naranja", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#creative-orange"}, {"@type": "ListItem", "position": 5, "name": "Ponente minimalista", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#speaker-minimal"}, {"@type": "ListItem", "position": 6, "name": "Cómic explicativo", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#comic-explainer"}, {"@type": "ListItem", "position": 7, "name": "Editorial rosa empolvado", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#dusty-pink"}, {"@type": "ListItem", "position": 8, "name": "Constructor neorretro", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#neo-retro-dev"}, {"@type": "ListItem", "position": 9, "name": "Collage urbano rosa", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#pink-street"}, {"@type": "ListItem", "position": 10, "name": "Aguada azul real y rojo", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#watercolor"}, {"@type": "ListItem", "position": 11, "name": "Collage constructivista", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#constructivist"}, {"@type": "ListItem", "position": 12, "name": "Escaparate de dispositivos en estudio", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#studio-mockup"}, {"@type": "ListItem", "position": 13, "name": "Energía deportiva", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#athletic-energy"}, {"@type": "ListItem", "position": 14, "name": "Claridad antigravedad", "url": "https://www.notebooktools.com/es/notebooklm-slide-styles#anti-gravity"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.notebooktools.com/"}, {"@type": "ListItem", "position": 2, "name": "Estilos de presentaciones", "item": "https://www.notebooktools.com/es/notebooklm-slide-styles"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo cambio el estilo de una presentación de NotebookLM?", "acceptedAnswer": {"@type": "Answer", "text": "Abre Studio en tu cuaderno, elige Presentación (Slide deck), luego la opción de personalizar (el lápiz) y pega un prompt de estilo de esta página en el cuadro de descripción antes de generarla. Con la extensión NotebookTools también puedes escribir / en el chat y elegir un estilo."}}, {"@type": "Question", "name": "¿Estos prompts cambian lo que dicen las diapositivas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cada prompt describe el aspecto (colores, tipografía, diseño) y le indica a Gemini Notebook que tome cada dato de tus propias fuentes, así que el contenido sigue saliendo de tu cuaderno."}}, {"@type": "Question", "name": "¿Puedo usar estos estilos de diapositivas gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Las presentaciones forman parte del plan gratuito de NotebookLM, dentro de sus límites de uso, y estos prompts se pueden copiar gratis."}}, {"@type": "Question", "name": "¿Puedo convertir la presentación terminada en una entrada de blog o un carrusel?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. NotebookTools puede convertir una presentación terminada en una entrada de blog con cada diapositiva como imagen, o en un carrusel de LinkedIn o Instagram."}}]}]}</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog">Blog</a>
+          <a href="/tools">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/notebooklm-slide-styles" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="uc-page ss-page">
+      <section class="uc-hero">
+        <p class="eyebrow">Estilos de presentaciones</p>
+        <h1>Estilos de presentaciones de NotebookLM, <span class="grad">listos para pegar</span></h1>
+        <p class="uc-lead">14 prompts de estilo para presentaciones de Gemini Notebook (antes NotebookLM), cada uno con vista previa. Copia uno en Studio o insértalo con / usando la extensión gratuita NotebookTools. Tus diapositivas siguen tomando cada dato de tus propias fuentes.</p>
+        <div class="uc-actions">
+          <a class="button button-primary button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">Añadir a Chrome — gratis</a> <a class="button button-ghost button-lg" href="/blog/notebooklm-slide-prompts">Cómo usar los prompts de diapositivas</a>
+        </div>
+      </section>
+
+      <section class="uc-section ss-how">
+        <ol class="uc-flow">
+          <li><span class="uc-flow-n">1</span><b>Abre Studio</b><span>En tu cuaderno, elige Presentación y abre la opción de personalizar.</span></li>
+          <li><span class="uc-flow-n">2</span><b>Pega un estilo</b><span>Copia un prompt de abajo en el cuadro de descripción. Con NotebookTools, simplemente escribe /.</span></li>
+          <li><span class="uc-flow-n">3</span><b>Genera</b><span>La presentación adopta ese aspecto, con contenido de tus fuentes.</span></li>
+          <li><span class="uc-flow-n">4</span><b>Edítala y reutilízala</b><span>Conviértela en un PowerPoint editable con el <a href="/tools/edit-notebooklm-slides">editor de diapositivas gratuito</a>, o transfórmala en una entrada de blog o un carrusel de LinkedIn.</span></li>
+        </ol>
+      </section>
+
+      <div class="uc-section">
+          <aside class="post-cta tool-cta" aria-label="Editor de diapositivas gratuito">
+            <span class="tool-cta-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span>
+            <div class="post-cta-text">
+              <p class="post-cta-title">¿Creaste una presentación? Edítala como PowerPoint</p>
+              <p>NotebookLM guarda las presentaciones como imágenes planas. El editor de diapositivas gratuito de NotebookTools convierte cada diapositiva en cuadros de texto reales e imágenes separadas, y luego descarga un PowerPoint editable. Funciona en tu navegador; no se sube nada.</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="/tools/edit-notebooklm-slides">Abrir el editor de diapositivas gratuito</a> <a class="post-cta-link" href="/features/slide-editor">Cómo funciona →</a>
+            </div>
+          </aside>
+      </div>
+
+      <nav class="ss-cats" aria-label="Categorías de estilo"><a href="#business">Negocios <span>5</span></a><a href="#pop">Pop y llamativo <span>4</span></a><a href="#artistic">Artístico <span>2</span></a><a href="#premium">Premium <span>3</span></a></nav>
+      
+        <section class="ss-group" id="business">
+          <h2>Negocios</h2>
+          <div class="ss-grid">
+            <article class="ss-card" id="smart-editorial">
+              <div class="pl-preview pl-preview--editorial pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Portada</span><span class="pl-preview-title">Ideas</span><span class="pl-preview-sub">Por qué importa ahora</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Presentación editorial inteligente</h3><span class="ss-badge">Medios de negocios</span></div>
+                <p>Portada asimétrica, acentos amarillos y titulares de estilo revista.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Crea una presentación a partir de las fuentes de mi cuaderno con el estilo de una revista de negocios digital y moderna. El texto de las diapositivas debe ser solo texto plano, sin símbolos de markdown. Diapositiva de portada: diseño asimétrico de estilo suizo, un titular de 2 a 5 palabras como ancla visual y un subtítulo breve que plantee el problema del lector. Colores: fondo blanco o gris frío, texto casi negro, acentos amarillo eléctrico o rojo. Los titulares deben ocupar entre el 30 y el 50 % de cada diapositiva, con un salto de tamaño de 10:1 respecto al texto principal. Un mensaje por diapositiva. Usa fotos recortadas y resaltados con marcador amarillo en las cifras clave. Basa cada punto en mis fuentes.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="architectural-minimal">
+              <div class="pl-preview pl-preview--minimal pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">01. Intro</span><span class="pl-preview-title">Resumen</span><span class="pl-preview-sub">Estructura limpia</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Portafolio arquitectónico</h3><span class="ss-badge">Minimalista</span></div>
+                <p>Espacio en blanco en cuadrícula, etiquetas de sección y números de gran tamaño.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Convierte mis fuentes en una presentación minimalista y refinada. Tono: profesional, basado en una cuadrícula, con mucho espacio en blanco. Paleta: base gris claro o blanca, tipografía negra y, opcionalmente, diapositivas totalmente negras para dar énfasis. Agrega una pequeña etiqueta de sección en cada diapositiva (ejemplo: 01. INTRODUCCIÓN). Prioriza divisiones asimétricas, números de gran tamaño junto al texto narrativo, líneas divisorias finas y líneas de tiempo verticales. Títulos en sans serif y texto principal aireado. Nada de desorden. El contenido debe salir solo de las fuentes que subí.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="yellow-black">
+              <div class="pl-preview pl-preview--yellow-black pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Reportaje</span><span class="pl-preview-title">Señal</span><span class="pl-preview-sub">Punto de vista editorial</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Reportaje en amarillo y negro</h3><span class="ss-badge">Editorial</span></div>
+                <p>Contraste audaz de editorial de moda con tipografía serif dinámica.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Crea diapositivas a partir de mi cuaderno con un estilo audaz de editorial de moda. Fondo: amarillo saturado. Texto: negro, en una serif moderna de gran tamaño. Diseño como una doble página de revista, con tipografía colocada de forma dinámica. Usa fotografías de retrato impactantes y pequeños detalles de estilo manuscrito o tipo calcomanía. Alto contraste, seguro, con lo visual primero. Texto plano en las diapositivas, sin markdown. Solo contenido basado en las fuentes.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="creative-orange">
+              <div class="pl-preview pl-preview--agency pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Propuesta</span><span class="pl-preview-title">Lanzamiento</span><span class="pl-preview-sub">Dirección creativa</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Estudio creativo naranja</h3><span class="ss-badge">Agencia</span></div>
+                <p>Estética de propuesta de agencia con acentos naranja sangre y tipografía limpia.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Genera una presentación a partir de mis fuentes que parezca la propuesta de una agencia creativa de primer nivel. Fondo blanco, texto negro y naranja sangre como color de acento. Combina fotografía dinámica con tipografía display limpia. Espaciado seguro, jerarquía fuerte, una idea por diapositiva. Sin markdown en las diapositivas. Mantén las afirmaciones ligadas a los materiales de mi cuaderno.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="speaker-minimal">
+              <div class="pl-preview pl-preview--seminar pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Charla</span><span class="pl-preview-title">Enfoque</span><span class="pl-preview-sub">Un mensaje claro</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Ponente minimalista</h3><span class="ss-badge">Seminario</span></div>
+                <p>Diapositivas de conferencia con muy poco texto en pantalla.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Crea una presentación estilo conferencia a partir de mis fuentes, con muy poco texto en las diapositivas. Fondo blanco, tipografía sans serif negra y rojo como acento solo para dar énfasis. Un titular y como máximo dos líneas breves por diapositiva. Usa una sola foto de retrato o abstracta de alta calidad por diapositiva. Déjame hablar a mí: las diapositivas deben apoyar el relato, no reemplazarlo. Solo texto plano. Basa el contenido en mis fuentes.</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="ss-group" id="pop">
+          <h2>Pop y llamativo</h2>
+          <div class="ss-grid">
+            <article class="ss-card" id="comic-explainer">
+              <div class="pl-preview pl-preview--manga pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Escena 1</span><span class="pl-preview-title">Historia</span><span class="pl-preview-sub">Aprende con viñetas</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Cómic explicativo</h3><span class="ss-badge">Manga</span></div>
+                <p>Viñetas y globos de diálogo para enseñar de forma memorable.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Convierte el contenido de mi cuaderno en una historia de diapositivas inspirada en el manga. Usa diseños en viñetas, globos de diálogo y un arco narrativo ligero para que las ideas sean más fáciles de recordar. Tono amigable, diálogos breves y un ritmo visual entre el planteamiento y el desenlace. Texto plano en los globos. Enseña los conceptos clave de mis fuentes mediante escenas y personajes, no con muros de viñetas de texto.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="dusty-pink">
+              <div class="pl-preview pl-preview--magazine pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">No.1</span><span class="pl-preview-title">Edición</span><span class="pl-preview-sub">Notas de tendencias</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Editorial rosa empolvado</h3><span class="ss-badge">Revista</span></div>
+                <p>Diseño de revista tierno y sofisticado con llamadas numeradas.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Reúne mis fuentes en una presentación editorial de revista, tierna pero sofisticada. Fondo rosa empolvado mate, texto gris carbón y una foto recortada del sujeto, centrada y con movimiento. Llamadas numeradas (NO.1, NO.2) en los márgenes, texto vertical en los laterales y marcas de corte sutiles en las esquinas. Globos dibujados a mano para las citas clave. Diapositivas horizontales, pulidas y a la moda. Solo texto plano. Contenido de mi cuaderno.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="neo-retro-dev">
+              <div class="pl-preview pl-preview--retro-dev pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Build</span><span class="pl-preview-title">Agentes</span><span class="pl-preview-sub">Capas del sistema</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Constructor neorretro</h3><span class="ss-badge">Presentación dev</span></div>
+                <p>Papel cuadriculado, iconos pixelados y bloques de color modulares para temas técnicos.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Crea una presentación para desarrolladores a partir de mis fuentes, con un estilo editorial neorretro. Fondo de papel cuadriculado color crema claro, bordes negros gruesos y bloques de color modulares (rosa intenso, amarillo brillante, cian). Iconos de estilo pixelado para agentes, código, navegadores y herramientas. Textos breves y declarativos, sin relleno publicitario. Capas apiladas para las diapositivas de arquitectura y evolución de izquierda a derecha para las líneas de tiempo. Debe sentirse como notas de ingeniería anotadas, no como un PPT corporativo.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="pink-street">
+              <div class="pl-preview pl-preview--street-pop pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Pop</span><span class="pl-preview-title">Vibras</span><span class="pl-preview-sub">Energía urbana</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Collage urbano rosa</h3><span class="ss-badge">Pop urbano</span></div>
+                <p>Estilo urbano rosa y divertido con ilustraciones planas.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Diseña diapositivas a partir de mi cuaderno con un estilo pop urbano en rosa. Fondos rosas, texto blanco y negro, ilustraciones planas con contornos gruesos y fotos recortadas con formas suaves. Energía relajada, divertida y algo rebelde. Colores planos, sin degradados. Una idea potente por diapositiva. Texto plano en las diapositivas. Mantén los datos ligados a mis fuentes.</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="ss-group" id="artistic">
+          <h2>Artístico</h2>
+          <div class="ss-grid">
+            <article class="ss-card" id="watercolor">
+              <div class="pl-preview pl-preview--watercolor pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Arte</span><span class="pl-preview-title">Atmósfera</span><span class="pl-preview-sub">Relato pintado</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Aguada azul real y rojo</h3><span class="ss-badge">Acuarela</span></div>
+                <p>Texturas pictóricas con tipografía mínima y elegante.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Crea una presentación artística a partir de mis fuentes con texturas de acuarela húmeda en azul real y rojo. Fondos pictóricos, tipografía elegante y un ritmo de galería. Deja que lo visual transmita la emoción mientras el texto se mantiene mínimo y preciso. Varía la intensidad de la pincelada de una diapositiva a otra. Solo texto plano. Basa el relato en mi cuaderno.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="constructivist">
+              <div class="pl-preview pl-preview--neon-tech pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Fig.1</span><span class="pl-preview-title">Modelo</span><span class="pl-preview-sub">Mapa estructural</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Collage constructivista</h3><span class="ss-badge">Neón tecnológico</span></div>
+                <p>Papel beige, geometría amarillo neón y anotaciones de plano técnico.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Convierte mis fuentes en una presentación de arte tecnológico constructivista. Fondo con textura de papel beige cálido, texto gris carbón, acentos geométricos amarillo neón y líneas de boceto ultrafinas. Retratos recortados en monocromo, enmascarados dentro de círculos y cuadrados. Etiquetas de estilo plano técnico (Fig.1, Fig.2) y gráficos de radar con líneas amarillas gruesas. Intelectual, estructural, orientado al futuro. Texto plano en las diapositivas. Contenido basado en las fuentes.</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="ss-group" id="premium">
+          <h2>Premium</h2>
+          <div class="ss-grid">
+            <article class="ss-card" id="studio-mockup">
+              <div class="pl-preview pl-preview--mockup pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Producto</span><span class="pl-preview-title">Studio</span><span class="pl-preview-sub">Escaparate de dispositivos</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Escaparate de dispositivos en estudio</h3><span class="ss-badge">Mockup</span></div>
+                <p>Mockups de dispositivos premium sobre fondos de estudio.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Crea una presentación de producto premium a partir de las fuentes de mi cuaderno. Mockups de dispositivos de alta calidad sobre fondos de estudio blancos o gris claro, con sombras suaves. Las pantallas son las protagonistas (70-80 % del área de la diapositiva). Interfaz dentro de las pantallas: sans serif en negrita sobre negro o degradados vivos, con acentos morado y amarillo ácido. Diseños de tarjetas espaciosos, números de gran tamaño y divisores finos. Limpia, avanzada, lista para un lanzamiento. Texto plano en las diapositivas. Datos solo de mis fuentes.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="athletic-energy">
+              <div class="pl-preview pl-preview--sports pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">En vivo</span><span class="pl-preview-title">Impulso</span><span class="pl-preview-sub">Alta intensidad</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Energía deportiva</h3><span class="ss-badge">Deportes</span></div>
+                <p>Transmisión deportiva enérgica con titulares en cursiva negrita.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Genera una presentación llena de energía a partir de mis fuentes, con aire de transmisión deportiva. Base negro asfalto oscuro, titulares blancos en cursiva y acentos verde lima eléctrico y naranja neón. Fotografía de acción dinámica con desenfoque de movimiento, cortes diagonales, formas inclinadas y métricas de estilo marcador. Tono apasionado, rápido y competitivo. Texto plano en las diapositivas. Basa las estadísticas y afirmaciones en mi cuaderno.</pre>
+                </div>
+              </div>
+            </article>
+            <article class="ss-card" id="anti-gravity">
+              <div class="pl-preview pl-preview--calm-product pl-preview-large"><div class="pl-preview-inner"><span class="pl-preview-accent" aria-hidden="true"></span><span class="pl-preview-kicker">Flujo</span><span class="pl-preview-title">Artefacto</span><span class="pl-preview-sub">Claridad serena</span></div></div>
+              <div class="ss-card-body">
+                <div class="ss-card-head"><h3>Claridad antigravedad</h3><span class="ss-badge">Producto sereno</span></div>
+                <p>Lienzo blanco y aireado con suaves acentos degradados.</p>
+                <div class="uc-prompt">
+                  <div class="uc-prompt-head"><span>Prompt de estilo</span><button type="button" class="uc-copy" data-copy>Copiar</button></div>
+                  <pre>Crea una presentación narrativa de producto, serena y premium, a partir de mis fuentes. Lienzo blanco puro, márgenes amplios y tipografía alineada a la izquierda. Acentos degradados suaves de azul a violeta solo en los bordes de la diapositiva, nunca detrás del texto. Iconos de línea fina, tarjetas de funciones redondeadas y capturas de interfaz realistas donde ayuden. Tono: preciso, seguro, sin palabras exageradas. Muestra cómo un pensamiento desordenado se convierte en una estructura clara. Una idea por diapositiva. Texto plano. Basado en las fuentes.</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      <section class="uc-section uc-faq">
+        <div class="section-head center"><h2>Preguntas</h2></div>
+        <details class="uc-faq-item"><summary>¿Cómo cambio el estilo de una presentación de NotebookLM?</summary><p>Abre Studio en tu cuaderno, elige Presentación (Slide deck), luego la opción de personalizar (el lápiz) y pega un prompt de estilo de esta página en el cuadro de descripción antes de generarla. Con la extensión NotebookTools también puedes escribir / en el chat y elegir un estilo.</p></details><details class="uc-faq-item"><summary>¿Estos prompts cambian lo que dicen las diapositivas?</summary><p>No. Cada prompt describe el aspecto (colores, tipografía, diseño) y le indica a Gemini Notebook que tome cada dato de tus propias fuentes, así que el contenido sigue saliendo de tu cuaderno.</p></details><details class="uc-faq-item"><summary>¿Puedo usar estos estilos de diapositivas gratis?</summary><p>Sí. Las presentaciones forman parte del plan gratuito de NotebookLM, dentro de sus límites de uso, y estos prompts se pueden copiar gratis.</p></details><details class="uc-faq-item"><summary>¿Puedo convertir la presentación terminada en una entrada de blog o un carrusel?</summary><p>Sí. NotebookTools puede convertir una presentación terminada en una entrada de blog con cada diapositiva como imagen, o en un carrusel de LinkedIn o Instagram.</p></details>
+      </section>
+
+      <section class="uc-section">
+        <div class="uc-cta">
+          <div>
+            <h2>Todos los estilos, a una tecla de distancia</h2>
+            <p>NotebookTools pone estos estilos dentro de Gemini Notebook: escribe / y elige uno. Extensión gratuita de Chrome.</p>
+          </div>
+          <a class="button button-primary button-lg" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">Añadir a Chrome — gratis</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 13 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-copy]");
+        if (!button) return;
+        const text = button.closest(".uc-prompt").querySelector("pre").textContent;
+        try { await navigator.clipboard.writeText(text); button.textContent = "Copiado"; }
+        catch (_) { button.textContent = "Selecciona y copia"; }
+        setTimeout(() => { button.textContent = "Copiar"; }, 1600);
+      });
+    </script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

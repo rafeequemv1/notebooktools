@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 无法使用？9 种常见错误及解决方法（2026）</title>
+    <meta
+      name="description"
+      content="NotebookLM 无法使用？先查看 Google Workspace 状态信息中心是否有服务中断，再排查来源导入、来源数量上限、用量限制和账号权限问题。"
+    >
+    <meta name="keywords" content="NotebookLM 无法使用, NotebookLM 是不是挂了, NotebookLM 错误, 系统无法回答, NotebookLM 来源无法加载, 此笔记本已达到来源数量上限">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/notebooklm-not-working">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-not-working.md">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-not-working">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-not-working">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="NotebookLM 无法使用？9 种常见错误及解决方法（2026）">
+    <meta property="og:description" content="如何判断 NotebookLM 是否宕机，以及导入失败、来源数量上限、用量限制和账号权限问题的解决方法。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/notebooklm-not-working">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-not-working.jpg">
+    <meta property="article:published_time" content="2026-11-19">
+    <meta property="article:modified_time" content="2026-11-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 无法使用？9 种常见错误及解决方法（2026）">
+    <meta name="twitter:description" content="如何判断 NotebookLM 是否宕机，以及导入失败、来源数量上限、用量限制和账号权限问题的解决方法。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-not-working.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM 无法使用？9 种常见错误及解决方法（2026）",
+          "description": "NotebookLM 故障排查：服务中断、来源导入失败、来源数量上限、用量限制、账号权限和浏览器问题，附“症状—原因—解决方法”对照表。",
+          "datePublished": "2026-11-19",
+          "dateModified": "2026-11-19",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-not-working.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/notebooklm-not-working",
+          "inLanguage": "zh-Hans"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "NotebookLM 技巧",
+              "item": "https://www.notebooktools.com/blog/category/notebooklm"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM 无法使用",
+              "item": "https://www.notebooktools.com/zh/blog/notebooklm-not-working"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "NotebookLM 现在是不是宕机了？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "查看 Google Workspace 状态信息中心，那里会列出 NotebookLM 的故障事件。如果没有显示任何事件，先试试浏览器的无痕窗口和换一个网络，再判断是否为服务中断。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "“系统无法回答”是什么意思？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "NotebookLM 当时无法生成回答。可以重试、等新来源处理完成、确认已勾选来源、把问题问得更具体，或者开始一段新对话。这种情况也可能是用量达到上限或服务中断引起的。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "为什么我的 NotebookLM 来源加载不出来？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "文件可能超过 200 MB 或 500,000 字，是没有文字层的扫描版 PDF，格式不受支持，或者是你无权打开的 Drive 文件。YouTube 视频必须是公开的并且带字幕，付费墙后的网页导入后常常是空的。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何解决“此笔记本已达到来源数量上限”？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "删除或合并来源，把一部分移到新的笔记本，或者升级方案。每个笔记本的上限为：免费版 50 个来源，Google AI Plus 100 个，Pro 300 个，Ultra 500+ 个。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 的用量限制多久重置一次？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "自 2026 年 9 月起，聊天和 Studio 的用量限制每隔几小时刷新一次，并设有每周上限。如果达到每周上限，就要等到本周稍后重置。付费方案的用量更高。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "为什么我的学校账号用不了 NotebookLM？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "需要学校的 Google Workspace 管理员开启 NotebookLM，而且可能有年龄要求。请让学校 IT 部门或老师帮忙检查。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog" aria-current="page">Blog</a>
+          <a href="/tools">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-not-working" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="面包屑导航">
+        <a href="/blog">博客</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/category/notebooklm">NotebookLM 技巧</a>
+        <span aria-hidden="true">/</span>
+        <span>NotebookLM 无法使用</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">NotebookLM 技巧</span>
+          <h1>NotebookLM 无法使用？9 种常见错误及解决方法</h1>
+          <div class="blog-article-byline">
+            <span>更新于 <time datetime="2026-11-19">2026 年 11 月 19 日</time></span>
+            <span class="blog-article-dot">·</span>
+            <span>阅读约 8 分钟</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/notebooklm-not-working.webp" alt="NotebookLM 无法使用？9 种常见错误及解决方法" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">简短回答</p>
+            <p><strong>先在 Google Workspace 状态信息中心确认 NotebookLM 是否宕机。</strong>如果服务正常，大多数问题来自以下几种情况：来源无法导入（超过 <strong>200 MB 或 500,000 字</strong>、私密或没有字幕的 YouTube 视频、付费墙网页），笔记本已满（免费版为 <strong>50 个来源</strong>），用量达到上限（几小时后会刷新），或者是工作/学校账号的管理员没有开启 NotebookLM。</p>
+          </div>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">更少导入失败，更少笔记本爆满</p>
+              <p>导入功能免费。Pro（$49 一次性付费，终身使用）解锁笔记本仪表盘、来源管理器（重复扫描、Drive 刷新）、Studio 文件、博客和轮播图生成器、快照、支持 / 命令的提示词库，以及将对话导出为 PDF/Word。</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免费添加到 Chrome</a>
+              <a class="post-cta-link" href="/features/manage-sources">查找重复来源并追踪来源数量上限 →</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <p>
+            NotebookLM（现名 Gemini Notebook）通常很稳定，但一旦出错，错误提示往往简短又含糊。先用下表对照你遇到的症状，再阅读对应章节了解完整的解决方法。
+          </p>
+
+          <h2 id="troubleshooting-table">NotebookLM 故障排查表</h2>
+          <div class="post-table-wrap">
+            <table class="post-table">
+              <thead>
+                <tr><th>症状</th><th>可能原因</th><th>解决方法</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>网站打不开，或者每个操作都报错</th><td>Google 服务中断</td><td>查看 Google Workspace 状态信息中心；稍等后重试</td></tr>
+                <tr><th>&ldquo;系统无法回答&rdquo;</th><td>服务器临时错误、来源仍在处理中，或用量达到上限</td><td>重试、刷新、开始新对话、检查用量限制</td></tr>
+                <tr><th>来源无法导入或一直在加载</th><td>文件过大、格式不受支持或内容被拦截</td><td>控制在 200 MB 和 500,000 字以内；拆分文件或粘贴文本</td></tr>
+                <tr><th>YouTube 链接导入失败</th><td>私密、受限或没有字幕的视频</td><td>使用带字幕的公开视频，或粘贴字幕文本</td></tr>
+                <tr><th>网页导入后为空或不完整</th><td>付费墙、登录墙或大量脚本</td><td>复制你有权访问的文字并粘贴进来</td></tr>
+                <tr><th>&ldquo;此笔记本已达到来源数量上限&rdquo;</th><td>笔记本已满（免费版 50 个）</td><td>删除或合并来源、拆分笔记本，或升级方案</td></tr>
+                <tr><th>聊天或 Studio 提示达到用量限制</th><td>达到滚动用量限制</td><td>等待几小时；每周上限会在稍后重置</td></tr>
+                <tr><th>&ldquo;不可用&rdquo;或无法访问</th><td>管理员未开启，或受年龄限制</td><td>询问管理员，或改用个人账号</td></tr>
+                <tr><th>按钮点了没反应、面板空白</th><td>浏览器扩展、缓存或 Cookie</td><td>试试无痕窗口、清除网站数据、更新浏览器</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="is-notebooklm-down">1. NotebookLM 宕机了吗？如何确认</h2>
+          <p>
+            Google 会在 <a href="https://www.google.com/appsstatus/dashboard/" target="_blank" rel="noopener noreferrer">Google Workspace 状态信息中心</a>上列出 NotebookLM 的故障事件。过去的事件既有用户无法聊天或上传来源的服务中断，也有只影响音频概览和视频概览的问题。在动手调整自己这边的设置之前，先去看一眼。
+          </p>
+          <ol>
+            <li>打开 Google Workspace 状态信息中心，查找 NotebookLM（它也可能以 Gemini Notebook 的名称出现）。</li>
+            <li>如果有正在处理的事件，耐心等待即可。你的笔记本和来源都由 Google 保存，服务中断期间不会丢失。</li>
+            <li>如果信息中心一切正常，就在无痕窗口中打开 notebooklm.google.com。如果在那里能用，问题出在你的浏览器上（见第 9 节）。</li>
+            <li>如果仍然不行，换一个网络试试。有些公司网络和 VPN 会拦截 Google 服务。</li>
+          </ol>
+          <p>
+            部分中断很常见：聊天可能正常，音频概览却失败，反之亦然。如果只有某一项功能出问题，可以到信息中心确认。
+          </p>
+
+          <h2 id="unable-to-answer">2. &ldquo;系统无法回答&rdquo;</h2>
+          <p>
+            这是一条通用提示，意思是 NotebookLM 当时无法回答这个问题。请按顺序逐一排查：
+          </p>
+          <ul>
+            <li><strong>先重试一次。</strong>很多情况只是服务器临时出错。</li>
+            <li><strong>等来源处理完成。</strong>新添加的长 PDF 或 90 分钟的视频，需要一段时间才能被 NotebookLM 使用。</li>
+            <li><strong>检查勾选了哪些来源。</strong>如果“来源”面板中一个来源都没勾选，就没有可以依据的内容来回答。</li>
+            <li><strong>把问题问得更具体。</strong>跨几十个来源的宽泛请求更容易失败。一次只问一个主题或一个来源。</li>
+            <li><strong>刷新页面并开始新对话。</strong>过长的聊天记录可能导致问题。先把有用的回答保存为笔记。</li>
+            <li><strong>检查你的用量限制</strong>（第 7 节）和状态信息中心。</li>
+          </ul>
+
+          <h2 id="source-not-loading">3. 来源加载不出来或导入失败</h2>
+          <p>无论哪种方案，每个来源最多 <strong>500,000 字或 200 MB</strong>。导入失败的常见原因：</p>
+          <ul>
+            <li><strong>文件太大。</strong>把大 PDF 拆成几部分，或压缩扫描图片。非常大的扫描件处理起来也可能很慢。</li>
+            <li><strong>扫描版 PDF 没有文字层。</strong>如果在 PDF 中无法选中文字，先用 OCR 处理一下，或者直接粘贴文本。</li>
+            <li><strong>格式不受支持。</strong>支持的来源包括 PDF、Google 文档、幻灯片和表格、网页网址、YouTube 视频、音频文件以及粘贴的文本。其他格式请先转换为 PDF 或文本。</li>
+            <li><strong>Drive 权限。</strong>你在 Drive 中打不开的 Google Drive 文件也无法导入。请向所有者申请访问权限，或者复制一份。</li>
+          </ul>
+
+          <h2 id="youtube">4. YouTube 视频无法导入</h2>
+          <p>
+            NotebookLM 通过字幕来读取 YouTube 视频。视频为<strong>私密</strong>、受限、已删除，或<strong>没有字幕</strong>（自动生成或上传的字幕都没有）时，导入通常会失败。请选择带字幕的公开视频，或者从 YouTube 复制字幕，作为粘贴的文本添加。如果你要导入很多视频，<a href="/features/add-youtube">NotebookTools 可以一次性添加 YouTube 视频和播放列表</a>，并显示哪些导入失败。
+          </p>
+
+          <h2 id="web-pages">5. 网页导入后为空、不完整或内容不对</h2>
+          <p>
+            NotebookLM 只能读取该网址上公开可访问的内容。<strong>付费墙</strong>文章、需要登录的页面，以及拦截自动读取的网站，导入后常常是空的，或者只有一段预览。请在浏览器中打开页面，复制你有合法访问权限的文字，作为文本来源粘贴进来。依赖大量脚本加载内容的页面也可能只导入一部分；打印视图或阅读模式下的文字通常更干净。
+          </p>
+
+          <h2 id="source-limit">6. &ldquo;此笔记本已达到来源数量上限&rdquo;</h2>
+          <p>
+            笔记本中的来源已达到你所用方案的上限：<strong>免费版 50 个</strong>，Google AI Plus 100 个，Google AI Pro 300 个，Ultra 500+ 个。可以删除重复和过时的来源，把简短的笔记合并成一份 Google 文档，把项目拆分到第二个笔记本，或者升级方案。详细说明请看我们的 <a href="/blog/notebooklm-source-limits">NotebookLM 来源数量限制指南</a>。
+          </p>
+
+          <h2 id="usage-limit">7. 达到用量限制</h2>
+          <p>
+            自 2026 年 9 月起，聊天和 Studio 的使用（音频概览、视频概览、演示文稿和其他输出）按限额计算，限额<strong>每隔几小时刷新一次，并设有每周上限</strong>。付费的 Google AI 方案额度更高。如果达到上限：
+          </p>
+          <ul>
+            <li>等待几小时，让滚动限额刷新。</li>
+            <li>如果已经达到每周上限，它会在本周稍后重置。</li>
+            <li>节省额度：问题要聚焦，避免反复重新生成同一个 Studio 输出。</li>
+            <li>如果你每周都会碰到上限，可以在我们的 <a href="/blog/notebooklm-pricing-plans">NotebookLM 价格指南</a>中比较各个方案。</li>
+          </ul>
+
+          <h2 id="account-access">8. 账号权限：工作、学校与年龄</h2>
+          <p>
+            <strong>工作或学校账号</strong>只有在组织管理员于 Google 管理控制台中开启后，才能使用 NotebookLM。如果看到服务不可用的提示，请联系 IT 部门；如果是个人项目，也可以用个人 Google 账号登录。
+          </p>
+          <p>
+            <strong>年龄。</strong>Google 会根据账号类型和国家/地区设置不同的年龄要求，并可能要求你验证年龄。如果 NotebookLM 提示你的账号无法使用，请检查账号的年龄设置，或询问学校管理员。
+          </p>
+          <p>
+            另外，确认你登录的是正确的账号。如果在同一个浏览器里使用多个 Google 账号，NotebookLM 打开时可能用的不是拥有该笔记本的那个账号。
+          </p>
+
+          <h2 id="browser">9. 浏览器问题</h2>
+          <ol>
+            <li><strong>试试无痕窗口。</strong>如果 NotebookLM 在无痕窗口中能用，原因就是某个扩展或已存储的网站数据。</li>
+            <li><strong>逐个停用扩展。</strong>广告拦截器和隐私工具有时会拦截 Google 的脚本。</li>
+            <li><strong>清除 notebooklm.google.com 的网站数据</strong>，然后重新登录。</li>
+            <li><strong>更新浏览器。</strong>请使用最新版本的 Chrome、Edge、Firefox 或 Safari。</li>
+            <li><strong>关闭 VPN 或代理</strong>，排除网络拦截的可能。</li>
+          </ol>
+          <p>
+            如果你在使用 NotebookTools 扩展，而 NotebookLM 更新后某些功能失效了，请访问我们的<a href="/support">支持页面</a>。我们会持续跟进 NotebookLM 的变化并及时发布修复。
+          </p>
+
+          <h2 id="faq">常见问题</h2>
+          <h3>NotebookLM 现在是不是宕机了？</h3>
+          <p>查看 Google Workspace 状态信息中心，那里会列出 NotebookLM 的故障事件。如果没有显示任何事件，先试试浏览器的无痕窗口和换一个网络，再判断是否为服务中断。</p>
+          <h3>“系统无法回答”是什么意思？</h3>
+          <p>NotebookLM 当时无法生成回答。可以重试、等新来源处理完成、确认已勾选来源、把问题问得更具体，或者开始一段新对话。这种情况也可能是用量达到上限或服务中断引起的。</p>
+          <h3>为什么我的 NotebookLM 来源加载不出来？</h3>
+          <p>文件可能超过 200 MB 或 500,000 字，是没有文字层的扫描版 PDF，格式不受支持，或者是你无权打开的 Drive 文件。YouTube 视频必须是公开的并且带字幕，付费墙后的网页导入后常常是空的。</p>
+          <h3>如何解决“此笔记本已达到来源数量上限”？</h3>
+          <p>删除或合并来源，把一部分移到新的笔记本，或者升级方案。每个笔记本的上限为：免费版 50 个来源，Google AI Plus 100 个，Pro 300 个，Ultra 500+ 个。</p>
+          <h3>NotebookLM 的用量限制多久重置一次？</h3>
+          <p>自 2026 年 9 月起，聊天和 Studio 的用量限制每隔几小时刷新一次，并设有每周上限。如果达到每周上限，就要等到本周稍后重置。付费方案的用量更高。</p>
+          <h3>为什么我的学校账号用不了 NotebookLM？</h3>
+          <p>需要学校的 Google Workspace 管理员开启 NotebookLM，而且可能有年龄要求。请让学校 IT 部门或老师帮忙检查。</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 获取" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            更多：<a href="/blog/notebooklm-source-limits">来源数量限制</a> ·
+            <a href="/blog/is-notebooklm-free">NotebookLM 免费吗？</a> ·
+            <a href="/blog/best-ways-import-content-notebooklm">内容导入指南</a> ·
+            <a href="/blog/category/notebooklm">NotebookLM 技巧</a> ·
+            <a href="/support">支持</a> ·
+            <a href="/blog">全部博客文章</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="安装 NotebookTools">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>一键导入 NotebookLM</h2>
+            <p>免费 Chrome 扩展。把 YouTube、网页、X 帖子和高亮内容导入你的笔记本。</p>
+            <ul class="blog-cta-features">
+              <li>YouTube 观看页按钮</li>
+              <li>右键点击任意高亮内容</li>
+              <li>使用你的 Google 登录</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 获取" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">免费 · 无需额外账号</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 13 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM（“Notebook LLM”）是什么？Google AI 笔记本详解</title>
+    <meta name="description" content="NotebookLM（常被搜索为“Notebook LLM”，现名 Gemini Notebook）是 Google 推出的免费 AI 笔记本：添加 PDF、链接和视频，即可获得带引用的回答、学习指南和音频概览。">
+    <meta name="keywords" content="NotebookLM 是什么, Google NotebookLM 是什么, Google NotebookLM">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/what-is-notebooklm">
+    <link rel="alternate" type="text/markdown" href="/blog/what-is-notebooklm.md">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/what-is-notebooklm">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/what-is-notebooklm">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="NotebookLM（“Notebook LLM”）是什么？Google AI 笔记本详解">
+    <meta property="og:description" content="NotebookLM（常被搜索为“Notebook LLM”，现名 Gemini Notebook）是 Google 推出的免费 AI 笔记本：添加 PDF、链接和视频，即可获得带引用的回答、学习指南和音频概览。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/what-is-notebooklm">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/what-is-notebooklm.jpg">
+    <meta property="article:published_time" content="2026-06-23">
+    <meta property="article:modified_time" content="2026-11-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM（“Notebook LLM”）是什么？Google AI 笔记本详解">
+    <meta name="twitter:description" content="NotebookLM（常被搜索为“Notebook LLM”，现名 Gemini Notebook）是 Google 推出的免费 AI 笔记本：添加 PDF、链接和视频，即可获得带引用的回答、学习指南和音频概览。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/what-is-notebooklm.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "NotebookLM 是什么？通俗易懂的入门指南",
+      "description": "想知道 NotebookLM 是什么？这是一份通俗易懂的 Google AI 研究笔记本指南：它如何运作、适合谁，以及如何马上上手。",
+      "datePublished": "2026-06-23",
+      "author": {
+        "@type": "Organization",
+        "name": "NotebookTools"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotebookTools",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.notebooktools.com/assets/blog/og/what-is-notebooklm.jpg"
+        }
+      },
+      "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/what-is-notebooklm",
+      "dateModified": "2026-11-19",
+      "inLanguage": "zh-Hans"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://www.notebooktools.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NotebookLM 技巧",
+          "item": "https://www.notebooktools.com/blog/category/notebooklm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "NotebookLM 是什么？",
+          "item": "https://www.notebooktools.com/zh/blog/what-is-notebooklm"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "NotebookLM 是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NotebookLM（现名 Gemini Notebook）是 Google 推出的免费 AI 研究笔记本。你上传自己的来源（PDF、Google 文档、网页、YouTube 视频、音频文件、粘贴的文本），然后与 AI 对话，它只根据这些资料作答，并注明每个答案的出处。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google NotebookLM 免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "免费。NotebookLM 用任何个人 Google 账号都可以免费使用：最多 100 个笔记本，每个 50 个来源。聊天和音频概览等 Studio 输出在用量限制内均可使用，付费的 Google AI 方案会提高这些限制。详情请参阅《NotebookLM 免费吗？》。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以往 NotebookLM 里添加什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDF、Google 文档、幻灯片和表格、网址、YouTube 视频、音频文件以及粘贴的文本。每个来源最多 500,000 字或 200 MB，你可以在一个笔记本中混合多种来源，并同时对所有来源提问。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLM 和 Gemini Notebook 是同一个产品吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是的。Google 在 2026 年将 NotebookLM 更名为 Gemini Notebook。产品本身没变，现有笔记本都保留了下来，网址仍是 notebooklm.google.com。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NotebookLM 和 ChatGPT 有什么不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ChatGPT 依赖广泛的训练数据，可能会编造事实。NotebookLM 以你上传的来源为依据，并为每个答案注明确切段落，所以你可以亲自核实所有内容。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hans"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog" aria-current="page">Blog</a>
+          <a href="/tools">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/what-is-notebooklm" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="面包屑导航">
+        <a href="/blog">博客</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/category/notebooklm">NotebookLM 技巧</a>
+        <span aria-hidden="true">/</span>
+        <span>NotebookLM 是什么？</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">NotebookLM 技巧</span>
+          <h1>NotebookLM 是什么？通俗易懂的入门指南</h1>
+          <div class="blog-article-byline">
+            <span>更新于 <time datetime="2026-11-19">2026年11月19日</time></span>
+            <span class="blog-article-dot">·</span>
+            <span>阅读约 10 分钟</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/what-is-notebooklm.webp" alt="NotebookLM 是什么？通俗易懂的入门指南" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">简短回答</p>
+            <p><strong>NotebookLM 是 Google 的免费 AI 研究笔记本，2026 年更名为 Gemini Notebook</strong> （也常被搜索为“Notebook LLM”）。你添加自己的 PDF、Google 文档、网页链接、YouTube 视频、音频文件或粘贴的文本，它只根据这些来源回答问题，并注明确切段落。免费版提供 100 个笔记本，每个 50 个来源；Studio 还能把同样的来源变成音频概览、视频概览、幻灯片、思维导图、学习指南、抽认卡和测验。</p>
+          </div>
+
+          <p>
+            如果你经常听人提起 <em>Google NotebookLM</em> ，又不确定它值不值得花时间了解，那你来对地方了。本指南会讲清楚它到底能做什么、最适合哪些人，以及如何在接下来十分钟内上手试用。没有术语，也不夸大其词，只是清楚地介绍这款已悄然成为 Google 最实用的免费 AI 产品之一的工具。
+          </p>
+
+          <h2>NotebookLM 到底是什么</h2>
+          <p>
+            NotebookLM 是 Google 打造的 AI 笔记本。“LM”代表语言模型（language model），也就是读取并回答你问题的那项技术。但与通用聊天机器人不同，NotebookLM 并不试图了解互联网上的一切。它只知道你放进笔记本里的内容。
+          </p>
+          <p>
+            首先你要创建一个笔记本，它基本上就是一个项目文件夹。在这个文件夹里添加来源：一篇研究论文的 PDF、一份会议记录的 Google 文档、一节 YouTube 讲座、一个保存下来的网页，或从电子邮件中粘贴的文本。来源添加好后，打开聊天面板就可以开始提问了。
+          </p>
+          <p>
+            AI 会同时阅读你所有的来源。问“这三篇文章的主要论点是什么？”，它会从每一篇中提炼并汇总答案。问“总结第 4 章”，它就根据你上传的 PDF 作答。每个回答都附有引用，也就是一个个带编号的小标记，点击即可跳转到来源中的确切段落。这项引用功能正是 NotebookLM 区别于其他 AI 工具的核心。
+          </p>
+          <p>
+            Google 还提供了一项名为“音频概览”的可选功能，能把你的笔记本变成两位 AI 主持人之间的播客式对话。通勤或洗碗时用它复习资料很有意思。它与视频概览、幻灯片、思维导图、报告、学习指南、抽认卡和测验一起位于 Studio 中。不过核心体验很简单：放入来源，得到带引用的回答。
+          </p>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">让 NotebookLM 发挥更大作用</p>
+              <p>NotebookTools 是一款适用于 NotebookLM（Gemini Notebook）的免费 Chrome 扩展。一键导入 YouTube、网页和 AI 对话，在一张表格中管理所有笔记本，并把回答保存为整洁的 PDF 或 Word 文件。</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>免费添加到 Chrome</a>
+              <a class="post-cta-link" href="/features">查看全部功能 →</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <h2>NotebookLM 适合谁</h2>
+          <p>
+            NotebookLM 并不只为某一类人打造。凡是需要理解、整理或重复利用信息的人都适合使用它。以下几类人通常受益最多：
+          </p>
+          <p>
+            <strong>学生</strong> 用它把讲座幻灯片、教材章节和 YouTube 视频整合成一个学习中心。考试周不用在五个标签页之间来回切换，只需让一个笔记本来解释概念、比较阅读材料或生成练习题。
+          </p>
+          <p>
+            <strong>研究人员和学者</strong> 上传论文、基金申请书和访谈记录。NotebookLM 帮助他们在几十个来源中发现共同主题、起草文献综述大纲，并直接提取已附好引用的原文引语。
+          </p>
+          <p>
+            <strong>作者和内容创作者</strong> 导入背景调研、采访笔记和参考文章。他们通过聊天发现关联、对照来源核查事实，并在拟定大纲时清楚记得每个想法的出处。
+          </p>
+          <p>
+            <strong>想学新东西的好奇者</strong> 可以就个人理财、园艺或历史等主题加载几篇文章和一个视频系列。NotebookLM 会成为一位耐心的导师，只根据你挑选的资料来讲解，而不是互联网上的杂乱信息。
+          </p>
+          <p>
+            如果你的工作涉及阅读、比较或总结文档，NotebookLM 很可能马上就能派上用场。如果你主要想进行没有来源资料的开放式创意写作，通用聊天机器人可能更合适。
+          </p>
+
+          <h2>NotebookLM 的使用步骤</h2>
+          <p>
+            流程看一遍就懂。下面是从零开始到获得第一个有用回答的完整过程。
+          </p>
+          <p>
+            <strong>第 1 步：创建笔记本。</strong> 前往 <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">notebooklm.google.com</a>
+            并用你的 Google 账号登录。点击按钮新建一个笔记本，起一个与项目相符的名字，比如“生物学入门”或“第三季度市场调研”。
+          </p>
+          <p>
+            <strong>第 2 步：添加来源。</strong> 点击“添加来源”，选择导入方式。你可以上传文件、粘贴网址、关联 Google 文档，或直接粘贴文本。把与这个项目相关的内容都加进来。三个优质来源的笔记本，胜过三十个杂乱来源的笔记本。
+          </p>
+          <p>
+            <strong>第 3 步：与你的资料对话。</strong> 打开屏幕右侧的聊天面板，用日常语言输入问题。试试“总结主要发现”或“这些来源在哪些方面存在分歧？”NotebookLM 会阅读你的来源并给出回答，同时附上可点击核实的引用编号。
+          </p>
+          <p>
+            <strong>第 4 步：继续追问。</strong> 把它当作一场对话。问“能解释得更简单些吗？”或“给我三个可以用在演示中的要点。”每次追问都会以你的笔记本为依据。
+          </p>
+          <p>
+            <strong>第 5 步（可选）：生成音频概览。</strong> 如果想听语音回顾，点击“音频概览”按钮。NotebookLM 会为你的来源生成对话式的音频摘要。生成需要几分钟，但很适合在路上复习。
+          </p>
+          <p>
+            这就是完整的流程：创建、添加、对话、完善。大多数人在登录后五分钟内就能用上自己的笔记本。
+          </p>
+
+          <h2>可以添加哪些来源</h2>
+          <p>
+            NotebookLM 支持多种格式。目前可以添加以下内容：
+          </p>
+          <p>
+            <strong>PDF</strong> 是最常见的来源类型。研究论文、扫描的教材页面、导出为 PDF 的幻灯片以及政府报告都很合适。
+          </p>
+          <p>
+            <strong>Google 文档、幻灯片和表格</strong> 如果存放在 Google Drive 中，可以直接关联。非常适合笔记、草稿以及团队已在使用的共享文档。
+          </p>
+          <p>
+            <strong>网站</strong> 粘贴网址即可添加。NotebookLM 会抓取页面内容，让你在笔记本中检索。
+          </p>
+          <p>
+            <strong>YouTube 视频</strong> 用法相同。粘贴视频链接，NotebookLM 会处理字幕文字稿，让你可以就视频内容提问。
+          </p>
+          <p>
+            <strong>音频文件</strong> 例如讲座录音、访谈或语音备忘录也可以上传，这样不用重听录音就能就内容提问。
+          </p>
+          <p>
+            <strong>粘贴的文本</strong> 可以放入你复制的任何内容：邮件往来、聊天记录、采访笔记，或无法作为文件上传的书中段落。
+          </p>
+          <p>
+            免费版每个笔记本最多可容纳 50 个来源（Google AI Pro 为 300 个），每个来源最多 500,000 字或 200 MB。NotebookLM 能同时对所有来源进行推理。这种跨来源能力正是它在研究和学习中如此强大的原因。你不必一次只问一份文档。
+          </p>
+
+          <h2>NotebookLM 与 ChatGPT 有何不同</h2>
+          <p>
+            这是大家最常问的问题，答案比你想象的简单。ChatGPT 用互联网上的海量内容训练而成，所以几乎什么都知道一点。NotebookLM 则对你提供的特定文档了如指掌，除此之外一概不知。
+          </p>
+          <p>
+            这种差异在实际使用中很重要。你问 ChatGPT 某个话题时，它可能会信心十足地给出一个真假掺杂的回答。而问 NotebookLM 时，它只检索你上传的来源，并准确告诉你答案出自哪一页、哪一段。
+          </p>
+          <p>
+            引用功能改变了你对输出结果的信任方式。点击引用编号，NotebookLM 会在原始来源中高亮相关段落。每个说法都能在几秒内核实。对于写论文的学生、做文献综述的研究人员或准备报告的专业人士来说，这一核实步骤不是可有可无，而是必不可少。
+          </p>
+          <p>
+            NotebookLM 还擅长同时处理多份文档。上传五篇研究论文，然后问“这些作者在哪些方面观点一致、哪些方面存在分歧？”通用聊天机器人也能上传文件，但 NotebookLM 是围绕整个笔记本的来源打造的，并会为每个说法注明依据的段落。
+          </p>
+          <p>
+            想了解更深入的对比，请阅读我们的完整文章：
+            <a href="/blog/notebooklm-vs-chatgpt">NotebookLM 与 ChatGPT 对比</a>.
+          </p>
+
+          <h2>如何马上开始使用</h2>
+          <p>
+            你不需要安装任何东西，也不用排队等候。NotebookLM 现在就能在浏览器中使用。以下是创建第一个笔记本的最快方法：
+          </p>
+          <p>
+            在 Chrome 或任何现代浏览器中打开 <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">notebooklm.google.com</a>
+            。用你平时使用 Gmail 或 Drive 的 Google 账号登录。点击“新建笔记本”，起一个以后容易辨认的名字。
+          </p>
+          <p>
+            先添加一个来源。如果你是学生，就上传一份讲座幻灯片 PDF。如果你在研究某个主题，就粘贴一篇好文章的链接。如果只是想试试，就粘贴一个你一直想看的 YouTube 视频网址。
+          </p>
+          <p>
+            来源处理完成后（通常不到一分钟），在聊天框中输入问题。试试“用五个要点给我总结一下”或“这里最重要的三个观点是什么？”阅读回答，点击引用，看看它如何链接回你的来源。
+          </p>
+          <p>
+            第一次互动带给你的体会，胜过任何指南。如果你想看带截图和提示词示例的完整教程，请查看我们的
+            <a href="/blog/notebooklm-tutorial-beginners">NotebookLM 新手教程</a>.
+          </p>
+
+          <h2>提速技巧：用 NotebookTools 更快导入</h2>
+          <p>
+            大多数新用户遇到的最大麻烦，是把来源导入 NotebookLM。当你要建一个有十个、二十个来源的笔记本时，复制 YouTube 网址、切换标签页、粘贴、等待处理，这些步骤累积起来很费时间。
+          </p>
+          <p>
+            <a href="/blog/what-is-notebooktools">NotebookTools</a> 是一款免费的 Chrome 扩展，会在 YouTube 观看页、网页文章以及你浏览的其他页面上添加“导入到 NotebookLM”按钮。点击按钮，选择笔记本，来源就会添加进去，无需离开当前页面。
+          </p>
+          <p>
+            它直接使用你现有的 Google 登录，无需另外注册账号。如果你打算经常建笔记本，它能为你节省大量时间。更多导入方法，请参阅我们的指南：
+            <a href="/blog/best-ways-import-content-notebooklm">将内容导入 NotebookLM 的最佳方法</a>.
+          </p>
+
+          <h2 id="faq">常见问题</h2>
+          <h3>NotebookLM 是什么？</h3>
+          <p>NotebookLM（现名 Gemini Notebook）是 Google 推出的免费 AI 研究笔记本。你上传自己的来源（PDF、Google 文档、网页、YouTube 视频、音频文件、粘贴的文本），然后与 AI 对话，它只根据这些资料作答，并注明每个答案的出处。</p>
+          <h3>Google NotebookLM 免费吗？</h3>
+          <p>免费。NotebookLM 用任何个人 Google 账号都可以免费使用：最多 100 个笔记本，每个 50 个来源。聊天和音频概览等 Studio 输出在用量限制内均可使用，付费的 Google AI 方案会提高这些限制。详情请参阅 <a href="/blog/is-notebooklm-free">《NotebookLM 免费吗？》</a> 。</p>
+          <h3>可以往 NotebookLM 里添加什么？</h3>
+          <p>PDF、Google 文档、幻灯片和表格、网址、YouTube 视频、音频文件以及粘贴的文本。每个来源最多 500,000 字或 200 MB，你可以在一个笔记本中混合多种来源，并同时对所有来源提问。</p>
+          <h3>NotebookLM 和 Gemini Notebook 是同一个产品吗？</h3>
+          <p>是的。Google 在 2026 年将 NotebookLM 更名为 Gemini Notebook。产品本身没变，现有笔记本都保留了下来，网址仍是 notebooklm.google.com。</p>
+          <h3>NotebookLM 和 ChatGPT 有什么不同？</h3>
+          <p>ChatGPT 依赖广泛的训练数据，可能会编造事实。NotebookLM 以你上传的来源为依据，并为每个答案注明确切段落，所以你可以亲自核实所有内容。</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 获取" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            更多： <a href="/blog/what-is-notebooklm">NotebookLM 是什么？</a> ·
+            <a href="/blog/notebooklm-review-2026">NotebookLM 评测</a> ·
+            <a href="/blog/is-notebooklm-free">NotebookLM 免费吗？</a> ·
+            <a href="/blog/notebooklm-vs-gemini">NotebookLM 与 Gemini</a> ·
+            <a href="/support">支持</a> ·
+            <a href="/blog">所有博客文章</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="安装 NotebookTools">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>一键导入 NotebookLM</h2>
+            <p>免费 Chrome 扩展。将 YouTube、网页、X 帖子和划线内容导入你的笔记本。</p>
+            <ul class="blog-cta-features">
+              <li>YouTube 观看页按钮</li>
+              <li>右键导入任意划线内容</li>
+              <li>使用你的 Google 账号登录即可</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="可在 Chrome Web Store 获取" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">免费 · 无需额外注册账号</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 13 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>
