@@ -43,7 +43,13 @@ const NotebookToolsAccountUI = (() => {
       </form>`;
   }
 
+  // One dropdown open at a time (shares the event the other menus use)
+  document.addEventListener("notebooktools-dropdown-open", (event) => {
+    if (event.detail !== "account" && cardOpen) setCardOpen(false);
+  });
+
   function setCardOpen(next) {
+    if (next && !cardOpen) document.dispatchEvent(new CustomEvent("notebooktools-dropdown-open", { detail: "account" }));
     cardOpen = next;
     if (root) root.hidden = !cardOpen;
     chip?.setAttribute("aria-expanded", String(cardOpen));
