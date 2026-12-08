@@ -203,6 +203,7 @@
     const params = new URLSearchParams({ quantity: "1", redirect_url: CHECKOUT_RETURN_URL });
     if (state.email) params.set("email", state.email);
     params.set("metadata_app", "notebooktools");
+    params.set("singlePage", "true"); // Dodo single page checkout
     if (state.userId) params.set("metadata_user_id", state.userId);
     return `${CHECKOUT_BASE}${PRODUCT_ID}?${params.toString()}`;
   }

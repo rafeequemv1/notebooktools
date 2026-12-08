@@ -1,4 +1,4 @@
-# Chrome Web Store listing: NotebookTools v0.16.2
+# Chrome Web Store listing: NotebookTools v0.16.3
 
 NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so this is an
 **update**: upload the new package, then update the listing text, images and privacy tab.
@@ -9,7 +9,7 @@ NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so t
 bash scripts/build-extension-zip.sh
 ```
 
-Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.16.2).
+Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.16.3).
 
 ## Images
 

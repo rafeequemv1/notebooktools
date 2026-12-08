@@ -143,6 +143,7 @@
         if (s.user.id) u.searchParams.set("metadata_user_id", s.user.id);
       }
       u.searchParams.set("metadata_app", "notebooktools");
+      u.searchParams.set("singlePage", "true");
       return u.toString();
     } catch (e) { return href; }
   }

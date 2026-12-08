@@ -130,7 +130,8 @@ async function sendProEmail(email: string, hasAccount: boolean) {
 async function onPaymentSucceeded(data: any) {
   const cart: Array<{ product_id: string }> = data.product_cart ?? [];
   const item = cart.find((c) => PRODUCT_IDS.has(c.product_id));
-  if (!item && data.metadata?.app !== "notebooktools") return { skipped: "not a NotebookTools purchase" };
+  // Only the Pro product grants Pro: checkout metadata can be set by anyone in the URL.
+  if (!item) return { skipped: "not a NotebookTools purchase" };
 
   const email = String(data.customer?.email ?? "").trim().toLowerCase();
   if (!email) return { skipped: "no customer email" };
@@ -148,7 +149,7 @@ async function onPaymentSucceeded(data: any) {
       payment_id: data.payment_id,
       email,
       user_id: userId,
-      product_id: item?.product_id ?? null,
+      product_id: item.product_id,
       amount: data.total_amount ?? null,
       currency: data.currency ?? null,
       status: "succeeded",

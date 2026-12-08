@@ -242,6 +242,7 @@ const NotebookToolsAccount = (() => {
     const params = new URLSearchParams({ quantity: "1", redirect_url: CONFIG.checkoutReturnUrl });
     if (state.email) params.set("email", state.email);
     params.set("metadata_app", "notebooktools");
+    params.set("singlePage", "true"); // Dodo single page checkout
     if (state.userId) params.set("metadata_user_id", state.userId);
     return `${CONFIG.checkoutBase}${CONFIG.proProductId}?${params.toString()}`;
   }

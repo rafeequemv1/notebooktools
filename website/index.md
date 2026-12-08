@@ -196,7 +196,7 @@ $49 one-time
 
 No limits on anything, now and as new tools arrive.
 
-[Get Pro, $49 once](https://checkout.dodopayments.com/buy/pdt_0NqwhiU4r4xHT1O5izA99?quantity=1&metadata_app=notebooktools&redirect_url=https%3A%2F%2Fwww.notebooktools.com%2F%3Fcheckout%3Dsuccess%23pricing)
+[Get Pro, $49 once](https://checkout.dodopayments.com/buy/pdt_0NqwhiU4r4xHT1O5izA99?quantity=1&metadata_app=notebooktools&singlePage=true&redirect_url=https%3A%2F%2Fwww.notebooktools.com%2F%3Fcheckout%3Dsuccess%23pricing)
 
 - Unlimited folders and tags, plus bulk move, tag and delete
 - Unlimited chat export: PDF, Word, Markdown, with citations
