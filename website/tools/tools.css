@@ -1618,3 +1618,26 @@
 .se-bk-logo .se-btn img { height: 18px; max-width: 48px; object-fit: contain; }
 .se-bk-logo input[type="range"] { grid-column: 1 / -1; width: 100%; }
 .se-bk-pro { background: #e8f0fe; border-radius: 999px; color: #0b57d0; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; margin-left: 6px; padding: 1px 7px; text-transform: none; }
+
+/* Reading progress under the top bar */
+.se-readbar { background: rgba(138, 180, 248, 0.12); flex: none; height: 3px; overflow: hidden; }
+.se-readbar[hidden] { display: none; }
+.se-readbar i { background: var(--se-accent); display: block; height: 100%; transition: width 0.3s ease; width: 0; }
+/* Top-bar link to the extension (website only) */
+.se-side-install { align-items: center; border: 1px solid var(--se-line); border-radius: 12px; color: var(--se-ink); display: flex; gap: 10px; margin-top: 10px; padding: 10px; text-decoration: none; }
+.se-side-install:hover { border-color: var(--se-accent); }
+.se-side-install img { border-radius: 5px; flex: none; }
+.se-side-install span { display: grid; gap: 2px; min-width: 0; }
+.se-side-install b { font-size: 12.5px; font-weight: 500; line-height: 1.3; }
+.se-side-install small { color: var(--se-muted); font-size: 11.5px; line-height: 1.3; }
+/* Install prompt after a download */
+.se-install-kicker { color: #188038 !important; font-size: 12.5px !important; font-weight: 500; margin-bottom: 2px !important; }
+.se-install-demo { align-items: center; background: #f6f8fc; border-radius: 14px; display: flex; gap: 10px; justify-content: space-between; margin: 10px 0; padding: 10px 12px; }
+.se-install-deck { align-items: center; display: flex; gap: 8px; min-width: 0; }
+.se-install-deck i { background: linear-gradient(135deg, #d2e3fc, #a8c7fa); border-radius: 6px; display: block; flex: none; height: 28px; width: 44px; }
+.se-install-deck b { color: #1f1f1f; font-size: 13px; font-weight: 500; }
+.se-install-deck small { color: #5f6368; font-size: 12px; }
+.se-install-edit { align-items: center; animation: se-install-pulse 1.8s ease-in-out 0.4s 2; background: #0b57d0; border-radius: 999px; color: #fff; display: inline-flex; flex: none; font-size: 12.5px; font-weight: 500; gap: 5px; padding: 6px 11px; }
+@keyframes se-install-pulse { 50% { box-shadow: 0 0 0 6px rgba(11, 87, 208, 0.18); } }
+.se-install-points { color: #444746; display: grid; font-size: 13px; gap: 3px; line-height: 1.4; margin: 0; padding-left: 18px; }
+.se-install-points b { color: #1f1f1f; font-weight: 500; }

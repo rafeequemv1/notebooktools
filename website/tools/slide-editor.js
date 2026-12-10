@@ -98,6 +98,7 @@
           </div>
         </div>
       </header>
+      <div class="se-readbar" id="seReadBar" hidden role="progressbar" aria-label="Reading the slides" aria-valuemin="0" aria-valuemax="100"><i></i></div>
       <div class="se-fmt" id="seFmt" role="toolbar" aria-label="Format"></div>
       <div class="se-body">
         <aside class="se-pages" aria-label="Slides">
@@ -246,6 +247,23 @@
   const onWeb = /^https?:$/.test(location.protocol);
   const track = (name, props) => { try { if (onWeb && typeof window.piqo === "function") window.piqo(name, IG ? { ...props, mode: "infographic" } : props); } catch (_e) { /* analytics never breaks the editor */ } };
   const STORE_URL = "https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj";
+  // Website only: a quiet, always-there way to get the editor inside NotebookLM
+  (() => {
+    if (!onWeb) return;
+    const browser = document.documentElement.getAttribute("data-browser") || "chrome";
+    if (browser === "mobile" || browser === "other") return;
+    const after = document.querySelector('#seEditor .se-pages [data-act="add-slide"]');
+    if (!after) return;
+    const a = document.createElement("a");
+    a.className = "se-side-install";
+    a.href = STORE_URL;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.title = "Free extension: an Edit deck button on every slide deck in NotebookLM";
+    a.innerHTML = `<img src="/assets/logo-mark-32.png" alt="" width="20" height="20"><span><b>Edit decks inside NotebookLM</b><small>Free extension · no PDF download</small></span>`;
+    a.addEventListener("click", () => track("Editor install prompt", { action: "sidebar" }));
+    after.after(a);
+  })();
   // After a download on the website: the extension puts this editor inside NotebookLM
   function installPrompt(kind) {
     if (!onWeb || document.querySelector(".se-install")) return;
@@ -261,10 +279,18 @@
     card.className = "se-install";
     card.setAttribute("role", "status");
     card.innerHTML = `
-      <img src="/assets/logo-mark-32.png" alt="" width="28" height="28">
       <div class="se-install-text">
-        <p class="se-install-title">${what} Next time, skip the PDF download.</p>
-        <p>With the free NotebookTools extension, an <b>Edit deck</b> button appears on every slide deck in NotebookLM and opens it straight in this editor, with your edits saved. It also adds one-click import and flashcard export.</p>
+        <p class="se-install-kicker">${what}</p>
+        <p class="se-install-title">Next deck: one click in NotebookLM, no PDF</p>
+        <div class="se-install-demo" aria-hidden="true">
+          <span class="se-install-deck"><i></i><b>Slide deck</b><small>12 slides</small></span>
+          <span class="se-install-edit">${ico("text", 14)} Edit deck</span>
+        </div>
+        <ul class="se-install-points">
+          <li>An <b>Edit deck</b> button on every NotebookLM slide deck</li>
+          <li>Opens here already read, with your edits saved</li>
+          <li>Free · no account needed</li>
+        </ul>
         <div class="se-install-actions">
           <a class="se-btn is-primary" href="${STORE_URL}" target="_blank" rel="noopener noreferrer" data-install="go">${browser === "edge" ? "Add to Edge, free" : "Add to Chrome, free"}</a>
           <button type="button" class="se-btn" data-install="later">Not now</button>
@@ -651,18 +677,19 @@
     track("Slide deck opened", { slides: deck.slides.length, from: files.some((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) ? "pdf" : "images", ocr: ocr ? "on" : "off" });
     renderAll();
     scheduleSave(200);
-    status(ocr ? "Reading the text on each slide. You can start editing slides that are ready." : "Opened. Text stays part of the slide image.");
+    status(ocr ? "Reading the text on each slide. A slide is ready to edit as soon as its spinner goes; the rest follow in order." : "Opened. Text stays part of the slide image.");
+    const reading = ocr ? startReading(deck.slides.length) : null;
     deck.slides.forEach((s, i) => {
       queue = queue.then(async () => {
         if (!deck.slides.includes(s)) return;
         if (!ocr) {
           S.skipAnalysis(s);
         } else {
-          showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length}`);
+          reading?.update(i, 0);
           s.status = "working";
           markScanning();
           try {
-            await S.analyze(s, (p) => showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length} · ${Math.round(p * 100)}%`), readOpts(objectsOn));
+            await S.analyze(s, (p) => reading?.update(i, p), readOpts(objectsOn));
           } catch (_error) {
             S.skipAnalysis(s);
             s.status = "error";
@@ -677,6 +704,7 @@
         }
         if (i === deck.slides.length - 1) {
           showProgress("");
+          reading?.finish();
           const failed = deck.slides.filter((x) => x.status === "error").length;
           if (ocr) track("Slide deck read", { slides: deck.slides.length, failed, seconds: Math.round((Date.now() - readStart) / 1000) });
           const textCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.type === "text").length, 0);
@@ -717,6 +745,52 @@
   function markScanning() {
     deck.slides.forEach((x, i) => $(`.se-thumb[data-slide="${i}"]`)?.classList.toggle("is-scanning", x.status === "working"));
     $("#seStage")?.classList.toggle("is-scanning", deck.slides[cur]?.status === "working");
+  }
+
+  // Reading progress for the whole deck: a bar under the top bar, overall
+  // percent, time left, and how many slides are ready to edit. Also records
+  // people who leave before reading finishes, so the wait can be measured.
+  let activeReading = null;
+  function startReading(total) {
+    activeReading?.finish(true);
+    const bar = $("#seReadBar");
+    const started = Date.now();
+    let done = 0, last = 0, left = false, finished = false;
+    const onHide = () => {
+      if (document.visibilityState !== "hidden" || left || finished) return;
+      left = true;
+      track("Slide deck read abandoned", { slides: total, ready: done, percent: Math.round(last * 100), seconds: Math.round((Date.now() - started) / 1000) });
+    };
+    document.addEventListener("visibilitychange", onHide);
+    bar.hidden = false;
+    const r = {
+      update(i, p) {
+        done = i;
+        const overall = Math.min(1, (i + Math.max(0, Math.min(1, p))) / total);
+        last = overall;
+        bar.firstElementChild.style.width = `${Math.max(2, overall * 100)}%`;
+        bar.setAttribute("aria-valuenow", String(Math.round(overall * 100)));
+        const secs = (Date.now() - started) / 1000;
+        let eta = "";
+        if (overall > 0.06 && secs > 3) {
+          const rem = Math.round((secs / overall) * (1 - overall));
+          eta = rem < 5 ? " · almost done" : rem < 60 ? ` · about ${Math.ceil(rem / 5) * 5}s left` : ` · about ${Math.round(rem / 60)} min left`;
+        }
+        const ready = i > 0 ? ` · ${i} ready to edit` : "";
+        showProgress(`Reading text ${Math.round(overall * 100)}%${eta}${ready}`);
+      },
+      finish(silent) {
+        finished = true;
+        document.removeEventListener("visibilitychange", onHide);
+        bar.hidden = true;
+        bar.firstElementChild.style.width = "0";
+        if (activeReading === r) activeReading = null;
+        if (silent) return;
+      }
+    };
+    activeReading = r;
+    r.update(0, 0);
+    return r;
   }
 
   function showProgress(text) {
