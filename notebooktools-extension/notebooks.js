@@ -2094,3 +2094,8 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
   folderState = await store.getState();
   renderAll();
 });
+
+// Breadcrumb above a notebook's title: back to all notebooks
+document.querySelector("#detailCrumbAll")?.addEventListener("click", () => {
+  document.querySelector('.app-tab[data-app-tab="notebooks"]')?.click();
+});

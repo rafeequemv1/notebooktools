@@ -68,7 +68,7 @@ const NotebookToolsBulkImportUI = (() => {
           <span class="bulk-queue-url">${NotebookToolsStore.escapeHtml(item.url)}</span>
           ${item.error ? `<span class="bulk-queue-error">${NotebookToolsStore.escapeHtml(item.error)}</span>` : ""}
         </div>
-        <span class="bulk-type-pill is-${item.type}">${item.type}</span>
+        <span class="bulk-type-pill is-${item.type}">${({ youtube: "YouTube", webpage: "Web", pdf: "PDF", text: "Text" })[item.type] || item.type}</span>
       </div>
     `;
   }

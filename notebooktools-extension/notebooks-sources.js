@@ -103,14 +103,14 @@ const NotebookToolsSourcesPanel = (() => {
     if (checkFreshnessEl) {
       checkFreshnessEl.hidden = refreshable.length === 0;
       checkFreshnessEl.disabled = busy;
-      checkFreshnessEl.textContent = isCheckingFreshness ? "Checking..." : "Check updates";
+      checkFreshnessEl.textContent = isCheckingFreshness ? "Checking Drive files…" : "Check Drive files for updates";
     }
 
     if (refreshStaleEl) {
       refreshStaleEl.hidden = stale === 0;
       refreshStaleEl.disabled = busy;
       refreshStaleEl.textContent =
-        stale > 0 ? `Refresh stale (${stale})` : "Refresh stale";
+        stale > 0 ? `Re-sync changed Drive files (${stale})` : "Re-sync changed Drive files";
     }
   }
 
@@ -187,6 +187,43 @@ const NotebookToolsSourcesPanel = (() => {
       .join("");
     typeFilterEl.innerHTML = `<option value="all"${typeFilter === "all" ? " selected" : ""}>All types (${sources.length})</option>${options}`;
     typeFilterEl.disabled = counts.size < 2 && typeFilter === "all";
+    // The same filter as chips, the way Drive and Gmail filter a list
+    const chipsEl = document.querySelector("#sourcesTypeChips");
+    if (chipsEl) {
+      const chip = (value, label, count) =>
+        `<button type="button" class="src-chip${typeFilter === value ? " is-on" : ""}" data-type-chip="${esc(value)}" aria-pressed="${typeFilter === value}">${typeFilter === value ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : value === "all" ? "" : typeIcon(value, 16)}<span>${esc(label)}</span><span class="src-chip-count">${count}</span></button>`;
+      chipsEl.hidden = counts.size < 2;
+      chipsEl.innerHTML = chip("all", "All", sources.length) + [...counts.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([type, count]) => chip(type, type, count)).join("");
+    }
+  }
+
+  /* ---------- Source type icons, in the colours Drive uses ---------- */
+  const TYPE_ICONS = [
+    [/pdf/i, "#ea4335", '<path d="M7 3h7l5 5v13H7z" fill="currentColor" opacity=".16"/><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 16h5M9.5 13h5"/>'],
+    [/youtube|video/i, "#ff0000", '<rect x="3" y="6" width="18" height="12" rx="3.5" fill="currentColor" opacity=".16"/><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/>'],
+    [/slide|presentation/i, "#f9ab00", '<rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" opacity=".16"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7.5" y="8.5" width="9" height="6" rx="1"/>'],
+    [/sheet|csv|spreadsheet/i, "#188038", '<rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" opacity=".16"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 10v10"/>'],
+    [/doc|word/i, "#1a73e8", '<rect x="5" y="3" width="14" height="18" rx="2" fill="currentColor" opacity=".16"/><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>'],
+    [/audio|mp3|podcast/i, "#9334e6", '<circle cx="12" cy="12" r="9" fill="currentColor" opacity=".16"/><path d="M9 15V9l7-1.5v6"/><circle cx="7.6" cy="15.2" r="1.6"/><circle cx="14.6" cy="13.7" r="1.6"/>'],
+    [/image|photo|png|jpg/i, "#e37400", '<rect x="4" y="5" width="16" height="14" rx="2" fill="currentColor" opacity=".16"/><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 5-4 3 2.5 2-1.5 4 3"/>'],
+    [/text|note|paste|copied/i, "#5f6368", '<rect x="5" y="3" width="14" height="18" rx="2" fill="currentColor" opacity=".12"/><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h7"/>'],
+    [/web|site|url|link/i, "#1a73e8", '<circle cx="12" cy="12" r="9" fill="currentColor" opacity=".14"/><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>']
+  ];
+
+  function typeIcon(type, size = 20) {
+    const [, color, path] = TYPE_ICONS.find(([re]) => re.test(String(type || ""))) || [null, "#5f6368", TYPE_ICONS[TYPE_ICONS.length - 1][2]];
+    return `<svg class="src-type-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:${color}" aria-hidden="true">${path}</svg>`;
+  }
+
+  function hostOf(url) {
+    try {
+      const u = new URL(url);
+      return u.hostname.replace(/^www\./, "");
+    } catch {
+      return "";
+    }
   }
 
   function renderFilters() {
@@ -1020,15 +1057,16 @@ const NotebookToolsSourcesPanel = (() => {
         return `
           <article class="src-item${selectMode ? " is-selectable" : ""}${isSelected ? " is-selected" : ""}${freshness === "stale" ? " is-stale" : ""}" data-source-id="${source.id}">
             ${selectMode ? `<label class="src-select-wrap"><input type="checkbox" class="src-select-input" data-select-id="${source.id}"${isSelected ? " checked" : ""} aria-label="Select source" /><span class="src-select-box" aria-hidden="true"></span></label>` : ""}
+            <span class="src-item-icon" title="${NotebookToolsStore.escapeHtml(source.type || "Source")}">${typeIcon(source.type)}</span>
             <div class="src-item-body">
-              <div class="src-item-head">
+              <h3 class="src-item-title">${NotebookToolsStore.escapeHtml(source.title)}</h3>
+              <div class="src-item-meta">
                 ${showType ? `<span class="src-item-type">${NotebookToolsStore.escapeHtml(source.type)}</span>` : ""}
+                ${source.url ? `<a class="src-item-url" href="${NotebookToolsStore.escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" title="${NotebookToolsStore.escapeHtml(source.url)}">${NotebookToolsStore.escapeHtml(hostOf(source.url) || source.url)}</a>` : ""}
                 ${staleBadge}
               </div>
-              <h3 class="src-item-title">${NotebookToolsStore.escapeHtml(source.title)}</h3>
-              ${source.url ? `<a class="src-item-url" href="${NotebookToolsStore.escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${NotebookToolsStore.escapeHtml(source.url)}</a>` : ""}
-              ${labelHtml ? `<div class="src-item-folders">${labelHtml}</div>` : ""}
             </div>
+            ${labelHtml ? `<div class="src-item-folders">${labelHtml}</div>` : ""}
             ${selectMode ? "" : `${refreshBtn}<button type="button" class="src-menu-btn" data-src-menu-id="${source.id}" aria-label="Source actions" title="Actions">⋯</button>`}
           </article>
         `;
@@ -1135,7 +1173,37 @@ const NotebookToolsSourcesPanel = (() => {
 
     typeFilterEl?.addEventListener("change", () => {
       typeFilter = typeFilterEl.value || "all";
+      renderTypeFilter();
       renderList();
+    });
+
+    document.querySelector("#sourcesTypeChips")?.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-type-chip]");
+      if (!chip || !typeFilterEl) return;
+      typeFilterEl.value = chip.dataset.typeChip;
+      typeFilterEl.dispatchEvent(new Event("change"));
+    });
+
+    // More menu (⋮): the less common source actions
+    const moreBtn = document.querySelector("#sourcesMoreButton");
+    const moreMenu = document.querySelector("#sourcesMoreMenu");
+    const setMore = (open) => {
+      if (!moreMenu || !moreBtn) return;
+      moreMenu.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", String(open));
+    };
+    moreBtn?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setMore(moreMenu.hidden);
+    });
+    moreMenu?.addEventListener("click", (event) => {
+      if (event.target.closest("button")) setMore(false);
+    });
+    document.addEventListener("click", (event) => {
+      if (moreMenu && !moreMenu.hidden && !event.target.closest(".src-more-wrap")) setMore(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && moreMenu && !moreMenu.hidden) { setMore(false); moreBtn?.focus(); }
     });
 
     viewModeEl?.addEventListener("change", () => {

@@ -157,6 +157,7 @@
         <div class="detail-context" id="notebookContextChrome">
           <div class="detail-head">
             <div class="detail-head-copy">
+              <nav class="detail-crumbs" aria-label="Breadcrumb"><button type="button" class="detail-crumb-link" id="detailCrumbAll">All notebooks</button><span class="detail-crumb-sep" aria-hidden="true">›</span></nav>
               <h2 class="detail-title" id="detailNotebookTitle"></h2>
             </div>
             <div class="detail-head-actions">
@@ -172,23 +173,38 @@
         <div class="detail-pane is-active" id="detailSourcesPane" data-pane="sources" role="tabpanel">
           <div class="detail-pane-inner">
             <div class="src-toolbar">
-              <input type="search" id="sourcesSearchInput" class="src-search" placeholder="Search sources" autocomplete="off" aria-label="Search sources">
-              <select id="sourcesTypeFilter" class="src-view-select src-type-filter" aria-label="Filter sources by type"><option value="all">All types</option></select>
-              <button type="button" class="src-tool-btn" id="sourcesAddBulk">Add sources</button>
-              <button type="button" class="src-tool-btn" id="sourcesImportFromNotebook">From another notebook</button>
-              <button type="button" class="src-tool-btn" id="sourcesCheckFreshness" hidden>Check updates</button>
-              <button type="button" class="src-tool-btn" id="sourcesRefreshStale" hidden>Refresh stale</button>
-              <button type="button" class="src-tool-btn" id="sourcesScanDuplicates" disabled>Scan duplicates</button>
-              <button type="button" class="src-tool-btn" id="sourcesManageButton">Manage</button>
-              <label class="src-view-field">
-                <span class="src-view-label">View</span>
-                <select id="sourcesViewMode" class="src-view-select" aria-label="Sources view mode">
-                  <option value="select" selected>Select</option>
-                  <option value="browse">Browse</option>
-                </select>
+              <label class="src-search-wrap">
+                <svg class="src-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="sourcesSearchInput" class="src-search" placeholder="Search sources" autocomplete="off" aria-label="Search sources">
               </label>
-              <button type="button" class="src-tool-btn" id="sourcesBulkExport" hidden>Export selected</button>
-              <button type="button" class="src-tool-btn is-danger" id="sourcesBulkDelete" hidden>Delete selected</button>
+              <div class="src-toolbar-spacer"></div>
+              <button type="button" class="src-tool-btn is-primary" id="sourcesAddBulk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add sources</button>
+              <button type="button" class="src-tool-btn is-tonal" id="sourcesManageButton">Manage</button>
+              <div class="src-more-wrap">
+                <button type="button" class="src-tool-btn is-icon" id="sourcesMoreButton" aria-haspopup="menu" aria-expanded="false" aria-label="More source actions" title="More">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                </button>
+                <div class="src-more-menu" id="sourcesMoreMenu" role="menu" hidden>
+                  <button type="button" class="src-tool-btn" id="sourcesImportFromNotebook" role="menuitem">Copy from another notebook</button>
+                  <button type="button" class="src-tool-btn" id="sourcesCheckFreshness" role="menuitem" hidden>Check Drive files for updates</button>
+                  <button type="button" class="src-tool-btn" id="sourcesRefreshStale" role="menuitem" hidden>Re-sync changed Drive files</button>
+                  <button type="button" class="src-tool-btn" id="sourcesScanDuplicates" role="menuitem" disabled>Find duplicates</button>
+                  <div class="src-more-sep"></div>
+                  <label class="src-view-field" role="none">
+                    <span class="src-view-label">Clicking a source</span>
+                    <select id="sourcesViewMode" class="src-view-select" aria-label="What clicking a source does">
+                      <option value="select" selected>Selects it</option>
+                      <option value="browse">Opens it</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div class="src-type-chips" id="sourcesTypeChips" role="group" aria-label="Filter by type"></div>
+              <select id="sourcesTypeFilter" class="src-type-filter" aria-label="Filter sources by type" hidden><option value="all">All types</option></select>
+              <div class="src-selection-bar" id="sourcesSelectionBar">
+                <button type="button" class="src-tool-btn is-tonal" id="sourcesBulkExport" hidden>Export selected</button>
+                <button type="button" class="src-tool-btn is-danger" id="sourcesBulkDelete" hidden>Delete selected</button>
+              </div>
             </div>
             <div class="src-panel-status" id="sourcesPanelStatus" hidden></div>
             <nav class="src-panel-filters" id="sourcesFilters" aria-label="Source folders"></nav>
