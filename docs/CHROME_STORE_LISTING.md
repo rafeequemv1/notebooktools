@@ -77,6 +77,8 @@ NotebookTools is independent and is not affiliated with, endorsed by, or sponsor
 - Language: **English** (default). The add-on ships in 13 languages: English, German, Spanish, French, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Turkish, Vietnamese, Chinese (Simplified) and Chinese (Traditional). The store name and short description come from `notebooktools-extension/_locales/<lang>/messages.json` (`extName`, `extDescription`), so each language's store page shows them translated. In the developer dashboard you can also add a translated long description per language.
 - Homepage: `https://www.notebooktools.com/`
 - Privacy policy: `https://www.notebooktools.com/privacy`
+- Terms of service: `https://www.notebooktools.com/terms`
+- Refund policy: `https://www.notebooktools.com/refunds` (full refund within 14 days, no questions asked; also add this URL in the Dodo dashboard's business/store settings)
 - Support: `https://www.notebooktools.com/support`
 
 ---

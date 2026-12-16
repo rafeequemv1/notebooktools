@@ -1135,6 +1135,22 @@ main > :last-child {
   width: 100%;
 }
 
+.plan-refund {
+  font-size: 13px;
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+.plan-refund a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.plan-refund a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 .plan-features {
   border-top: 1px solid var(--line-soft);
   display: grid;
