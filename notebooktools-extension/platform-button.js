@@ -8,6 +8,17 @@ let renderTimer = null;
 let positionListenersBound = false;
 let currentPlatform = "";
 let pendingImportPayload = null;
+let lastAnchorTry = 0;
+let firstScheduledAt = 0;
+
+const PLATFORM_ROW_CLASS = "notebooktools-platform-row";
+// How often a floating button looks again for a spot in the site's own layout.
+const ANCHOR_RETRY_MS = 1500;
+// Re-render at least this often while the page keeps changing (streaming chats).
+const RENDER_MAX_WAIT_MS = 1000;
+const RENDER_QUIET_MS = 300;
+// Header "Share" buttons, used to place the button beside them.
+const SHARE_LABEL = /^(share|分享|共有|partager|teilen|compartir|condividi|compartilhar)(\s+(chat|conversation|thread))?$/i;
 
 const PLATFORM_HOSTS = {
   chatgpt: ["chatgpt.com", "chat.openai.com"],
@@ -322,36 +333,160 @@ function createButton() {
   return wrapper;
 }
 
-function findHeaderAnchor(platform) {
+function isShown(element) {
+  if (!element) {
+    return false;
+  }
+
+  const rect = element.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0;
+}
+
+function firstShown(selector) {
+  for (const element of document.querySelectorAll(selector)) {
+    if (isShown(element)) {
+      return element;
+    }
+  }
+
+  return null;
+}
+
+// The site's own Share button near the top of the page (chat headers).
+function findHeaderShareButton(maxTop = 140) {
+  for (const element of document.querySelectorAll("button, [role='button']")) {
+    if (element.closest(`#${PLATFORM_BUTTON_ID}, #${PLATFORM_DROPDOWN_ID}`)) {
+      continue;
+    }
+
+    const label = (element.getAttribute("aria-label") || element.textContent || "").trim();
+
+    if (!SHARE_LABEL.test(label)) {
+      continue;
+    }
+
+    const rect = element.getBoundingClientRect();
+
+    if (rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.top <= maxTop) {
+      return element;
+    }
+  }
+
+  return null;
+}
+
+// Where the button goes in the site's own layout, or null to float.
+// mode: append (inside node), after / before (next to node),
+// row-after (own row below node), list-item (as an <li> in node).
+function findAnchor(platform) {
   if (platform === "chatgpt") {
-    return (
+    const node =
       document.querySelector("#conversation-header-actions") ||
       document.querySelector("header [class*='justify-end']") ||
       document.querySelector("header .flex.items-center.gap-2") ||
       document.querySelector("main header > div:last-child") ||
-      document.querySelector("main header")
-    );
+      document.querySelector("main header");
+    return node ? { node, mode: "append" } : null;
   }
 
   if (platform === "gemini") {
-    return (
+    const node =
       document.querySelector("top-bar-actions .right-section") ||
       document.querySelector("top-bar-actions") ||
       document.querySelector(".top-bar-actions") ||
       document.querySelector("header .right-section") ||
-      document.querySelector("header")
-    );
+      document.querySelector("header");
+    return node ? { node, mode: "append" } : null;
   }
 
   if (platform === "x") {
-    return (
+    const node =
       document.querySelector('[data-testid="primaryColumn"] [role="navigation"]') ||
       document.querySelector('[data-testid="placementTracking"]') ||
-      document.querySelector("header nav")
-    );
+      document.querySelector("header nav");
+    return node ? { node, mode: "append" } : null;
+  }
+
+  if (CONVERSATION_PLATFORMS.has(platform)) {
+    // Claude, Perplexity, Grok, Kimi: beside the chat's Share button.
+    const share = findHeaderShareButton();
+    return share ? { node: share, mode: "after" } : null;
+  }
+
+  if (platform === "reddit") {
+    const post = firstShown("shreddit-post");
+
+    if (post) {
+      return { node: post, mode: "row-after" };
+    }
+
+    const oldButtons = firstShown(".thing.link .flat-list.buttons");
+    return oldButtons ? { node: oldButtons, mode: "list-item" } : null;
+  }
+
+  if (platform === "linkedin") {
+    const bar = firstShown(".feed-shared-social-action-bar, .social-details-social-actions");
+    return bar ? { node: bar, mode: "append" } : null;
+  }
+
+  if (platform === "googledocs") {
+    const share = firstShown("#docs-titlebar-share-client-button");
+
+    if (share) {
+      return { node: share, mode: "before" };
+    }
+
+    const titleButtons = firstShown(".docs-titlebar-buttons");
+    return titleButtons ? { node: titleButtons, mode: "prepend" } : null;
   }
 
   return null;
+}
+
+function mountAtAnchor(button, anchor) {
+  button.dataset.mount = "anchor";
+  button.classList.toggle("notebooktools-platform-docs", currentPlatform === "googledocs");
+
+  if (anchor.mode === "after") {
+    anchor.node.after(button);
+  } else if (anchor.mode === "before") {
+    anchor.node.before(button);
+  } else if (anchor.mode === "prepend") {
+    anchor.node.prepend(button);
+  } else if (anchor.mode === "row-after") {
+    const row = document.createElement("div");
+    row.className = PLATFORM_ROW_CLASS;
+    row.append(button);
+    anchor.node.after(row);
+  } else if (anchor.mode === "list-item") {
+    const item = document.createElement("li");
+    item.className = PLATFORM_ROW_CLASS;
+    button.classList.add("notebooktools-platform-compact");
+    item.append(button);
+    anchor.node.append(item);
+  } else {
+    anchor.node.append(button);
+  }
+}
+
+// Takes the button out of the page, with the row, list item or bar that held it.
+function removeButton() {
+  const wrapper = getWrapper();
+  const holder = wrapper?.parentElement;
+
+  wrapper?.remove();
+
+  if (holder?.classList.contains(PLATFORM_ROW_CLASS)) {
+    holder.remove();
+  }
+
+  document.querySelectorAll(`.${PLATFORM_ROW_CLASS}`).forEach((row) => {
+    if (!row.querySelector(`#${PLATFORM_BUTTON_ID}`)) {
+      row.remove();
+    }
+  });
+  document.getElementById(PLATFORM_BAR_ID)?.remove();
+  document.body.classList.remove("notebooktools-platform-bar-active");
 }
 
 function mountFloatingBar(button) {
@@ -360,6 +495,7 @@ function mountFloatingBar(button) {
   }
 
   const bar = document.createElement("div");
+  button.dataset.mount = "bar";
   bar.id = PLATFORM_BAR_ID;
   bar.className = "notebooktools-platform-bar";
 
@@ -373,6 +509,7 @@ function mountFloatingBar(button) {
 }
 
 function mountFloatingButton(button) {
+  button.dataset.mount = "floating";
   button.classList.add("notebooktools-platform-floating");
   button.classList.toggle("notebooktools-platform-float-bottom", FLOAT_BOTTOM_PLATFORMS.has(currentPlatform));
   document.body.append(button);
@@ -382,9 +519,7 @@ function renderButton() {
   currentPlatform = detectPlatform();
 
   if (!currentPlatform || !isSupportedPage(currentPlatform)) {
-    document.getElementById(PLATFORM_BUTTON_ID)?.remove();
-    document.getElementById(PLATFORM_BAR_ID)?.remove();
-    document.body.classList.remove("notebooktools-platform-bar-active");
+    removeButton();
     closePanel();
     return;
   }
@@ -398,14 +533,34 @@ function renderButton() {
       positionDropdown();
     }
 
+    // A floating button (or X's top bar) moves into the site's layout once
+    // the header has loaded. Looked up at most every ANCHOR_RETRY_MS.
+    if (existing.dataset.mount === "anchor" || existing.classList.contains("is-open") ||
+        Date.now() - lastAnchorTry < ANCHOR_RETRY_MS) {
+      return;
+    }
+
+    lastAnchorTry = Date.now();
+    const lateAnchor = findAnchor(currentPlatform);
+
+    if (lateAnchor) {
+      removeButton();
+      existing.classList.remove("notebooktools-platform-floating", "notebooktools-platform-float-bottom");
+      mountAtAnchor(existing, lateAnchor);
+    }
+
     return;
   }
 
+  // The button was dropped by a site re-render: clear what held it.
+  removeButton();
+  lastAnchorTry = Date.now();
+
   const button = createButton();
-  const anchor = findHeaderAnchor(currentPlatform);
+  const anchor = findAnchor(currentPlatform);
 
   if (anchor) {
-    anchor.append(button);
+    mountAtAnchor(button, anchor);
     return;
   }
 
@@ -417,17 +572,27 @@ function renderButton() {
   mountFloatingButton(button);
 }
 
+// Waits for the page to go quiet, but not longer than RENDER_MAX_WAIT_MS,
+// so a chat that keeps streaming still gets its button placed.
 function scheduleRender() {
+  const now = Date.now();
+
+  if (!renderTimer) {
+    firstScheduledAt = now;
+  }
+
   window.clearTimeout(renderTimer);
-  renderTimer = window.setTimeout(renderButton, 300);
+  const wait = Math.max(0, Math.min(RENDER_QUIET_MS, RENDER_MAX_WAIT_MS - (now - firstScheduledAt)));
+  renderTimer = window.setTimeout(() => {
+    renderTimer = null;
+    renderButton();
+  }, wait);
 }
 
 function watchNavigation() {
   if (window.location.href !== lastUrl) {
     lastUrl = window.location.href;
-    document.getElementById(PLATFORM_BUTTON_ID)?.remove();
-    document.getElementById(PLATFORM_BAR_ID)?.remove();
-    document.body.classList.remove("notebooktools-platform-bar-active");
+    removeButton();
     closePanel();
     scheduleRender();
   }
@@ -473,11 +638,24 @@ window.addEventListener("message", (event) => {
   }
 });
 
-new MutationObserver(scheduleRender).observe(document.documentElement, {
+// Our own button, row and panel changing must not trigger another render.
+function isOwnMutation(record) {
+  const target = record.target instanceof Element ? record.target : record.target?.parentElement;
+  return Boolean(target?.closest?.(`#${PLATFORM_BUTTON_ID}, #${PLATFORM_DROPDOWN_ID}, .${PLATFORM_ROW_CLASS}`));
+}
+
+new MutationObserver((records) => {
+  if (records.every(isOwnMutation)) {
+    return;
+  }
+
+  scheduleRender();
+}).observe(document.documentElement, {
   childList: true,
   subtree: true
 });
 
 lastUrl = window.location.href;
 scheduleRender();
-window.setInterval(watchNavigation, 500);
+window.addEventListener("popstate", watchNavigation);
+window.setInterval(watchNavigation, 1000);

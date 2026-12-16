@@ -341,7 +341,16 @@
     wrapper.id = id;
     wrapper.className = `notebooktools-youtube-action${variant ? ` ${variant}` : ""}`;
     text.className = "notebooktools-youtube-text";
-    text.textContent = label;
+
+    // "Send to NotebookLM" shortens to "NotebookLM" when the action row is tight.
+    if (label.startsWith("Send to ")) {
+      const prefix = document.createElement("span");
+      prefix.className = "notebooktools-youtube-text-prefix";
+      prefix.textContent = "Send to ";
+      text.append(prefix, label.slice("Send to ".length));
+    } else {
+      text.textContent = label;
+    }
     mark.className = "notebooktools-youtube-mark";
     mark.setAttribute("aria-hidden", "true");
     markImg.src = chrome.runtime.getURL("icons/icon16.png");

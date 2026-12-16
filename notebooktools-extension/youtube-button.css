@@ -120,6 +120,19 @@ html[dark] .notebooktools-youtube-panel {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
+/* Mid-size windows: YouTube folds its own buttons into "···", so ours shortens too. */
+@media (max-width: 1320px) {
+  .notebooktools-youtube-text-prefix {
+    display: none;
+  }
+}
+
+/* Theater mode gives the row the full width again. */
+ytd-watch-flexy[theater] .notebooktools-youtube-text-prefix,
+ytd-watch-flexy[full-bleed-player] .notebooktools-youtube-text-prefix {
+  display: inline;
+}
+
 @media (max-width: 720px) {
   .notebooktools-youtube-action button {
     padding: 0 12px 0 10px;
