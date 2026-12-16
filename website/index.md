@@ -85,6 +85,22 @@ Also imports from YouTube X Reddit Google Docs LinkedIn any webpage
 
 What you can do
 
+## See where the Send to NotebookLM button appears
+
+It sits inside each site's own layout. Don't want it somewhere? Turn it off for that site in Settings.
+
+- **YouTube**: Under the video, next to Like
+- **ChatGPT**: In the chat header, after Share
+- **Gemini**: In the top bar, next to Share
+- **Claude**: Beside the chat's Share button
+- **Perplexity**: Beside Share, above the answer
+- **Grok**: Beside Share, in dark mode too
+- **Kimi**: Beside the Share button
+- **X**: In the post header
+- **Reddit**: Right under the post
+- **LinkedIn**: In the post's action bar
+- **Google Docs**: In the title bar, before Share
+
 ## Everything NotebookLM leaves out: NotebookLM tools in one extension
 
 ### Import from anywhere

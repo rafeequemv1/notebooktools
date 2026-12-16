@@ -84,3 +84,39 @@
   if (document.fonts?.ready) document.fonts.ready.then(redraw);
   redraw();
 })();
+
+/* "Where the button appears": site tabs switch the framed shot. Without
+   JavaScript every shot is shown one after another. */
+(function () {
+  "use strict";
+  const root = document.querySelector(".spots");
+  if (!root) return;
+  const tabs = Array.from(root.querySelectorAll(".spots-tab"));
+  if (!tabs.length) return;
+  root.classList.add("is-tabbed");
+
+  function select(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls"))?.classList.toggle("is-active", on);
+    });
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab, false));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        select(tabs[event.key === "Home" ? 0 : tabs.length - 1], true);
+      } else if (step) {
+        event.preventDefault();
+        select(tabs[(i + step + tabs.length) % tabs.length], true);
+      }
+    });
+  });
+})();
