@@ -3,7 +3,7 @@
 > NotebookTools privacy policy: no data sales. Imports use your NotebookLM session in Chrome; optional accounts store only your email, plan and purchase record.
 > Source: https://www.notebooktools.com/privacy
 
-Last updated: December 2026 · NotebookTools extension version 0.15.39
+Last updated: December 2026 · NotebookTools extension version 0.16.7
 
 NotebookTools is an independent Chrome extension that helps you import content into your Google NotebookLM account — including YouTube videos, X (Twitter) posts and articles, webpage URLs, and text you highlight on the web. This policy explains what data the extension handles and what we do not collect.
 
@@ -21,6 +21,7 @@ NotebookTools does not collect analytics. Imports go straight from your browser 
 
 - The extension reads page content **only when you choose to import** (for example, a YouTube URL, X post text, webpage URL, or text you highlighted).
 - The extension stores lightweight preferences locally in Chrome on your device (for example, whether the welcome page was shown and your last-selected notebook).
+- Your saved prompts, prompt queues, folders, tags, favorites, snapshots and saved presentations are stored only in Chrome on your device (extension storage and IndexedDB). They are never sent to our servers. If you have a Pro account, the extension asks our server only which plan you have.
 - Your notebook list is fetched from NotebookLM using your existing signed-in Google session in the browser.
 
 ## Accounts and payments

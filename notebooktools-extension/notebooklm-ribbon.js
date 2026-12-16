@@ -364,7 +364,8 @@
   }
 
   // NotebookTools: one home for the items that aren't about one panel
-  function toolsMenu(anchor, ribbon) {
+  async function toolsMenu(anchor, ribbon) {
+    const pro = window.NotebookToolsPlan ? await window.NotebookToolsPlan.isPro().catch(() => false) : false;
     const sc = (k) => (SHORTCUTS[k] ? `<kbd class="ntr-kbd">${SHORTCUTS[k]}</kbd>` : "");
     const row = (value, ic, label, note = "", key = "") =>
       `<button type="button" class="ntr-menu-item" data-value="${value}">${icon(ic, 15)}<span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ""}</span>${sc(key)}</button>`;
@@ -372,12 +373,13 @@
       ${row("hub", "grid", "All notebooks", "Folders, tags and search in a table", "hub")}
       ${row("manage-prompts", "slash", "Manage my prompts")}
       ${row("settings", "gear", "Settings")}
-      ${row("account", "user", "Account and plan")}
+      ${row("account", "user", pro ? "Account · Pro" : "Account · Free", pro ? "Pro is active on this browser" : "Sign in, or upgrade to Pro")}
       <div class="ntr-menu-sep"></div>
       ${row("labels", "chevron", collapsed ? "Show button names" : "Hide button names")}
       ${row("shortcuts", "key", "Keyboard shortcuts")}
       ${row("tour", "tour", "Show the tour again")}
-      ${row("help", "help", "Help and support")}`, (value) => {
+      ${row("help", "help", "Help and support")}
+      ${row("report", "doc", "Report a problem", "Emails us with your version and this page")}`, (value) => {
       closeMenu();
       switch (value) {
         case "hub": return handle("hub", anchor, ribbon);
@@ -388,9 +390,17 @@
         case "shortcuts": return showShortcuts(anchor);
         case "tour": return startTour(ribbon, true);
         case "help": window.open("https://www.notebooktools.com/support", "_blank", "noopener"); return;
+        case "report": return reportProblem();
         default:
       }
     });
+  }
+
+  // Opens the user's mail app with what we need to help: version, page, browser
+  function reportProblem() {
+    const version = chrome.runtime.getManifest().version;
+    const body = `What happened?\n\n\nWhat did you expect?\n\n\n---\nNotebookTools ${version}\nPage: ${location.origin}${location.pathname}\nBrowser: ${navigator.userAgent}`;
+    window.open(`mailto:rafeequemavoor@gmail.com?subject=${encodeURIComponent(`NotebookTools ${version}: problem report`)}&body=${encodeURIComponent(body)}`, "_blank");
   }
 
   function showShortcuts(anchor) {
@@ -413,7 +423,8 @@
 
   // Create: things NotebookTools makes from this notebook. Each item runs the
   // same action (and Pro check) its old button did.
-  function createMenu(anchor, ribbon) {
+  async function createMenu(anchor, ribbon) {
+    const pro = window.NotebookToolsPlan ? await window.NotebookToolsPlan.isPro().catch(() => false) : true;
     const items = [
       ["blog", "doc", "Blog post", "with slide images"],
       ["carousel", "carousel", "Carousel", "from a slide deck"],
@@ -421,7 +432,7 @@
       ["editdeck", "studio", "Edit a slide deck", "editable text, PowerPoint"],
       ["editinfographic", "studio", "Edit an infographic", "editable text, PNG"],
       ["study", "cards", "Export flashcards & quizzes", "Anki, Quizlet, Kahoot, print"]
-    ].map(([value, ic, label, hint]) => `<button type="button" class="ntr-menu-item" data-value="${value}">${icon(ic, 15)}<span>${esc(label)} <small class="ntr-menu-hint">${esc(hint)}</small></span></button>`).join("");
+    ].map(([value, ic, label, hint]) => `<button type="button" class="ntr-menu-item" data-value="${value}">${icon(ic, 15)}<span>${esc(label)} <small class="ntr-menu-hint">${esc(hint)}</small></span>${!pro && PRO_ACTIONS[value] ? '<span class="ntr-pro">Pro</span>' : ""}</button>`).join("");
     openMenu(anchor, `<p class="ntr-menu-title">Create from this notebook</p>${items}`, (value) => {
       closeMenu();
       handle(value, anchor, ribbon);

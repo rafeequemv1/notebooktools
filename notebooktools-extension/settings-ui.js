@@ -106,7 +106,54 @@ const NotebookToolsSettingsUI = (() => {
     modalEl.hidden = true;
   }
 
+  /* ---------- Backup: everything the user made, never sign-in data ---------- */
+  const BACKUP_KEYS = ["notebooktoolsNotebookFolders", "notebooktoolsCustomPrompts", "notebooktoolsAppSettings", "notebooktoolsTableColumns", "notebooktoolsSortMode"];
+  const BACKUP_PREFIXES = ["notebooktoolsPromptQueue:"];
+  const isBackupKey = (key) => BACKUP_KEYS.includes(key) || BACKUP_PREFIXES.some((prefix) => key.startsWith(prefix));
+
+  function backupStatus(text) {
+    const el = modalEl?.querySelector("[data-backup-status]");
+    if (el) el.textContent = text;
+  }
+
+  async function downloadBackup() {
+    const all = await chrome.storage.local.get(null);
+    const data = Object.fromEntries(Object.entries(all).filter(([key]) => isBackupKey(key)));
+    const file = { app: "notebooktools", version: chrome.runtime.getManifest().version, exportedAt: new Date().toISOString(), data };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `notebooktools-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    const prompts = Array.isArray(data.notebooktoolsCustomPrompts) ? data.notebooktoolsCustomPrompts.length : 0;
+    const folders = data.notebooktoolsNotebookFolders?.folders?.length || 0;
+    backupStatus(`Backup downloaded: ${prompts} prompt${prompts === 1 ? "" : "s"}, ${folders} folder${folders === 1 ? "" : "s"}.`);
+  }
+
+  async function restoreBackup(fileInput) {
+    const file = fileInput.files?.[0];
+    fileInput.value = "";
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (parsed?.app !== "notebooktools" || typeof parsed.data !== "object" || !parsed.data) throw new Error("This isn't a NotebookTools backup file.");
+      const data = Object.fromEntries(Object.entries(parsed.data).filter(([key]) => isBackupKey(key)));
+      if (!Object.keys(data).length) throw new Error("The backup file is empty.");
+      if (!window.confirm("Replace your current prompts, folders, tags, favorites and settings with this backup?")) return;
+      await chrome.storage.local.set(data);
+      backupStatus("Backup restored.");
+    } catch (error) {
+      backupStatus(error instanceof SyntaxError ? "This isn't a NotebookTools backup file." : error.message || "Couldn't restore the backup.");
+    }
+  }
+
   function bind() {
+    modalEl?.querySelector('[data-backup="download"]')?.addEventListener("click", () => void downloadBackup().catch((error) => backupStatus(error.message || "Couldn't make the backup.")));
+    modalEl?.querySelector('[data-backup="restore"]')?.addEventListener("click", () => modalEl.querySelector("[data-backup-file]")?.click());
+    modalEl?.querySelector("[data-backup-file]")?.addEventListener("change", (event) => void restoreBackup(event.target));
     document.querySelectorAll("[data-open-settings]").forEach((button) => {
       button.addEventListener("click", (event) => {
         event.preventDefault();
@@ -169,6 +216,16 @@ const NotebookToolsSettingsUI = (() => {
             <h3 class="settings-section-title" data-i18n="importButtons">Import buttons on websites</h3>
             <p class="settings-section-hint" data-i18n="importButtonsHint">Turn off the Send to NotebookLM button on sites where you don't want it. Right-click import and the toolbar button still work.</p>
             <div class="settings-toggle-list settings-toggle-grid" id="settingsImportButtons"></div>
+          </div>
+          <div class="settings-section">
+            <h3 class="settings-section-title">Back up your data</h3>
+            <p class="settings-section-hint">Your prompts, prompt queues, folders, tags, favorites and settings live only in this browser. Download a backup file to keep them safe or move them to another computer.</p>
+            <div class="settings-backup-row">
+              <button type="button" class="button compact secondary" data-backup="download">Download backup</button>
+              <button type="button" class="button compact secondary" data-backup="restore">Restore from backup…</button>
+              <input type="file" accept="application/json,.json" data-backup-file hidden>
+            </div>
+            <p class="settings-section-hint" data-backup-status role="status"></p>
           </div>
           <div class="nt-modal-actions">
             <button type="button" class="button compact" data-settings-close data-i18n="done">Done</button>

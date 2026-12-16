@@ -2085,3 +2085,12 @@ async function init() {
 }
 
 init();
+
+// Another tab (a notebook's ribbon or a second notebooks page) changed folders,
+// tags or favorites: show the change here too instead of a stale list.
+chrome.storage.onChanged.addListener(async (changes, area) => {
+  if (area !== "local" || !changes.notebooktoolsNotebookFolders) return;
+  if (document.querySelector(".nb-dropdown-menu, .nb-move-menu, .nb-tag-menu")) return; // don't redraw under an open menu
+  folderState = await store.getState();
+  renderAll();
+});

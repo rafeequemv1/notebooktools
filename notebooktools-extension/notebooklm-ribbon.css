@@ -849,3 +849,14 @@
   font-size: 12px;
   margin: -2px 10px 4px;
 }
+
+/* Locked features stay visible with a small Pro badge (click shows the upgrade) */
+.ntr-menu-item .ntr-pro {
+  background: var(--ntr-hover);
+  border-radius: 999px;
+  color: var(--ntr-accent);
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+}

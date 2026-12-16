@@ -182,7 +182,8 @@
   function log(message) {
     if (message === lastLog) return;
     lastLog = message;
-    console.debug(`[NotebookTools] Edit slides: ${message}`);
+    // Quiet in release builds; turn on with localStorage.notebooktoolsDebug = "1" on the page
+    try { if (localStorage.getItem("notebooktoolsDebug") === "1") console.debug(`[NotebookTools] Edit slides: ${message}`); } catch {}
   }
 
   /** The list if it's ready (or arrives within 0.6 s); otherwise null and a rescan once it's in. */

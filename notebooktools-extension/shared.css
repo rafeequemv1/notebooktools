@@ -2029,3 +2029,17 @@ html.is-popup .sidepanel-tabs {
 .acct-google:disabled { cursor: default; opacity: 0.6; }
 .acct-or { align-items: center; color: var(--nt-muted, #80868b); display: flex; font-size: 12px; gap: 10px; }
 .acct-or::before, .acct-or::after { background: rgba(128, 128, 128, 0.3); content: ""; flex: 1; height: 1px; }
+
+.settings-backup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.settings-backup-row .button {
+  flex: 1 1 0;
+  margin: 0;
+  min-height: 34px;
+  width: auto;
+}
