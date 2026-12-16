@@ -1,1 +1,1388 @@
-{}
+{
+ "extName": {
+  "message": "NotebookTools — NotebookLM'e aktar"
+ },
+ "extDescription": {
+  "message": "ChatGPT, Claude, YouTube, X, Reddit, web sayfaları ve daha fazlasını NotebookLM'e aktarın, not defterlerini tek tabloda düzenleyin."
+ },
+ "extActionTitle": {
+  "message": "NotebookTools — NotebookLM'e aktar"
+ },
+ "cmdCaptureSnapshot": {
+  "message": "Anlık görüntü alanı yakala (seçmek için sürükleyin, sonra not ekleyin)"
+ },
+ "settings": {
+  "message": "Ayarlar"
+ },
+ "theme": {
+  "message": "Tema"
+ },
+ "themeLight": {
+  "message": "Açık"
+ },
+ "themeDark": {
+  "message": "Koyu"
+ },
+ "language": {
+  "message": "Dil"
+ },
+ "cardTags": {
+  "message": "Kart etiketleri"
+ },
+ "cardTagsHint": {
+  "message": "Kartlarda ve listelerde hangi etiketlerin görüneceğini seçin."
+ },
+ "importButtons": {
+  "message": "Web sitelerindeki içe aktarma düğmeleri"
+ },
+ "importButtonsHint": {
+  "message": "İstemediğiniz sitelerde NotebookLM'e gönder düğmesini kapatın. Sağ tıklayarak içe aktarma ve araç çubuğu düğmesi çalışmaya devam eder."
+ },
+ "done": {
+  "message": "Bitti"
+ },
+ "tabImport": {
+  "message": "İçe aktar"
+ },
+ "tabBulk": {
+  "message": "Toplu"
+ },
+ "tabPrompts": {
+  "message": "İstemler"
+ },
+ "openNotebooks": {
+  "message": "Not defterlerini aç"
+ },
+ "yourNotebooks": {
+  "message": "Not defterleriniz"
+ },
+ "searchNotebooks": {
+  "message": "Not defterlerinde ara"
+ },
+ "newNotebook": {
+  "message": "Yeni not defteri"
+ },
+ "tabSources": {
+  "message": "Kaynaklar"
+ },
+ "tabStudio": {
+  "message": "Studio"
+ },
+ "backNotebooks": {
+  "message": "← Not defterleri"
+ },
+ "openInNotebookLM": {
+  "message": "NotebookLM'de aç"
+ },
+ "tagNotebookSources": {
+  "message": "Kaynak sayısı"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "Not defteri kartlarında kaynak rozeti"
+ },
+ "tagNotebookStudio": {
+  "message": "Studio sayıları"
+ },
+ "tagNotebookStudioDesc": {
+  "message": "Kartlarda önbelleğe alınmış Studio çıktısı sayıları"
+ },
+ "tagNotebookFolder": {
+  "message": "Klasör sütunu"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "Liste görünümünde klasör adı"
+ },
+ "tagSourceType": {
+  "message": "Kaynak türü"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Web, PDF, YouTube rozetleri"
+ },
+ "tagSourceFolder": {
+  "message": "Kaynak klasörleri"
+ },
+ "tagSourceFolderDesc": {
+  "message": "Kaynak satırlarında klasör etiketleri"
+ },
+ "tagPromptType": {
+  "message": "İstem türü"
+ },
+ "tagPromptTypeDesc": {
+  "message": "İstemlerinizde metin, slayt, podcast"
+ },
+ "tagPromptCategory": {
+  "message": "Şablon stili"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "Şablonlarda iş, pop, sanatsal"
+ },
+ "autoOpen": {
+  "message": "Otomatik aç"
+ },
+ "xw9nig3": {
+  "message": "Oturum aç"
+ },
+ "xmfp3qa": {
+  "message": "Hesap oluştur"
+ },
+ "xsquy21": {
+  "message": "Şifreyi sıfırla"
+ },
+ "x1qg1xu0": {
+  "message": "Sıfırlama bağlantısı gönder"
+ },
+ "xew9em3": {
+  "message": "İptal"
+ },
+ "x8l4umz": {
+  "message": "Google ile devam et"
+ },
+ "xpdbnlz": {
+  "message": "veya e-posta kullanın"
+ },
+ "xinbfc7": {
+  "message": "E-posta"
+ },
+ "x1g04es": {
+  "message": "Şifre (en az 6 karakter)"
+ },
+ "xcf437c": {
+  "message": "Şifre"
+ },
+ "x1djypx2": {
+  "message": "Lütfen bekleyin…"
+ },
+ "x1nx7b0z": {
+  "message": "Hesap oluşturun"
+ },
+ "x1qt9b3c": {
+  "message": "Şifrenizi mi unuttunuz?"
+ },
+ "xv8095u": {
+  "message": "Zaten hesabım var"
+ },
+ "xpdsptb": {
+  "message": "Oturum açmaya dön"
+ },
+ "x7va5tn": {
+  "message": "Ücretsiz"
+ },
+ "x1xwdqkb": {
+  "message": "Pro plan"
+ },
+ "xrzoxv2": {
+  "message": "Ücretsiz plan"
+ },
+ "x1v9djig": {
+  "message": "NotebookTools'da oturum açın"
+ },
+ "x15nzl87": {
+  "message": "Planınızı tüm cihazlarda korumak için oturum açın."
+ },
+ "x12niv00": {
+  "message": "Oturumu kapat"
+ },
+ "xqxbps8": {
+  "message": "NotebookTools Pro · ömür boyu. Teşekkürler!"
+ },
+ "xiu8b2": {
+  "message": "Pro'ya geç — {price}"
+ },
+ "xihdljx": {
+  "message": "Planımı tekrar kontrol et"
+ },
+ "x28r6qc": {
+  "message": "Yenile"
+ },
+ "x4zfbbf": {
+  "message": "Ödeme alındı. Artık Pro kullanıyorsunuz."
+ },
+ "x1o1vo5p": {
+  "message": "Ödeme hâlâ bekleniyor. Ödeme tamamlanınca Yenile'yi tıklayın."
+ },
+ "xzuywu": {
+  "message": "E-posta adresinizi girin."
+ },
+ "x1s7onpk": {
+  "message": "En az 6 karakterden oluşan bir şifre kullanın."
+ },
+ "x1qt3whi": {
+  "message": "Gelen kutunuzu kontrol edip onay bağlantısını açın, ardından burada oturum açın."
+ },
+ "xk33whd": {
+  "message": "Bu e-postaya ait bir hesap varsa sıfırlama bağlantısı gönderiliyor."
+ },
+ "x1h17g40": {
+  "message": "Bir hata oluştu."
+ },
+ "x1wutoh2": {
+  "message": "Google ile oturum açma tamamlanmadı."
+ },
+ "xuwp5al": {
+  "message": "Pro ödeme sayfası yakında açılıyor. Bu arada Ücretsiz planda her şey çalışır."
+ },
+ "x1yf8dp0": {
+  "message": "Ödemeyi yeni sekmede tamamlayın. Planınız otomatik olarak Pro'ya geçer."
+ },
+ "xoyp43g": {
+  "message": "Hesap"
+ },
+ "xvqmn1t": {
+  "message": "Web"
+ },
+ "xh8361q": {
+  "message": "Metin"
+ },
+ "x1ms6v2q": {
+  "message": "Sıranızı oluşturmak için açık sekmeleri ekleyin veya bağlantı yapıştırın."
+ },
+ "x1vp2qog": {
+  "message": "NotebookLM, not defteri başına yaklaşık {n} kaynağı destekler."
+ },
+ "xo600dk": {
+  "message": "1 kaynağı içe aktar"
+ },
+ "x1t6t4ke": {
+  "message": "{n} kaynağı içe aktar"
+ },
+ "x1h1gpqr": {
+  "message": "İçe aktarma sırası"
+ },
+ "xf7b9x5": {
+  "message": "Eklenen: {n}"
+ },
+ "x1gb2swb": {
+  "message": "Atlanan kopyalar: {n}"
+ },
+ "x8b77xq": {
+  "message": "Bu pencerede içe aktarılabilir sekme yok."
+ },
+ "xt4lhsa": {
+  "message": "Her satıra bir URL yapıştırın."
+ },
+ "x1krkuhr": {
+  "message": "Atlanan geçersiz satırlar: {n}"
+ },
+ "x1re6dpk": {
+  "message": "Bağlantı çıkarma burada kullanılamıyor."
+ },
+ "x7go4gm": {
+  "message": "Sayfadan bağlantılar çıkarılıyor…"
+ },
+ "x28zkcj": {
+  "message": "Etkin sekme bulunamadı."
+ },
+ "x1cv0l5z": {
+  "message": "Bağlantılar çıkarılamadı."
+ },
+ "x1nnzfm3": {
+  "message": "Bu sayfada bağlantı bulunamadı."
+ },
+ "xhizoj": {
+  "message": "Ana içerikte bulunan bağlantılar: {n} ({ok} tanesi içe aktarılabilir). Aşağıda inceleyin, ardından Ekle'yi tıklayın."
+ },
+ "x22b7em": {
+  "message": "{page} sayfasından alınan bağlantılar: {n} ({ok} tanesi içe aktarılabilir)."
+ },
+ "x1e1z2mg": {
+  "message": "bu sayfa"
+ },
+ "x1m6ghrk": {
+  "message": "İçe aktarmak için en az bir video seçin."
+ },
+ "x17xjfyb": {
+  "message": "Önce bir YouTube oynatma listesi veya kanalın /videos sayfasını açın."
+ },
+ "xzdpr0x": {
+  "message": "Video bulunamadı. Oynatma listesi sayfasının tamamını açmayı veya oynatma listesi panelini kaydırmayı deneyin."
+ },
+ "x13qln8r": {
+  "message": "Video bulunamadı. Önce bir oynatma listesi veya kanalın /videos sayfasını açın."
+ },
+ "xb20un4": {
+  "message": "Seçilen {n} öğeyi yeni bir not defterine aktar"
+ },
+ "x1vgg2sw": {
+  "message": "Seçilenleri yeni bir not defterine aktar"
+ },
+ "x1msn8d": {
+  "message": "Oynatma listesi videoları yükleniyor…"
+ },
+ "x558x0c": {
+  "message": "Yüklenen videolar: {n}. İstemediklerinizin işaretini kaldırın."
+ },
+ "x1m7wu3r": {
+  "message": "YouTube sayfası yüklenemedi."
+ },
+ "xpkltyg": {
+  "message": "Videolar YouTube'dan okunuyor…"
+ },
+ "xw96xhz": {
+  "message": "Eklenen videolar: {n}"
+ },
+ "xbluppt": {
+  "message": "{n} not defterine bölünecek"
+ },
+ "xi7ap03": {
+  "message": "YouTube sayfası okunamadı."
+ },
+ "x1j4s1b8": {
+  "message": "Bölüm {i}/{n}"
+ },
+ "x1yceb52": {
+  "message": "İçe aktarılıyor: {i}/{n}…"
+ },
+ "x1caiuaw": {
+  "message": "Not defteri kaynak sınırına ulaşıldı. Kalan öğeler atlandı."
+ },
+ "x13an2xl": {
+  "message": "\"{name}\" oluşturuluyor…"
+ },
+ "x7ejafy": {
+  "message": "1 video içe aktarılıyor…"
+ },
+ "xs1c1im": {
+  "message": "{n} video içe aktarılıyor…"
+ },
+ "x1yz4q51": {
+  "message": "İçe aktarılıyor: {name}…"
+ },
+ "xlcpjnx": {
+  "message": "Bu içe aktarma için not defteri oluşturulamadı."
+ },
+ "x1l97tb9": {
+  "message": "Not defterleri: {n}"
+ },
+ "xt8vofh": {
+  "message": "Not defteri: \"{name}\""
+ },
+ "xqm3lmi": {
+  "message": "Başarısız: {n}"
+ },
+ "x1a3t1vg": {
+  "message": "İptal edildi"
+ },
+ "x1p35j0j": {
+  "message": "Oynatma listesi içe aktarma tamamlandı."
+ },
+ "x1b4rbo9": {
+  "message": "Oynatma listesi içe aktarma başarısız oldu."
+ },
+ "x1ahh4el": {
+  "message": "Bir oynatma listesi veya kanalın /videos sayfasını açın, ardından tek tıkla içe aktarın."
+ },
+ "x18hr7wf": {
+  "message": "Oynatma listesi algılandı. Videolar incelemeniz için aşağıda yükleniyor."
+ },
+ "x1ehmkz4": {
+  "message": "Kanal algılandı. Videolar incelemeniz için aşağıda yükleniyor."
+ },
+ "x1nw1uw9": {
+  "message": "Önce sıraya kaynak ekleyin."
+ },
+ "xu98h94": {
+  "message": "Toplu içe aktarma hazırlanıyor…"
+ },
+ "x121s4y1": {
+  "message": "{i}/{n} işlendi"
+ },
+ "xsd7krn": {
+  "message": "Atlanan: {n}"
+ },
+ "x14mmqkl": {
+  "message": "Toplu içe aktarma tamamlandı."
+ },
+ "x1hp13l3": {
+  "message": "Toplu içe aktarma başarısız oldu."
+ },
+ "xwqtcgz": {
+  "message": "Bu dosyada bağlantı bulunamadı."
+ },
+ "xjae5ug": {
+  "message": "Dosyanızı seçmek için CSV dosyası'nı tıklayın."
+ },
+ "x1p6wb16": {
+  "message": "Başarısız öğeler sıraya geri taşındı."
+ },
+ "xlolh1n": {
+  "message": "Geçerli öğeden sonra iptal ediliyor…"
+ },
+ "x14ei6rd": {
+  "message": "Oynatma listesi / kanal"
+ },
+ "x1x3f3yk": {
+  "message": "Sekmeden yükle"
+ },
+ "xwnjk2s": {
+  "message": "Tümü"
+ },
+ "xdeku7v": {
+  "message": "Yok"
+ },
+ "x1lgsthi": {
+  "message": "Sıraya ekle"
+ },
+ "x1uca219": {
+  "message": "Bağlantı ekle"
+ },
+ "x1ee0e9g": {
+  "message": "Sayfadan"
+ },
+ "x13trunn": {
+  "message": "Açık sekmeler"
+ },
+ "x13y023v": {
+  "message": "CSV dosyası"
+ },
+ "x17rv3f8": {
+  "message": "Ekle"
+ },
+ "x16wbfbs": {
+  "message": "Sıra"
+ },
+ "x1dmiqpj": {
+  "message": "0 öğe"
+ },
+ "x9c35st": {
+  "message": "Kaldır"
+ },
+ "xzkouah": {
+  "message": "Tekrar dene"
+ },
+ "x1aeugy": {
+  "message": "Temizle"
+ },
+ "x17rbhhc": {
+  "message": "Not defteri"
+ },
+ "xo1xbiv": {
+  "message": "Bulunduğunuz sayfadaki tüm bağlantılar"
+ },
+ "x1rsodah": {
+  "message": "Bu penceredeki tüm web sitesi sekmeleri"
+ },
+ "xq8m3ar": {
+  "message": "CSV veya metin dosyasındaki tüm bağlantıları içe aktar"
+ },
+ "xkdl869": {
+  "message": "Bağlantı yapıştır"
+ },
+ "xol9ej1": {
+  "message": "Veya bağlantıları yapıştırın, her satıra bir tane"
+ },
+ "x8alu0v": {
+  "message": "Not defterlerinde ara"
+ },
+ "x1jf20v5": {
+  "message": "Yeni not defteri adı"
+ },
+ "xyrodo3": {
+  "message": "Veya yeni not defteri oluştur"
+ },
+ "x9fzdrb": {
+  "message": "İngilizce {n}"
+ },
+ "xs3q14d": {
+  "message": "Not defterleri yükleniyor…"
+ },
+ "x46mhkz": {
+  "message": "Not defterleri yüklenemedi."
+ },
+ "xpmuhi7": {
+  "message": "Not defteri oluşturuluyor…"
+ },
+ "x1bvwpqp": {
+  "message": "Bir not defteri seçin veya yeni bir ad girin."
+ },
+ "xqke2lr": {
+  "message": "Bu not defterini bir klasöre taşı"
+ },
+ "x8enmia": {
+  "message": "Klasör: {name}. Bu not defterini bir klasöre taşıyın"
+ },
+ "x1c6lasb": {
+  "message": "yok"
+ },
+ "x1q0oot": {
+  "message": "Klasör"
+ },
+ "x1133536": {
+  "message": "Bu not defterini etiketle"
+ },
+ "xxenutn": {
+  "message": "Etiketler: {names}. Bu not defterini etiketleyin"
+ },
+ "xwy2g8w": {
+  "message": "Etiketler"
+ },
+ "x1hwar2e": {
+  "message": "Favorilerden kaldır"
+ },
+ "x2pfr4k": {
+  "message": "Favorilere ekle"
+ },
+ "xyithwt": {
+  "message": "Favori"
+ },
+ "xahajrc": {
+  "message": "Dosyalanmamış"
+ },
+ "x4e3gu3": {
+  "message": "Klasöre taşı"
+ },
+ "x16jal5f": {
+  "message": "Yeni klasör…"
+ },
+ "x1blejln": {
+  "message": "{folder} klasörüne taşındı"
+ },
+ "x15h6poa": {
+  "message": "Dosyalanmamış'a taşındı"
+ },
+ "xqbr0wl": {
+  "message": "Henüz etiket yok"
+ },
+ "x1xrjlvp": {
+  "message": "Yeni etiket…"
+ },
+ "xdgt6sw": {
+  "message": "Henüz yanıt yok. Önce sohbette bir soru sorun."
+ },
+ "x1vxljso": {
+  "message": "Henüz sohbet yok. Önce sohbette bir soru sorun."
+ },
+ "xaq6zxh": {
+  "message": "PDF (baskıya hazır)"
+ },
+ "xajc7lu": {
+  "message": "Alıntılarla kopyala"
+ },
+ "xpt5923": {
+  "message": "Sohbeti Markdown olarak kopyala"
+ },
+ "x1rrj1ur": {
+  "message": "Kaynaklar ve notlar (ZIP)"
+ },
+ "x1tbywvh": {
+  "message": "Son yanıt"
+ },
+ "x1ctadt6": {
+  "message": "Sohbetin tamamı"
+ },
+ "x8da259": {
+  "message": "Not defterinin tamamı"
+ },
+ "x11ogvyk": {
+  "message": "Dışa aktarma hâlâ yükleniyor. Biraz sonra tekrar deneyin."
+ },
+ "x560vuh": {
+  "message": "PDF görünümü açıldı. PDF olarak kaydet'i seçin."
+ },
+ "x23ljng": {
+  "message": "{file} dışa aktarıldı"
+ },
+ "x1914xwr": {
+  "message": "sohbet"
+ },
+ "x1rlkk9e": {
+  "message": "Dışa aktarma başarısız oldu."
+ },
+ "x1rey89a": {
+  "message": "Bu not defteri"
+ },
+ "x1ddm4xm": {
+  "message": "Tüm not defterleri"
+ },
+ "x1knvpku": {
+  "message": "Tabloda klasörler, etiketler ve arama"
+ },
+ "x1efch1v": {
+  "message": "İstemlerimi yönet"
+ },
+ "xktdb8o": {
+  "message": "Ayarlar"
+ },
+ "xbe836q": {
+  "message": "Hesap · Pro"
+ },
+ "xooktq9": {
+  "message": "Hesap · Ücretsiz"
+ },
+ "xyybnu1": {
+  "message": "Pro bu tarayıcıda etkin"
+ },
+ "x1ts2mo4": {
+  "message": "Oturum açın veya Pro'ya geçin"
+ },
+ "x1x5os1s": {
+  "message": "Düğme adlarını göster"
+ },
+ "x1sqt1kf": {
+  "message": "Düğme adlarını gizle"
+ },
+ "xdum0fr": {
+  "message": "Klavye kısayolları"
+ },
+ "x1i1j87f": {
+  "message": "Turu tekrar göster"
+ },
+ "xcs25iw": {
+  "message": "Yardım ve destek"
+ },
+ "xy5il7r": {
+  "message": "Sorun bildir"
+ },
+ "x1y17nv5": {
+  "message": "Sürümünüz ve bu sayfayla bize e-posta gönderir"
+ },
+ "x1sh99lf": {
+  "message": "Dışa aktar"
+ },
+ "xbhe7gs": {
+  "message": "İstem sırası"
+ },
+ "xoa7l0v": {
+  "message": "İstem ekle"
+ },
+ "xd8ye49": {
+  "message": "Sohbet kutusuna / yazın"
+ },
+ "x1b2xlaz": {
+  "message": "Açık menü veya panelleri kapat"
+ },
+ "x1sl0lnz": {
+  "message": "İstemleriniz yeni sekmede açıldı."
+ },
+ "xn6koya": {
+  "message": "Tüm not defterleri yeni sekmede açıldı."
+ },
+ "x1mvmoyt": {
+  "message": "Blog yayını"
+ },
+ "x10t68p2": {
+  "message": "slayt görselleriyle"
+ },
+ "x1nnm0r7": {
+  "message": "Karusel"
+ },
+ "x19twxp8": {
+  "message": "slayt sunusundan"
+ },
+ "xz5d7y2": {
+  "message": "Anlık görüntüler"
+ },
+ "x1scnl4s": {
+  "message": "yakala, incele, yaz"
+ },
+ "xfaevc": {
+  "message": "Slayt sunusunu düzenle"
+ },
+ "x1m6hkql": {
+  "message": "düzenlenebilir metin, PowerPoint"
+ },
+ "xmw5pv4": {
+  "message": "Bilgi grafiğini düzenle"
+ },
+ "x1gg9aen": {
+  "message": "düzenlenebilir metin, PNG"
+ },
+ "xuugo93": {
+  "message": "Bilgi kartlarını ve testleri dışa aktar"
+ },
+ "x1qcm2zx": {
+  "message": "Anki, Quizlet, Kahoot, yazdırma"
+ },
+ "xf5lbq2": {
+  "message": "Bu not defterinden oluştur"
+ },
+ "x7670du": {
+  "message": "Henüz kopyalanacak sohbet mesajı yok."
+ },
+ "x1cuml3c": {
+  "message": "1 mesaj Markdown olarak kopyalandı"
+ },
+ "xv766l2": {
+  "message": "{n} mesaj Markdown olarak kopyalandı"
+ },
+ "x1bana5z": {
+  "message": "Sohbet kopyalanamadı."
+ },
+ "xcfzmk8": {
+  "message": "İstemler"
+ },
+ "x1bsmd03": {
+  "message": "Sohbet kutusuna / yazın"
+ },
+ "x12s6vt": {
+  "message": "Sohbet kutusundaki metni istem olarak kaydet"
+ },
+ "x1s3oo5u": {
+  "message": "Önce sohbet kutusuna bir istem yazın"
+ },
+ "xgnh74r": {
+  "message": "Birkaç istemi art arda çalıştırın"
+ },
+ "x1d8l53b": {
+  "message": "Yeni sekmede açılır"
+ },
+ "x1yeev2w": {
+  "message": "Bilgi kartı dışa aktarma hâlâ yükleniyor. Biraz sonra tekrar deneyin."
+ },
+ "x1mxtogd": {
+  "message": "Bilgi kartı dışa aktarma açılamadı."
+ },
+ "xu5jgbx": {
+  "message": "İstem sırası hâlâ yükleniyor. Biraz sonra tekrar deneyin."
+ },
+ "xxv1qcj": {
+  "message": "Sohbet kutusu bulunamadı."
+ },
+ "x1a1vlid": {
+  "message": "İstem seçmek için sohbet kutusunu temizleyin veya bu metni istem olarak kaydedin."
+ },
+ "xpxw2vi": {
+  "message": "Önce sohbet kutusuna bir istem yazın veya yapıştırın."
+ },
+ "x1a349u4": {
+  "message": "Bu isteme ad verin"
+ },
+ "x1r33sgu": {
+  "message": "Adsız istem"
+ },
+ "xarohi9": {
+  "message": "\"{name}\" kaydedildi. Herhangi bir not defterinde kullanmak için / yazın."
+ },
+ "x14tsh17": {
+  "message": "İstem kaydedilemedi."
+ },
+ "xwvh4xh": {
+  "message": "{name} hâlâ yükleniyor. Biraz sonra tekrar deneyin."
+ },
+ "x1nufuae": {
+  "message": "Yönet"
+ },
+ "x1s4j38w": {
+  "message": "Dosyalar"
+ },
+ "x5gvay": {
+  "message": "Kaynak araçları"
+ },
+ "x1iis6i6": {
+  "message": "Kaynakları yönetin: arayın, filtreleyin, kopyaları bulun, yeniden senkronize edin ve silin"
+ },
+ "x9s8uji": {
+  "message": "Not defteri ve sohbet araçları"
+ },
+ "x192z1ng": {
+  "message": "İstem ekleyin veya kaydedin ya da istem sırası çalıştırın (sohbet kutusuna / yazın)"
+ },
+ "x6xpn2n": {
+  "message": "Son yanıtı, sohbetin tamamını veya not defterini dışa aktarın"
+ },
+ "xzyj6cv": {
+  "message": "NotebookTools: tüm not defterleri, istemlerim, ayarlar, kısayollar ve yardım"
+ },
+ "x1jewgue": {
+  "message": "NotebookTools menüsü"
+ },
+ "x1ajhrns": {
+  "message": "Studio araçları"
+ },
+ "x196u3hy": {
+  "message": "Studio dosyaları: arayın, açın, indirin ve silin"
+ },
+ "x16gte2l": {
+  "message": "Oluştur"
+ },
+ "x1t12f9c": {
+  "message": "Blog yayını, karusel, anlık görüntüler, slayt veya bilgi grafiği düzenleme, bilgi kartı dışa aktarma"
+ },
+ "xuhbht8": {
+  "message": "Düzenle"
+ },
+ "x1ur1sqf": {
+  "message": "Bu not defterine yıldız ekleyin, bir klasöre koyun ve etiket ekleyin. Hepsini not defteri tablosunda görün."
+ },
+ "xh9g7dz": {
+  "message": "Kayıtlı bir istem ekleyin (veya sohbete / yazın), kendi istemlerinizi kaydedin ve istem sırasıyla birkaç istemi art arda çalıştırın."
+ },
+ "xhptrtn": {
+  "message": "Bir yanıtı veya sohbetin tamamını PDF, Word ya da Markdown olarak kaydedin veya not defterinin kaynaklarını indirin."
+ },
+ "x1hp05oj": {
+  "message": "Blog yayını veya karusel hazırlayın, slayt sunularını ve bilgi grafiklerini düzenleyin, bilgi kartlarını Anki veya Quizlet'e aktarın."
+ },
+ "x4pgzos": {
+  "message": "NotebookTools ipucu: {title}"
+ },
+ "x1omqhoh": {
+  "message": "{i}/{n}"
+ },
+ "x1hpqu3m": {
+  "message": "Atla"
+ },
+ "x13cn9g1": {
+  "message": "Bitti"
+ },
+ "x1padbm0": {
+  "message": "İleri"
+ },
+ "xymrab2": {
+  "message": "Metni NotebookLM'e kopyala"
+ },
+ "x18egysi": {
+  "message": "NotebookLM'e gönder"
+ },
+ "x1oi2po1": {
+  "message": "Metin olarak kaydedildi ve senkronize edilmez. Senkronize bir kaynak için NotebookLM'de Google Drive'dan ekleyin."
+ },
+ "x1yib8m": {
+  "message": "Bu sayfada henüz içe aktarılacak bir şey yok."
+ },
+ "x1pmsozp": {
+  "message": "Bu görüşmeyi kaynak olarak bir NotebookLM not defterine gönder"
+ },
+ "x1gfd4pt": {
+  "message": "Bu sayfayı kaynak olarak bir NotebookLM not defterine gönder"
+ },
+ "xvi6fqt": {
+  "message": "Şuraya ekle"
+ },
+ "x1m9oq84": {
+  "message": "Listeyi yenile"
+ },
+ "x1dzgc4i": {
+  "message": "Veya yeni bir not defteri oluşturun"
+ },
+ "x3nn2k5": {
+  "message": "Not defterine gönder"
+ },
+ "xjwa7pw": {
+  "message": "Bu doküman okunamadı. Oturum açtığınızdan ve indirme izniniz olduğundan emin olun."
+ },
+ "xuo2kx7": {
+  "message": "Bu doküman boş."
+ },
+ "x1q0c7rm": {
+  "message": "İçe aktarılacak bir şey yok. Bu paneli kapatıp tekrar deneyin."
+ },
+ "x1wvusj8": {
+  "message": "Doküman"
+ },
+ "xylgjju": {
+  "message": "Doküman okunuyor…"
+ },
+ "x17o4v1i": {
+  "message": "Görüşme"
+ },
+ "x1erwiku": {
+  "message": "İçe aktarma hazırlanıyor…"
+ },
+ "x1boqffu": {
+  "message": "İçe aktarılacak bir şey yok."
+ },
+ "x8dosya": {
+  "message": "NotebookLM'e gönderiliyor…"
+ },
+ "xpuorbl": {
+  "message": "\"{name}\" not defterine eklendi"
+ },
+ "x7kxmp9": {
+  "message": "İçe aktarma başarısız oldu."
+ },
+ "xjmxnnq": {
+  "message": "İçerik yüklenemedi."
+ },
+ "x1jo9kng": {
+  "message": "Yedek indirildi. İstemler: {prompts}, klasörler: {folders}."
+ },
+ "xxkb4kv": {
+  "message": "Bu bir NotebookTools yedek dosyası değil."
+ },
+ "x1csfoi5": {
+  "message": "Yedek dosyası boş."
+ },
+ "x1hl2t16": {
+  "message": "Mevcut istemleriniz, klasörleriniz, etiketleriniz, favorileriniz ve ayarlarınız bu yedekle değiştirilsin mi?"
+ },
+ "xsyofyj": {
+  "message": "Yedek geri yüklendi."
+ },
+ "xyjmlsq": {
+  "message": "Yedek geri yüklenemedi."
+ },
+ "xu7yhom": {
+  "message": "Beyaz"
+ },
+ "xj8m6w5": {
+  "message": "Koyu"
+ },
+ "xrx2n3b": {
+  "message": "Gece mavisi"
+ },
+ "xidrfht": {
+  "message": "Tarayıcıyla aynı"
+ },
+ "xmkrrwi": {
+  "message": "Verilerinizi yedekleyin"
+ },
+ "x1krsh6g": {
+  "message": "İstemleriniz, istem sıralarınız, klasörleriniz, etiketleriniz, favorileriniz ve ayarlarınız yalnızca bu tarayıcıda saklanır. Bunları güvende tutmak veya başka bir bilgisayara taşımak için yedek dosyası indirin."
+ },
+ "xqtrymx": {
+  "message": "Yedeği indir"
+ },
+ "x16fq72b": {
+  "message": "Yedekten geri yükle…"
+ },
+ "x12ludo1": {
+  "message": "Yeni"
+ },
+ "xr9pwx2": {
+  "message": "NotebookLM'de oturum açın"
+ },
+ "x1vvro2c": {
+  "message": "Bir not defteri seçin"
+ },
+ "x1jb1ovs": {
+  "message": "Eşleşen not defteri yok."
+ },
+ "x1s2f33a": {
+  "message": "Not defterleriniz yükleniyor…"
+ },
+ "x16t2ogf": {
+  "message": "Bu tarayıcıda NotebookLM'de oturum açın, ardından sayfayı yenileyin."
+ },
+ "x1nfdgj4": {
+  "message": "Henüz not defteri yok."
+ },
+ "x12qyi0q": {
+  "message": "Not defterine ekle"
+ },
+ "x1fn0bdg": {
+  "message": "Kullan"
+ },
+ "x3g61ns": {
+  "message": "Yeni not defteri…"
+ },
+ "x1rvcufp": {
+  "message": "İçe aktarmadan sonra not defterini aç"
+ },
+ "x19lhxu8": {
+  "message": "NotebookLM hesabı"
+ },
+ "xvyewnp": {
+  "message": "Kontrol ediliyor…"
+ },
+ "x7acg4s": {
+  "message": "Yeniden yükle"
+ },
+ "x1bzasa9": {
+  "message": "Studio'da da oluştur"
+ },
+ "xyavjmk": {
+  "message": "Not defterini yeni sekmede aç"
+ },
+ "x1ryquy8": {
+  "message": "Açık sekmeler"
+ },
+ "x1l7tp65": {
+  "message": "Anlık görüntü"
+ },
+ "xakterq": {
+  "message": "Ayrı pencerede aç"
+ },
+ "x1diyajm": {
+  "message": "İçe aktardıktan sonra not defterini aç"
+ },
+ "xno0i60": {
+  "message": "İçe aktarmaya dön"
+ },
+ "xot8m2g": {
+  "message": "Hedef not defteri"
+ },
+ "xvmkaj8": {
+  "message": "İçe aktarma türü"
+ },
+ "x1hzxlnc": {
+  "message": "Studio çıktısı türü"
+ },
+ "xnhld7e": {
+  "message": "Diğer ekleme yolları"
+ },
+ "x1sz3q6n": {
+  "message": "Bu penceredeki tüm web sitesi sekmelerini not defterine ekle"
+ },
+ "xb5klvv": {
+  "message": "Bir alanı yakalamak için sayfada sürükleyin (Alt+Shift+S). Anlık görüntüleri not defteri sayfanızdaki Anlık görüntüler bölümünden inceleyip gönderin."
+ },
+ "x1nzhcgh": {
+  "message": "Google'da oturum açılmadı"
+ },
+ "x1uqcn5m": {
+  "message": "NotebookLM için kullanılan Google hesabı: {name}"
+ },
+ "x4xhk9w": {
+  "message": "NotebookLM için Google hesabı"
+ },
+ "x1cc3n98": {
+  "message": "Not defterlerini gördüğünüz ve içerik eklediğiniz Google hesabı. NotebookTools oturumunuzdan ayrıdır."
+ },
+ "xjtpxy5": {
+  "message": "Kullanımda"
+ },
+ "xmqiz5z": {
+  "message": "Hesaplar aranıyor…"
+ },
+ "x1ase21s": {
+  "message": "NotebookLM'i açabilecek, oturum açılmış bir Google hesabı yok. Önce oturum açın."
+ },
+ "xh0mcml": {
+  "message": "Başka bir Google hesabı ekle"
+ },
+ "x12hhle3": {
+  "message": "Hesaplar kontrol ediliyor…"
+ },
+ "x83d00l": {
+  "message": "Hesap listesini yenile"
+ },
+ "x1w3cm3z": {
+  "message": "İçe aktarma sürerken bunu açık tutun veya {link}."
+ },
+ "xwo57ip": {
+  "message": "ayrı bir pencerede açın"
+ },
+ "x1pmawfr": {
+  "message": "Önce yakalamak istediğiniz sayfayı tıklayın."
+ },
+ "xo0k9tl": {
+  "message": "Bu sayfa yakalanamıyor. Önce normal bir web sitesi sekmesi açın."
+ },
+ "x1ifpxkg": {
+  "message": "Yakalama başlatılamadı."
+ },
+ "x5kanp": {
+  "message": "Bir alanı yakalamak için sayfada sürükleyin."
+ },
+ "x77qk76": {
+  "message": "Bu pencerede eklenecek web sitesi sekmesi yok."
+ },
+ "xyyjmvy": {
+  "message": "1 sekme ekleniyor…"
+ },
+ "xsjaxru": {
+  "message": "{n} sekme ekleniyor…"
+ },
+ "xwqrx57": {
+  "message": "Sekme ekleniyor ({i}/{n})… bitene kadar bunu açık tutun."
+ },
+ "xf1a7gs": {
+  "message": "{n} öğe eklenemedi."
+ },
+ "x1hhygpp": {
+  "message": "Not defteri dolu (kaynak sınırı)."
+ },
+ "xbcrlm2": {
+  "message": "{n} sekmeden {done} tanesi eklendi."
+ },
+ "x1kh6wmh": {
+  "message": "Sekmeleriniz eklenemedi."
+ },
+ "x11sq677": {
+  "message": "1 anlık görüntü bekliyor."
+ },
+ "xq45nn9": {
+  "message": "{n} anlık görüntü bekliyor."
+ },
+ "x1t53f1h": {
+  "message": "Bunları not defteri sayfanızdaki Anlık görüntüler bölümünden inceleyip gönderin."
+ },
+ "x1kb81ly": {
+  "message": "Pro özelliği"
+ },
+ "x1wk3gv1": {
+  "message": "Sayfayı not defterine ekle"
+ },
+ "x16ki8a5": {
+  "message": "Videoyu not defterine ekle"
+ },
+ "x1e1pfht": {
+  "message": "Metni not defterine ekle"
+ },
+ "xo7fto4": {
+  "message": "İçe aktar"
+ },
+ "x10plsrb": {
+  "message": "Seçili 1 videoyu içe aktar"
+ },
+ "xisww6b": {
+  "message": "Seçili {n} videoyu içe aktar"
+ },
+ "x12log9p": {
+  "message": "İçe aktarılacak videoları seçin"
+ },
+ "xa58sun": {
+  "message": "Oynatma listesi videoları yüklenemedi."
+ },
+ "x1r1zwpv": {
+  "message": "Aç: {thing}"
+ },
+ "xgyqj1y": {
+  "message": "Not defterini aç"
+ },
+ "x1kpbtd9": {
+  "message": "Bu sayfayı içe aktarın ve tek seferde bir Studio çıktısı oluşturun."
+ },
+ "x15zjx2z": {
+  "message": "Studio'yu kullanmak için bir YouTube izleme sayfası açın."
+ },
+ "x12s791u": {
+  "message": "Studio'yu kullanmak için bir makale, blog veya PDF sayfası açın."
+ },
+ "x1dr0sba": {
+  "message": "Toplu içe aktarma"
+ },
+ "xdnr1ip": {
+  "message": "YouTube videosu"
+ },
+ "xllkrgb": {
+  "message": "Seçili metin"
+ },
+ "xy7fldf": {
+  "message": "Geçerli web sayfası"
+ },
+ "x1oo8bhh": {
+  "message": "Toplu içe aktarma sırası"
+ },
+ "x1lsqa7q": {
+  "message": "Ekran görüntüsü al ve gönder"
+ },
+ "xow8cqe": {
+  "message": "Metin seçilmedi"
+ },
+ "x1tvcgfr": {
+  "message": "Bir sayfada metni vurgulayın, ardından sağ tıklayın → NotebookLM'e ekle."
+ },
+ "x1iwlfbf": {
+  "message": "İçe aktarmak için bir YouTube videosu açın."
+ },
+ "x1f7fi1j": {
+  "message": "NotebookLM kaynağı olarak içe aktarmak için herhangi bir web sayfasını açın."
+ },
+ "xmh7rv8": {
+  "message": "Önce bir YouTube videosu açın."
+ },
+ "xwh3anw": {
+  "message": "Bu sayfa web sayfası olarak içe aktarılamıyor."
+ },
+ "xhp03xz": {
+  "message": "{thing} oluştur"
+ },
+ "x7uzte9": {
+  "message": "{thing} hazırlanıyor…"
+ },
+ "xug60r": {
+  "message": "Studio bu sayfada kullanılamıyor."
+ },
+ "x1a22xvy": {
+  "message": "Bu sayfa içe aktarılamıyor."
+ },
+ "xr6r2e9": {
+  "message": "Studio içe aktarma başarısız oldu."
+ },
+ "xc04hhl": {
+  "message": "1 video içe aktarıldı."
+ },
+ "x1cxclor": {
+  "message": "{n} video içe aktarıldı."
+ },
+ "x18dtf3s": {
+  "message": "Seçili metin bulunamadı."
+ },
+ "xswebqi": {
+  "message": "Not defterlerinizi düzenli tutun: yinelenen kaynakları bulun ve Drive dosyalarını yenileyin (günde 3 ücretsiz, Pro ile sınırsız)."
+ },
+ "xtq236z": {
+  "message": "Pro'yu incele"
+ },
+ "xan1pf7": {
+  "message": "Kapat"
+ },
+ "xumv1a0": {
+  "message": "Yan panel yüklenemedi."
+ },
+ "x12ge2y9": {
+  "message": "Video eklendi. NotebookLM'in işlemeyi bitirmesi bekleniyor…"
+ },
+ "xmat0v": {
+  "message": "Sayfa eklendi. NotebookLM'in işlemeyi bitirmesi bekleniyor…"
+ },
+ "xnf4nce": {
+  "message": "{thing} oluşturuluyor…"
+ },
+ "x1rz2r7n": {
+  "message": "Video ekleniyor…"
+ },
+ "xmv2kkz": {
+  "message": "Sayfa ekleniyor…"
+ },
+ "x15ujca7": {
+  "message": "{thing} başlatılıyor…"
+ },
+ "x1h10063": {
+  "message": "{thing} oluşturuluyor…"
+ },
+ "xy99qns": {
+  "message": "Video bulunamadı. Oynatma listesi panelini kaydırın veya oynatma listesi sayfasının tamamını açın."
+ },
+ "x1c9kjwf": {
+  "message": "Bu YouTube sayfasında video bulunamadı."
+ },
+ "xs4ids4": {
+  "message": "Kanal"
+ },
+ "xasqu8b": {
+  "message": "Oynatma listesi"
+ },
+ "x1xgul7i": {
+  "message": "Önce oynatma listesini veya kanalı yükleyin."
+ },
+ "xq9f63u": {
+  "message": "Not defteri hazırlanıyor…"
+ },
+ "x1ifchje": {
+  "message": "YouTube video URL'si bulunamadı."
+ },
+ "x7j7dcw": {
+  "message": "Videodan oluştur"
+ },
+ "xddxal9": {
+  "message": "NotebookLM'e aktar"
+ },
+ "xoqs28r": {
+  "message": "{app} uygulamasına gönder"
+ },
+ "x1c4nphn": {
+  "message": "Bu videoyu kaynak olarak bir NotebookLM not defterine gönder"
+ },
+ "x27712b": {
+  "message": "Studio"
+ },
+ "x14hxv97": {
+  "message": "Videoyu içe aktarın; slayt, podcast, bilgi kartı ve daha fazlasını oluşturun"
+ },
+ "xynu7lh": {
+  "message": "Not defteri kontrol paneli"
+ },
+ "x1ahx7pb": {
+  "message": "Klasörler, etiketler ve favoriler"
+ },
+ "xua7o8n": {
+  "message": "Kaynak yöneticisi"
+ },
+ "xcwpq3o": {
+  "message": "Studio dosyaları"
+ },
+ "x137qkax": {
+  "message": "İçe aktarırken Studio çıktıları oluştur"
+ },
+ "xn1nk2h": {
+  "message": "Blog oluşturucu"
+ },
+ "x13ynlmr": {
+  "message": "Karusel oluşturucu"
+ },
+ "xjpc25o": {
+  "message": "İstem kitaplığı"
+ },
+ "x1vnyqai": {
+  "message": "İstem sırası (istemleri art arda çalıştırır)"
+ },
+ "x4f8xxj": {
+  "message": "Sohbet dışa aktarma"
+ },
+ "x1ty7y4c": {
+  "message": "Not defterlerinin tamamını dışa aktar (ZIP)"
+ },
+ "x5uqc16": {
+  "message": "Not defterleri arasında kaynakları karşılaştırın, birleştirin ve kopyalayın"
+ },
+ "x89pbzv": {
+  "message": "Kaynaklarda vurgular ve notlar"
+ },
+ "x1qp4lh0": {
+  "message": "Not defteri kontrol panelinde toplu işlemler"
+ },
+ "x1017idp": {
+  "message": "Marka kiti: her sunuda yazı tipleriniz, renkleriniz ve logonuz"
+ },
+ "x12b3e0c": {
+  "message": "Sınırsız klasör, etiket ve toplu işlem"
+ },
+ "x1nkv2xu": {
+  "message": "Sınırsız sohbet dışa aktarma (PDF, Word, Markdown, alıntılar)"
+ },
+ "x1mi98qe": {
+  "message": "Sınırsız kayıtlı istem, 25'lik sıralar"
+ },
+ "xovuuek": {
+  "message": "Sınırsız anlık görüntü, blog yayını ve karusel"
+ },
+ "x1gzz0kx": {
+  "message": "Kaynak yöneticisi, not defteri dışa aktarma ve birleştirme"
+ },
+ "x1aa5cea": {
+  "message": "Gelecekteki tüm Pro özellikleri"
+ },
+ "xcxjut8": {
+  "message": "sohbet dışa aktarmaları"
+ },
+ "x8693oa": {
+  "message": "anlık görüntüler"
+ },
+ "xtj7fl7": {
+  "message": "kaynak yöneticisi çalıştırmaları"
+ },
+ "x1o3go": {
+  "message": "blog yayınları ve karuseller"
+ },
+ "xsitt89": {
+  "message": "not defterinin tamamını dışa aktarma"
+ },
+ "x1wm0ulm": {
+  "message": "klasörler"
+ },
+ "x1vq54f4": {
+  "message": "etiketler"
+ },
+ "x1rjysh7": {
+  "message": "kayıtlı istemler"
+ },
+ "xi2ra1q": {
+  "message": "sıra çalıştırmasındaki istemler"
+ },
+ "xpdotyv": {
+  "message": "Bu özellik"
+ },
+ "x1txxh7f": {
+  "message": "Zihin haritası"
+ },
+ "x17esnu7": {
+  "message": "Slaytlar"
+ },
+ "x1ochtfn": {
+  "message": "Podcast"
+ },
+ "x1jj2vhk": {
+  "message": "Bilgi kartları"
+ },
+ "x9ynr4b": {
+  "message": "Bilgi grafiği"
+ },
+ "xxr8ow4": {
+  "message": "çıktı"
+ },
+ "x1f1rqam": {
+  "message": "Düz metin"
+ }
+}

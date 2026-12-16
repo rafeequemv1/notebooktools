@@ -1,1 +1,1388 @@
-{}
+{
+ "extName": {
+  "message": "NotebookTools — NotebookLM으로 가져오기"
+ },
+ "extDescription": {
+  "message": "ChatGPT, Claude, YouTube, X, Reddit, 웹페이지 등을 NotebookLM으로 가져오고 모든 노트북을 하나의 표로 정리하세요."
+ },
+ "extActionTitle": {
+  "message": "NotebookTools — NotebookLM으로 가져오기"
+ },
+ "cmdCaptureSnapshot": {
+  "message": "스냅샷 영역 캡처(드래그하여 선택한 후 주석 추가)"
+ },
+ "settings": {
+  "message": "설정"
+ },
+ "theme": {
+  "message": "테마"
+ },
+ "themeLight": {
+  "message": "밝게"
+ },
+ "themeDark": {
+  "message": "어둡게"
+ },
+ "language": {
+  "message": "언어"
+ },
+ "cardTags": {
+  "message": "카드 태그"
+ },
+ "cardTagsHint": {
+  "message": "카드와 목록에 표시할 라벨을 선택하세요."
+ },
+ "importButtons": {
+  "message": "웹사이트의 가져오기 버튼"
+ },
+ "importButtonsHint": {
+  "message": "원하지 않는 사이트에서는 NotebookLM으로 보내기 버튼을 끄세요. 마우스 오른쪽 버튼 가져오기와 툴바 버튼은 계속 작동합니다."
+ },
+ "done": {
+  "message": "완료"
+ },
+ "tabImport": {
+  "message": "가져오기"
+ },
+ "tabBulk": {
+  "message": "일괄"
+ },
+ "tabPrompts": {
+  "message": "프롬프트"
+ },
+ "openNotebooks": {
+  "message": "노트북 열기"
+ },
+ "yourNotebooks": {
+  "message": "내 노트북"
+ },
+ "searchNotebooks": {
+  "message": "노트북 검색"
+ },
+ "newNotebook": {
+  "message": "새 노트북"
+ },
+ "tabSources": {
+  "message": "소스"
+ },
+ "tabStudio": {
+  "message": "스튜디오"
+ },
+ "backNotebooks": {
+  "message": "← 노트북"
+ },
+ "openInNotebookLM": {
+  "message": "NotebookLM에서 열기"
+ },
+ "tagNotebookSources": {
+  "message": "소스 수"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "노트북 카드의 소스 배지"
+ },
+ "tagNotebookStudio": {
+  "message": "스튜디오 출력 수"
+ },
+ "tagNotebookStudioDesc": {
+  "message": "카드에 캐시된 스튜디오 출력 수 표시"
+ },
+ "tagNotebookFolder": {
+  "message": "폴더 열"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "목록 보기의 폴더 이름"
+ },
+ "tagSourceType": {
+  "message": "소스 유형"
+ },
+ "tagSourceTypeDesc": {
+  "message": "웹, PDF, YouTube 배지"
+ },
+ "tagSourceFolder": {
+  "message": "소스 폴더"
+ },
+ "tagSourceFolderDesc": {
+  "message": "소스 행의 폴더 라벨"
+ },
+ "tagPromptType": {
+  "message": "프롬프트 유형"
+ },
+ "tagPromptTypeDesc": {
+  "message": "내 프롬프트로 텍스트, 슬라이드, 팟캐스트"
+ },
+ "tagPromptCategory": {
+  "message": "템플릿 스타일"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "템플릿에 비즈니스, 팝, 아트 스타일"
+ },
+ "autoOpen": {
+  "message": "자동 열기"
+ },
+ "xw9nig3": {
+  "message": "로그인"
+ },
+ "xmfp3qa": {
+  "message": "계정 만들기"
+ },
+ "xsquy21": {
+  "message": "비밀번호 재설정"
+ },
+ "x1qg1xu0": {
+  "message": "재설정 링크 보내기"
+ },
+ "xew9em3": {
+  "message": "취소"
+ },
+ "x8l4umz": {
+  "message": "Google로 계속하기"
+ },
+ "xpdbnlz": {
+  "message": "또는 이메일 사용"
+ },
+ "xinbfc7": {
+  "message": "이메일"
+ },
+ "x1g04es": {
+  "message": "비밀번호(6자 이상)"
+ },
+ "xcf437c": {
+  "message": "비밀번호"
+ },
+ "x1djypx2": {
+  "message": "잠시 기다려 주세요…"
+ },
+ "x1nx7b0z": {
+  "message": "계정 만들기"
+ },
+ "x1qt9b3c": {
+  "message": "비밀번호를 잊으셨나요?"
+ },
+ "xv8095u": {
+  "message": "이미 계정이 있습니다"
+ },
+ "xpdsptb": {
+  "message": "로그인으로 돌아가기"
+ },
+ "x7va5tn": {
+  "message": "Free"
+ },
+ "x1xwdqkb": {
+  "message": "Pro 요금제"
+ },
+ "xrzoxv2": {
+  "message": "Free 요금제"
+ },
+ "x1v9djig": {
+  "message": "NotebookTools에 로그인"
+ },
+ "x15nzl87": {
+  "message": "로그인하면 모든 기기에서 요금제가 유지됩니다."
+ },
+ "x12niv00": {
+  "message": "로그아웃"
+ },
+ "xqxbps8": {
+  "message": "NotebookTools Pro · 평생 이용. 감사합니다!"
+ },
+ "xiu8b2": {
+  "message": "Pro로 업그레이드 — {price}"
+ },
+ "xihdljx": {
+  "message": "요금제 다시 확인"
+ },
+ "x28r6qc": {
+  "message": "새로고침"
+ },
+ "x4zfbbf": {
+  "message": "결제가 완료되었습니다. 이제 Pro를 이용할 수 있습니다."
+ },
+ "x1o1vo5p": {
+  "message": "아직 결제를 기다리는 중입니다. 결제가 완료되면 새로고침을 클릭하세요."
+ },
+ "xzuywu": {
+  "message": "이메일을 입력하세요."
+ },
+ "x1s7onpk": {
+  "message": "6자 이상의 비밀번호를 사용하세요."
+ },
+ "x1qt3whi": {
+  "message": "받은편지함에서 확인 링크를 연 다음 여기에서 로그인하세요."
+ },
+ "xk33whd": {
+  "message": "해당 이메일로 등록된 계정이 있으면 재설정 링크가 전송됩니다."
+ },
+ "x1h17g40": {
+  "message": "문제가 발생했습니다."
+ },
+ "x1wutoh2": {
+  "message": "Google 로그인이 완료되지 않았습니다."
+ },
+ "xuwp5al": {
+  "message": "Pro 결제가 곧 열립니다. 그동안 Free 요금제에서 모든 기능을 사용할 수 있습니다."
+ },
+ "x1yf8dp0": {
+  "message": "새 탭에서 결제를 완료하세요. 요금제가 자동으로 Pro로 전환됩니다."
+ },
+ "xoyp43g": {
+  "message": "계정"
+ },
+ "xvqmn1t": {
+  "message": "웹"
+ },
+ "xh8361q": {
+  "message": "텍스트"
+ },
+ "x1ms6v2q": {
+  "message": "열린 탭을 추가하거나 링크를 붙여넣어 대기열을 만드세요."
+ },
+ "x1vp2qog": {
+  "message": "NotebookLM은 노트북당 약 {n}개의 소스를 지원합니다."
+ },
+ "xo600dk": {
+  "message": "소스 1개 가져오기"
+ },
+ "x1t6t4ke": {
+  "message": "소스 {n}개 가져오기"
+ },
+ "x1h1gpqr": {
+  "message": "가져오기 대기열"
+ },
+ "xf7b9x5": {
+  "message": "추가됨: {n}"
+ },
+ "x1gb2swb": {
+  "message": "건너뛴 중복 항목: {n}"
+ },
+ "x8b77xq": {
+  "message": "이 창에 가져올 수 있는 탭이 없습니다."
+ },
+ "xt4lhsa": {
+  "message": "한 줄에 URL을 하나씩 붙여넣으세요."
+ },
+ "x1krkuhr": {
+  "message": "건너뛴 잘못된 줄: {n}"
+ },
+ "x1re6dpk": {
+  "message": "여기에서는 링크 추출을 사용할 수 없습니다."
+ },
+ "x7go4gm": {
+  "message": "페이지에서 링크 추출 중…"
+ },
+ "x28zkcj": {
+  "message": "활성 탭을 찾을 수 없습니다."
+ },
+ "x1cv0l5z": {
+  "message": "링크를 추출할 수 없습니다."
+ },
+ "x1nnzfm3": {
+  "message": "이 페이지에서 링크를 찾을 수 없습니다."
+ },
+ "xhizoj": {
+  "message": "본문에서 찾은 링크: {n}개(가져오기 가능: {ok}개). 아래에서 검토한 후 추가를 클릭하세요."
+ },
+ "x22b7em": {
+  "message": "{page}에서 가져온 링크: {n}개(가져오기 가능: {ok}개)."
+ },
+ "x1e1z2mg": {
+  "message": "이 페이지"
+ },
+ "x1m6ghrk": {
+  "message": "가져올 동영상을 하나 이상 선택하세요."
+ },
+ "x17xjfyb": {
+  "message": "먼저 YouTube 재생목록이나 채널의 /videos 페이지를 여세요."
+ },
+ "xzdpr0x": {
+  "message": "동영상을 찾을 수 없습니다. 전체 재생목록 페이지를 열거나 재생목록 패널을 스크롤하세요."
+ },
+ "x13qln8r": {
+  "message": "동영상을 찾을 수 없습니다. 먼저 재생목록이나 채널의 /videos 페이지를 여세요."
+ },
+ "xb20un4": {
+  "message": "선택한 {n}개를 새 노트북으로 가져오기"
+ },
+ "x1vgg2sw": {
+  "message": "선택 항목을 새 노트북으로 가져오기"
+ },
+ "x1msn8d": {
+  "message": "재생목록 동영상 로드 중…"
+ },
+ "x558x0c": {
+  "message": "로드된 동영상: {n}. 원하지 않는 동영상은 선택 해제하세요."
+ },
+ "x1m7wu3r": {
+  "message": "YouTube 페이지를 로드할 수 없습니다."
+ },
+ "xpkltyg": {
+  "message": "YouTube에서 동영상 읽는 중…"
+ },
+ "xw96xhz": {
+  "message": "추가된 동영상: {n}"
+ },
+ "xbluppt": {
+  "message": "노트북 {n}개로 나뉩니다"
+ },
+ "xi7ap03": {
+  "message": "YouTube 페이지를 읽을 수 없습니다."
+ },
+ "x1j4s1b8": {
+  "message": "파트 {i}/{n}"
+ },
+ "x1yceb52": {
+  "message": "가져오는 중({i}/{n})…"
+ },
+ "x1caiuaw": {
+  "message": "노트북 소스 한도에 도달했습니다. 나머지 항목은 건너뛰었습니다."
+ },
+ "x13an2xl": {
+  "message": "\"{name}\" 만드는 중…"
+ },
+ "x7ejafy": {
+  "message": "동영상 1개 가져오는 중…"
+ },
+ "xs1c1im": {
+  "message": "동영상 {n}개 가져오는 중…"
+ },
+ "x1yz4q51": {
+  "message": "{name} 가져오는 중…"
+ },
+ "xlcpjnx": {
+  "message": "가져올 노트북을 만들 수 없습니다."
+ },
+ "x1l97tb9": {
+  "message": "노트북: {n}"
+ },
+ "xt8vofh": {
+  "message": "노트북: \"{name}\""
+ },
+ "xqm3lmi": {
+  "message": "실패: {n}"
+ },
+ "x1a3t1vg": {
+  "message": "취소됨"
+ },
+ "x1p35j0j": {
+  "message": "재생목록 가져오기가 완료되었습니다."
+ },
+ "x1b4rbo9": {
+  "message": "재생목록 가져오기에 실패했습니다."
+ },
+ "x1ahh4el": {
+  "message": "재생목록이나 채널의 /videos 페이지를 열고 클릭 한 번으로 가져오세요."
+ },
+ "x18hr7wf": {
+  "message": "재생목록이 감지되었습니다. 아래에서 동영상을 검토하세요."
+ },
+ "x1ehmkz4": {
+  "message": "채널이 감지되었습니다. 아래에서 동영상을 검토하세요."
+ },
+ "x1nw1uw9": {
+  "message": "먼저 대기열에 소스를 추가하세요."
+ },
+ "xu98h94": {
+  "message": "일괄 가져오기 준비 중…"
+ },
+ "x121s4y1": {
+  "message": "{i}/{n}개 처리됨"
+ },
+ "xsd7krn": {
+  "message": "건너뜀: {n}"
+ },
+ "x14mmqkl": {
+  "message": "일괄 가져오기가 완료되었습니다."
+ },
+ "x1hp13l3": {
+  "message": "일괄 가져오기에 실패했습니다."
+ },
+ "xwqtcgz": {
+  "message": "파일에서 링크를 찾을 수 없습니다."
+ },
+ "xjae5ug": {
+  "message": "CSV 파일을 클릭하여 파일을 선택하세요."
+ },
+ "x1p6wb16": {
+  "message": "실패한 항목을 대기열로 되돌렸습니다."
+ },
+ "xlolh1n": {
+  "message": "현재 항목 후 취소하는 중…"
+ },
+ "x14ei6rd": {
+  "message": "재생목록 / 채널"
+ },
+ "x1x3f3yk": {
+  "message": "탭에서 로드"
+ },
+ "xwnjk2s": {
+  "message": "전체"
+ },
+ "xdeku7v": {
+  "message": "없음"
+ },
+ "x1lgsthi": {
+  "message": "대기열에 추가"
+ },
+ "x1uca219": {
+  "message": "링크 추가"
+ },
+ "x1ee0e9g": {
+  "message": "페이지에서"
+ },
+ "x13trunn": {
+  "message": "열린 탭"
+ },
+ "x13y023v": {
+  "message": "CSV 파일"
+ },
+ "x17rv3f8": {
+  "message": "추가"
+ },
+ "x16wbfbs": {
+  "message": "대기열"
+ },
+ "x1dmiqpj": {
+  "message": "0개 항목"
+ },
+ "x9c35st": {
+  "message": "삭제"
+ },
+ "xzkouah": {
+  "message": "다시 시도"
+ },
+ "x1aeugy": {
+  "message": "지우기"
+ },
+ "x17rbhhc": {
+  "message": "노트북"
+ },
+ "xo1xbiv": {
+  "message": "현재 페이지의 모든 링크"
+ },
+ "x1rsodah": {
+  "message": "이 창의 모든 웹사이트 탭"
+ },
+ "xq8m3ar": {
+  "message": "CSV 또는 텍스트 파일의 모든 링크 가져오기"
+ },
+ "xkdl869": {
+  "message": "링크 붙여넣기"
+ },
+ "xol9ej1": {
+  "message": "또는 링크를 한 줄에 하나씩 붙여넣기"
+ },
+ "x8alu0v": {
+  "message": "노트북 검색"
+ },
+ "x1jf20v5": {
+  "message": "새 노트북 이름"
+ },
+ "xyrodo3": {
+  "message": "또는 새 노트북 만들기"
+ },
+ "x9fzdrb": {
+  "message": "영어 {n}"
+ },
+ "xs3q14d": {
+  "message": "노트북 로드 중…"
+ },
+ "x46mhkz": {
+  "message": "노트북을 로드할 수 없습니다."
+ },
+ "xpmuhi7": {
+  "message": "노트북 만드는 중…"
+ },
+ "x1bvwpqp": {
+  "message": "노트북을 선택하거나 새 이름을 입력하세요."
+ },
+ "xqke2lr": {
+  "message": "이 노트북을 폴더로 이동"
+ },
+ "x8enmia": {
+  "message": "폴더: {name}. 이 노트북을 폴더로 이동"
+ },
+ "x1c6lasb": {
+  "message": "없음"
+ },
+ "x1q0oot": {
+  "message": "폴더"
+ },
+ "x1133536": {
+  "message": "이 노트북에 태그 지정"
+ },
+ "xxenutn": {
+  "message": "태그: {names}. 이 노트북에 태그 지정"
+ },
+ "xwy2g8w": {
+  "message": "태그"
+ },
+ "x1hwar2e": {
+  "message": "즐겨찾기에서 삭제"
+ },
+ "x2pfr4k": {
+  "message": "즐겨찾기에 추가"
+ },
+ "xyithwt": {
+  "message": "즐겨찾기"
+ },
+ "xahajrc": {
+  "message": "미분류"
+ },
+ "x4e3gu3": {
+  "message": "폴더로 이동"
+ },
+ "x16jal5f": {
+  "message": "새 폴더…"
+ },
+ "x1blejln": {
+  "message": "{folder}(으)로 이동됨"
+ },
+ "x15h6poa": {
+  "message": "미분류로 이동됨"
+ },
+ "xqbr0wl": {
+  "message": "아직 태그가 없음"
+ },
+ "x1xrjlvp": {
+  "message": "새 태그…"
+ },
+ "xdgt6sw": {
+  "message": "아직 답변이 없습니다. 먼저 채팅에서 질문하세요."
+ },
+ "x1vxljso": {
+  "message": "아직 채팅이 없습니다. 먼저 채팅에서 질문하세요."
+ },
+ "xaq6zxh": {
+  "message": "PDF(인쇄용)"
+ },
+ "xajc7lu": {
+  "message": "인용과 함께 복사"
+ },
+ "xpt5923": {
+  "message": "채팅을 Markdown으로 복사"
+ },
+ "x1rrj1ur": {
+  "message": "소스 및 메모(ZIP)"
+ },
+ "x1tbywvh": {
+  "message": "마지막 답변"
+ },
+ "x1ctadt6": {
+  "message": "전체 채팅"
+ },
+ "x8da259": {
+  "message": "노트북 전체"
+ },
+ "x11ogvyk": {
+  "message": "내보내기를 로드하는 중입니다. 잠시 후 다시 시도하세요."
+ },
+ "x560vuh": {
+  "message": "PDF 보기가 열렸습니다. PDF로 저장을 선택하세요."
+ },
+ "x23ljng": {
+  "message": "{file} 내보냄"
+ },
+ "x1914xwr": {
+  "message": "채팅"
+ },
+ "x1rlkk9e": {
+  "message": "내보내기에 실패했습니다."
+ },
+ "x1rey89a": {
+  "message": "이 노트북"
+ },
+ "x1ddm4xm": {
+  "message": "모든 노트북"
+ },
+ "x1knvpku": {
+  "message": "표에서 폴더, 태그, 검색"
+ },
+ "x1efch1v": {
+  "message": "내 프롬프트 관리"
+ },
+ "xktdb8o": {
+  "message": "설정"
+ },
+ "xbe836q": {
+  "message": "계정 · Pro"
+ },
+ "xooktq9": {
+  "message": "계정 · Free"
+ },
+ "xyybnu1": {
+  "message": "이 브라우저에서 Pro 사용 중"
+ },
+ "x1ts2mo4": {
+  "message": "로그인 또는 Pro로 업그레이드"
+ },
+ "x1x5os1s": {
+  "message": "버튼 이름 표시"
+ },
+ "x1sqt1kf": {
+  "message": "버튼 이름 숨기기"
+ },
+ "xdum0fr": {
+  "message": "단축키"
+ },
+ "x1i1j87f": {
+  "message": "둘러보기 다시 보기"
+ },
+ "xcs25iw": {
+  "message": "도움말 및 지원"
+ },
+ "xy5il7r": {
+  "message": "문제 신고"
+ },
+ "x1y17nv5": {
+  "message": "버전 정보와 이 페이지를 이메일로 보냅니다"
+ },
+ "x1sh99lf": {
+  "message": "내보내기"
+ },
+ "xbhe7gs": {
+  "message": "프롬프트 대기열"
+ },
+ "xoa7l0v": {
+  "message": "프롬프트 삽입"
+ },
+ "xd8ye49": {
+  "message": "채팅창에서 /"
+ },
+ "x1b2xlaz": {
+  "message": "열린 메뉴나 패널 닫기"
+ },
+ "x1sl0lnz": {
+  "message": "내 프롬프트를 새 탭에서 열었습니다."
+ },
+ "xn6koya": {
+  "message": "모든 노트북을 새 탭에서 열었습니다."
+ },
+ "x1mvmoyt": {
+  "message": "블로그 게시물"
+ },
+ "x10t68p2": {
+  "message": "슬라이드 이미지 포함"
+ },
+ "x1nnm0r7": {
+  "message": "캐러셀"
+ },
+ "x19twxp8": {
+  "message": "슬라이드 자료에서"
+ },
+ "xz5d7y2": {
+  "message": "스냅샷"
+ },
+ "x1scnl4s": {
+  "message": "캡처, 검토, 작성"
+ },
+ "xfaevc": {
+  "message": "슬라이드 자료 편집"
+ },
+ "x1m6hkql": {
+  "message": "편집 가능한 텍스트, PowerPoint"
+ },
+ "xmw5pv4": {
+  "message": "인포그래픽 편집"
+ },
+ "x1gg9aen": {
+  "message": "편집 가능한 텍스트, PNG"
+ },
+ "xuugo93": {
+  "message": "플래시카드 및 퀴즈 내보내기"
+ },
+ "x1qcm2zx": {
+  "message": "Anki, Quizlet, Kahoot, 인쇄"
+ },
+ "xf5lbq2": {
+  "message": "이 노트북으로 만들기"
+ },
+ "x7670du": {
+  "message": "복사할 채팅 메시지가 아직 없습니다."
+ },
+ "x1cuml3c": {
+  "message": "메시지 1개를 Markdown으로 복사했습니다"
+ },
+ "xv766l2": {
+  "message": "메시지 {n}개를 Markdown으로 복사했습니다"
+ },
+ "x1bana5z": {
+  "message": "채팅을 복사할 수 없습니다."
+ },
+ "xcfzmk8": {
+  "message": "프롬프트"
+ },
+ "x1bsmd03": {
+  "message": "채팅창에 / 입력"
+ },
+ "x12s6vt": {
+  "message": "채팅창 텍스트를 프롬프트로 저장"
+ },
+ "x1s3oo5u": {
+  "message": "먼저 채팅창에 프롬프트를 작성하세요"
+ },
+ "xgnh74r": {
+  "message": "여러 프롬프트 연속 실행"
+ },
+ "x1d8l53b": {
+  "message": "새 탭에서 열림"
+ },
+ "x1yeev2w": {
+  "message": "플래시카드 내보내기를 로드하는 중입니다. 잠시 후 다시 시도하세요."
+ },
+ "x1mxtogd": {
+  "message": "플래시카드 내보내기를 열 수 없습니다."
+ },
+ "xu5jgbx": {
+  "message": "프롬프트 대기열을 로드하는 중입니다. 잠시 후 다시 시도하세요."
+ },
+ "xxv1qcj": {
+  "message": "채팅창을 찾을 수 없습니다."
+ },
+ "x1a1vlid": {
+  "message": "프롬프트를 선택하려면 채팅창을 비우거나 이 텍스트를 프롬프트로 저장하세요."
+ },
+ "xpxw2vi": {
+  "message": "먼저 채팅창에 프롬프트를 작성하거나 붙여넣으세요."
+ },
+ "x1a349u4": {
+  "message": "프롬프트 이름 지정"
+ },
+ "x1r33sgu": {
+  "message": "제목 없는 프롬프트"
+ },
+ "xarohi9": {
+  "message": "\"{name}\"을(를) 저장했습니다. 모든 노트북에서 /를 입력해 사용하세요."
+ },
+ "x14tsh17": {
+  "message": "프롬프트를 저장할 수 없습니다."
+ },
+ "xwvh4xh": {
+  "message": "{name}을(를) 로드하는 중입니다. 잠시 후 다시 시도하세요."
+ },
+ "x1nufuae": {
+  "message": "관리"
+ },
+ "x1s4j38w": {
+  "message": "파일"
+ },
+ "x5gvay": {
+  "message": "소스 도구"
+ },
+ "x1iis6i6": {
+  "message": "소스 관리: 검색, 필터, 중복 찾기, 재동기화, 삭제"
+ },
+ "x9s8uji": {
+  "message": "노트북 및 채팅 도구"
+ },
+ "x192z1ng": {
+  "message": "프롬프트 삽입·저장 또는 프롬프트 대기열 실행(채팅창에 / 입력)"
+ },
+ "x6xpn2n": {
+  "message": "마지막 답변, 전체 채팅 또는 노트북 내보내기"
+ },
+ "xzyj6cv": {
+  "message": "NotebookTools: 모든 노트북, 내 프롬프트, 설정, 단축키, 도움말"
+ },
+ "x1jewgue": {
+  "message": "NotebookTools 메뉴"
+ },
+ "x1ajhrns": {
+  "message": "스튜디오 도구"
+ },
+ "x196u3hy": {
+  "message": "스튜디오 파일: 검색, 열기, 다운로드, 삭제"
+ },
+ "x16gte2l": {
+  "message": "만들기"
+ },
+ "x1t12f9c": {
+  "message": "블로그 게시물, 캐러셀, 스냅샷, 슬라이드·인포그래픽 편집, 플래시카드 내보내기"
+ },
+ "xuhbht8": {
+  "message": "정리"
+ },
+ "x1ur1sqf": {
+  "message": "이 노트북에 별표를 표시하고, 폴더에 넣고, 태그를 추가하세요. 노트북 표에서 모두 확인할 수 있습니다."
+ },
+ "xh9g7dz": {
+  "message": "저장된 프롬프트를 삽입하거나(채팅에서 / 입력) 나만의 프롬프트를 저장하고, 프롬프트 대기열로 여러 개를 연속 실행하세요."
+ },
+ "xhptrtn": {
+  "message": "답변이나 전체 채팅을 PDF, Word, Markdown으로 저장하거나 노트북의 소스를 다운로드하세요."
+ },
+ "x1hp05oj": {
+  "message": "블로그 게시물이나 캐러셀을 만들고, 슬라이드 자료와 인포그래픽을 편집하고, 플래시카드를 Anki나 Quizlet으로 내보내세요."
+ },
+ "x4pgzos": {
+  "message": "NotebookTools 팁: {title}"
+ },
+ "x1omqhoh": {
+  "message": "{i}/{n}"
+ },
+ "x1hpqu3m": {
+  "message": "건너뛰기"
+ },
+ "x13cn9g1": {
+  "message": "완료"
+ },
+ "x1padbm0": {
+  "message": "다음"
+ },
+ "xymrab2": {
+  "message": "텍스트를 NotebookLM에 복사"
+ },
+ "x18egysi": {
+  "message": "NotebookLM으로 보내기"
+ },
+ "x1oi2po1": {
+  "message": "텍스트로 저장되며 동기화되지 않습니다. 동기화되는 소스가 필요하면 NotebookLM에서 Google Drive를 통해 추가하세요."
+ },
+ "x1yib8m": {
+  "message": "이 페이지에는 아직 가져올 항목이 없습니다."
+ },
+ "x1pmsozp": {
+  "message": "이 대화를 NotebookLM 노트북에 소스로 보내기"
+ },
+ "x1gfd4pt": {
+  "message": "이 페이지를 NotebookLM 노트북에 소스로 보내기"
+ },
+ "xvi6fqt": {
+  "message": "추가할 위치"
+ },
+ "x1m9oq84": {
+  "message": "목록 새로고침"
+ },
+ "x1dzgc4i": {
+  "message": "또는 새 노트북 만들기"
+ },
+ "x3nn2k5": {
+  "message": "노트북으로 보내기"
+ },
+ "xjwa7pw": {
+  "message": "이 문서를 읽을 수 없습니다. 로그인되어 있고 다운로드 권한이 있는지 확인하세요."
+ },
+ "xuo2kx7": {
+  "message": "이 문서는 비어 있습니다."
+ },
+ "x1q0c7rm": {
+  "message": "가져올 항목이 없습니다. 이 패널을 닫고 다시 시도하세요."
+ },
+ "x1wvusj8": {
+  "message": "문서"
+ },
+ "xylgjju": {
+  "message": "문서 읽는 중…"
+ },
+ "x17o4v1i": {
+  "message": "대화"
+ },
+ "x1erwiku": {
+  "message": "가져오기 준비 중…"
+ },
+ "x1boqffu": {
+  "message": "가져올 항목이 없습니다."
+ },
+ "x8dosya": {
+  "message": "NotebookLM으로 보내는 중…"
+ },
+ "xpuorbl": {
+  "message": "\"{name}\"에 추가됨"
+ },
+ "x7kxmp9": {
+  "message": "가져오기에 실패했습니다."
+ },
+ "xjmxnnq": {
+  "message": "콘텐츠를 로드할 수 없습니다."
+ },
+ "x1jo9kng": {
+  "message": "백업을 다운로드했습니다. 프롬프트: {prompts}, 폴더: {folders}."
+ },
+ "xxkb4kv": {
+  "message": "NotebookTools 백업 파일이 아닙니다."
+ },
+ "x1csfoi5": {
+  "message": "백업 파일이 비어 있습니다."
+ },
+ "x1hl2t16": {
+  "message": "현재 프롬프트, 폴더, 태그, 즐겨찾기, 설정을 이 백업으로 바꾸시겠습니까?"
+ },
+ "xsyofyj": {
+  "message": "백업을 복원했습니다."
+ },
+ "xyjmlsq": {
+  "message": "백업을 복원할 수 없습니다."
+ },
+ "xu7yhom": {
+  "message": "흰색"
+ },
+ "xj8m6w5": {
+  "message": "어둡게"
+ },
+ "xrx2n3b": {
+  "message": "미드나잇 블루"
+ },
+ "xidrfht": {
+  "message": "브라우저와 동일"
+ },
+ "xmkrrwi": {
+  "message": "데이터 백업"
+ },
+ "x1krsh6g": {
+  "message": "프롬프트, 프롬프트 대기열, 폴더, 태그, 즐겨찾기, 설정은 이 브라우저에만 저장됩니다. 안전하게 보관하거나 다른 컴퓨터로 옮기려면 백업 파일을 다운로드하세요."
+ },
+ "xqtrymx": {
+  "message": "백업 다운로드"
+ },
+ "x16fq72b": {
+  "message": "백업에서 복원…"
+ },
+ "x12ludo1": {
+  "message": "새로 만들기"
+ },
+ "xr9pwx2": {
+  "message": "NotebookLM에 로그인"
+ },
+ "x1vvro2c": {
+  "message": "노트북 선택"
+ },
+ "x1jb1ovs": {
+  "message": "일치하는 노트북이 없습니다."
+ },
+ "x1s2f33a": {
+  "message": "노트북을 로드하는 중…"
+ },
+ "x16t2ogf": {
+  "message": "이 브라우저에서 NotebookLM에 로그인한 후 새로고침하세요."
+ },
+ "x1nfdgj4": {
+  "message": "아직 노트북이 없습니다."
+ },
+ "x12qyi0q": {
+  "message": "노트북에 추가"
+ },
+ "x1fn0bdg": {
+  "message": "사용"
+ },
+ "x3g61ns": {
+  "message": "새 노트북…"
+ },
+ "x1rvcufp": {
+  "message": "가져온 후 노트북 열기"
+ },
+ "x19lhxu8": {
+  "message": "NotebookLM 계정"
+ },
+ "xvyewnp": {
+  "message": "확인 중…"
+ },
+ "x7acg4s": {
+  "message": "다시 로드"
+ },
+ "x1bzasa9": {
+  "message": "스튜디오에서도 만들기"
+ },
+ "xyavjmk": {
+  "message": "새 탭에서 노트북 열기"
+ },
+ "x1ryquy8": {
+  "message": "열린 탭 추가"
+ },
+ "x1l7tp65": {
+  "message": "스냅샷"
+ },
+ "xakterq": {
+  "message": "별도 창에서 열기"
+ },
+ "x1diyajm": {
+  "message": "가져온 후 노트북 열기"
+ },
+ "xno0i60": {
+  "message": "가져오기로 돌아가기"
+ },
+ "xot8m2g": {
+  "message": "대상 노트북"
+ },
+ "xvmkaj8": {
+  "message": "가져오기 유형"
+ },
+ "x1hzxlnc": {
+  "message": "스튜디오 출력 유형"
+ },
+ "xnhld7e": {
+  "message": "더 많은 추가 방법"
+ },
+ "x1sz3q6n": {
+  "message": "이 창의 모든 웹사이트 탭을 노트북에 추가"
+ },
+ "xb5klvv": {
+  "message": "페이지에서 드래그하여 영역을 캡처하세요(Alt+Shift+S). 스냅샷은 노트북 페이지의 스냅샷에서 검토하고 보낼 수 있습니다."
+ },
+ "x1nzhcgh": {
+  "message": "Google에 로그인되지 않음"
+ },
+ "x1uqcn5m": {
+  "message": "NotebookLM에 사용되는 Google 계정: {name}"
+ },
+ "x4xhk9w": {
+  "message": "NotebookLM용 Google 계정"
+ },
+ "x1cc3n98": {
+  "message": "노트북을 보고 추가할 Google 계정입니다. NotebookTools 로그인과는 별개입니다."
+ },
+ "xjtpxy5": {
+  "message": "사용 중"
+ },
+ "xmqiz5z": {
+  "message": "계정 찾는 중…"
+ },
+ "x1ase21s": {
+  "message": "NotebookLM을 열 수 있는 Google 계정에 로그인되어 있지 않습니다. 먼저 로그인하세요."
+ },
+ "xh0mcml": {
+  "message": "다른 Google 계정 추가"
+ },
+ "x12hhle3": {
+  "message": "계정 확인 중…"
+ },
+ "x83d00l": {
+  "message": "계정 목록 새로고침"
+ },
+ "x1w3cm3z": {
+  "message": "가져오는 동안 이 창을 열어 두거나 {link}."
+ },
+ "xwo57ip": {
+  "message": "별도 창에서 여세요"
+ },
+ "x1pmawfr": {
+  "message": "먼저 캡처할 페이지를 클릭하세요."
+ },
+ "xo0k9tl": {
+  "message": "이 페이지는 캡처할 수 없습니다. 먼저 일반 웹사이트 탭을 여세요."
+ },
+ "x1ifpxkg": {
+  "message": "캡처를 시작할 수 없습니다."
+ },
+ "x5kanp": {
+  "message": "페이지에서 드래그하여 영역을 캡처하세요."
+ },
+ "x77qk76": {
+  "message": "이 창에 추가할 웹사이트 탭이 없습니다."
+ },
+ "xyyjmvy": {
+  "message": "탭 1개 추가 중…"
+ },
+ "xsjaxru": {
+  "message": "탭 {n}개 추가 중…"
+ },
+ "xwqrx57": {
+  "message": "탭 추가 중({i}/{n})… 완료될 때까지 열어 두세요."
+ },
+ "xf1a7gs": {
+  "message": "{n}개를 추가할 수 없습니다."
+ },
+ "x1hhygpp": {
+  "message": "노트북이 가득 찼습니다(소스 한도)."
+ },
+ "xbcrlm2": {
+  "message": "탭 {n}개 중 {done}개를 추가했습니다."
+ },
+ "x1kh6wmh": {
+  "message": "탭을 추가할 수 없습니다."
+ },
+ "x11sq677": {
+  "message": "스냅샷 1개가 대기 중입니다."
+ },
+ "xq45nn9": {
+  "message": "스냅샷 {n}개가 대기 중입니다."
+ },
+ "x1t53f1h": {
+  "message": "노트북 페이지의 스냅샷에서 검토하고 보내세요."
+ },
+ "x1kb81ly": {
+  "message": "Pro 기능"
+ },
+ "x1wk3gv1": {
+  "message": "페이지를 노트북에 추가"
+ },
+ "x16ki8a5": {
+  "message": "동영상을 노트북에 추가"
+ },
+ "x1e1pfht": {
+  "message": "텍스트를 노트북에 추가"
+ },
+ "xo7fto4": {
+  "message": "가져오기"
+ },
+ "x10plsrb": {
+  "message": "선택한 동영상 1개 가져오기"
+ },
+ "xisww6b": {
+  "message": "선택한 동영상 {n}개 가져오기"
+ },
+ "x12log9p": {
+  "message": "가져올 동영상 선택"
+ },
+ "xa58sun": {
+  "message": "재생목록 동영상을 로드할 수 없습니다."
+ },
+ "x1r1zwpv": {
+  "message": "{thing} 열기"
+ },
+ "xgyqj1y": {
+  "message": "노트북 열기"
+ },
+ "x1kpbtd9": {
+  "message": "이 페이지를 가져오고 스튜디오 출력을 한 번에 만드세요."
+ },
+ "x15zjx2z": {
+  "message": "스튜디오를 사용하려면 YouTube 시청 페이지를 여세요."
+ },
+ "x12s791u": {
+  "message": "스튜디오를 사용하려면 기사, 블로그 또는 PDF 페이지를 여세요."
+ },
+ "x1dr0sba": {
+  "message": "일괄 가져오기"
+ },
+ "xdnr1ip": {
+  "message": "YouTube 동영상"
+ },
+ "xllkrgb": {
+  "message": "선택한 텍스트"
+ },
+ "xy7fldf": {
+  "message": "현재 웹페이지"
+ },
+ "x1oo8bhh": {
+  "message": "일괄 가져오기 대기열"
+ },
+ "x1lsqa7q": {
+  "message": "스크린샷 캡처 및 보내기"
+ },
+ "xow8cqe": {
+  "message": "선택한 텍스트 없음"
+ },
+ "x1tvcgfr": {
+  "message": "페이지에서 텍스트를 선택한 후 마우스 오른쪽 버튼 → NotebookLM에 추가를 클릭하세요."
+ },
+ "x1iwlfbf": {
+  "message": "가져올 YouTube 동영상을 여세요."
+ },
+ "x1f7fi1j": {
+  "message": "웹페이지를 열어 NotebookLM 소스로 가져오세요."
+ },
+ "xmh7rv8": {
+  "message": "먼저 YouTube 동영상을 여세요."
+ },
+ "xwh3anw": {
+  "message": "이 페이지는 웹페이지로 가져올 수 없습니다."
+ },
+ "xhp03xz": {
+  "message": "{thing} 만들기"
+ },
+ "x7uzte9": {
+  "message": "{thing} 준비 중…"
+ },
+ "xug60r": {
+  "message": "이 페이지에서는 스튜디오를 사용할 수 없습니다."
+ },
+ "x1a22xvy": {
+  "message": "이 페이지는 가져올 수 없습니다."
+ },
+ "xr6r2e9": {
+  "message": "스튜디오 가져오기에 실패했습니다."
+ },
+ "xc04hhl": {
+  "message": "동영상 1개를 가져왔습니다."
+ },
+ "x1cxclor": {
+  "message": "동영상 {n}개를 가져왔습니다."
+ },
+ "x18dtf3s": {
+  "message": "선택한 텍스트를 찾을 수 없습니다."
+ },
+ "xswebqi": {
+  "message": "노트북 정리: 중복 소스를 찾고 Drive 파일을 새로고침하세요(무료 하루 3회, Pro는 무제한)."
+ },
+ "xtq236z": {
+  "message": "Pro 보기"
+ },
+ "xan1pf7": {
+  "message": "닫기"
+ },
+ "xumv1a0": {
+  "message": "사이드 패널을 로드하지 못했습니다."
+ },
+ "x12ge2y9": {
+  "message": "동영상을 추가했습니다. NotebookLM 처리가 끝나기를 기다리는 중…"
+ },
+ "xmat0v": {
+  "message": "페이지를 추가했습니다. NotebookLM 처리가 끝나기를 기다리는 중…"
+ },
+ "xnf4nce": {
+  "message": "{thing} 만드는 중…"
+ },
+ "x1rz2r7n": {
+  "message": "동영상 추가 중…"
+ },
+ "xmv2kkz": {
+  "message": "페이지 추가 중…"
+ },
+ "x15ujca7": {
+  "message": "{thing} 시작 중…"
+ },
+ "x1h10063": {
+  "message": "{thing} 생성 중…"
+ },
+ "xy99qns": {
+  "message": "동영상을 찾을 수 없습니다. 재생목록 패널을 스크롤하거나 전체 재생목록 페이지를 여세요."
+ },
+ "x1c9kjwf": {
+  "message": "이 YouTube 페이지에서 동영상을 찾을 수 없습니다."
+ },
+ "xs4ids4": {
+  "message": "채널"
+ },
+ "xasqu8b": {
+  "message": "재생목록"
+ },
+ "x1xgul7i": {
+  "message": "먼저 재생목록이나 채널을 로드하세요."
+ },
+ "xq9f63u": {
+  "message": "노트북 준비 중…"
+ },
+ "x1ifchje": {
+  "message": "YouTube 동영상 URL을 찾을 수 없습니다."
+ },
+ "x7j7dcw": {
+  "message": "동영상으로 만들기"
+ },
+ "xddxal9": {
+  "message": "NotebookLM으로 가져오기"
+ },
+ "xoqs28r": {
+  "message": "{app}(으)로 보내기"
+ },
+ "x1c4nphn": {
+  "message": "이 동영상을 NotebookLM 노트북에 소스로 보내기"
+ },
+ "x27712b": {
+  "message": "스튜디오"
+ },
+ "x14hxv97": {
+  "message": "동영상을 가져와 슬라이드, 팟캐스트, 플래시카드 등 만들기"
+ },
+ "xynu7lh": {
+  "message": "노트북 대시보드"
+ },
+ "x1ahx7pb": {
+  "message": "폴더, 태그, 즐겨찾기"
+ },
+ "xua7o8n": {
+  "message": "소스 관리자"
+ },
+ "xcwpq3o": {
+  "message": "스튜디오 파일"
+ },
+ "x137qkax": {
+  "message": "가져올 때 스튜디오 출력 만들기"
+ },
+ "xn1nk2h": {
+  "message": "블로그 메이커"
+ },
+ "x13ynlmr": {
+  "message": "캐러셀 메이커"
+ },
+ "xjpc25o": {
+  "message": "프롬프트 라이브러리"
+ },
+ "x1vnyqai": {
+  "message": "프롬프트 대기열(프롬프트를 순서대로 실행)"
+ },
+ "x4f8xxj": {
+  "message": "채팅 내보내기"
+ },
+ "x1ty7y4c": {
+  "message": "노트북 전체 내보내기(ZIP)"
+ },
+ "x5uqc16": {
+  "message": "노트북 간 소스 비교, 병합, 복사"
+ },
+ "x89pbzv": {
+  "message": "소스의 하이라이트 및 메모"
+ },
+ "x1qp4lh0": {
+  "message": "노트북 대시보드의 일괄 작업"
+ },
+ "x1017idp": {
+  "message": "브랜드 키트: 모든 자료에 내 글꼴, 색상, 로고 적용"
+ },
+ "x12b3e0c": {
+  "message": "무제한 폴더, 태그, 일괄 작업"
+ },
+ "x1nkv2xu": {
+  "message": "무제한 채팅 내보내기(PDF, Word, Markdown, 인용)"
+ },
+ "x1mi98qe": {
+  "message": "무제한 저장 프롬프트, 대기열 25개"
+ },
+ "xovuuek": {
+  "message": "무제한 스냅샷, 블로그 게시물, 캐러셀"
+ },
+ "x1gzz0kx": {
+  "message": "소스 관리자, 노트북 내보내기 및 병합"
+ },
+ "x1aa5cea": {
+  "message": "향후 모든 Pro 기능"
+ },
+ "xcxjut8": {
+  "message": "채팅 내보내기"
+ },
+ "x8693oa": {
+  "message": "스냅샷"
+ },
+ "xtj7fl7": {
+  "message": "소스 관리자 실행"
+ },
+ "x1o3go": {
+  "message": "블로그 게시물 및 캐러셀"
+ },
+ "xsitt89": {
+  "message": "노트북 전체 내보내기"
+ },
+ "x1wm0ulm": {
+  "message": "폴더"
+ },
+ "x1vq54f4": {
+  "message": "태그"
+ },
+ "x1rjysh7": {
+  "message": "저장된 프롬프트"
+ },
+ "xi2ra1q": {
+  "message": "대기열 실행의 프롬프트"
+ },
+ "xpdotyv": {
+  "message": "이 기능"
+ },
+ "x1txxh7f": {
+  "message": "마인드맵"
+ },
+ "x17esnu7": {
+  "message": "슬라이드"
+ },
+ "x1ochtfn": {
+  "message": "팟캐스트"
+ },
+ "x1jj2vhk": {
+  "message": "플래시카드"
+ },
+ "x9ynr4b": {
+  "message": "인포그래픽"
+ },
+ "xxr8ow4": {
+  "message": "출력"
+ },
+ "x1f1rqam": {
+  "message": "일반 텍스트"
+ }
+}

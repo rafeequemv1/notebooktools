@@ -1,1 +1,1388 @@
-{}
+{
+ "extName": {
+  "message": "NotebookTools — Nhập vào NotebookLM"
+ },
+ "extDescription": {
+  "message": "Nhập ChatGPT, Claude, YouTube, X, Reddit, trang web và hơn thế vào NotebookLM, sắp xếp mọi sổ ghi chú trong một bảng."
+ },
+ "extActionTitle": {
+  "message": "NotebookTools — Nhập vào NotebookLM"
+ },
+ "cmdCaptureSnapshot": {
+  "message": "Chụp vùng ảnh (kéo để chọn, sau đó chú thích)"
+ },
+ "settings": {
+  "message": "Cài đặt"
+ },
+ "theme": {
+  "message": "Giao diện"
+ },
+ "themeLight": {
+  "message": "Sáng"
+ },
+ "themeDark": {
+  "message": "Tối"
+ },
+ "language": {
+  "message": "Ngôn ngữ"
+ },
+ "cardTags": {
+  "message": "Thẻ gắn trên thẻ"
+ },
+ "cardTagsHint": {
+  "message": "Chọn nhãn hiển thị trên thẻ và danh sách."
+ },
+ "importButtons": {
+  "message": "Nút nhập trên trang web"
+ },
+ "importButtonsHint": {
+  "message": "Tắt nút Gửi đến NotebookLM trên những trang web bạn không muốn. Tính năng nhập bằng chuột phải và nút trên thanh công cụ vẫn hoạt động."
+ },
+ "done": {
+  "message": "Xong"
+ },
+ "tabImport": {
+  "message": "Nhập"
+ },
+ "tabBulk": {
+  "message": "Hàng loạt"
+ },
+ "tabPrompts": {
+  "message": "Câu lệnh"
+ },
+ "openNotebooks": {
+  "message": "Mở sổ ghi chú"
+ },
+ "yourNotebooks": {
+  "message": "Sổ ghi chú của bạn"
+ },
+ "searchNotebooks": {
+  "message": "Tìm kiếm sổ ghi chú"
+ },
+ "newNotebook": {
+  "message": "Sổ ghi chú mới"
+ },
+ "tabSources": {
+  "message": "Nguồn"
+ },
+ "tabStudio": {
+  "message": "Studio"
+ },
+ "backNotebooks": {
+  "message": "← Sổ ghi chú"
+ },
+ "openInNotebookLM": {
+  "message": "Mở trong NotebookLM"
+ },
+ "tagNotebookSources": {
+  "message": "Số nguồn"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "Nhãn số nguồn trên thẻ sổ ghi chú"
+ },
+ "tagNotebookStudio": {
+  "message": "Số lượng Studio"
+ },
+ "tagNotebookStudioDesc": {
+  "message": "Số lượng kết quả Studio đã lưu trên thẻ"
+ },
+ "tagNotebookFolder": {
+  "message": "Cột thư mục"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "Tên thư mục trong chế độ danh sách"
+ },
+ "tagSourceType": {
+  "message": "Loại nguồn"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Nhãn Web, PDF, YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "Thư mục nguồn"
+ },
+ "tagSourceFolderDesc": {
+  "message": "Nhãn thư mục trên dòng nguồn"
+ },
+ "tagPromptType": {
+  "message": "Loại câu lệnh"
+ },
+ "tagPromptTypeDesc": {
+  "message": "Văn bản, trang trình bày, podcast với câu lệnh của bạn"
+ },
+ "tagPromptCategory": {
+  "message": "Phong cách mẫu"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "Mẫu phong cách kinh doanh, pop, nghệ thuật"
+ },
+ "autoOpen": {
+  "message": "Tự động mở"
+ },
+ "xw9nig3": {
+  "message": "Đăng nhập"
+ },
+ "xmfp3qa": {
+  "message": "Tạo tài khoản"
+ },
+ "xsquy21": {
+  "message": "Đặt lại mật khẩu"
+ },
+ "x1qg1xu0": {
+  "message": "Gửi đường liên kết đặt lại"
+ },
+ "xew9em3": {
+  "message": "Hủy"
+ },
+ "x8l4umz": {
+  "message": "Tiếp tục với Google"
+ },
+ "xpdbnlz": {
+  "message": "hoặc dùng email"
+ },
+ "xinbfc7": {
+  "message": "Email"
+ },
+ "x1g04es": {
+  "message": "Mật khẩu (6 ký tự trở lên)"
+ },
+ "xcf437c": {
+  "message": "Mật khẩu"
+ },
+ "x1djypx2": {
+  "message": "Vui lòng chờ…"
+ },
+ "x1nx7b0z": {
+  "message": "Tạo tài khoản"
+ },
+ "x1qt9b3c": {
+  "message": "Quên mật khẩu?"
+ },
+ "xv8095u": {
+  "message": "Tôi đã có tài khoản"
+ },
+ "xpdsptb": {
+  "message": "Quay lại đăng nhập"
+ },
+ "x7va5tn": {
+  "message": "Free"
+ },
+ "x1xwdqkb": {
+  "message": "Gói Pro"
+ },
+ "xrzoxv2": {
+  "message": "Gói Free"
+ },
+ "x1v9djig": {
+  "message": "Đăng nhập NotebookTools"
+ },
+ "x15nzl87": {
+  "message": "Đăng nhập để giữ gói của bạn trên mọi thiết bị."
+ },
+ "x12niv00": {
+  "message": "Đăng xuất"
+ },
+ "xqxbps8": {
+  "message": "NotebookTools Pro · trọn đời. Cảm ơn bạn!"
+ },
+ "xiu8b2": {
+  "message": "Nâng cấp lên Pro — {price}"
+ },
+ "xihdljx": {
+  "message": "Kiểm tra lại gói"
+ },
+ "x28r6qc": {
+  "message": "Làm mới"
+ },
+ "x4zfbbf": {
+  "message": "Đã nhận thanh toán. Bạn đã dùng gói Pro."
+ },
+ "x1o1vo5p": {
+  "message": "Vẫn đang chờ thanh toán. Nhấp vào Làm mới sau khi thanh toán xong."
+ },
+ "xzuywu": {
+  "message": "Nhập email của bạn."
+ },
+ "x1s7onpk": {
+  "message": "Dùng mật khẩu có ít nhất 6 ký tự."
+ },
+ "x1qt3whi": {
+  "message": "Hãy kiểm tra hộp thư và mở đường liên kết xác nhận, sau đó đăng nhập tại đây."
+ },
+ "xk33whd": {
+  "message": "Nếu email đó có tài khoản, đường liên kết đặt lại sẽ sớm được gửi đến."
+ },
+ "x1h17g40": {
+  "message": "Đã xảy ra lỗi."
+ },
+ "x1wutoh2": {
+  "message": "Đăng nhập Google chưa hoàn tất."
+ },
+ "xuwp5al": {
+  "message": "Thanh toán Pro sắp ra mắt. Trong thời gian chờ, mọi tính năng vẫn hoạt động với gói Free."
+ },
+ "x1yf8dp0": {
+  "message": "Hoàn tất thanh toán trong thẻ mới. Gói của bạn sẽ tự động chuyển sang Pro."
+ },
+ "xoyp43g": {
+  "message": "Tài khoản"
+ },
+ "xvqmn1t": {
+  "message": "Web"
+ },
+ "xh8361q": {
+  "message": "Văn bản"
+ },
+ "x1ms6v2q": {
+  "message": "Thêm các thẻ đang mở hoặc dán đường liên kết để tạo hàng đợi."
+ },
+ "x1vp2qog": {
+  "message": "NotebookLM hỗ trợ khoảng {n} nguồn cho mỗi sổ ghi chú."
+ },
+ "xo600dk": {
+  "message": "Nhập 1 nguồn"
+ },
+ "x1t6t4ke": {
+  "message": "Nhập {n} nguồn"
+ },
+ "x1h1gpqr": {
+  "message": "Hàng đợi nhập"
+ },
+ "xf7b9x5": {
+  "message": "Đã thêm: {n}"
+ },
+ "x1gb2swb": {
+  "message": "Bản trùng lặp đã bỏ qua: {n}"
+ },
+ "x8b77xq": {
+  "message": "Không có thẻ nào có thể nhập trong cửa sổ này."
+ },
+ "xt4lhsa": {
+  "message": "Dán mỗi dòng một URL."
+ },
+ "x1krkuhr": {
+  "message": "Dòng không hợp lệ đã bỏ qua: {n}"
+ },
+ "x1re6dpk": {
+  "message": "Không thể trích xuất đường liên kết tại đây."
+ },
+ "x7go4gm": {
+  "message": "Đang trích xuất đường liên kết từ trang…"
+ },
+ "x28zkcj": {
+  "message": "Không tìm thấy thẻ đang hoạt động."
+ },
+ "x1cv0l5z": {
+  "message": "Không thể trích xuất đường liên kết."
+ },
+ "x1nnzfm3": {
+  "message": "Không tìm thấy đường liên kết nào trên trang này."
+ },
+ "xhizoj": {
+  "message": "Đường liên kết trong nội dung chính: {n} ({ok} có thể nhập). Xem lại bên dưới, sau đó nhấp vào Thêm."
+ },
+ "x22b7em": {
+  "message": "Đường liên kết lấy từ {page}: {n} ({ok} có thể nhập)."
+ },
+ "x1e1z2mg": {
+  "message": "trang này"
+ },
+ "x1m6ghrk": {
+  "message": "Hãy chọn ít nhất một video để nhập."
+ },
+ "x17xjfyb": {
+  "message": "Hãy mở trang /videos của danh sách phát hoặc kênh YouTube trước."
+ },
+ "xzdpr0x": {
+  "message": "Không tìm thấy video. Hãy thử mở trang danh sách phát đầy đủ hoặc cuộn bảng danh sách phát."
+ },
+ "x13qln8r": {
+  "message": "Không tìm thấy video. Hãy mở trang /videos của danh sách phát hoặc kênh trước."
+ },
+ "xb20un4": {
+  "message": "Nhập {n} mục đã chọn vào sổ ghi chú mới"
+ },
+ "x1vgg2sw": {
+  "message": "Nhập mục đã chọn vào sổ ghi chú mới"
+ },
+ "x1msn8d": {
+  "message": "Đang tải video trong danh sách phát…"
+ },
+ "x558x0c": {
+  "message": "Video đã tải: {n}. Bỏ chọn những video bạn không muốn."
+ },
+ "x1m7wu3r": {
+  "message": "Không thể tải trang YouTube."
+ },
+ "xpkltyg": {
+  "message": "Đang đọc video từ YouTube…"
+ },
+ "xw96xhz": {
+  "message": "Video đã thêm: {n}"
+ },
+ "xbluppt": {
+  "message": "Sẽ được chia thành {n} sổ ghi chú"
+ },
+ "xi7ap03": {
+  "message": "Không thể đọc trang YouTube."
+ },
+ "x1j4s1b8": {
+  "message": "Phần {i}/{n}"
+ },
+ "x1yceb52": {
+  "message": "Đang nhập {i}/{n}…"
+ },
+ "x1caiuaw": {
+  "message": "Đã đạt giới hạn nguồn của sổ ghi chú. Đã bỏ qua các mục còn lại."
+ },
+ "x13an2xl": {
+  "message": "Đang tạo \"{name}\"…"
+ },
+ "x7ejafy": {
+  "message": "Đang nhập 1 video…"
+ },
+ "xs1c1im": {
+  "message": "Đang nhập {n} video…"
+ },
+ "x1yz4q51": {
+  "message": "Đang nhập {name}…"
+ },
+ "xlcpjnx": {
+  "message": "Không thể tạo sổ ghi chú cho lần nhập này."
+ },
+ "x1l97tb9": {
+  "message": "Sổ ghi chú: {n}"
+ },
+ "xt8vofh": {
+  "message": "Sổ ghi chú: \"{name}\""
+ },
+ "xqm3lmi": {
+  "message": "Lỗi: {n}"
+ },
+ "x1a3t1vg": {
+  "message": "Đã hủy"
+ },
+ "x1p35j0j": {
+  "message": "Đã nhập danh sách phát xong."
+ },
+ "x1b4rbo9": {
+  "message": "Nhập danh sách phát không thành công."
+ },
+ "x1ahh4el": {
+  "message": "Mở trang /videos của danh sách phát hoặc kênh, rồi nhập chỉ với một lần nhấp."
+ },
+ "x18hr7wf": {
+  "message": "Đã phát hiện danh sách phát. Video sẽ hiển thị bên dưới để xem lại."
+ },
+ "x1ehmkz4": {
+  "message": "Đã phát hiện kênh. Video sẽ hiển thị bên dưới để xem lại."
+ },
+ "x1nw1uw9": {
+  "message": "Hãy thêm nguồn vào hàng đợi trước."
+ },
+ "xu98h94": {
+  "message": "Đang chuẩn bị nhập hàng loạt…"
+ },
+ "x121s4y1": {
+  "message": "Đã xử lý {i}/{n}"
+ },
+ "xsd7krn": {
+  "message": "Đã bỏ qua: {n}"
+ },
+ "x14mmqkl": {
+  "message": "Đã nhập hàng loạt xong."
+ },
+ "x1hp13l3": {
+  "message": "Nhập hàng loạt không thành công."
+ },
+ "xwqtcgz": {
+  "message": "Không tìm thấy đường liên kết nào trong tệp đó."
+ },
+ "xjae5ug": {
+  "message": "Nhấp vào Tệp CSV để chọn tệp."
+ },
+ "x1p6wb16": {
+  "message": "Đã chuyển các mục lỗi về hàng đợi."
+ },
+ "xlolh1n": {
+  "message": "Sẽ hủy sau mục hiện tại…"
+ },
+ "x14ei6rd": {
+  "message": "Danh sách phát / kênh"
+ },
+ "x1x3f3yk": {
+  "message": "Tải từ thẻ"
+ },
+ "xwnjk2s": {
+  "message": "Tất cả"
+ },
+ "xdeku7v": {
+  "message": "Không có"
+ },
+ "x1lgsthi": {
+  "message": "Thêm vào hàng đợi"
+ },
+ "x1uca219": {
+  "message": "Thêm đường liên kết"
+ },
+ "x1ee0e9g": {
+  "message": "Từ trang"
+ },
+ "x13trunn": {
+  "message": "Thẻ đang mở"
+ },
+ "x13y023v": {
+  "message": "Tệp CSV"
+ },
+ "x17rv3f8": {
+  "message": "Thêm"
+ },
+ "x16wbfbs": {
+  "message": "Hàng đợi"
+ },
+ "x1dmiqpj": {
+  "message": "0 mục"
+ },
+ "x9c35st": {
+  "message": "Xóa"
+ },
+ "xzkouah": {
+  "message": "Thử lại"
+ },
+ "x1aeugy": {
+  "message": "Xóa"
+ },
+ "x17rbhhc": {
+  "message": "Sổ ghi chú"
+ },
+ "xo1xbiv": {
+  "message": "Mọi đường liên kết trên trang hiện tại"
+ },
+ "x1rsodah": {
+  "message": "Mọi thẻ trang web trong cửa sổ này"
+ },
+ "xq8m3ar": {
+  "message": "Nhập mọi đường liên kết trong tệp CSV hoặc tệp văn bản"
+ },
+ "xkdl869": {
+  "message": "Dán đường liên kết"
+ },
+ "xol9ej1": {
+  "message": "Hoặc dán đường liên kết, mỗi dòng một liên kết"
+ },
+ "x8alu0v": {
+  "message": "Tìm kiếm sổ ghi chú"
+ },
+ "x1jf20v5": {
+  "message": "Tên sổ ghi chú mới"
+ },
+ "xyrodo3": {
+  "message": "Hoặc tạo sổ ghi chú mới"
+ },
+ "x9fzdrb": {
+  "message": "Tiếng Anh {n}"
+ },
+ "xs3q14d": {
+  "message": "Đang tải sổ ghi chú…"
+ },
+ "x46mhkz": {
+  "message": "Không thể tải sổ ghi chú."
+ },
+ "xpmuhi7": {
+  "message": "Đang tạo sổ ghi chú…"
+ },
+ "x1bvwpqp": {
+  "message": "Chọn sổ ghi chú hoặc nhập tên mới."
+ },
+ "xqke2lr": {
+  "message": "Chuyển sổ ghi chú này vào thư mục"
+ },
+ "x8enmia": {
+  "message": "Thư mục: {name}. Chuyển sổ ghi chú này vào thư mục"
+ },
+ "x1c6lasb": {
+  "message": "không có"
+ },
+ "x1q0oot": {
+  "message": "Thư mục"
+ },
+ "x1133536": {
+  "message": "Gắn thẻ sổ ghi chú này"
+ },
+ "xxenutn": {
+  "message": "Thẻ: {names}. Gắn thẻ sổ ghi chú này"
+ },
+ "xwy2g8w": {
+  "message": "Thẻ"
+ },
+ "x1hwar2e": {
+  "message": "Xóa khỏi mục yêu thích"
+ },
+ "x2pfr4k": {
+  "message": "Thêm vào mục yêu thích"
+ },
+ "xyithwt": {
+  "message": "Yêu thích"
+ },
+ "xahajrc": {
+  "message": "Chưa phân loại"
+ },
+ "x4e3gu3": {
+  "message": "Chuyển vào thư mục"
+ },
+ "x16jal5f": {
+  "message": "Thư mục mới…"
+ },
+ "x1blejln": {
+  "message": "Đã chuyển vào {folder}"
+ },
+ "x15h6poa": {
+  "message": "Đã chuyển vào Chưa phân loại"
+ },
+ "xqbr0wl": {
+  "message": "Chưa có thẻ nào"
+ },
+ "x1xrjlvp": {
+  "message": "Thẻ mới…"
+ },
+ "xdgt6sw": {
+  "message": "Chưa có câu trả lời. Hãy đặt câu hỏi trong cuộc trò chuyện trước."
+ },
+ "x1vxljso": {
+  "message": "Chưa có cuộc trò chuyện. Hãy đặt câu hỏi trong cuộc trò chuyện trước."
+ },
+ "xaq6zxh": {
+  "message": "PDF (sẵn sàng để in)"
+ },
+ "xajc7lu": {
+  "message": "Sao chép kèm trích dẫn"
+ },
+ "xpt5923": {
+  "message": "Sao chép cuộc trò chuyện dưới dạng Markdown"
+ },
+ "x1rrj1ur": {
+  "message": "Nguồn và ghi chú (ZIP)"
+ },
+ "x1tbywvh": {
+  "message": "Câu trả lời cuối"
+ },
+ "x1ctadt6": {
+  "message": "Toàn bộ cuộc trò chuyện"
+ },
+ "x8da259": {
+  "message": "Toàn bộ sổ ghi chú"
+ },
+ "x11ogvyk": {
+  "message": "Tính năng xuất vẫn đang tải. Hãy thử lại sau giây lát."
+ },
+ "x560vuh": {
+  "message": "Đã mở chế độ xem PDF. Chọn Lưu dưới dạng PDF."
+ },
+ "x23ljng": {
+  "message": "Đã xuất {file}"
+ },
+ "x1914xwr": {
+  "message": "cuộc trò chuyện"
+ },
+ "x1rlkk9e": {
+  "message": "Xuất không thành công."
+ },
+ "x1rey89a": {
+  "message": "Sổ ghi chú này"
+ },
+ "x1ddm4xm": {
+  "message": "Tất cả sổ ghi chú"
+ },
+ "x1knvpku": {
+  "message": "Thư mục, thẻ và tìm kiếm trong bảng"
+ },
+ "x1efch1v": {
+  "message": "Quản lý câu lệnh của tôi"
+ },
+ "xktdb8o": {
+  "message": "Cài đặt"
+ },
+ "xbe836q": {
+  "message": "Tài khoản · Pro"
+ },
+ "xooktq9": {
+  "message": "Tài khoản · Free"
+ },
+ "xyybnu1": {
+  "message": "Pro đang hoạt động trên trình duyệt này"
+ },
+ "x1ts2mo4": {
+  "message": "Đăng nhập hoặc nâng cấp lên Pro"
+ },
+ "x1x5os1s": {
+  "message": "Hiện tên nút"
+ },
+ "x1sqt1kf": {
+  "message": "Ẩn tên nút"
+ },
+ "xdum0fr": {
+  "message": "Phím tắt"
+ },
+ "x1i1j87f": {
+  "message": "Xem lại phần giới thiệu"
+ },
+ "xcs25iw": {
+  "message": "Trợ giúp và hỗ trợ"
+ },
+ "xy5il7r": {
+  "message": "Báo cáo sự cố"
+ },
+ "x1y17nv5": {
+  "message": "Gửi email cho chúng tôi kèm phiên bản và trang này"
+ },
+ "x1sh99lf": {
+  "message": "Xuất"
+ },
+ "xbhe7gs": {
+  "message": "Hàng đợi câu lệnh"
+ },
+ "xoa7l0v": {
+  "message": "Chèn câu lệnh"
+ },
+ "xd8ye49": {
+  "message": "/ trong khung trò chuyện"
+ },
+ "x1b2xlaz": {
+  "message": "Đóng mọi trình đơn hoặc bảng điều khiển"
+ },
+ "x1sl0lnz": {
+  "message": "Đã mở câu lệnh của bạn trong thẻ mới."
+ },
+ "xn6koya": {
+  "message": "Đã mở tất cả sổ ghi chú trong thẻ mới."
+ },
+ "x1mvmoyt": {
+  "message": "Bài đăng blog"
+ },
+ "x10t68p2": {
+  "message": "kèm hình ảnh trang trình bày"
+ },
+ "x1nnm0r7": {
+  "message": "Băng chuyền"
+ },
+ "x19twxp8": {
+  "message": "từ bản trình bày"
+ },
+ "xz5d7y2": {
+  "message": "Ảnh chụp"
+ },
+ "x1scnl4s": {
+  "message": "chụp, xem lại, viết"
+ },
+ "xfaevc": {
+  "message": "Chỉnh sửa bản trình bày"
+ },
+ "x1m6hkql": {
+  "message": "văn bản có thể chỉnh sửa, PowerPoint"
+ },
+ "xmw5pv4": {
+  "message": "Chỉnh sửa đồ họa thông tin"
+ },
+ "x1gg9aen": {
+  "message": "văn bản có thể chỉnh sửa, PNG"
+ },
+ "xuugo93": {
+  "message": "Xuất thẻ ghi nhớ và bài kiểm tra"
+ },
+ "x1qcm2zx": {
+  "message": "Anki, Quizlet, Kahoot, in"
+ },
+ "xf5lbq2": {
+  "message": "Tạo từ sổ ghi chú này"
+ },
+ "x7670du": {
+  "message": "Chưa có tin nhắn nào để sao chép."
+ },
+ "x1cuml3c": {
+  "message": "Đã sao chép 1 tin nhắn dưới dạng Markdown"
+ },
+ "xv766l2": {
+  "message": "Đã sao chép {n} tin nhắn dưới dạng Markdown"
+ },
+ "x1bana5z": {
+  "message": "Không thể sao chép cuộc trò chuyện."
+ },
+ "xcfzmk8": {
+  "message": "Câu lệnh"
+ },
+ "x1bsmd03": {
+  "message": "Nhập / trong khung trò chuyện"
+ },
+ "x12s6vt": {
+  "message": "Lưu văn bản trong khung trò chuyện thành câu lệnh"
+ },
+ "x1s3oo5u": {
+  "message": "Hãy viết câu lệnh trong khung trò chuyện trước"
+ },
+ "xgnh74r": {
+  "message": "Chạy nhiều câu lệnh liên tiếp"
+ },
+ "x1d8l53b": {
+  "message": "Mở trong thẻ mới"
+ },
+ "x1yeev2w": {
+  "message": "Tính năng xuất thẻ ghi nhớ vẫn đang tải. Hãy thử lại sau giây lát."
+ },
+ "x1mxtogd": {
+  "message": "Không thể mở tính năng xuất thẻ ghi nhớ."
+ },
+ "xu5jgbx": {
+  "message": "Hàng đợi câu lệnh vẫn đang tải. Hãy thử lại sau giây lát."
+ },
+ "xxv1qcj": {
+  "message": "Không tìm thấy khung trò chuyện."
+ },
+ "x1a1vlid": {
+  "message": "Xóa nội dung khung trò chuyện để chọn câu lệnh, hoặc lưu văn bản này thành câu lệnh."
+ },
+ "xpxw2vi": {
+  "message": "Hãy viết hoặc dán câu lệnh vào khung trò chuyện trước."
+ },
+ "x1a349u4": {
+  "message": "Đặt tên cho câu lệnh"
+ },
+ "x1r33sgu": {
+  "message": "Câu lệnh chưa đặt tên"
+ },
+ "xarohi9": {
+  "message": "Đã lưu \"{name}\". Nhập / để dùng trong mọi sổ ghi chú."
+ },
+ "x14tsh17": {
+  "message": "Không thể lưu câu lệnh."
+ },
+ "xwvh4xh": {
+  "message": "{name} vẫn đang tải. Hãy thử lại sau giây lát."
+ },
+ "x1nufuae": {
+  "message": "Quản lý"
+ },
+ "x1s4j38w": {
+  "message": "Tệp"
+ },
+ "x5gvay": {
+  "message": "Công cụ nguồn"
+ },
+ "x1iis6i6": {
+  "message": "Quản lý nguồn: tìm kiếm, lọc, tìm bản trùng lặp, đồng bộ lại và xóa"
+ },
+ "x9s8uji": {
+  "message": "Công cụ sổ ghi chú và trò chuyện"
+ },
+ "x192z1ng": {
+  "message": "Chèn hoặc lưu câu lệnh, hoặc chạy hàng đợi câu lệnh (nhập / trong khung trò chuyện)"
+ },
+ "x6xpn2n": {
+  "message": "Xuất câu trả lời cuối, toàn bộ cuộc trò chuyện hoặc sổ ghi chú"
+ },
+ "xzyj6cv": {
+  "message": "NotebookTools: tất cả sổ ghi chú, câu lệnh của tôi, cài đặt, phím tắt và trợ giúp"
+ },
+ "x1jewgue": {
+  "message": "Trình đơn NotebookTools"
+ },
+ "x1ajhrns": {
+  "message": "Công cụ Studio"
+ },
+ "x196u3hy": {
+  "message": "Tệp Studio: tìm kiếm, mở, tải xuống và xóa"
+ },
+ "x16gte2l": {
+  "message": "Tạo"
+ },
+ "x1t12f9c": {
+  "message": "Bài đăng blog, băng chuyền, ảnh chụp, chỉnh sửa trang trình bày hoặc đồ họa thông tin, xuất thẻ ghi nhớ"
+ },
+ "xuhbht8": {
+  "message": "Sắp xếp"
+ },
+ "x1ur1sqf": {
+  "message": "Gắn dấu sao, đặt vào thư mục và thêm thẻ cho sổ ghi chú này. Xem tất cả trong bảng sổ ghi chú."
+ },
+ "xh9g7dz": {
+  "message": "Chèn câu lệnh đã lưu (hoặc nhập / trong khung trò chuyện), lưu câu lệnh của riêng bạn và chạy nhiều câu liên tiếp bằng hàng đợi câu lệnh."
+ },
+ "xhptrtn": {
+  "message": "Lưu câu trả lời hoặc toàn bộ cuộc trò chuyện dưới dạng PDF, Word hoặc Markdown, hoặc tải xuống nguồn của sổ ghi chú."
+ },
+ "x1hp05oj": {
+  "message": "Tạo bài đăng blog hoặc băng chuyền, chỉnh sửa bản trình bày và đồ họa thông tin, xuất thẻ ghi nhớ sang Anki hoặc Quizlet."
+ },
+ "x4pgzos": {
+  "message": "Mẹo NotebookTools: {title}"
+ },
+ "x1omqhoh": {
+  "message": "{i}/{n}"
+ },
+ "x1hpqu3m": {
+  "message": "Bỏ qua"
+ },
+ "x13cn9g1": {
+  "message": "Xong"
+ },
+ "x1padbm0": {
+  "message": "Tiếp"
+ },
+ "xymrab2": {
+  "message": "Sao chép văn bản sang NotebookLM"
+ },
+ "x18egysi": {
+  "message": "Gửi đến NotebookLM"
+ },
+ "x1oi2po1": {
+  "message": "Đã lưu dưới dạng văn bản và sẽ không đồng bộ. Để có nguồn đồng bộ, hãy thêm từ Google Drive trong NotebookLM."
+ },
+ "x1yib8m": {
+  "message": "Chưa có gì để nhập trên trang này."
+ },
+ "x1pmsozp": {
+  "message": "Gửi cuộc trò chuyện này đến sổ ghi chú NotebookLM làm nguồn"
+ },
+ "x1gfd4pt": {
+  "message": "Gửi trang này đến sổ ghi chú NotebookLM làm nguồn"
+ },
+ "xvi6fqt": {
+  "message": "Thêm vào"
+ },
+ "x1m9oq84": {
+  "message": "Làm mới danh sách"
+ },
+ "x1dzgc4i": {
+  "message": "Hoặc tạo sổ ghi chú mới"
+ },
+ "x3nn2k5": {
+  "message": "Gửi đến sổ ghi chú"
+ },
+ "xjwa7pw": {
+  "message": "Không thể đọc tài liệu này. Hãy đảm bảo bạn đã đăng nhập và có quyền tải xuống."
+ },
+ "xuo2kx7": {
+  "message": "Tài liệu này trống."
+ },
+ "x1q0c7rm": {
+  "message": "Không có gì để nhập. Hãy đóng bảng này và thử lại."
+ },
+ "x1wvusj8": {
+  "message": "Tài liệu"
+ },
+ "xylgjju": {
+  "message": "Đang đọc tài liệu…"
+ },
+ "x17o4v1i": {
+  "message": "Cuộc trò chuyện"
+ },
+ "x1erwiku": {
+  "message": "Đang chuẩn bị nhập…"
+ },
+ "x1boqffu": {
+  "message": "Không có gì để nhập."
+ },
+ "x8dosya": {
+  "message": "Đang gửi đến NotebookLM…"
+ },
+ "xpuorbl": {
+  "message": "Đã thêm vào \"{name}\""
+ },
+ "x7kxmp9": {
+  "message": "Nhập không thành công."
+ },
+ "xjmxnnq": {
+  "message": "Không thể tải nội dung."
+ },
+ "x1jo9kng": {
+  "message": "Đã tải bản sao lưu xuống. Câu lệnh: {prompts}, thư mục: {folders}."
+ },
+ "xxkb4kv": {
+  "message": "Đây không phải tệp sao lưu NotebookTools."
+ },
+ "x1csfoi5": {
+  "message": "Tệp sao lưu trống."
+ },
+ "x1hl2t16": {
+  "message": "Thay thế câu lệnh, thư mục, thẻ, mục yêu thích và cài đặt hiện tại bằng bản sao lưu này?"
+ },
+ "xsyofyj": {
+  "message": "Đã khôi phục bản sao lưu."
+ },
+ "xyjmlsq": {
+  "message": "Không thể khôi phục bản sao lưu."
+ },
+ "xu7yhom": {
+  "message": "Trắng"
+ },
+ "xj8m6w5": {
+  "message": "Tối"
+ },
+ "xrx2n3b": {
+  "message": "Xanh nửa đêm"
+ },
+ "xidrfht": {
+  "message": "Giống trình duyệt"
+ },
+ "xmkrrwi": {
+  "message": "Sao lưu dữ liệu"
+ },
+ "x1krsh6g": {
+  "message": "Câu lệnh, hàng đợi câu lệnh, thư mục, thẻ, mục yêu thích và cài đặt của bạn chỉ được lưu trong trình duyệt này. Hãy tải tệp sao lưu xuống để giữ an toàn hoặc chuyển sang máy tính khác."
+ },
+ "xqtrymx": {
+  "message": "Tải bản sao lưu xuống"
+ },
+ "x16fq72b": {
+  "message": "Khôi phục từ bản sao lưu…"
+ },
+ "x12ludo1": {
+  "message": "Mới"
+ },
+ "xr9pwx2": {
+  "message": "Đăng nhập NotebookLM"
+ },
+ "x1vvro2c": {
+  "message": "Chọn sổ ghi chú"
+ },
+ "x1jb1ovs": {
+  "message": "Không có sổ ghi chú phù hợp."
+ },
+ "x1s2f33a": {
+  "message": "Đang tải sổ ghi chú của bạn…"
+ },
+ "x16t2ogf": {
+  "message": "Đăng nhập NotebookLM trong trình duyệt này, sau đó làm mới."
+ },
+ "x1nfdgj4": {
+  "message": "Chưa có sổ ghi chú nào."
+ },
+ "x12qyi0q": {
+  "message": "Thêm vào sổ ghi chú"
+ },
+ "x1fn0bdg": {
+  "message": "Dùng"
+ },
+ "x3g61ns": {
+  "message": "Sổ ghi chú mới…"
+ },
+ "x1rvcufp": {
+  "message": "Mở sổ ghi chú sau khi nhập"
+ },
+ "x19lhxu8": {
+  "message": "Tài khoản NotebookLM"
+ },
+ "xvyewnp": {
+  "message": "Đang kiểm tra…"
+ },
+ "x7acg4s": {
+  "message": "Tải lại"
+ },
+ "x1bzasa9": {
+  "message": "Đồng thời tạo trong Studio"
+ },
+ "xyavjmk": {
+  "message": "Mở sổ ghi chú trong thẻ mới"
+ },
+ "x1ryquy8": {
+  "message": "Thẻ đang mở"
+ },
+ "x1l7tp65": {
+  "message": "Ảnh chụp"
+ },
+ "xakterq": {
+  "message": "Mở trong cửa sổ riêng"
+ },
+ "x1diyajm": {
+  "message": "Mở sổ ghi chú sau khi nhập"
+ },
+ "xno0i60": {
+  "message": "Quay lại nhập"
+ },
+ "xot8m2g": {
+  "message": "Sổ ghi chú đích"
+ },
+ "xvmkaj8": {
+  "message": "Loại nhập"
+ },
+ "x1hzxlnc": {
+  "message": "Loại kết quả Studio"
+ },
+ "xnhld7e": {
+  "message": "Thêm cách khác để thêm"
+ },
+ "x1sz3q6n": {
+  "message": "Thêm mọi thẻ trang web trong cửa sổ này vào sổ ghi chú"
+ },
+ "xb5klvv": {
+  "message": "Kéo trên trang để chụp một vùng (Alt+Shift+S). Xem lại và gửi ảnh chụp từ mục Ảnh chụp trên trang sổ ghi chú."
+ },
+ "x1nzhcgh": {
+  "message": "Chưa đăng nhập Google"
+ },
+ "x1uqcn5m": {
+  "message": "Tài khoản Google dùng cho NotebookLM: {name}"
+ },
+ "x4xhk9w": {
+  "message": "Tài khoản Google cho NotebookLM"
+ },
+ "x1cc3n98": {
+  "message": "Tài khoản Google có sổ ghi chú mà bạn xem và thêm vào. Tách biệt với tài khoản đăng nhập NotebookTools."
+ },
+ "xjtpxy5": {
+  "message": "Đang dùng"
+ },
+ "xmqiz5z": {
+  "message": "Đang tìm tài khoản…"
+ },
+ "x1ase21s": {
+  "message": "Không có tài khoản Google đã đăng nhập nào mở được NotebookLM. Hãy đăng nhập trước."
+ },
+ "xh0mcml": {
+  "message": "Thêm tài khoản Google khác"
+ },
+ "x12hhle3": {
+  "message": "Đang kiểm tra tài khoản…"
+ },
+ "x83d00l": {
+  "message": "Làm mới danh sách tài khoản"
+ },
+ "x1w3cm3z": {
+  "message": "Hãy giữ cửa sổ này mở trong khi nhập, hoặc {link}."
+ },
+ "xwo57ip": {
+  "message": "mở trong cửa sổ riêng"
+ },
+ "x1pmawfr": {
+  "message": "Hãy nhấp vào trang bạn muốn chụp trước."
+ },
+ "xo0k9tl": {
+  "message": "Không thể chụp trang này. Hãy mở một thẻ trang web thông thường trước."
+ },
+ "x1ifpxkg": {
+  "message": "Không thể bắt đầu chụp."
+ },
+ "x5kanp": {
+  "message": "Kéo trên trang để chụp một vùng."
+ },
+ "x77qk76": {
+  "message": "Không có thẻ trang web nào để thêm trong cửa sổ này."
+ },
+ "xyyjmvy": {
+  "message": "Đang thêm 1 thẻ…"
+ },
+ "xsjaxru": {
+  "message": "Đang thêm {n} thẻ…"
+ },
+ "xwqrx57": {
+  "message": "Đang thêm thẻ {i}/{n}… hãy giữ cửa sổ này mở cho đến khi xong."
+ },
+ "xf1a7gs": {
+  "message": "Không thể thêm {n} mục."
+ },
+ "x1hhygpp": {
+  "message": "Sổ ghi chú đã đầy (giới hạn nguồn)."
+ },
+ "xbcrlm2": {
+  "message": "Đã thêm {done}/{n} thẻ."
+ },
+ "x1kh6wmh": {
+  "message": "Không thể thêm các thẻ."
+ },
+ "x11sq677": {
+  "message": "1 ảnh chụp đang chờ."
+ },
+ "xq45nn9": {
+  "message": "{n} ảnh chụp đang chờ."
+ },
+ "x1t53f1h": {
+  "message": "Xem lại và gửi từ mục Ảnh chụp trên trang sổ ghi chú."
+ },
+ "x1kb81ly": {
+  "message": "Tính năng Pro"
+ },
+ "x1wk3gv1": {
+  "message": "Thêm trang vào sổ ghi chú"
+ },
+ "x16ki8a5": {
+  "message": "Thêm video vào sổ ghi chú"
+ },
+ "x1e1pfht": {
+  "message": "Thêm văn bản vào sổ ghi chú"
+ },
+ "xo7fto4": {
+  "message": "Nhập"
+ },
+ "x10plsrb": {
+  "message": "Nhập 1 video đã chọn"
+ },
+ "xisww6b": {
+  "message": "Nhập {n} video đã chọn"
+ },
+ "x12log9p": {
+  "message": "Chọn video để nhập"
+ },
+ "xa58sun": {
+  "message": "Không thể tải video trong danh sách phát."
+ },
+ "x1r1zwpv": {
+  "message": "Mở {thing}"
+ },
+ "xgyqj1y": {
+  "message": "Mở sổ ghi chú"
+ },
+ "x1kpbtd9": {
+  "message": "Nhập trang này và tạo kết quả Studio chỉ trong một bước."
+ },
+ "x15zjx2z": {
+  "message": "Mở trang xem YouTube để dùng Studio."
+ },
+ "x12s791u": {
+  "message": "Mở trang bài viết, blog hoặc PDF để dùng Studio."
+ },
+ "x1dr0sba": {
+  "message": "Nhập hàng loạt"
+ },
+ "xdnr1ip": {
+  "message": "Video YouTube"
+ },
+ "xllkrgb": {
+  "message": "Văn bản đã chọn"
+ },
+ "xy7fldf": {
+  "message": "Trang web hiện tại"
+ },
+ "x1oo8bhh": {
+  "message": "Hàng đợi nhập hàng loạt"
+ },
+ "x1lsqa7q": {
+  "message": "Chụp và gửi ảnh màn hình"
+ },
+ "xow8cqe": {
+  "message": "Chưa chọn văn bản"
+ },
+ "x1tvcgfr": {
+  "message": "Bôi đen văn bản trên trang, sau đó nhấp chuột phải → Thêm vào NotebookLM."
+ },
+ "x1iwlfbf": {
+  "message": "Mở một video YouTube để nhập."
+ },
+ "x1f7fi1j": {
+  "message": "Mở bất kỳ trang web nào để nhập làm nguồn NotebookLM."
+ },
+ "xmh7rv8": {
+  "message": "Hãy mở một video YouTube trước."
+ },
+ "xwh3anw": {
+  "message": "Không thể nhập trang này dưới dạng trang web."
+ },
+ "xhp03xz": {
+  "message": "Tạo {thing}"
+ },
+ "x7uzte9": {
+  "message": "Đang chuẩn bị {thing}…"
+ },
+ "xug60r": {
+  "message": "Studio không khả dụng cho trang này."
+ },
+ "x1a22xvy": {
+  "message": "Không thể nhập trang này."
+ },
+ "xr6r2e9": {
+  "message": "Nhập Studio không thành công."
+ },
+ "xc04hhl": {
+  "message": "Đã nhập 1 video."
+ },
+ "x1cxclor": {
+  "message": "Đã nhập {n} video."
+ },
+ "x18dtf3s": {
+  "message": "Không tìm thấy văn bản đã chọn."
+ },
+ "xswebqi": {
+  "message": "Giữ sổ ghi chú gọn gàng: tìm nguồn trùng lặp và làm mới tệp Drive (miễn phí 3 lần/ngày, không giới hạn với Pro)."
+ },
+ "xtq236z": {
+  "message": "Xem Pro"
+ },
+ "xan1pf7": {
+  "message": "Đóng"
+ },
+ "xumv1a0": {
+  "message": "Không tải được bảng điều khiển bên."
+ },
+ "x12ge2y9": {
+  "message": "Đã thêm video. Đang chờ NotebookLM xử lý xong…"
+ },
+ "xmat0v": {
+  "message": "Đã thêm trang. Đang chờ NotebookLM xử lý xong…"
+ },
+ "xnf4nce": {
+  "message": "Đang tạo {thing}…"
+ },
+ "x1rz2r7n": {
+  "message": "Đang thêm video…"
+ },
+ "xmv2kkz": {
+  "message": "Đang thêm trang…"
+ },
+ "x15ujca7": {
+  "message": "Đang bắt đầu {thing}…"
+ },
+ "x1h10063": {
+  "message": "Đang tạo {thing}…"
+ },
+ "xy99qns": {
+  "message": "Không tìm thấy video. Hãy cuộn bảng danh sách phát hoặc mở trang danh sách phát đầy đủ."
+ },
+ "x1c9kjwf": {
+  "message": "Không tìm thấy video nào trên trang YouTube này."
+ },
+ "xs4ids4": {
+  "message": "Kênh"
+ },
+ "xasqu8b": {
+  "message": "Danh sách phát"
+ },
+ "x1xgul7i": {
+  "message": "Hãy tải danh sách phát hoặc kênh trước."
+ },
+ "xq9f63u": {
+  "message": "Đang chuẩn bị sổ ghi chú…"
+ },
+ "x1ifchje": {
+  "message": "Không tìm thấy URL video YouTube."
+ },
+ "x7j7dcw": {
+  "message": "Tạo từ video"
+ },
+ "xddxal9": {
+  "message": "Nhập vào NotebookLM"
+ },
+ "xoqs28r": {
+  "message": "Gửi đến {app}"
+ },
+ "x1c4nphn": {
+  "message": "Gửi video này đến sổ ghi chú NotebookLM làm nguồn"
+ },
+ "x27712b": {
+  "message": "Studio"
+ },
+ "x14hxv97": {
+  "message": "Nhập video và tạo trang trình bày, podcast, thẻ ghi nhớ, v.v."
+ },
+ "xynu7lh": {
+  "message": "Trang tổng quan sổ ghi chú"
+ },
+ "x1ahx7pb": {
+  "message": "Thư mục, thẻ và mục yêu thích"
+ },
+ "xua7o8n": {
+  "message": "Trình quản lý nguồn"
+ },
+ "xcwpq3o": {
+  "message": "Tệp Studio"
+ },
+ "x137qkax": {
+  "message": "Tạo kết quả Studio khi nhập"
+ },
+ "xn1nk2h": {
+  "message": "Tạo blog"
+ },
+ "x13ynlmr": {
+  "message": "Tạo băng chuyền"
+ },
+ "xjpc25o": {
+  "message": "Thư viện câu lệnh"
+ },
+ "x1vnyqai": {
+  "message": "Hàng đợi câu lệnh (chạy lần lượt từng câu lệnh)"
+ },
+ "x4f8xxj": {
+  "message": "Xuất cuộc trò chuyện"
+ },
+ "x1ty7y4c": {
+  "message": "Xuất toàn bộ sổ ghi chú (ZIP)"
+ },
+ "x5uqc16": {
+  "message": "So sánh, hợp nhất và sao chép nguồn giữa các sổ ghi chú"
+ },
+ "x89pbzv": {
+  "message": "Đánh dấu và ghi chú trên nguồn"
+ },
+ "x1qp4lh0": {
+  "message": "Thao tác hàng loạt trong trang tổng quan sổ ghi chú"
+ },
+ "x1017idp": {
+  "message": "Bộ nhận diện thương hiệu: phông chữ, màu sắc và logo của bạn trên mọi bản trình bày"
+ },
+ "x12b3e0c": {
+  "message": "Thư mục, thẻ và thao tác hàng loạt không giới hạn"
+ },
+ "x1nkv2xu": {
+  "message": "Xuất cuộc trò chuyện không giới hạn (PDF, Word, Markdown, trích dẫn)"
+ },
+ "x1mi98qe": {
+  "message": "Câu lệnh đã lưu không giới hạn, hàng đợi 25 câu"
+ },
+ "xovuuek": {
+  "message": "Ảnh chụp, bài đăng blog và băng chuyền không giới hạn"
+ },
+ "x1gzz0kx": {
+  "message": "Trình quản lý nguồn, xuất và hợp nhất sổ ghi chú"
+ },
+ "x1aa5cea": {
+  "message": "Mọi tính năng Pro trong tương lai"
+ },
+ "xcxjut8": {
+  "message": "lượt xuất cuộc trò chuyện"
+ },
+ "x8693oa": {
+  "message": "ảnh chụp"
+ },
+ "xtj7fl7": {
+  "message": "lượt chạy trình quản lý nguồn"
+ },
+ "x1o3go": {
+  "message": "bài đăng blog và băng chuyền"
+ },
+ "xsitt89": {
+  "message": "lượt xuất toàn bộ sổ ghi chú"
+ },
+ "x1wm0ulm": {
+  "message": "thư mục"
+ },
+ "x1vq54f4": {
+  "message": "thẻ"
+ },
+ "x1rjysh7": {
+  "message": "câu lệnh đã lưu"
+ },
+ "xi2ra1q": {
+  "message": "câu lệnh trong một lượt chạy hàng đợi"
+ },
+ "xpdotyv": {
+  "message": "Tính năng này"
+ },
+ "x1txxh7f": {
+  "message": "Bản đồ tư duy"
+ },
+ "x17esnu7": {
+  "message": "Trang trình bày"
+ },
+ "x1ochtfn": {
+  "message": "Podcast"
+ },
+ "x1jj2vhk": {
+  "message": "Thẻ ghi nhớ"
+ },
+ "x9ynr4b": {
+  "message": "Đồ họa thông tin"
+ },
+ "xxr8ow4": {
+  "message": "kết quả"
+ },
+ "x1f1rqam": {
+  "message": "Văn bản thuần túy"
+ }
+}

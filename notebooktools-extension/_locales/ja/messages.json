@@ -1,4 +1,16 @@
 {
+ "extName": {
+  "message": "NotebookTools — NotebookLM にインポート"
+ },
+ "extDescription": {
+  "message": "ChatGPT、Claude、YouTube、X、Reddit、ウェブページなどを NotebookLM にインポートし、すべてのノートブックを 1 つの表で整理。"
+ },
+ "extActionTitle": {
+  "message": "NotebookTools — NotebookLM にインポート"
+ },
+ "cmdCaptureSnapshot": {
+  "message": "スナップショット範囲を撮影（ドラッグで選択して注釈を追加）"
+ },
  "settings": {
   "message": "設定"
  },
@@ -68,6 +80,12 @@
  "tagNotebookSourcesDesc": {
   "message": "カードのソース数"
  },
+ "tagNotebookStudio": {
+  "message": "Studio の出力数"
+ },
+ "tagNotebookStudioDesc": {
+  "message": "カードに Studio 出力数をキャッシュ表示"
+ },
  "tagNotebookFolder": {
   "message": "フォルダ列"
  },
@@ -100,5 +118,1271 @@
  },
  "autoOpen": {
   "message": "自動で開く"
+ },
+ "xw9nig3": {
+  "message": "ログイン"
+ },
+ "xmfp3qa": {
+  "message": "アカウントを作成"
+ },
+ "xsquy21": {
+  "message": "パスワードをリセット"
+ },
+ "x1qg1xu0": {
+  "message": "リセット用リンクを送信"
+ },
+ "xew9em3": {
+  "message": "キャンセル"
+ },
+ "x8l4umz": {
+  "message": "Google で続行"
+ },
+ "xpdbnlz": {
+  "message": "またはメールアドレスを使用"
+ },
+ "xinbfc7": {
+  "message": "メールアドレス"
+ },
+ "x1g04es": {
+  "message": "パスワード（6 文字以上）"
+ },
+ "xcf437c": {
+  "message": "パスワード"
+ },
+ "x1djypx2": {
+  "message": "お待ちください…"
+ },
+ "x1nx7b0z": {
+  "message": "アカウントを作成"
+ },
+ "x1qt9b3c": {
+  "message": "パスワードをお忘れの場合"
+ },
+ "xv8095u": {
+  "message": "アカウントをお持ちの方"
+ },
+ "xpdsptb": {
+  "message": "ログインに戻る"
+ },
+ "x7va5tn": {
+  "message": "Free"
+ },
+ "x1xwdqkb": {
+  "message": "Pro プラン"
+ },
+ "xrzoxv2": {
+  "message": "Free プラン"
+ },
+ "x1v9djig": {
+  "message": "NotebookTools にログイン"
+ },
+ "x15nzl87": {
+  "message": "ログインすると、どのデバイスでもプランを利用できます。"
+ },
+ "x12niv00": {
+  "message": "ログアウト"
+ },
+ "xqxbps8": {
+  "message": "NotebookTools Pro · 買い切り。ありがとうございます。"
+ },
+ "xiu8b2": {
+  "message": "Pro にアップグレード — {price}"
+ },
+ "xihdljx": {
+  "message": "プランを再確認"
+ },
+ "x28r6qc": {
+  "message": "更新"
+ },
+ "x4zfbbf": {
+  "message": "お支払いを確認しました。Pro にアップグレードされました。"
+ },
+ "x1o1vo5p": {
+  "message": "お支払いを待っています。購入手続きが完了したら [更新] をクリックしてください。"
+ },
+ "xzuywu": {
+  "message": "メールアドレスを入力してください。"
+ },
+ "x1s7onpk": {
+  "message": "6 文字以上のパスワードを使用してください。"
+ },
+ "x1qt3whi": {
+  "message": "受信トレイを確認して確認リンクを開き、ここでログインしてください。"
+ },
+ "xk33whd": {
+  "message": "このメールアドレスのアカウントがある場合、リセット用リンクが送信されます。"
+ },
+ "x1h17g40": {
+  "message": "問題が発生しました。"
+ },
+ "x1wutoh2": {
+  "message": "Google ログインが完了しませんでした。"
+ },
+ "xuwp5al": {
+  "message": "Pro の購入手続きはまもなく開始します。それまでは Free プランですべての機能を利用できます。"
+ },
+ "x1yf8dp0": {
+  "message": "新しいタブで購入手続きを完了してください。プランは自動的に Pro に切り替わります。"
+ },
+ "xoyp43g": {
+  "message": "アカウント"
+ },
+ "xvqmn1t": {
+  "message": "ウェブ"
+ },
+ "xh8361q": {
+  "message": "テキスト"
+ },
+ "x1ms6v2q": {
+  "message": "開いているタブを追加するか、リンクを貼り付けてキューを作成します。"
+ },
+ "x1vp2qog": {
+  "message": "NotebookLM のソース数は 1 ノートブックあたり約 {n} 件です。"
+ },
+ "xo600dk": {
+  "message": "1 件のソースをインポート"
+ },
+ "x1t6t4ke": {
+  "message": "{n} 件のソースをインポート"
+ },
+ "x1h1gpqr": {
+  "message": "インポート キュー"
+ },
+ "xf7b9x5": {
+  "message": "追加: {n}"
+ },
+ "x1gb2swb": {
+  "message": "スキップした重複: {n}"
+ },
+ "x8b77xq": {
+  "message": "このウィンドウにインポートできるタブがありません。"
+ },
+ "xt4lhsa": {
+  "message": "URL を 1 行に 1 つずつ貼り付けてください。"
+ },
+ "x1krkuhr": {
+  "message": "スキップした無効な行: {n}"
+ },
+ "x1re6dpk": {
+  "message": "ここではリンクを抽出できません。"
+ },
+ "x7go4gm": {
+  "message": "ページからリンクを抽出しています…"
+ },
+ "x28zkcj": {
+  "message": "アクティブなタブが見つかりません。"
+ },
+ "x1cv0l5z": {
+  "message": "リンクを抽出できませんでした。"
+ },
+ "x1nnzfm3": {
+  "message": "このページにリンクが見つかりませんでした。"
+ },
+ "xhizoj": {
+  "message": "メイン コンテンツ内のリンク: {n}（インポート可能: {ok}）。下で確認して [追加] をクリックしてください。"
+ },
+ "x22b7em": {
+  "message": "{page} から取得したリンク: {n}（インポート可能: {ok}）。"
+ },
+ "x1e1z2mg": {
+  "message": "このページ"
+ },
+ "x1m6ghrk": {
+  "message": "インポートする動画を 1 本以上選択してください。"
+ },
+ "x17xjfyb": {
+  "message": "先に YouTube の再生リストまたはチャンネルの /videos ページを開いてください。"
+ },
+ "xzdpr0x": {
+  "message": "動画が見つかりません。再生リストのページを開くか、再生リスト パネルをスクロールしてください。"
+ },
+ "x13qln8r": {
+  "message": "動画が見つかりません。先に再生リストまたはチャンネルの /videos ページを開いてください。"
+ },
+ "xb20un4": {
+  "message": "選択した {n} 件を新しいノートブックにインポート"
+ },
+ "x1vgg2sw": {
+  "message": "選択した項目を新しいノートブックにインポート"
+ },
+ "x1msn8d": {
+  "message": "再生リストの動画を読み込んでいます…"
+ },
+ "x558x0c": {
+  "message": "読み込んだ動画: {n}。不要な動画のチェックを外してください。"
+ },
+ "x1m7wu3r": {
+  "message": "YouTube ページを読み込めませんでした。"
+ },
+ "xpkltyg": {
+  "message": "YouTube から動画を読み取っています…"
+ },
+ "xw96xhz": {
+  "message": "追加した動画: {n}"
+ },
+ "xbluppt": {
+  "message": "{n} 個のノートブックに分割されます"
+ },
+ "xi7ap03": {
+  "message": "YouTube ページを読み取れませんでした。"
+ },
+ "x1j4s1b8": {
+  "message": "パート {i}/{n}"
+ },
+ "x1yceb52": {
+  "message": "インポート中（{i}/{n}）…"
+ },
+ "x1caiuaw": {
+  "message": "ノートブックのソース数の上限に達しました。残りのアイテムはスキップされました。"
+ },
+ "x13an2xl": {
+  "message": "\"{name}\" を作成しています…"
+ },
+ "x7ejafy": {
+  "message": "1 本の動画をインポートしています…"
+ },
+ "xs1c1im": {
+  "message": "{n} 本の動画をインポートしています…"
+ },
+ "x1yz4q51": {
+  "message": "{name} をインポートしています…"
+ },
+ "xlcpjnx": {
+  "message": "このインポート用のノートブックを作成できませんでした。"
+ },
+ "x1l97tb9": {
+  "message": "ノートブック: {n}"
+ },
+ "xt8vofh": {
+  "message": "ノートブック: \"{name}\""
+ },
+ "xqm3lmi": {
+  "message": "失敗: {n}"
+ },
+ "x1a3t1vg": {
+  "message": "キャンセルしました"
+ },
+ "x1p35j0j": {
+  "message": "再生リストのインポートが完了しました。"
+ },
+ "x1b4rbo9": {
+  "message": "再生リストのインポートに失敗しました。"
+ },
+ "x1ahh4el": {
+  "message": "再生リストまたはチャンネルの /videos ページを開けば、ワンクリックでインポートできます。"
+ },
+ "x18hr7wf": {
+  "message": "再生リストを検出しました。動画は下に表示されます。"
+ },
+ "x1ehmkz4": {
+  "message": "チャンネルを検出しました。動画は下に表示されます。"
+ },
+ "x1nw1uw9": {
+  "message": "先にソースをキューに追加してください。"
+ },
+ "xu98h94": {
+  "message": "一括インポートを準備しています…"
+ },
+ "x121s4y1": {
+  "message": "{i}/{n} 件処理済み"
+ },
+ "xsd7krn": {
+  "message": "スキップ: {n}"
+ },
+ "x14mmqkl": {
+  "message": "一括インポートが完了しました。"
+ },
+ "x1hp13l3": {
+  "message": "一括インポートに失敗しました。"
+ },
+ "xwqtcgz": {
+  "message": "このファイルにリンクが見つかりませんでした。"
+ },
+ "xjae5ug": {
+  "message": "[CSV ファイル] をクリックしてファイルを選択します。"
+ },
+ "x1p6wb16": {
+  "message": "失敗したアイテムをキューに戻しました。"
+ },
+ "xlolh1n": {
+  "message": "現在のアイテムの後にキャンセルします…"
+ },
+ "x14ei6rd": {
+  "message": "再生リスト / チャンネル"
+ },
+ "x1x3f3yk": {
+  "message": "タブから読み込む"
+ },
+ "xwnjk2s": {
+  "message": "すべて"
+ },
+ "xdeku7v": {
+  "message": "なし"
+ },
+ "x1lgsthi": {
+  "message": "キューに追加"
+ },
+ "x1uca219": {
+  "message": "リンクを追加"
+ },
+ "x1ee0e9g": {
+  "message": "ページから"
+ },
+ "x13trunn": {
+  "message": "開いているタブ"
+ },
+ "x13y023v": {
+  "message": "CSV ファイル"
+ },
+ "x17rv3f8": {
+  "message": "追加"
+ },
+ "x16wbfbs": {
+  "message": "キュー"
+ },
+ "x1dmiqpj": {
+  "message": "0 件"
+ },
+ "x9c35st": {
+  "message": "削除"
+ },
+ "xzkouah": {
+  "message": "再試行"
+ },
+ "x1aeugy": {
+  "message": "クリア"
+ },
+ "x17rbhhc": {
+  "message": "ノートブック"
+ },
+ "xo1xbiv": {
+  "message": "表示中のページのすべてのリンク"
+ },
+ "x1rsodah": {
+  "message": "このウィンドウのすべてのウェブサイトタブ"
+ },
+ "xq8m3ar": {
+  "message": "CSV またはテキスト ファイル内のすべてのリンクをインポート"
+ },
+ "xkdl869": {
+  "message": "リンクを貼り付け"
+ },
+ "xol9ej1": {
+  "message": "またはリンクを 1 行に 1 つずつ貼り付け"
+ },
+ "x8alu0v": {
+  "message": "ノートブックを検索"
+ },
+ "x1jf20v5": {
+  "message": "新しいノートブックの名前"
+ },
+ "xyrodo3": {
+  "message": "または新しいノートブックを作成"
+ },
+ "x9fzdrb": {
+  "message": "英語 {n}"
+ },
+ "xs3q14d": {
+  "message": "ノートブックを読み込んでいます…"
+ },
+ "x46mhkz": {
+  "message": "ノートブックを読み込めませんでした。"
+ },
+ "xpmuhi7": {
+  "message": "ノートブックを作成しています…"
+ },
+ "x1bvwpqp": {
+  "message": "ノートブックを選択するか、新しい名前を入力してください。"
+ },
+ "xqke2lr": {
+  "message": "このノートブックをフォルダに移動"
+ },
+ "x8enmia": {
+  "message": "フォルダ: {name}。このノートブックをフォルダに移動"
+ },
+ "x1c6lasb": {
+  "message": "なし"
+ },
+ "x1q0oot": {
+  "message": "フォルダ"
+ },
+ "x1133536": {
+  "message": "このノートブックにタグを付ける"
+ },
+ "xxenutn": {
+  "message": "タグ: {names}。このノートブックにタグを付ける"
+ },
+ "xwy2g8w": {
+  "message": "タグ"
+ },
+ "x1hwar2e": {
+  "message": "お気に入りから削除"
+ },
+ "x2pfr4k": {
+  "message": "お気に入りに追加"
+ },
+ "xyithwt": {
+  "message": "お気に入り"
+ },
+ "xahajrc": {
+  "message": "未分類"
+ },
+ "x4e3gu3": {
+  "message": "フォルダに移動"
+ },
+ "x16jal5f": {
+  "message": "新しいフォルダ…"
+ },
+ "x1blejln": {
+  "message": "{folder} に移動しました"
+ },
+ "x15h6poa": {
+  "message": "未分類に移動しました"
+ },
+ "xqbr0wl": {
+  "message": "タグはまだありません"
+ },
+ "x1xrjlvp": {
+  "message": "新しいタグ…"
+ },
+ "xdgt6sw": {
+  "message": "まだ回答がありません。先にチャットで質問してください。"
+ },
+ "x1vxljso": {
+  "message": "まだチャットがありません。先にチャットで質問してください。"
+ },
+ "xaq6zxh": {
+  "message": "PDF（印刷用）"
+ },
+ "xajc7lu": {
+  "message": "引用付きでコピー"
+ },
+ "xpt5923": {
+  "message": "チャットを Markdown としてコピー"
+ },
+ "x1rrj1ur": {
+  "message": "ソースとメモ（ZIP）"
+ },
+ "x1tbywvh": {
+  "message": "最後の回答"
+ },
+ "x1ctadt6": {
+  "message": "チャット全体"
+ },
+ "x8da259": {
+  "message": "ノートブック全体"
+ },
+ "x11ogvyk": {
+  "message": "エクスポートを読み込み中です。しばらくしてからもう一度お試しください。"
+ },
+ "x560vuh": {
+  "message": "PDF ビューを開きました。[PDF として保存] を選択してください。"
+ },
+ "x23ljng": {
+  "message": "{file} をエクスポートしました"
+ },
+ "x1914xwr": {
+  "message": "チャット"
+ },
+ "x1rlkk9e": {
+  "message": "エクスポートに失敗しました。"
+ },
+ "x1rey89a": {
+  "message": "このノートブック"
+ },
+ "x1ddm4xm": {
+  "message": "すべてのノートブック"
+ },
+ "x1knvpku": {
+  "message": "表でフォルダ、タグ、検索"
+ },
+ "x1efch1v": {
+  "message": "マイ プロンプトを管理"
+ },
+ "xktdb8o": {
+  "message": "設定"
+ },
+ "xbe836q": {
+  "message": "アカウント · Pro"
+ },
+ "xooktq9": {
+  "message": "アカウント · Free"
+ },
+ "xyybnu1": {
+  "message": "このブラウザで Pro が有効です"
+ },
+ "x1ts2mo4": {
+  "message": "ログインまたは Pro にアップグレード"
+ },
+ "x1x5os1s": {
+  "message": "ボタン名を表示"
+ },
+ "x1sqt1kf": {
+  "message": "ボタン名を非表示"
+ },
+ "xdum0fr": {
+  "message": "キーボード ショートカット"
+ },
+ "x1i1j87f": {
+  "message": "ツアーをもう一度表示"
+ },
+ "xcs25iw": {
+  "message": "ヘルプとサポート"
+ },
+ "xy5il7r": {
+  "message": "問題を報告"
+ },
+ "x1y17nv5": {
+  "message": "バージョンとこのページを添えてメールで送信します"
+ },
+ "x1sh99lf": {
+  "message": "エクスポート"
+ },
+ "xbhe7gs": {
+  "message": "プロンプト キュー"
+ },
+ "xoa7l0v": {
+  "message": "プロンプトを挿入"
+ },
+ "xd8ye49": {
+  "message": "チャットボックスで /"
+ },
+ "x1b2xlaz": {
+  "message": "メニューやパネルを閉じる"
+ },
+ "x1sl0lnz": {
+  "message": "マイ プロンプトを新しいタブで開きました。"
+ },
+ "xn6koya": {
+  "message": "すべてのノートブックを新しいタブで開きました。"
+ },
+ "x1mvmoyt": {
+  "message": "ブログ投稿"
+ },
+ "x10t68p2": {
+  "message": "スライド画像付き"
+ },
+ "x1nnm0r7": {
+  "message": "カルーセル"
+ },
+ "x19twxp8": {
+  "message": "スライド資料から"
+ },
+ "xz5d7y2": {
+  "message": "スナップショット"
+ },
+ "x1scnl4s": {
+  "message": "撮影、確認、作成"
+ },
+ "xfaevc": {
+  "message": "スライド資料を編集"
+ },
+ "x1m6hkql": {
+  "message": "編集可能なテキスト、PowerPoint"
+ },
+ "xmw5pv4": {
+  "message": "インフォグラフィックを編集"
+ },
+ "x1gg9aen": {
+  "message": "編集可能なテキスト、PNG"
+ },
+ "xuugo93": {
+  "message": "フラッシュカードとクイズをエクスポート"
+ },
+ "x1qcm2zx": {
+  "message": "Anki、Quizlet、Kahoot、印刷"
+ },
+ "xf5lbq2": {
+  "message": "このノートブックから作成"
+ },
+ "x7670du": {
+  "message": "コピーするチャット メッセージがまだありません。"
+ },
+ "x1cuml3c": {
+  "message": "1 件のメッセージを Markdown としてコピーしました"
+ },
+ "xv766l2": {
+  "message": "{n} 件のメッセージを Markdown としてコピーしました"
+ },
+ "x1bana5z": {
+  "message": "チャットをコピーできませんでした。"
+ },
+ "xcfzmk8": {
+  "message": "プロンプト"
+ },
+ "x1bsmd03": {
+  "message": "チャットボックスで / を入力"
+ },
+ "x12s6vt": {
+  "message": "チャットボックスのテキストをプロンプトとして保存"
+ },
+ "x1s3oo5u": {
+  "message": "先にチャットボックスにプロンプトを入力してください"
+ },
+ "xgnh74r": {
+  "message": "複数のプロンプトを連続実行"
+ },
+ "x1d8l53b": {
+  "message": "新しいタブで開きます"
+ },
+ "x1yeev2w": {
+  "message": "フラッシュカードのエクスポートを読み込み中です。しばらくしてからもう一度お試しください。"
+ },
+ "x1mxtogd": {
+  "message": "フラッシュカードのエクスポートを開けませんでした。"
+ },
+ "xu5jgbx": {
+  "message": "プロンプト キューを読み込み中です。しばらくしてからもう一度お試しください。"
+ },
+ "xxv1qcj": {
+  "message": "チャットボックスが見つかりません。"
+ },
+ "x1a1vlid": {
+  "message": "プロンプトを選ぶにはチャットボックスを空にするか、このテキストをプロンプトとして保存してください。"
+ },
+ "xpxw2vi": {
+  "message": "先にチャットボックスにプロンプトを入力するか貼り付けてください。"
+ },
+ "x1a349u4": {
+  "message": "プロンプト名を入力"
+ },
+ "x1r33sgu": {
+  "message": "無題のプロンプト"
+ },
+ "xarohi9": {
+  "message": "\"{name}\" を保存しました。どのノートブックでも / を入力して使えます。"
+ },
+ "x14tsh17": {
+  "message": "プロンプトを保存できませんでした。"
+ },
+ "xwvh4xh": {
+  "message": "{name} を読み込み中です。しばらくしてからもう一度お試しください。"
+ },
+ "x1nufuae": {
+  "message": "管理"
+ },
+ "x1s4j38w": {
+  "message": "ファイル"
+ },
+ "x5gvay": {
+  "message": "ソース ツール"
+ },
+ "x1iis6i6": {
+  "message": "ソースを管理: 検索、フィルタ、重複検出、再同期、削除"
+ },
+ "x9s8uji": {
+  "message": "ノートブックとチャットのツール"
+ },
+ "x192z1ng": {
+  "message": "プロンプトを挿入・保存、またはプロンプト キューを実行（チャットボックスで / を入力）"
+ },
+ "x6xpn2n": {
+  "message": "最後の回答、チャット全体、またはノートブックをエクスポート"
+ },
+ "xzyj6cv": {
+  "message": "NotebookTools: すべてのノートブック、マイ プロンプト、設定、ショートカット、ヘルプ"
+ },
+ "x1jewgue": {
+  "message": "NotebookTools メニュー"
+ },
+ "x1ajhrns": {
+  "message": "Studio ツール"
+ },
+ "x196u3hy": {
+  "message": "Studio ファイル: 検索、表示、ダウンロード、削除"
+ },
+ "x16gte2l": {
+  "message": "作成"
+ },
+ "x1t12f9c": {
+  "message": "ブログ投稿、カルーセル、スナップショット、スライドやインフォグラフィックの編集、フラッシュカードのエクスポート"
+ },
+ "xuhbht8": {
+  "message": "整理"
+ },
+ "x1ur1sqf": {
+  "message": "このノートブックにスターを付け、フォルダに入れ、タグを追加します。ノートブックの表ですべて確認できます。"
+ },
+ "xh9g7dz": {
+  "message": "保存したプロンプトを挿入（またはチャットで / を入力）、独自のプロンプトを保存、プロンプト キューで複数を連続実行できます。"
+ },
+ "xhptrtn": {
+  "message": "回答やチャット全体を PDF、Word、Markdown で保存したり、ノートブックのソースをダウンロードしたりできます。"
+ },
+ "x1hp05oj": {
+  "message": "ブログ投稿やカルーセルの作成、スライド資料やインフォグラフィックの編集、フラッシュカードの Anki や Quizlet へのエクスポートができます。"
+ },
+ "x4pgzos": {
+  "message": "NotebookTools のヒント: {title}"
+ },
+ "x1omqhoh": {
+  "message": "{i}/{n}"
+ },
+ "x1hpqu3m": {
+  "message": "スキップ"
+ },
+ "x13cn9g1": {
+  "message": "完了"
+ },
+ "x1padbm0": {
+  "message": "次へ"
+ },
+ "xymrab2": {
+  "message": "テキストを NotebookLM にコピー"
+ },
+ "x18egysi": {
+  "message": "NotebookLM に送信"
+ },
+ "x1oi2po1": {
+  "message": "テキストとして保存され、同期されません。同期するソースにするには、NotebookLM で Google Drive から追加してください。"
+ },
+ "x1yib8m": {
+  "message": "このページにはまだインポートするものがありません。"
+ },
+ "x1pmsozp": {
+  "message": "この会話をソースとして NotebookLM のノートブックに送信"
+ },
+ "x1gfd4pt": {
+  "message": "このページをソースとして NotebookLM のノートブックに送信"
+ },
+ "xvi6fqt": {
+  "message": "追加先"
+ },
+ "x1m9oq84": {
+  "message": "リストを更新"
+ },
+ "x1dzgc4i": {
+  "message": "または新しいノートブックを作成"
+ },
+ "x3nn2k5": {
+  "message": "ノートブックに送信"
+ },
+ "xjwa7pw": {
+  "message": "このドキュメントを読み取れませんでした。ログイン済みで、ダウンロード権限があることを確認してください。"
+ },
+ "xuo2kx7": {
+  "message": "このドキュメントは空です。"
+ },
+ "x1q0c7rm": {
+  "message": "インポートするものがありません。このパネルを閉じてもう一度お試しください。"
+ },
+ "x1wvusj8": {
+  "message": "ドキュメント"
+ },
+ "xylgjju": {
+  "message": "ドキュメントを読み取っています…"
+ },
+ "x17o4v1i": {
+  "message": "会話"
+ },
+ "x1erwiku": {
+  "message": "インポートを準備しています…"
+ },
+ "x1boqffu": {
+  "message": "インポートするものがありません。"
+ },
+ "x8dosya": {
+  "message": "NotebookLM に送信しています…"
+ },
+ "xpuorbl": {
+  "message": "\"{name}\" に追加しました"
+ },
+ "x7kxmp9": {
+  "message": "インポートに失敗しました。"
+ },
+ "xjmxnnq": {
+  "message": "コンテンツを読み込めませんでした。"
+ },
+ "x1jo9kng": {
+  "message": "バックアップをダウンロードしました。プロンプト: {prompts}、フォルダ: {folders}。"
+ },
+ "xxkb4kv": {
+  "message": "これは NotebookTools のバックアップ ファイルではありません。"
+ },
+ "x1csfoi5": {
+  "message": "バックアップ ファイルが空です。"
+ },
+ "x1hl2t16": {
+  "message": "現在のプロンプト、フォルダ、タグ、お気に入り、設定をこのバックアップで置き換えますか？"
+ },
+ "xsyofyj": {
+  "message": "バックアップを復元しました。"
+ },
+ "xyjmlsq": {
+  "message": "バックアップを復元できませんでした。"
+ },
+ "xu7yhom": {
+  "message": "ホワイト"
+ },
+ "xj8m6w5": {
+  "message": "ダーク"
+ },
+ "xrx2n3b": {
+  "message": "ミッドナイト ブルー"
+ },
+ "xidrfht": {
+  "message": "ブラウザと同じ"
+ },
+ "xmkrrwi": {
+  "message": "データをバックアップ"
+ },
+ "x1krsh6g": {
+  "message": "プロンプト、プロンプト キュー、フォルダ、タグ、お気に入り、設定はこのブラウザにのみ保存されます。安全に保管したり別のパソコンに移したりするには、バックアップ ファイルをダウンロードしてください。"
+ },
+ "xqtrymx": {
+  "message": "バックアップをダウンロード"
+ },
+ "x16fq72b": {
+  "message": "バックアップから復元…"
+ },
+ "x12ludo1": {
+  "message": "新規"
+ },
+ "xr9pwx2": {
+  "message": "NotebookLM にログイン"
+ },
+ "x1vvro2c": {
+  "message": "ノートブックを選択"
+ },
+ "x1jb1ovs": {
+  "message": "一致するノートブックはありません。"
+ },
+ "x1s2f33a": {
+  "message": "ノートブックを読み込んでいます…"
+ },
+ "x16t2ogf": {
+  "message": "このブラウザで NotebookLM にログインしてから更新してください。"
+ },
+ "x1nfdgj4": {
+  "message": "ノートブックはまだありません。"
+ },
+ "x12qyi0q": {
+  "message": "ノートブックに追加"
+ },
+ "x1fn0bdg": {
+  "message": "使用"
+ },
+ "x3g61ns": {
+  "message": "新しいノートブック…"
+ },
+ "x1rvcufp": {
+  "message": "インポート後にノートブックを開く"
+ },
+ "x19lhxu8": {
+  "message": "NotebookLM アカウント"
+ },
+ "xvyewnp": {
+  "message": "確認しています…"
+ },
+ "x7acg4s": {
+  "message": "再読み込み"
+ },
+ "x1bzasa9": {
+  "message": "Studio でも作成"
+ },
+ "xyavjmk": {
+  "message": "ノートブックを新しいタブで開く"
+ },
+ "x1ryquy8": {
+  "message": "開いているタブを追加"
+ },
+ "x1l7tp65": {
+  "message": "スナップショット"
+ },
+ "xakterq": {
+  "message": "別ウィンドウで開く"
+ },
+ "x1diyajm": {
+  "message": "インポート後にノートブックを開く"
+ },
+ "xno0i60": {
+  "message": "インポートに戻る"
+ },
+ "xot8m2g": {
+  "message": "追加先のノートブック"
+ },
+ "xvmkaj8": {
+  "message": "インポートの種類"
+ },
+ "x1hzxlnc": {
+  "message": "Studio 出力の種類"
+ },
+ "xnhld7e": {
+  "message": "その他の追加方法"
+ },
+ "x1sz3q6n": {
+  "message": "このウィンドウのすべてのウェブサイトタブをノートブックに追加"
+ },
+ "xb5klvv": {
+  "message": "ページ上をドラッグして範囲を撮影します（Alt+Shift+S）。スナップショットはノートブック ページの [スナップショット] で確認して送信できます。"
+ },
+ "x1nzhcgh": {
+  "message": "Google にログインしていません"
+ },
+ "x1uqcn5m": {
+  "message": "NotebookLM で使用する Google アカウント: {name}"
+ },
+ "x4xhk9w": {
+  "message": "NotebookLM 用の Google アカウント"
+ },
+ "x1cc3n98": {
+  "message": "表示・追加するノートブックの Google アカウントです。NotebookTools のログインとは別です。"
+ },
+ "xjtpxy5": {
+  "message": "使用中"
+ },
+ "xmqiz5z": {
+  "message": "アカウントを探しています…"
+ },
+ "x1ase21s": {
+  "message": "NotebookLM を開ける Google アカウントでログインしていません。先にログインしてください。"
+ },
+ "xh0mcml": {
+  "message": "別の Google アカウントを追加"
+ },
+ "x12hhle3": {
+  "message": "アカウントを確認しています…"
+ },
+ "x83d00l": {
+  "message": "アカウント リストを更新"
+ },
+ "x1w3cm3z": {
+  "message": "インポート中はこのままにするか、{link}。"
+ },
+ "xwo57ip": {
+  "message": "別ウィンドウで開いてください"
+ },
+ "x1pmawfr": {
+  "message": "まず撮影したいページをクリックしてください。"
+ },
+ "xo0k9tl": {
+  "message": "このページは撮影できません。通常のウェブサイトのタブを開いてください。"
+ },
+ "x1ifpxkg": {
+  "message": "撮影を開始できませんでした。"
+ },
+ "x5kanp": {
+  "message": "ページ上をドラッグして範囲を撮影します。"
+ },
+ "x77qk76": {
+  "message": "このウィンドウに追加できるウェブサイトタブがありません。"
+ },
+ "xyyjmvy": {
+  "message": "1 個のタブを追加しています…"
+ },
+ "xsjaxru": {
+  "message": "{n} 個のタブを追加しています…"
+ },
+ "xwqrx57": {
+  "message": "タブを追加中（{i}/{n}）… 完了するまでこのままにしてください。"
+ },
+ "xf1a7gs": {
+  "message": "{n} 件を追加できませんでした。"
+ },
+ "x1hhygpp": {
+  "message": "ノートブックがいっぱいです（ソース数の上限）。"
+ },
+ "xbcrlm2": {
+  "message": "{n} 個中 {done} 個のタブを追加しました。"
+ },
+ "x1kh6wmh": {
+  "message": "タブを追加できませんでした。"
+ },
+ "x11sq677": {
+  "message": "1 件のスナップショットが待機中です。"
+ },
+ "xq45nn9": {
+  "message": "{n} 件のスナップショットが待機中です。"
+ },
+ "x1t53f1h": {
+  "message": "ノートブック ページの [スナップショット] で確認して送信してください。"
+ },
+ "x1kb81ly": {
+  "message": "Pro 機能"
+ },
+ "x1wk3gv1": {
+  "message": "ページをノートブックに追加"
+ },
+ "x16ki8a5": {
+  "message": "動画をノートブックに追加"
+ },
+ "x1e1pfht": {
+  "message": "テキストをノートブックに追加"
+ },
+ "xo7fto4": {
+  "message": "インポート"
+ },
+ "x10plsrb": {
+  "message": "選択した 1 本の動画をインポート"
+ },
+ "xisww6b": {
+  "message": "選択した {n} 本の動画をインポート"
+ },
+ "x12log9p": {
+  "message": "インポートする動画を選択"
+ },
+ "xa58sun": {
+  "message": "再生リストの動画を読み込めませんでした。"
+ },
+ "x1r1zwpv": {
+  "message": "{thing}を開く"
+ },
+ "xgyqj1y": {
+  "message": "ノートブックを開く"
+ },
+ "x1kpbtd9": {
+  "message": "このページのインポートと Studio 出力の作成を一度に行います。"
+ },
+ "x15zjx2z": {
+  "message": "Studio を使うには YouTube の再生ページを開いてください。"
+ },
+ "x12s791u": {
+  "message": "Studio を使うには記事、ブログ、PDF のページを開いてください。"
+ },
+ "x1dr0sba": {
+  "message": "一括インポート"
+ },
+ "xdnr1ip": {
+  "message": "YouTube 動画"
+ },
+ "xllkrgb": {
+  "message": "選択したテキスト"
+ },
+ "xy7fldf": {
+  "message": "現在のウェブページ"
+ },
+ "x1oo8bhh": {
+  "message": "一括インポート キュー"
+ },
+ "x1lsqa7q": {
+  "message": "スクリーンショットを撮影して送信"
+ },
+ "xow8cqe": {
+  "message": "テキストが選択されていません"
+ },
+ "x1tvcgfr": {
+  "message": "ページ上のテキストを選択し、右クリック → [NotebookLM に追加] を選びます。"
+ },
+ "x1iwlfbf": {
+  "message": "インポートする YouTube 動画を開いてください。"
+ },
+ "x1f7fi1j": {
+  "message": "ウェブページを開くと NotebookLM のソースとしてインポートできます。"
+ },
+ "xmh7rv8": {
+  "message": "先に YouTube 動画を開いてください。"
+ },
+ "xwh3anw": {
+  "message": "このページはウェブページとしてインポートできません。"
+ },
+ "xhp03xz": {
+  "message": "{thing}を作成"
+ },
+ "x7uzte9": {
+  "message": "{thing}を準備しています…"
+ },
+ "xug60r": {
+  "message": "このページでは Studio を利用できません。"
+ },
+ "x1a22xvy": {
+  "message": "このページはインポートできません。"
+ },
+ "xr6r2e9": {
+  "message": "Studio のインポートに失敗しました。"
+ },
+ "xc04hhl": {
+  "message": "1 本の動画をインポートしました。"
+ },
+ "x1cxclor": {
+  "message": "{n} 本の動画をインポートしました。"
+ },
+ "x18dtf3s": {
+  "message": "選択されたテキストが見つかりません。"
+ },
+ "xswebqi": {
+  "message": "ノートブックを整理: 重複ソースを見つけ、Drive ファイルを更新（無料は 1 日 3 回、Pro は無制限）。"
+ },
+ "xtq236z": {
+  "message": "Pro を見る"
+ },
+ "xan1pf7": {
+  "message": "閉じる"
+ },
+ "xumv1a0": {
+  "message": "サイドパネルを読み込めませんでした。"
+ },
+ "x12ge2y9": {
+  "message": "動画を追加しました。NotebookLM の処理完了を待っています…"
+ },
+ "xmat0v": {
+  "message": "ページを追加しました。NotebookLM の処理完了を待っています…"
+ },
+ "xnf4nce": {
+  "message": "{thing}を作成しています…"
+ },
+ "x1rz2r7n": {
+  "message": "動画を追加しています…"
+ },
+ "xmv2kkz": {
+  "message": "ページを追加しています…"
+ },
+ "x15ujca7": {
+  "message": "{thing}を開始しています…"
+ },
+ "x1h10063": {
+  "message": "{thing}を生成しています…"
+ },
+ "xy99qns": {
+  "message": "動画が見つかりません。再生リスト パネルをスクロールするか、再生リストのページを開いてください。"
+ },
+ "x1c9kjwf": {
+  "message": "この YouTube ページに動画が見つかりません。"
+ },
+ "xs4ids4": {
+  "message": "チャンネル"
+ },
+ "xasqu8b": {
+  "message": "再生リスト"
+ },
+ "x1xgul7i": {
+  "message": "先に再生リストまたはチャンネルを読み込んでください。"
+ },
+ "xq9f63u": {
+  "message": "ノートブックを準備しています…"
+ },
+ "x1ifchje": {
+  "message": "YouTube 動画の URL が見つかりませんでした。"
+ },
+ "x7j7dcw": {
+  "message": "動画から作成"
+ },
+ "xddxal9": {
+  "message": "NotebookLM にインポート"
+ },
+ "xoqs28r": {
+  "message": "{app} に送信"
+ },
+ "x1c4nphn": {
+  "message": "この動画をソースとして NotebookLM のノートブックに送信"
+ },
+ "x27712b": {
+  "message": "Studio"
+ },
+ "x14hxv97": {
+  "message": "動画をインポートしてスライド、ポッドキャスト、フラッシュカードなどを作成"
+ },
+ "xynu7lh": {
+  "message": "ノートブック ダッシュボード"
+ },
+ "x1ahx7pb": {
+  "message": "フォルダ、タグ、お気に入り"
+ },
+ "xua7o8n": {
+  "message": "ソース マネージャー"
+ },
+ "xcwpq3o": {
+  "message": "Studio ファイル"
+ },
+ "x137qkax": {
+  "message": "インポート時に Studio 出力を作成"
+ },
+ "xn1nk2h": {
+  "message": "ブログ作成"
+ },
+ "x13ynlmr": {
+  "message": "カルーセル作成"
+ },
+ "xjpc25o": {
+  "message": "プロンプト ライブラリ"
+ },
+ "x1vnyqai": {
+  "message": "プロンプト キュー（プロンプトを順に実行）"
+ },
+ "x4f8xxj": {
+  "message": "チャットのエクスポート"
+ },
+ "x1ty7y4c": {
+  "message": "ノートブック全体をエクスポート（ZIP）"
+ },
+ "x5uqc16": {
+  "message": "ノートブック間でソースを比較、統合、コピー"
+ },
+ "x89pbzv": {
+  "message": "ソースのハイライトとメモ"
+ },
+ "x1qp4lh0": {
+  "message": "ノートブック ダッシュボードでの一括操作"
+ },
+ "x1017idp": {
+  "message": "ブランドキット: すべての資料にフォント、色、ロゴを適用"
+ },
+ "x12b3e0c": {
+  "message": "フォルダ、タグ、一括操作が無制限"
+ },
+ "x1nkv2xu": {
+  "message": "チャットのエクスポートが無制限（PDF、Word、Markdown、引用）"
+ },
+ "x1mi98qe": {
+  "message": "保存プロンプト無制限、キューは 25 件まで"
+ },
+ "xovuuek": {
+  "message": "スナップショット、ブログ投稿、カルーセルが無制限"
+ },
+ "x1gzz0kx": {
+  "message": "ソース マネージャー、ノートブックのエクスポートと統合"
+ },
+ "x1aa5cea": {
+  "message": "今後のすべての Pro 機能"
+ },
+ "xcxjut8": {
+  "message": "チャットのエクスポート"
+ },
+ "x8693oa": {
+  "message": "スナップショット"
+ },
+ "xtj7fl7": {
+  "message": "ソース マネージャーの実行"
+ },
+ "x1o3go": {
+  "message": "ブログ投稿とカルーセル"
+ },
+ "xsitt89": {
+  "message": "ノートブック全体のエクスポート"
+ },
+ "x1wm0ulm": {
+  "message": "フォルダ"
+ },
+ "x1vq54f4": {
+  "message": "タグ"
+ },
+ "x1rjysh7": {
+  "message": "保存したプロンプト"
+ },
+ "xi2ra1q": {
+  "message": "キュー実行のプロンプト"
+ },
+ "xpdotyv": {
+  "message": "この機能"
+ },
+ "x1txxh7f": {
+  "message": "マインドマップ"
+ },
+ "x17esnu7": {
+  "message": "スライド"
+ },
+ "x1ochtfn": {
+  "message": "ポッドキャスト"
+ },
+ "x1jj2vhk": {
+  "message": "フラッシュカード"
+ },
+ "x9ynr4b": {
+  "message": "インフォグラフィック"
+ },
+ "xxr8ow4": {
+  "message": "出力"
+ },
+ "x1f1rqam": {
+  "message": "書式なしテキスト"
  }
 }

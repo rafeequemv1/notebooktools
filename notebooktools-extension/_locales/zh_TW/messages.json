@@ -1,1 +1,1388 @@
-{}
+{
+ "extName": {
+  "message": "NotebookTools — 匯入 NotebookLM"
+ },
+ "extDescription": {
+  "message": "將 ChatGPT、Claude、YouTube、X、Reddit、網頁等匯入 NotebookLM，並在單一表格中整理所有筆記本。"
+ },
+ "extActionTitle": {
+  "message": "NotebookTools — 匯入 NotebookLM"
+ },
+ "cmdCaptureSnapshot": {
+  "message": "擷取快照區域（拖曳選取，然後加上註解）"
+ },
+ "settings": {
+  "message": "設定"
+ },
+ "theme": {
+  "message": "主題"
+ },
+ "themeLight": {
+  "message": "淺色"
+ },
+ "themeDark": {
+  "message": "深色"
+ },
+ "language": {
+  "message": "語言"
+ },
+ "cardTags": {
+  "message": "卡片標籤"
+ },
+ "cardTagsHint": {
+  "message": "選擇要在卡片和清單上顯示的標示。"
+ },
+ "importButtons": {
+  "message": "網站上的匯入按鈕"
+ },
+ "importButtonsHint": {
+  "message": "在不需要的網站上關閉「傳送至 NotebookLM」按鈕。右鍵匯入和工具列按鈕仍可使用。"
+ },
+ "done": {
+  "message": "完成"
+ },
+ "tabImport": {
+  "message": "匯入"
+ },
+ "tabBulk": {
+  "message": "批次"
+ },
+ "tabPrompts": {
+  "message": "提示詞"
+ },
+ "openNotebooks": {
+  "message": "開啟筆記本"
+ },
+ "yourNotebooks": {
+  "message": "你的筆記本"
+ },
+ "searchNotebooks": {
+  "message": "搜尋筆記本"
+ },
+ "newNotebook": {
+  "message": "新增筆記本"
+ },
+ "tabSources": {
+  "message": "來源"
+ },
+ "tabStudio": {
+  "message": "Studio"
+ },
+ "backNotebooks": {
+  "message": "← 筆記本"
+ },
+ "openInNotebookLM": {
+  "message": "在 NotebookLM 中開啟"
+ },
+ "tagNotebookSources": {
+  "message": "來源數量"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "筆記本卡片上的來源標記"
+ },
+ "tagNotebookStudio": {
+  "message": "Studio 數量"
+ },
+ "tagNotebookStudioDesc": {
+  "message": "在卡片上顯示快取的 Studio 產出數量"
+ },
+ "tagNotebookFolder": {
+  "message": "資料夾欄"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "清單檢視中的資料夾名稱"
+ },
+ "tagSourceType": {
+  "message": "來源類型"
+ },
+ "tagSourceTypeDesc": {
+  "message": "網頁、PDF、YouTube 標記"
+ },
+ "tagSourceFolder": {
+  "message": "來源資料夾"
+ },
+ "tagSourceFolderDesc": {
+  "message": "來源列上的資料夾標示"
+ },
+ "tagPromptType": {
+  "message": "提示詞類型"
+ },
+ "tagPromptTypeDesc": {
+  "message": "文字、簡報、Podcast 等提示詞"
+ },
+ "tagPromptCategory": {
+  "message": "範本樣式"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "商務、流行、藝術等範本"
+ },
+ "autoOpen": {
+  "message": "自動開啟"
+ },
+ "xw9nig3": {
+  "message": "登入"
+ },
+ "xmfp3qa": {
+  "message": "建立帳戶"
+ },
+ "xsquy21": {
+  "message": "重設密碼"
+ },
+ "x1qg1xu0": {
+  "message": "傳送重設連結"
+ },
+ "xew9em3": {
+  "message": "取消"
+ },
+ "x8l4umz": {
+  "message": "使用 Google 帳戶繼續"
+ },
+ "xpdbnlz": {
+  "message": "或使用電子郵件"
+ },
+ "xinbfc7": {
+  "message": "電子郵件"
+ },
+ "x1g04es": {
+  "message": "密碼（至少 6 個字元）"
+ },
+ "xcf437c": {
+  "message": "密碼"
+ },
+ "x1djypx2": {
+  "message": "請稍候…"
+ },
+ "x1nx7b0z": {
+  "message": "建立帳戶"
+ },
+ "x1qt9b3c": {
+  "message": "忘記密碼？"
+ },
+ "xv8095u": {
+  "message": "我已有帳戶"
+ },
+ "xpdsptb": {
+  "message": "返回登入"
+ },
+ "x7va5tn": {
+  "message": "免費版"
+ },
+ "x1xwdqkb": {
+  "message": "Pro 方案"
+ },
+ "xrzoxv2": {
+  "message": "免費方案"
+ },
+ "x1v9djig": {
+  "message": "登入 NotebookTools"
+ },
+ "x15nzl87": {
+  "message": "登入即可在所有裝置上保留你的方案。"
+ },
+ "x12niv00": {
+  "message": "登出"
+ },
+ "xqxbps8": {
+  "message": "NotebookTools Pro · 終身版。感謝你！"
+ },
+ "xiu8b2": {
+  "message": "升級至 Pro — {price}"
+ },
+ "xihdljx": {
+  "message": "重新檢查方案"
+ },
+ "x28r6qc": {
+  "message": "重新整理"
+ },
+ "x4zfbbf": {
+  "message": "已收到付款。你現在使用的是 Pro。"
+ },
+ "x1o1vo5p": {
+  "message": "仍在等待付款。完成結帳後，請按一下「重新整理」。"
+ },
+ "xzuywu": {
+  "message": "請輸入你的電子郵件地址。"
+ },
+ "x1s7onpk": {
+  "message": "請使用至少 6 個字元的密碼。"
+ },
+ "x1qt3whi": {
+  "message": "請查看收件匣並開啟確認連結，然後在這裡登入。"
+ },
+ "xk33whd": {
+  "message": "如果該電子郵件地址有帳戶，系統將寄出重設連結。"
+ },
+ "x1h17g40": {
+  "message": "發生錯誤。"
+ },
+ "x1wutoh2": {
+  "message": "Google 登入未完成。"
+ },
+ "xuwp5al": {
+  "message": "Pro 結帳即將開放。在此之前，免費方案的所有功能都能正常使用。"
+ },
+ "x1yf8dp0": {
+  "message": "請在新分頁中完成結帳。你的方案會自動切換為 Pro。"
+ },
+ "xoyp43g": {
+  "message": "帳戶"
+ },
+ "xvqmn1t": {
+  "message": "網頁"
+ },
+ "xh8361q": {
+  "message": "文字"
+ },
+ "x1ms6v2q": {
+  "message": "新增開啟的分頁或貼上連結來建立佇列。"
+ },
+ "x1vp2qog": {
+  "message": "NotebookLM 每本筆記本支援約 {n} 個來源。"
+ },
+ "xo600dk": {
+  "message": "匯入 1 個來源"
+ },
+ "x1t6t4ke": {
+  "message": "匯入 {n} 個來源"
+ },
+ "x1h1gpqr": {
+  "message": "匯入佇列"
+ },
+ "xf7b9x5": {
+  "message": "已新增：{n}"
+ },
+ "x1gb2swb": {
+  "message": "已略過重複項目：{n}"
+ },
+ "x8b77xq": {
+  "message": "這個視窗中沒有可匯入的分頁。"
+ },
+ "xt4lhsa": {
+  "message": "每行貼上一個網址。"
+ },
+ "x1krkuhr": {
+  "message": "已略過無效的行：{n}"
+ },
+ "x1re6dpk": {
+  "message": "這裡無法擷取連結。"
+ },
+ "x7go4gm": {
+  "message": "正在從網頁擷取連結…"
+ },
+ "x28zkcj": {
+  "message": "找不到使用中的分頁。"
+ },
+ "x1cv0l5z": {
+  "message": "無法擷取連結。"
+ },
+ "x1nnzfm3": {
+  "message": "這個網頁上找不到連結。"
+ },
+ "xhizoj": {
+  "message": "在主要內容中找到的連結：{n} 個（{ok} 個可匯入）。請在下方檢視，然後按一下「新增」。"
+ },
+ "x22b7em": {
+  "message": "從 {page} 取得的連結：{n} 個（{ok} 個可匯入）。"
+ },
+ "x1e1z2mg": {
+  "message": "這個網頁"
+ },
+ "x1m6ghrk": {
+  "message": "請至少選取一部要匯入的影片。"
+ },
+ "x17xjfyb": {
+  "message": "請先開啟 YouTube 播放清單或頻道的 /videos 頁面。"
+ },
+ "xzdpr0x": {
+  "message": "找不到影片。請嘗試開啟完整的播放清單頁面或捲動播放清單面板。"
+ },
+ "x13qln8r": {
+  "message": "找不到影片。請先開啟播放清單或頻道的 /videos 頁面。"
+ },
+ "xb20un4": {
+  "message": "將 {n} 個所選項目匯入新筆記本"
+ },
+ "x1vgg2sw": {
+  "message": "將所選項目匯入新筆記本"
+ },
+ "x1msn8d": {
+  "message": "正在載入播放清單影片…"
+ },
+ "x558x0c": {
+  "message": "已載入影片：{n}。取消勾選不需要的影片。"
+ },
+ "x1m7wu3r": {
+  "message": "無法載入 YouTube 網頁。"
+ },
+ "xpkltyg": {
+  "message": "正在從 YouTube 讀取影片…"
+ },
+ "xw96xhz": {
+  "message": "已新增影片：{n}"
+ },
+ "xbluppt": {
+  "message": "將分散到 {n} 本筆記本"
+ },
+ "xi7ap03": {
+  "message": "無法讀取 YouTube 網頁。"
+ },
+ "x1j4s1b8": {
+  "message": "第 {i}/{n} 部分"
+ },
+ "x1yceb52": {
+  "message": "正在匯入第 {i}/{n} 項…"
+ },
+ "x1caiuaw": {
+  "message": "已達筆記本來源上限，已略過其餘項目。"
+ },
+ "x13an2xl": {
+  "message": "正在建立「{name}」…"
+ },
+ "x7ejafy": {
+  "message": "正在匯入 1 部影片…"
+ },
+ "xs1c1im": {
+  "message": "正在匯入 {n} 部影片…"
+ },
+ "x1yz4q51": {
+  "message": "正在匯入 {name}…"
+ },
+ "xlcpjnx": {
+  "message": "無法為這次匯入建立筆記本。"
+ },
+ "x1l97tb9": {
+  "message": "筆記本：{n}"
+ },
+ "xt8vofh": {
+  "message": "筆記本：「{name}」"
+ },
+ "xqm3lmi": {
+  "message": "失敗：{n}"
+ },
+ "x1a3t1vg": {
+  "message": "已取消"
+ },
+ "x1p35j0j": {
+  "message": "播放清單匯入完成。"
+ },
+ "x1b4rbo9": {
+  "message": "播放清單匯入失敗。"
+ },
+ "x1ahh4el": {
+  "message": "開啟播放清單或頻道的 /videos 頁面，即可一鍵匯入。"
+ },
+ "x18hr7wf": {
+  "message": "已偵測到播放清單。影片會在下方載入供你檢視。"
+ },
+ "x1ehmkz4": {
+  "message": "已偵測到頻道。影片會在下方載入供你檢視。"
+ },
+ "x1nw1uw9": {
+  "message": "請先將來源新增至佇列。"
+ },
+ "xu98h94": {
+  "message": "正在準備批次匯入…"
+ },
+ "x121s4y1": {
+  "message": "已處理 {i}/{n}"
+ },
+ "xsd7krn": {
+  "message": "已略過：{n}"
+ },
+ "x14mmqkl": {
+  "message": "批次匯入完成。"
+ },
+ "x1hp13l3": {
+  "message": "批次匯入失敗。"
+ },
+ "xwqtcgz": {
+  "message": "該檔案中找不到連結。"
+ },
+ "xjae5ug": {
+  "message": "按一下「CSV 檔案」選擇你的檔案。"
+ },
+ "x1p6wb16": {
+  "message": "失敗的項目已移回佇列。"
+ },
+ "xlolh1n": {
+  "message": "將在目前項目完成後取消…"
+ },
+ "x14ei6rd": {
+  "message": "播放清單/頻道"
+ },
+ "x1x3f3yk": {
+  "message": "從分頁載入"
+ },
+ "xwnjk2s": {
+  "message": "全部"
+ },
+ "xdeku7v": {
+  "message": "無"
+ },
+ "x1lgsthi": {
+  "message": "新增至佇列"
+ },
+ "x1uca219": {
+  "message": "新增連結"
+ },
+ "x1ee0e9g": {
+  "message": "來自網頁"
+ },
+ "x13trunn": {
+  "message": "開啟的分頁"
+ },
+ "x13y023v": {
+  "message": "CSV 檔案"
+ },
+ "x17rv3f8": {
+  "message": "新增"
+ },
+ "x16wbfbs": {
+  "message": "佇列"
+ },
+ "x1dmiqpj": {
+  "message": "0 個項目"
+ },
+ "x9c35st": {
+  "message": "移除"
+ },
+ "xzkouah": {
+  "message": "重試"
+ },
+ "x1aeugy": {
+  "message": "清除"
+ },
+ "x17rbhhc": {
+  "message": "筆記本"
+ },
+ "xo1xbiv": {
+  "message": "目前網頁上的所有連結"
+ },
+ "x1rsodah": {
+  "message": "這個視窗中的所有網站分頁"
+ },
+ "xq8m3ar": {
+  "message": "匯入 CSV 或文字檔中的所有連結"
+ },
+ "xkdl869": {
+  "message": "貼上連結"
+ },
+ "xol9ej1": {
+  "message": "或貼上連結，每行一個"
+ },
+ "x8alu0v": {
+  "message": "搜尋筆記本"
+ },
+ "x1jf20v5": {
+  "message": "新筆記本名稱"
+ },
+ "xyrodo3": {
+  "message": "或建立新筆記本"
+ },
+ "x9fzdrb": {
+  "message": "英文 {n}"
+ },
+ "xs3q14d": {
+  "message": "正在載入筆記本…"
+ },
+ "x46mhkz": {
+  "message": "無法載入筆記本。"
+ },
+ "xpmuhi7": {
+  "message": "正在建立筆記本…"
+ },
+ "x1bvwpqp": {
+  "message": "請選擇筆記本或輸入新名稱。"
+ },
+ "xqke2lr": {
+  "message": "將這本筆記本移至資料夾"
+ },
+ "x8enmia": {
+  "message": "資料夾：{name}。將這本筆記本移至資料夾"
+ },
+ "x1c6lasb": {
+  "message": "無"
+ },
+ "x1q0oot": {
+  "message": "資料夾"
+ },
+ "x1133536": {
+  "message": "為這本筆記本加上標籤"
+ },
+ "xxenutn": {
+  "message": "標籤：{names}。為這本筆記本加上標籤"
+ },
+ "xwy2g8w": {
+  "message": "標籤"
+ },
+ "x1hwar2e": {
+  "message": "從最愛中移除"
+ },
+ "x2pfr4k": {
+  "message": "加入最愛"
+ },
+ "xyithwt": {
+  "message": "最愛"
+ },
+ "xahajrc": {
+  "message": "未分類"
+ },
+ "x4e3gu3": {
+  "message": "移至資料夾"
+ },
+ "x16jal5f": {
+  "message": "新增資料夾…"
+ },
+ "x1blejln": {
+  "message": "已移至 {folder}"
+ },
+ "x15h6poa": {
+  "message": "已移至「未分類」"
+ },
+ "xqbr0wl": {
+  "message": "尚無標籤"
+ },
+ "x1xrjlvp": {
+  "message": "新增標籤…"
+ },
+ "xdgt6sw": {
+  "message": "尚無回答。請先在對話中提問。"
+ },
+ "x1vxljso": {
+  "message": "尚無對話。請先在對話中提問。"
+ },
+ "xaq6zxh": {
+  "message": "PDF（可直接列印）"
+ },
+ "xajc7lu": {
+  "message": "複製並附上引用"
+ },
+ "xpt5923": {
+  "message": "將對話複製為 Markdown"
+ },
+ "x1rrj1ur": {
+  "message": "來源和筆記 (ZIP)"
+ },
+ "x1tbywvh": {
+  "message": "最後一則回答"
+ },
+ "x1ctadt6": {
+  "message": "整段對話"
+ },
+ "x8da259": {
+  "message": "整本筆記本"
+ },
+ "x11ogvyk": {
+  "message": "匯出功能仍在載入中，請稍後再試。"
+ },
+ "x560vuh": {
+  "message": "已開啟 PDF 檢視。請選擇「另存為 PDF」。"
+ },
+ "x23ljng": {
+  "message": "已匯出 {file}"
+ },
+ "x1914xwr": {
+  "message": "對話"
+ },
+ "x1rlkk9e": {
+  "message": "匯出失敗。"
+ },
+ "x1rey89a": {
+  "message": "這本筆記本"
+ },
+ "x1ddm4xm": {
+  "message": "所有筆記本"
+ },
+ "x1knvpku": {
+  "message": "在表格中使用資料夾、標籤和搜尋"
+ },
+ "x1efch1v": {
+  "message": "管理我的提示詞"
+ },
+ "xktdb8o": {
+  "message": "設定"
+ },
+ "xbe836q": {
+  "message": "帳戶 · Pro"
+ },
+ "xooktq9": {
+  "message": "帳戶 · 免費版"
+ },
+ "xyybnu1": {
+  "message": "這個瀏覽器已啟用 Pro"
+ },
+ "x1ts2mo4": {
+  "message": "登入或升級至 Pro"
+ },
+ "x1x5os1s": {
+  "message": "顯示按鈕名稱"
+ },
+ "x1sqt1kf": {
+  "message": "隱藏按鈕名稱"
+ },
+ "xdum0fr": {
+  "message": "鍵盤快速鍵"
+ },
+ "x1i1j87f": {
+  "message": "再次顯示導覽"
+ },
+ "xcs25iw": {
+  "message": "說明與支援"
+ },
+ "xy5il7r": {
+  "message": "回報問題"
+ },
+ "x1y17nv5": {
+  "message": "寄送電子郵件給我們，並附上你的版本和這個網頁"
+ },
+ "x1sh99lf": {
+  "message": "匯出"
+ },
+ "xbhe7gs": {
+  "message": "提示詞佇列"
+ },
+ "xoa7l0v": {
+  "message": "插入提示詞"
+ },
+ "xd8ye49": {
+  "message": "在對話框中輸入 /"
+ },
+ "x1b2xlaz": {
+  "message": "關閉所有選單或面板"
+ },
+ "x1sl0lnz": {
+  "message": "已在新分頁中開啟你的提示詞。"
+ },
+ "xn6koya": {
+  "message": "已在新分頁中開啟所有筆記本。"
+ },
+ "x1mvmoyt": {
+  "message": "部落格文章"
+ },
+ "x10t68p2": {
+  "message": "附上簡報圖片"
+ },
+ "x1nnm0r7": {
+  "message": "輪播圖"
+ },
+ "x19twxp8": {
+  "message": "來自簡報"
+ },
+ "xz5d7y2": {
+  "message": "快照"
+ },
+ "x1scnl4s": {
+  "message": "擷取、檢視、撰寫"
+ },
+ "xfaevc": {
+  "message": "編輯簡報"
+ },
+ "x1m6hkql": {
+  "message": "可編輯文字、PowerPoint"
+ },
+ "xmw5pv4": {
+  "message": "編輯資訊圖表"
+ },
+ "x1gg9aen": {
+  "message": "可編輯文字、PNG"
+ },
+ "xuugo93": {
+  "message": "匯出學習卡和測驗"
+ },
+ "x1qcm2zx": {
+  "message": "Anki、Quizlet、Kahoot、列印"
+ },
+ "xf5lbq2": {
+  "message": "根據這本筆記本建立"
+ },
+ "x7670du": {
+  "message": "尚無可複製的對話訊息。"
+ },
+ "x1cuml3c": {
+  "message": "已將 1 則訊息複製為 Markdown"
+ },
+ "xv766l2": {
+  "message": "已將 {n} 則訊息複製為 Markdown"
+ },
+ "x1bana5z": {
+  "message": "無法複製對話。"
+ },
+ "xcfzmk8": {
+  "message": "提示詞"
+ },
+ "x1bsmd03": {
+  "message": "在對話框中輸入 /"
+ },
+ "x12s6vt": {
+  "message": "將對話框文字儲存為提示詞"
+ },
+ "x1s3oo5u": {
+  "message": "請先在對話框中輸入提示詞"
+ },
+ "xgnh74r": {
+  "message": "連續執行多個提示詞"
+ },
+ "x1d8l53b": {
+  "message": "在新分頁中開啟"
+ },
+ "x1yeev2w": {
+  "message": "學習卡匯出仍在載入中，請稍後再試。"
+ },
+ "x1mxtogd": {
+  "message": "無法開啟學習卡匯出。"
+ },
+ "xu5jgbx": {
+  "message": "提示詞佇列仍在載入中，請稍後再試。"
+ },
+ "xxv1qcj": {
+  "message": "找不到對話框。"
+ },
+ "x1a1vlid": {
+  "message": "清空對話框以選擇提示詞，或將這段文字儲存為提示詞。"
+ },
+ "xpxw2vi": {
+  "message": "請先在對話框中輸入或貼上提示詞。"
+ },
+ "x1a349u4": {
+  "message": "為這個提示詞命名"
+ },
+ "x1r33sgu": {
+  "message": "未命名的提示詞"
+ },
+ "xarohi9": {
+  "message": "已儲存「{name}」。在任何筆記本中輸入 / 即可使用。"
+ },
+ "x14tsh17": {
+  "message": "無法儲存提示詞。"
+ },
+ "xwvh4xh": {
+  "message": "{name}仍在載入中，請稍後再試。"
+ },
+ "x1nufuae": {
+  "message": "管理"
+ },
+ "x1s4j38w": {
+  "message": "檔案"
+ },
+ "x5gvay": {
+  "message": "來源工具"
+ },
+ "x1iis6i6": {
+  "message": "管理來源：搜尋、篩選、找出重複項目、重新同步及刪除"
+ },
+ "x9s8uji": {
+  "message": "筆記本和對話工具"
+ },
+ "x192z1ng": {
+  "message": "插入或儲存提示詞，或執行提示詞佇列（在對話框中輸入 /）"
+ },
+ "x6xpn2n": {
+  "message": "匯出最後一則回答、整段對話或筆記本"
+ },
+ "xzyj6cv": {
+  "message": "NotebookTools：所有筆記本、我的提示詞、設定、快速鍵和說明"
+ },
+ "x1jewgue": {
+  "message": "NotebookTools 選單"
+ },
+ "x1ajhrns": {
+  "message": "Studio 工具"
+ },
+ "x196u3hy": {
+  "message": "Studio 檔案：搜尋、開啟、下載及刪除"
+ },
+ "x16gte2l": {
+  "message": "建立"
+ },
+ "x1t12f9c": {
+  "message": "部落格文章、輪播圖、快照、簡報或資訊圖表編輯、學習卡匯出"
+ },
+ "xuhbht8": {
+  "message": "整理"
+ },
+ "x1ur1sqf": {
+  "message": "為這本筆記本加上星號、放進資料夾並新增標籤。在筆記本表格中查看全部。"
+ },
+ "xh9g7dz": {
+  "message": "插入已儲存的提示詞（或在對話中輸入 /）、儲存自己的提示詞，並透過提示詞佇列連續執行多個提示詞。"
+ },
+ "xhptrtn": {
+  "message": "將回答或整段對話儲存為 PDF、Word 或 Markdown，或下載筆記本的來源。"
+ },
+ "x1hp05oj": {
+  "message": "製作部落格文章或輪播圖、編輯簡報和資訊圖表，並將學習卡匯出至 Anki 或 Quizlet。"
+ },
+ "x4pgzos": {
+  "message": "NotebookTools 提示：{title}"
+ },
+ "x1omqhoh": {
+  "message": "{i}/{n}"
+ },
+ "x1hpqu3m": {
+  "message": "略過"
+ },
+ "x13cn9g1": {
+  "message": "完成"
+ },
+ "x1padbm0": {
+  "message": "下一步"
+ },
+ "xymrab2": {
+  "message": "將文字複製到 NotebookLM"
+ },
+ "x18egysi": {
+  "message": "傳送至 NotebookLM"
+ },
+ "x1oi2po1": {
+  "message": "已儲存為文字，不會同步。如需同步的來源，請在 NotebookLM 中從 Google Drive 新增。"
+ },
+ "x1yib8m": {
+  "message": "這個網頁上目前沒有可匯入的內容。"
+ },
+ "x1pmsozp": {
+  "message": "將這段對話做為來源傳送至 NotebookLM 筆記本"
+ },
+ "x1gfd4pt": {
+  "message": "將這個網頁做為來源傳送至 NotebookLM 筆記本"
+ },
+ "xvi6fqt": {
+  "message": "新增至"
+ },
+ "x1m9oq84": {
+  "message": "重新整理清單"
+ },
+ "x1dzgc4i": {
+  "message": "或建立新筆記本"
+ },
+ "x3nn2k5": {
+  "message": "傳送至筆記本"
+ },
+ "xjwa7pw": {
+  "message": "無法讀取這份文件。請確認你已登入且有權下載該文件。"
+ },
+ "xuo2kx7": {
+  "message": "這份文件是空的。"
+ },
+ "x1q0c7rm": {
+  "message": "沒有可匯入的內容。請關閉這個面板，然後再試一次。"
+ },
+ "x1wvusj8": {
+  "message": "文件"
+ },
+ "xylgjju": {
+  "message": "正在讀取文件…"
+ },
+ "x17o4v1i": {
+  "message": "對話"
+ },
+ "x1erwiku": {
+  "message": "正在準備匯入…"
+ },
+ "x1boqffu": {
+  "message": "沒有可匯入的內容。"
+ },
+ "x8dosya": {
+  "message": "正在傳送至 NotebookLM…"
+ },
+ "xpuorbl": {
+  "message": "已新增至「{name}」"
+ },
+ "x7kxmp9": {
+  "message": "匯入失敗。"
+ },
+ "xjmxnnq": {
+  "message": "無法載入內容。"
+ },
+ "x1jo9kng": {
+  "message": "已下載備份。提示詞：{prompts}，資料夾：{folders}。"
+ },
+ "xxkb4kv": {
+  "message": "這不是 NotebookTools 備份檔案。"
+ },
+ "x1csfoi5": {
+  "message": "備份檔案是空的。"
+ },
+ "x1hl2t16": {
+  "message": "要用這份備份取代你目前的提示詞、資料夾、標籤、最愛和設定嗎？"
+ },
+ "xsyofyj": {
+  "message": "已還原備份。"
+ },
+ "xyjmlsq": {
+  "message": "無法還原備份。"
+ },
+ "xu7yhom": {
+  "message": "白色"
+ },
+ "xj8m6w5": {
+  "message": "深色"
+ },
+ "xrx2n3b": {
+  "message": "午夜藍"
+ },
+ "xidrfht": {
+  "message": "與瀏覽器相同"
+ },
+ "xmkrrwi": {
+  "message": "備份資料"
+ },
+ "x1krsh6g": {
+  "message": "你的提示詞、提示詞佇列、資料夾、標籤、最愛和設定只儲存在這個瀏覽器中。下載備份檔案即可妥善保存，或移至其他電腦。"
+ },
+ "xqtrymx": {
+  "message": "下載備份"
+ },
+ "x16fq72b": {
+  "message": "從備份還原…"
+ },
+ "x12ludo1": {
+  "message": "新增"
+ },
+ "xr9pwx2": {
+  "message": "登入 NotebookLM"
+ },
+ "x1vvro2c": {
+  "message": "選擇筆記本"
+ },
+ "x1jb1ovs": {
+  "message": "沒有相符的筆記本。"
+ },
+ "x1s2f33a": {
+  "message": "正在載入你的筆記本…"
+ },
+ "x16t2ogf": {
+  "message": "請在這個瀏覽器中登入 NotebookLM，然後重新整理。"
+ },
+ "x1nfdgj4": {
+  "message": "尚無筆記本。"
+ },
+ "x12qyi0q": {
+  "message": "新增至筆記本"
+ },
+ "x1fn0bdg": {
+  "message": "使用"
+ },
+ "x3g61ns": {
+  "message": "新增筆記本…"
+ },
+ "x1rvcufp": {
+  "message": "匯入後開啟筆記本"
+ },
+ "x19lhxu8": {
+  "message": "NotebookLM 帳戶"
+ },
+ "xvyewnp": {
+  "message": "正在檢查…"
+ },
+ "x7acg4s": {
+  "message": "重新載入"
+ },
+ "x1bzasa9": {
+  "message": "同時在 Studio 中建立"
+ },
+ "xyavjmk": {
+  "message": "在新分頁中開啟筆記本"
+ },
+ "x1ryquy8": {
+  "message": "新增開啟的分頁"
+ },
+ "x1l7tp65": {
+  "message": "快照"
+ },
+ "xakterq": {
+  "message": "在獨立視窗中開啟"
+ },
+ "x1diyajm": {
+  "message": "匯入後開啟筆記本"
+ },
+ "xno0i60": {
+  "message": "返回匯入"
+ },
+ "xot8m2g": {
+  "message": "目標筆記本"
+ },
+ "xvmkaj8": {
+  "message": "匯入類型"
+ },
+ "x1hzxlnc": {
+  "message": "Studio 產出類型"
+ },
+ "xnhld7e": {
+  "message": "更多新增方式"
+ },
+ "x1sz3q6n": {
+  "message": "將這個視窗中的所有網站分頁新增至筆記本"
+ },
+ "xb5klvv": {
+  "message": "在網頁上拖曳即可擷取區域 (Alt+Shift+S)。在筆記本頁面的「快照」中檢視及傳送快照。"
+ },
+ "x1nzhcgh": {
+  "message": "尚未登入 Google"
+ },
+ "x1uqcn5m": {
+  "message": "NotebookLM 使用的 Google 帳戶：{name}"
+ },
+ "x4xhk9w": {
+  "message": "NotebookLM 使用的 Google 帳戶"
+ },
+ "x1cc3n98": {
+  "message": "你要查看及新增內容的筆記本所屬的 Google 帳戶。與 NotebookTools 登入帳戶各自獨立。"
+ },
+ "xjtpxy5": {
+  "message": "使用中"
+ },
+ "xmqiz5z": {
+  "message": "正在尋找帳戶…"
+ },
+ "x1ase21s": {
+  "message": "沒有可開啟 NotebookLM 的已登入 Google 帳戶。請先登入。"
+ },
+ "xh0mcml": {
+  "message": "新增其他 Google 帳戶"
+ },
+ "x12hhle3": {
+  "message": "正在檢查帳戶…"
+ },
+ "x83d00l": {
+  "message": "重新整理帳戶清單"
+ },
+ "x1w3cm3z": {
+  "message": "匯入期間請保持開啟，或{link}。"
+ },
+ "xwo57ip": {
+  "message": "在獨立視窗中開啟"
+ },
+ "x1pmawfr": {
+  "message": "請先按一下要擷取的網頁。"
+ },
+ "xo0k9tl": {
+  "message": "無法擷取這個網頁。請先開啟一般網站分頁。"
+ },
+ "x1ifpxkg": {
+  "message": "無法開始擷取。"
+ },
+ "x5kanp": {
+  "message": "在網頁上拖曳即可擷取區域。"
+ },
+ "x77qk76": {
+  "message": "這個視窗中沒有可新增的網站分頁。"
+ },
+ "xyyjmvy": {
+  "message": "正在新增 1 個分頁…"
+ },
+ "xsjaxru": {
+  "message": "正在新增 {n} 個分頁…"
+ },
+ "xwqrx57": {
+  "message": "正在新增第 {i}/{n} 個分頁…完成前請勿關閉。"
+ },
+ "xf1a7gs": {
+  "message": "{n} 個項目無法新增。"
+ },
+ "x1hhygpp": {
+  "message": "筆記本已滿（來源上限）。"
+ },
+ "xbcrlm2": {
+  "message": "已新增 {done}/{n} 個分頁。"
+ },
+ "x1kh6wmh": {
+  "message": "無法新增你的分頁。"
+ },
+ "x11sq677": {
+  "message": "1 張快照待處理。"
+ },
+ "xq45nn9": {
+  "message": "{n} 張快照待處理。"
+ },
+ "x1t53f1h": {
+  "message": "在筆記本頁面的「快照」中檢視及傳送。"
+ },
+ "x1kb81ly": {
+  "message": "Pro 功能"
+ },
+ "x1wk3gv1": {
+  "message": "將網頁新增至筆記本"
+ },
+ "x16ki8a5": {
+  "message": "將影片新增至筆記本"
+ },
+ "x1e1pfht": {
+  "message": "將文字新增至筆記本"
+ },
+ "xo7fto4": {
+  "message": "匯入"
+ },
+ "x10plsrb": {
+  "message": "匯入 1 部所選影片"
+ },
+ "xisww6b": {
+  "message": "匯入 {n} 部所選影片"
+ },
+ "x12log9p": {
+  "message": "選取要匯入的影片"
+ },
+ "xa58sun": {
+  "message": "無法載入播放清單影片。"
+ },
+ "x1r1zwpv": {
+  "message": "開啟{thing}"
+ },
+ "xgyqj1y": {
+  "message": "開啟筆記本"
+ },
+ "x1kpbtd9": {
+  "message": "一次匯入這個網頁並建立 Studio 產出。"
+ },
+ "x15zjx2z": {
+  "message": "開啟 YouTube 觀看頁面即可使用 Studio。"
+ },
+ "x12s791u": {
+  "message": "開啟文章、部落格或 PDF 頁面即可使用 Studio。"
+ },
+ "x1dr0sba": {
+  "message": "批次匯入"
+ },
+ "xdnr1ip": {
+  "message": "YouTube 影片"
+ },
+ "xllkrgb": {
+  "message": "選取的文字"
+ },
+ "xy7fldf": {
+  "message": "目前網頁"
+ },
+ "x1oo8bhh": {
+  "message": "批次匯入佇列"
+ },
+ "x1lsqa7q": {
+  "message": "擷取並傳送螢幕截圖"
+ },
+ "xow8cqe": {
+  "message": "未選取文字"
+ },
+ "x1tvcgfr": {
+  "message": "在網頁上選取文字，然後按一下右鍵 → 新增至 NotebookLM。"
+ },
+ "x1iwlfbf": {
+  "message": "開啟 YouTube 影片即可匯入。"
+ },
+ "x1f7fi1j": {
+  "message": "開啟任何網頁，即可將其匯入為 NotebookLM 來源。"
+ },
+ "xmh7rv8": {
+  "message": "請先開啟 YouTube 影片。"
+ },
+ "xwh3anw": {
+  "message": "這個網頁無法以網頁形式匯入。"
+ },
+ "xhp03xz": {
+  "message": "建立{thing}"
+ },
+ "x7uzte9": {
+  "message": "正在準備{thing}…"
+ },
+ "xug60r": {
+  "message": "這個網頁無法使用 Studio。"
+ },
+ "x1a22xvy": {
+  "message": "無法匯入這個網頁。"
+ },
+ "xr6r2e9": {
+  "message": "Studio 匯入失敗。"
+ },
+ "xc04hhl": {
+  "message": "已匯入 1 部影片。"
+ },
+ "x1cxclor": {
+  "message": "已匯入 {n} 部影片。"
+ },
+ "x18dtf3s": {
+  "message": "找不到選取的文字。"
+ },
+ "xswebqi": {
+  "message": "保持筆記本整齊：找出重複的來源並重新整理雲端硬碟檔案（每天免費 3 次，Pro 無限次）。"
+ },
+ "xtq236z": {
+  "message": "查看 Pro"
+ },
+ "xan1pf7": {
+  "message": "關閉"
+ },
+ "xumv1a0": {
+  "message": "側邊面板載入失敗。"
+ },
+ "x12ge2y9": {
+  "message": "已新增影片。正在等待 NotebookLM 處理完成…"
+ },
+ "xmat0v": {
+  "message": "已新增網頁。正在等待 NotebookLM 處理完成…"
+ },
+ "xnf4nce": {
+  "message": "正在建立{thing}…"
+ },
+ "x1rz2r7n": {
+  "message": "正在新增影片…"
+ },
+ "xmv2kkz": {
+  "message": "正在新增網頁…"
+ },
+ "x15ujca7": {
+  "message": "正在開始{thing}…"
+ },
+ "x1h10063": {
+  "message": "正在產生{thing}…"
+ },
+ "xy99qns": {
+  "message": "找不到影片。請捲動播放清單面板或開啟完整的播放清單頁面。"
+ },
+ "x1c9kjwf": {
+  "message": "這個 YouTube 網頁上找不到影片。"
+ },
+ "xs4ids4": {
+  "message": "頻道"
+ },
+ "xasqu8b": {
+  "message": "播放清單"
+ },
+ "x1xgul7i": {
+  "message": "請先載入播放清單或頻道。"
+ },
+ "xq9f63u": {
+  "message": "正在準備筆記本…"
+ },
+ "x1ifchje": {
+  "message": "找不到 YouTube 影片網址。"
+ },
+ "x7j7dcw": {
+  "message": "根據影片建立"
+ },
+ "xddxal9": {
+  "message": "匯入 NotebookLM"
+ },
+ "xoqs28r": {
+  "message": "傳送至 {app}"
+ },
+ "x1c4nphn": {
+  "message": "將這部影片做為來源傳送至 NotebookLM 筆記本"
+ },
+ "x27712b": {
+  "message": "Studio"
+ },
+ "x14hxv97": {
+  "message": "匯入影片並建立簡報、Podcast、學習卡等內容"
+ },
+ "xynu7lh": {
+  "message": "筆記本資訊主頁"
+ },
+ "x1ahx7pb": {
+  "message": "資料夾、標籤和最愛"
+ },
+ "xua7o8n": {
+  "message": "來源管理員"
+ },
+ "xcwpq3o": {
+  "message": "Studio 檔案"
+ },
+ "x137qkax": {
+  "message": "匯入時建立 Studio 產出"
+ },
+ "xn1nk2h": {
+  "message": "部落格產生器"
+ },
+ "x13ynlmr": {
+  "message": "輪播圖產生器"
+ },
+ "xjpc25o": {
+  "message": "提示詞庫"
+ },
+ "x1vnyqai": {
+  "message": "提示詞佇列（依序執行提示詞）"
+ },
+ "x4f8xxj": {
+  "message": "對話匯出"
+ },
+ "x1ty7y4c": {
+  "message": "匯出整本筆記本 (ZIP)"
+ },
+ "x5uqc16": {
+  "message": "在筆記本之間比較、合併及複製來源"
+ },
+ "x89pbzv": {
+  "message": "來源上的醒目標示和筆記"
+ },
+ "x1qp4lh0": {
+  "message": "在筆記本資訊主頁中批次操作"
+ },
+ "x1017idp": {
+  "message": "品牌套件：每份簡報都套用你的字型、色彩和標誌"
+ },
+ "x12b3e0c": {
+  "message": "無限資料夾、標籤和批次操作"
+ },
+ "x1nkv2xu": {
+  "message": "無限次對話匯出（PDF、Word、Markdown、引用）"
+ },
+ "x1mi98qe": {
+  "message": "無限儲存提示詞，佇列最多 25 個"
+ },
+ "xovuuek": {
+  "message": "無限快照、部落格文章和輪播圖"
+ },
+ "x1gzz0kx": {
+  "message": "來源管理員、筆記本匯出和合併"
+ },
+ "x1aa5cea": {
+  "message": "日後推出的所有 Pro 功能"
+ },
+ "xcxjut8": {
+  "message": "對話匯出"
+ },
+ "x8693oa": {
+  "message": "快照"
+ },
+ "xtj7fl7": {
+  "message": "來源管理員執行次數"
+ },
+ "x1o3go": {
+  "message": "部落格文章和輪播圖"
+ },
+ "xsitt89": {
+  "message": "整本筆記本匯出"
+ },
+ "x1wm0ulm": {
+  "message": "資料夾"
+ },
+ "x1vq54f4": {
+  "message": "標籤"
+ },
+ "x1rjysh7": {
+  "message": "已儲存的提示詞"
+ },
+ "xi2ra1q": {
+  "message": "佇列執行中的提示詞"
+ },
+ "xpdotyv": {
+  "message": "這項功能"
+ },
+ "x1txxh7f": {
+  "message": "心智圖"
+ },
+ "x17esnu7": {
+  "message": "簡報"
+ },
+ "x1ochtfn": {
+  "message": "Podcast"
+ },
+ "x1jj2vhk": {
+  "message": "學習卡"
+ },
+ "x9ynr4b": {
+  "message": "資訊圖表"
+ },
+ "xxr8ow4": {
+  "message": "產出"
+ },
+ "x1f1rqam": {
+  "message": "純文字"
+ }
+}
