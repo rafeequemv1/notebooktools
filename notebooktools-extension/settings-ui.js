@@ -24,6 +24,27 @@ const NotebookToolsSettingsUI = (() => {
     }).join("");
   }
 
+  function renderImportButtonToggles(settings) {
+    const host = modalEl?.querySelector("#settingsImportButtons");
+
+    if (!host) {
+      return;
+    }
+
+    host.innerHTML = NotebookToolsSettings.IMPORT_BUTTON_PLATFORMS.map((platform) => {
+      const checked = NotebookToolsSettings.isImportButtonEnabled(settings, platform.id) ? " checked" : "";
+
+      return `
+        <label class="settings-toggle-row">
+          <span class="settings-toggle-copy">
+            <span class="settings-toggle-label">${platform.label}</span>
+          </span>
+          <input type="checkbox" class="settings-toggle-input" data-import-button="${platform.id}"${checked} />
+        </label>
+      `;
+    }).join("");
+  }
+
   async function populateForm() {
     const settings = await NotebookToolsSettings.getAppSettings();
     const theme = await NotebookToolsTheme.get();
@@ -40,6 +61,7 @@ const NotebookToolsSettingsUI = (() => {
     }
 
     renderCardTagToggles(settings);
+    renderImportButtonToggles(settings);
     NotebookToolsI18n.apply(modalEl);
   }
 
@@ -48,12 +70,18 @@ const NotebookToolsSettingsUI = (() => {
     const language = modalEl?.querySelector("#settingsLanguage")?.value || "en";
     const cardTags = {};
 
+    const importButtons = {};
+
     modalEl?.querySelectorAll("[data-card-tag]").forEach((input) => {
       cardTags[input.dataset.cardTag] = input.checked;
     });
 
+    modalEl?.querySelectorAll("[data-import-button]").forEach((input) => {
+      importButtons[input.dataset.importButton] = input.checked;
+    });
+
     await NotebookToolsTheme.set(theme);
-    await NotebookToolsSettings.setAppSettings({ language, cardTags });
+    await NotebookToolsSettings.setAppSettings({ language, cardTags, importButtons });
     await NotebookToolsI18n.init(language);
     NotebookToolsI18n.apply(document);
     await NotebookToolsSettings.notifyChange();
@@ -136,6 +164,11 @@ const NotebookToolsSettingsUI = (() => {
             <h3 class="settings-section-title" data-i18n="cardTags">Card tags</h3>
             <p class="settings-section-hint" data-i18n="cardTagsHint">Choose which labels appear on cards and lists.</p>
             <div class="settings-toggle-list" id="settingsCardTags"></div>
+          </div>
+          <div class="settings-section">
+            <h3 class="settings-section-title" data-i18n="importButtons">Import buttons on websites</h3>
+            <p class="settings-section-hint" data-i18n="importButtonsHint">Turn off the Send to NotebookLM button on sites where you don't want it. Right-click import and the toolbar button still work.</p>
+            <div class="settings-toggle-list settings-toggle-grid" id="settingsImportButtons"></div>
           </div>
           <div class="nt-modal-actions">
             <button type="button" class="button compact" data-settings-close data-i18n="done">Done</button>

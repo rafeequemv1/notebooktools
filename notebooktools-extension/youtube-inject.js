@@ -16,6 +16,9 @@
   let dropdownListenersBound = false;
   let actionsObserver = null;
   let observedActionsRoot = null;
+  // Off when the user turned YouTube off in Settings → Import buttons on websites.
+  let buttonDisabled = false;
+  const APP_SETTINGS_KEY = "notebooktoolsAppSettings";
 
   function isWatchPage() {
     return location.pathname === "/watch";
@@ -451,7 +454,7 @@
   }
 
   function renderWatchButton() {
-    if (!isWatchPage()) {
+    if (!isWatchPage() || buttonDisabled) {
       watchButton?.remove();
       studioButton?.remove();
       closePanel();
@@ -571,13 +574,34 @@
 
   window.addEventListener("popstate", onYouTubeNavigation);
 
+  function readButtonSetting(settings) {
+    buttonDisabled = settings?.importButtons?.youtube === false;
+  }
+
+  try {
+    chrome.storage.local.get(APP_SETTINGS_KEY, (stored) => {
+      readButtonSetting(stored?.[APP_SETTINGS_KEY]);
+      renderWatchButton();
+    });
+
+    // Turning YouTube off or on in Settings applies to open tabs at once.
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === "local" && changes[APP_SETTINGS_KEY]) {
+        readButtonSetting(changes[APP_SETTINGS_KEY].newValue);
+        renderWatchButton();
+      }
+    });
+  } catch (_error) {
+    // Extension reloaded under this page.
+  }
+
   window.setInterval(() => {
     if (location.href !== lastHref) {
       onYouTubeNavigation();
       return;
     }
 
-    if (!isWatchPage()) {
+    if (!isWatchPage() || buttonDisabled) {
       return;
     }
 

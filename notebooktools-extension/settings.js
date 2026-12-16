@@ -23,10 +23,29 @@ const CARD_TAG_OPTIONS = [
 
 const DEFAULT_CARD_TAGS = Object.fromEntries(CARD_TAG_OPTIONS.map((option) => [option.id, true]));
 
+// Sites that get a "Send to NotebookLM" button. Ids match platform-button.js
+// and youtube-inject.js, which read settings.importButtons straight from storage.
+const IMPORT_BUTTON_PLATFORMS = [
+  { id: "youtube", label: "YouTube" },
+  { id: "chatgpt", label: "ChatGPT" },
+  { id: "gemini", label: "Gemini" },
+  { id: "claude", label: "Claude" },
+  { id: "perplexity", label: "Perplexity" },
+  { id: "grok", label: "Grok" },
+  { id: "kimi", label: "Kimi" },
+  { id: "x", label: "X (Twitter)" },
+  { id: "reddit", label: "Reddit" },
+  { id: "linkedin", label: "LinkedIn" },
+  { id: "googledocs", label: "Google Docs" }
+];
+
+const DEFAULT_IMPORT_BUTTONS = Object.fromEntries(IMPORT_BUTTON_PLATFORMS.map((platform) => [platform.id, true]));
+
 const changeListeners = new Set();
 
 const NotebookToolsSettings = {
   CARD_TAG_OPTIONS,
+  IMPORT_BUTTON_PLATFORMS,
   YOUTUBE_STUDIO_ARTIFACT_TYPES,
 
   async getAppSettings() {
@@ -38,6 +57,10 @@ const NotebookToolsSettings = {
       cardTags: {
         ...DEFAULT_CARD_TAGS,
         ...(raw.cardTags && typeof raw.cardTags === "object" ? raw.cardTags : {})
+      },
+      importButtons: {
+        ...DEFAULT_IMPORT_BUTTONS,
+        ...(raw.importButtons && typeof raw.importButtons === "object" ? raw.importButtons : {})
       }
     };
   },
@@ -49,6 +72,10 @@ const NotebookToolsSettings = {
       cardTags: {
         ...current.cardTags,
         ...(partial.cardTags || {})
+      },
+      importButtons: {
+        ...current.importButtons,
+        ...(partial.importButtons || {})
       }
     };
 
@@ -58,6 +85,10 @@ const NotebookToolsSettings = {
 
   isCardTagEnabled(settings, tagId) {
     return settings?.cardTags?.[tagId] !== false;
+  },
+
+  isImportButtonEnabled(settings, platformId) {
+    return settings?.importButtons?.[platformId] !== false;
   },
 
   onChange(listener) {

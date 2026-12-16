@@ -9,6 +9,9 @@ let positionListenersBound = false;
 let currentPlatform = "";
 let pendingImportPayload = null;
 let lastAnchorTry = 0;
+// Sites where the user turned the button off (Settings → Import buttons on websites).
+let disabledPlatforms = new Set();
+const APP_SETTINGS_KEY = "notebooktoolsAppSettings";
 let firstScheduledAt = 0;
 
 const PLATFORM_ROW_CLASS = "notebooktools-platform-row";
@@ -518,7 +521,7 @@ function mountFloatingButton(button) {
 function renderButton() {
   currentPlatform = detectPlatform();
 
-  if (!currentPlatform || !isSupportedPage(currentPlatform)) {
+  if (!currentPlatform || disabledPlatforms.has(currentPlatform) || !isSupportedPage(currentPlatform)) {
     removeButton();
     closePanel();
     return;
@@ -654,6 +657,28 @@ new MutationObserver((records) => {
   childList: true,
   subtree: true
 });
+
+function readDisabledPlatforms(settings) {
+  const buttons = settings?.importButtons || {};
+  disabledPlatforms = new Set(Object.keys(buttons).filter((id) => buttons[id] === false));
+}
+
+try {
+  chrome.storage.local.get(APP_SETTINGS_KEY, (stored) => {
+    readDisabledPlatforms(stored?.[APP_SETTINGS_KEY]);
+    scheduleRender();
+  });
+
+  // Turning a site off or on in Settings applies to open tabs at once.
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes[APP_SETTINGS_KEY]) {
+      readDisabledPlatforms(changes[APP_SETTINGS_KEY].newValue);
+      renderButton();
+    }
+  });
+} catch (_error) {
+  // Extension reloaded under this page.
+}
 
 lastUrl = window.location.href;
 scheduleRender();
