@@ -101,6 +101,18 @@ It sits inside each site's own layout. Don't want it somewhere? Turn it off for 
 - **LinkedIn**: In the post's action bar
 - **Google Docs**: In the title bar, before Share
 
+## A home for all your notebooks
+
+Open NotebookTools from the toolbar to see every notebook, source and Studio file in one place.
+
+- **All your notebooks in one table**: Folders, tags, favorites and source counts, with quick filters on top.
+- **Every source, sorted by type**: Filter PDFs, videos, Docs and web pages, and select several at once.
+- **Know when Drive files change**: Changed Docs and Slides are flagged, and one click re-syncs them.
+- **Search sources across notebooks**: Find where a paper or video lives, and spot duplicates.
+- **Every Studio file in one place**: Audio Overviews, quizzes and more from all notebooks, ready to download.
+- **Your Audio Overviews as a playlist**: Play any notebook's podcast without opening it.
+- **Light or dark**: Follows your system, or pick a theme yourself.
+
 ## Everything NotebookLM leaves out: NotebookLM tools in one extension
 
 ### Import from anywhere

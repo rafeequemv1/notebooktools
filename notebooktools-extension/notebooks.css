@@ -5028,3 +5028,71 @@ select[data-stl-input]:focus-visible, select[data-sl-input]:focus-visible { bord
 .nbx-check { vertical-align: middle; }
 .nbx-check { margin: 0; }
 .nbx-col-check > .nbx-check { display: flex; }
+
+/* v0.17.1: filter row replaces the left sidebar */
+.nbx { grid-template-columns: minmax(0, 1fr); }
+.nbx-bar { align-items: center; flex-wrap: wrap; gap: 8px; }
+.nbx-filters { align-items: center; display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.nbx-filters:empty { display: none; }
+.nbx-fchip {
+  align-items: center;
+  background: var(--nt-surface);
+  border: 1px solid var(--nt-line-strong);
+  border-radius: 8px;
+  color: var(--nt-ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: 500 13px/1 inherit;
+  font-family: inherit;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.nbx-fchip:hover { background: var(--g-hover, rgba(60, 64, 67, .06)); }
+.nbx-fchip:focus-visible { outline: 2px solid var(--nt-accent); outline-offset: 2px; }
+.nbx-fchip.is-on { background: var(--g-chip-on, #d3e3fd); border-color: transparent; color: var(--g-chip-on-ink, #041e49); }
+.nbx-fchip svg { flex: none; }
+.nbx-fchip .nbx-dot { height: 8px; width: 8px; }
+.nbx-fchip-n { color: var(--nt-muted); font-weight: 400; }
+.nbx-fchip.is-on .nbx-fchip-n { color: inherit; opacity: .75; }
+.nbx-fdrop > span { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.nbx-fsep { background: var(--nt-line); height: 20px; margin: 0 2px; width: 1px; }
+.nbx-fclear { background: none; border: 0; border-radius: 999px; color: var(--nt-accent); cursor: pointer; font: 500 13px/1 inherit; font-family: inherit; height: 32px; padding: 0 10px; }
+.nbx-fclear:hover { background: var(--g-selected, rgba(11, 87, 208, .08)); }
+.nbx-chips:empty { display: none; }
+
+.nbx-fmenu { max-height: min(420px, 70vh); overflow-y: auto; padding: 6px 0; width: 260px; }
+.nbx-fmenu-row { align-items: center; display: flex; }
+.nbx-fmenu-row.is-active { background: var(--g-selected, rgba(11, 87, 208, .08)); }
+.nbx-fmenu-item { align-items: center; background: none; border: 0; color: var(--nt-ink); cursor: pointer; display: flex; flex: 1; font: 14px/1.2 inherit; font-family: inherit; gap: 10px; min-width: 0; padding: 9px 14px 9px calc(14px + var(--depth, 0) * 14px); text-align: left; }
+.nbx-fmenu-item:hover, .nbx-fmenu-item:focus-visible { background: var(--g-hover, rgba(60, 64, 67, .06)); outline: none; }
+.nbx-fmenu-row.is-active .nbx-fmenu-item { color: var(--nt-accent); font-weight: 500; }
+.nbx-fmenu-ico { align-items: center; color: var(--nt-muted); display: inline-flex; flex: none; justify-content: center; width: 18px; }
+.nbx-fmenu-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nbx-fmenu-n { color: var(--nt-muted); font-size: 12px; }
+.nbx-fmenu-more { background: none; border: 0; border-radius: 999px; color: var(--nt-muted); cursor: pointer; display: inline-flex; margin-right: 6px; opacity: 0; padding: 6px; }
+.nbx-fmenu-row:hover .nbx-fmenu-more, .nbx-fmenu-more:focus-visible { opacity: 1; }
+.nbx-fmenu-more:hover { background: var(--g-hover, rgba(60, 64, 67, .08)); }
+.nbx-fmenu-new { align-items: center; background: none; border: 0; border-top: 1px solid var(--nt-line-soft, var(--nt-line)); color: var(--nt-accent); cursor: pointer; display: flex; font: 500 14px/1 inherit; font-family: inherit; gap: 10px; margin-top: 6px; padding: 12px 14px 8px; width: 100%; }
+
+/* Every main action is a Google filled blue button */
+.detail-view .src-tool-btn.is-primary,
+.podcast-view #podcastScanButton,
+.detail-view #studioGenerateButton {
+  background: var(--nt-accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .detail-view .src-tool-btn.is-primary,
+:root[data-theme="dark"] .podcast-view #podcastScanButton,
+:root[data-theme="dark"] .detail-view #studioGenerateButton {
+  color: #062e6f;
+}
+
+.podcast-view #podcastScanButton:hover:not(:disabled),
+.detail-view #studioGenerateButton:hover:not(:disabled) {
+  background: var(--nt-accent);
+  box-shadow: 0 1px 2px rgba(60, 64, 67, .3), 0 1px 3px 1px rgba(60, 64, 67, .15);
+}

@@ -365,6 +365,7 @@ function getFilteredNotebooks() {
 function closeMenus() {
   openMenuId = null;
   document.querySelectorAll(".nb-dropdown-menu, .nb-move-menu, .nb-tag-menu").forEach((node) => node.remove());
+  document.querySelectorAll("[data-side-menu][aria-expanded]").forEach((node) => node.setAttribute("aria-expanded", "false"));
   profileDropdown.hidden = true;
   profileButton?.setAttribute("aria-expanded", "false");
 }
@@ -854,20 +855,6 @@ const ICON = {
 };
 
 /* Platforms the extension can import from (content-script Import button). */
-const IMPORT_PLATFORMS = [
-  { label: "ChatGPT", url: "https://chatgpt.com/", color: "#10a37f" },
-  { label: "Claude", url: "https://claude.ai/", color: "#d97757" },
-  { label: "Gemini", url: "https://gemini.google.com/", color: "#4c8df6" },
-  { label: "Perplexity", url: "https://www.perplexity.ai/", color: "#20808d" },
-  { label: "Grok", url: "https://grok.com/", color: "var(--nt-ink)" },
-  { label: "Kimi", url: "https://www.kimi.com/", color: "#3b6fe0" },
-  { label: "YouTube", url: "https://www.youtube.com/", color: "#ff0033" },
-  { label: "X", url: "https://x.com/", color: "var(--nt-ink)" },
-  { label: "Reddit", url: "https://www.reddit.com/", color: "#ff4500" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/", color: "#0a66c2" },
-  { label: "Google Docs", url: "https://docs.google.com/document/", color: "#1a73e8" }
-];
-
 const SMART_VIEWS = [
   { id: "all", label: "All notebooks", icon: ICON.all },
   { id: "favorites", label: "Favorites", icon: ICON.star(false) },
@@ -1196,16 +1183,13 @@ function renderFilterChips() {
   if (!host) return;
 
   const chips = [];
-  if (smartView !== "all") chips.push({ key: "view", label: SMART_VIEWS.find((v) => v.id === smartView)?.label || smartView });
-  if (activeFolder !== "all") chips.push({ key: "folder", label: `Folder: ${activeFolder === "unfiled" ? "Unfiled" : activeFolder}` });
-  if (activeTag !== "all") chips.push({ key: "tag", label: `Tag: ${activeTag}` });
   const query = searchInput?.value?.trim();
   if (query) chips.push({ key: "search", label: `“${query}”` });
 
   host.innerHTML = chips.length
     ? chips.map((chip) => `<button type="button" class="nbx-chip" data-chip="${chip.key}" title="Remove filter">${esc(chip.label)}${ICON.x}</button>`).join("") +
-      (chips.length > 1 ? `<button type="button" class="nbx-chip-clear" data-chip="all">Clear all</button>` : "")
-    : `<span class="nbx-hint">Tip: select rows to move, tag or delete in bulk. Press <kbd>/</kbd> to search.</span>`;
+      ""
+    : "";
 
   host.querySelectorAll("[data-chip]").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -1312,136 +1296,108 @@ function openColumnsMenu(anchor) {
   menu.style.top = `${rect.bottom + 4}px`;
 }
 
+/* Filter row above the table: view chips, then Folder ▾ and Tag ▾ menus.
+   Replaces the old left sidebar (Podcasts has its own tab). */
 function renderSidebar() {
-  const side = document.querySelector("#nbSidebar");
-  if (!side) return;
+  const bar = document.querySelector("#nbSidebar");
+  if (!bar) return;
 
-  const noFilters = activeFolder === "all" && activeTag === "all";
-  const views = SMART_VIEWS.map((view) =>
-    sideItem(
-      "view",
-      view.id,
-      view.icon,
-      view.label,
-      notebooks.filter((notebook) => matchesSmartView(notebook, view.id)).length,
-      smartView === view.id && (view.id !== "all" || noFilters)
-    )
-  ).join("");
+  const noFilters = smartView === "all" && activeFolder === "all" && activeTag === "all";
+  const views = SMART_VIEWS.map((view) => {
+    const count = notebooks.filter((notebook) => matchesSmartView(notebook, view.id)).length;
+    const on = view.id === "all" ? noFilters : smartView === view.id;
+    // hide empty views unless selected, so the row stays short
+    if (view.id !== "all" && !count && !on) return "";
+    const label = view.id === "all" ? "All" : view.id === "full" ? "Full" : view.label;
+    return `<button type="button" class="nbx-fchip${on ? " is-on" : ""}" data-side-view="${view.id}" aria-pressed="${on}" title="${esc(view.label)}">${on && view.id !== "all" ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>` : ""}<span>${esc(label)}</span><span class="nbx-fchip-n">${count}</span></button>`;
+  }).join("");
 
-  const folders = [
-    sideItem("folder", "unfiled", ICON.inbox, "Unfiled", countInFolder("unfiled"), activeFolder === "unfiled"),
-    ...[...folderState.folders].sort((a, b) => a.localeCompare(b)).map((folder) => {
-      const depth = folder.split("/").length - 1;
-      return sideItem(
-        "folder",
-        folder,
-        folderIcon(folder),
-        folderLeaf(folder),
-        countInFolder(folder),
-        activeFolder === folder,
-        `style="--depth:${depth}" data-depth="${depth}"`
-      ).replace("</button>", `<span class="nbx-side-more" role="button" tabindex="0" data-folder-more="${esc(folder)}" title="Folder options" aria-label="Folder options">${ICON.more}</span></button>`);
-    })
-  ].join("");
+  const folderLabel = activeFolder === "all" ? "Folder" : activeFolder === "unfiled" ? "Unfiled" : folderLeaf(activeFolder);
+  const tagLabel = activeTag === "all" ? "Tag" : activeTag;
+  const caret = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 
-  const tagCounts = {};
-  notebooks.forEach((notebook) => tagsForNotebook(notebook.id).forEach((tag) => {
-    tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-  }));
-  const tags = folderState.tags.length
-    ? folderState.tags
-        .map((tag) =>
-          sideItem("tag", tag, `<i class="nbx-dot" style="background:${DOT_COLORS[tagColorIndex(tag)]}"></i>`, tag, tagCounts[tag] || 0, activeTag === tag)
-        )
-        .join("")
-    : `<p class="nbx-side-empty">No tags yet</p>`;
-
-  side.innerHTML = `
-    <div class="nbx-side-sec">
-      <p class="nbx-side-label">Views</p>
-      ${views}
-      <button type="button" class="nbx-side-item" data-side-podcast>
-        <span class="nbx-side-ico">${ICON.podcast}</span><span class="nbx-side-text">Podcasts</span>
-      </button>
-    </div>
-    <div class="nbx-side-sec">
-      <div class="nbx-side-label-row"><p class="nbx-side-label">Folders</p><button type="button" class="nbx-side-add" data-side-new="folder" title="New folder" aria-label="New folder">${ICON.plus}</button></div>
-      ${folders}
-    </div>
-    <div class="nbx-side-sec">
-      <div class="nbx-side-label-row"><p class="nbx-side-label">Tags</p><button type="button" class="nbx-side-add" data-side-new="tag" title="New tag" aria-label="New tag">${ICON.plus}</button></div>
-      ${tags}
-    </div>
-    <div class="nbx-side-sec nbx-side-import">
-      <p class="nbx-side-label">Import from</p>
-      <div class="nbx-plats">
-        ${IMPORT_PLATFORMS.map((platform) => `<a class="nbx-plat" href="${platform.url}" target="_blank" rel="noopener noreferrer"><i style="background:${platform.color}"></i>${esc(platform.label)}</a>`).join("")}
-      </div>
-      <p class="nbx-side-hint">Open a chat, post, video or doc and click <b>Import</b> to send it to a notebook.</p>
-    </div>
+  bar.innerHTML = `
+    ${views}
+    <span class="nbx-fsep" aria-hidden="true"></span>
+    <button type="button" class="nbx-fchip nbx-fdrop${activeFolder !== "all" ? " is-on" : ""}" data-side-menu="folder" aria-haspopup="true">${ICON.inbox}<span>${esc(folderLabel)}</span>${caret}</button>
+    <button type="button" class="nbx-fchip nbx-fdrop${activeTag !== "all" ? " is-on" : ""}" data-side-menu="tag" aria-haspopup="true"><i class="nbx-dot" style="background:${activeTag === "all" ? "var(--nt-subtle)" : DOT_COLORS[tagColorIndex(activeTag)]}"></i><span>${esc(tagLabel)}</span>${caret}</button>
+    ${noFilters ? "" : `<button type="button" class="nbx-fclear" data-side-clear>Clear</button>`}
   `;
 
-  side.querySelectorAll("[data-side-view]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+  bar.querySelectorAll("[data-side-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
       const id = btn.dataset.sideView;
-      if (id === "all") {
-        return clearFilters();
-      }
+      if (id === "all") return clearFilters();
       smartView = smartView === id ? "all" : id;
       renderLimit = PAGE_SIZE;
       renderAll();
     });
   });
-
-  side.querySelectorAll("[data-folder-more]").forEach((more) => {
-    const openMore = (event) => {
-      event.preventDefault();
+  bar.querySelector("[data-side-clear]")?.addEventListener("click", () => clearFilters());
+  bar.querySelectorAll("[data-side-menu]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
       event.stopPropagation();
-      openFolderMenu(more, more.dataset.folderMore);
-    };
-    more.addEventListener("click", openMore);
-    more.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") openMore(event); });
-  });
-
-  side.querySelectorAll("[data-side-folder]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.sideFolder;
-      activeFolder = activeFolder === id ? "all" : id;
-      renderLimit = PAGE_SIZE;
-      renderAll();
+      if (btn.getAttribute("aria-expanded") === "true") return closeMenus();
+      openFilterMenu(btn, btn.dataset.sideMenu);
     });
   });
+}
 
-  side.querySelectorAll("[data-side-tag]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const id = btn.dataset.sideTag;
-      activeTag = activeTag === id ? "all" : id;
-      await store.setActiveTag(activeTag);
+function openFilterMenu(anchor, kind) {
+  closeMenus();
+  const menu = document.createElement("div");
+  menu.className = "nb-move-menu nbx-fmenu";
+  menu.setAttribute("role", "menu");
+  const row = (value, icon, label, count, active, more = "") =>
+    `<div class="nbx-fmenu-row${active ? " is-active" : ""}"><button type="button" class="nbx-fmenu-item" role="menuitemradio" aria-checked="${active}" data-pick="${esc(value)}" style="--depth:${value.split("/").length - 1}"><span class="nbx-fmenu-ico">${icon}</span><span class="nbx-fmenu-text">${esc(label)}</span><span class="nbx-fmenu-n">${count}</span></button>${more}</div>`;
+
+  if (kind === "folder") {
+    const folders = [...folderState.folders].sort((a, b) => a.localeCompare(b));
+    menu.innerHTML =
+      row("all", ICON.all, "All folders", notebooks.length, activeFolder === "all") +
+      row("unfiled", ICON.inbox, "Unfiled", countInFolder("unfiled"), activeFolder === "unfiled") +
+      folders.map((folder) => row(folder, folderIcon(folder), folderLeaf(folder), countInFolder(folder), activeFolder === folder,
+        `<button type="button" class="nbx-fmenu-more" data-folder-more="${esc(folder)}" title="Folder options" aria-label="Options for ${esc(folderLeaf(folder))}">${ICON.more}</button>`)).join("") +
+      `<button type="button" class="nbx-fmenu-new" data-new>${ICON.plus}<span>New folder</span></button>`;
+  } else {
+    const counts = {};
+    notebooks.forEach((notebook) => tagsForNotebook(notebook.id).forEach((tag) => { counts[tag] = (counts[tag] || 0) + 1; }));
+    menu.innerHTML =
+      row("all", ICON.all, "All tags", notebooks.length, activeTag === "all") +
+      (folderState.tags.length
+        ? folderState.tags.map((tag) => row(tag, `<i class="nbx-dot" style="background:${DOT_COLORS[tagColorIndex(tag)]}"></i>`, tag, counts[tag] || 0, activeTag === tag)).join("")
+        : `<p class="nb-tag-menu-empty">No tags yet. Tag a notebook from its row, or create one here.</p>`) +
+      `<button type="button" class="nbx-fmenu-new" data-new>${ICON.plus}<span>New tag</span></button>`;
+  }
+
+  menu.addEventListener("click", async (event) => {
+    event.stopPropagation();
+    const more = event.target.closest("[data-folder-more]");
+    if (more) return openFolderMenu(more, more.dataset.folderMore);
+    const pick = event.target.closest("[data-pick]");
+    if (pick) {
+      closeMenus();
+      if (kind === "folder") activeFolder = pick.dataset.pick;
+      else { activeTag = pick.dataset.pick; await store.setActiveTag(activeTag); }
       renderLimit = PAGE_SIZE;
-      renderAll();
-    });
-  });
-
-  side.querySelector("[data-side-podcast]")?.addEventListener("click", () => {
-    document.querySelector('[data-app-tab="podcast"]')?.click();
-  });
-
-  side.querySelectorAll("[data-side-new]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const kind = btn.dataset.sideNew;
+      return renderAll();
+    }
+    if (event.target.closest("[data-new]")) {
+      closeMenus();
       const name = window.prompt(kind === "folder" ? "New folder name" : "New tag name")?.trim();
       if (!name) return;
-      if (kind === "folder") {
-        await store.addFolder(name);
-        folderState = await store.getState();
-        activeFolder = name;
-      } else {
-        await store.addTag(name);
-        folderState = await store.getState();
-      }
+      if (kind === "folder") { await store.addFolder(name); folderState = await store.getState(); activeFolder = name; }
+      else { await store.addTag(name); folderState = await store.getState(); }
       renderAll();
-    });
+    }
   });
+
+  document.body.appendChild(menu);
+  anchor.setAttribute("aria-expanded", "true");
+  const rect = anchor.getBoundingClientRect();
+  menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 268))}px`;
+  menu.style.top = `${rect.bottom + 4}px`;
+  menu.querySelector(".is-active .nbx-fmenu-item, .nbx-fmenu-item")?.focus();
 }
 
 /* Generic picker used by the bulk bar (folder / tag). */

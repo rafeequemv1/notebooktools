@@ -120,3 +120,88 @@
     });
   });
 })();
+
+/* "Inside the app": sliding gallery. Arrows, dots, swipe, keyboard, and a
+   slow autoplay that stops on hover, focus, touch or reduced motion. Without
+   JavaScript it's a plain horizontally scrolling strip. */
+(function () {
+  "use strict";
+  const root = document.querySelector(".gallery");
+  if (!root) return;
+  const track = root.querySelector(".gal-track");
+  const slides = Array.from(root.querySelectorAll(".gal-slide"));
+  const pips = Array.from(root.querySelectorAll(".gal-pip"));
+  const prev = root.querySelector(".gal-prev");
+  const next = root.querySelector(".gal-next");
+  if (!track || !slides.length) return;
+  root.classList.add("is-live");
+
+  let current = 0;
+  let timer = null;
+  let stopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function mark(index) {
+    current = index;
+    slides.forEach((s, i) => s.classList.toggle("is-current", i === index));
+    pips.forEach((p, i) => p.setAttribute("aria-current", i === index ? "true" : "false"));
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === slides.length - 1;
+  }
+
+  function go(index) {
+    const i = Math.max(0, Math.min(slides.length - 1, index));
+    const slide = slides[i];
+    track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2 });
+    mark(i);
+  }
+
+  // Keep the current slide in step with swipes and trackpad scrolling
+  let raf = 0;
+  track.addEventListener("scroll", () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      slides.forEach((s, i) => {
+        const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      if (best !== current) mark(best);
+    });
+  }, { passive: true });
+
+  function stop() { stopped = true; clearInterval(timer); timer = null; }
+  function pause() { clearInterval(timer); timer = null; }
+  function play() {
+    if (stopped || timer) return;
+    timer = setInterval(() => go(current === slides.length - 1 ? 0 : current + 1), 5000);
+  }
+
+  prev?.addEventListener("click", () => { stop(); go(current - 1); });
+  next?.addEventListener("click", () => { stop(); go(current + 1); });
+  pips.forEach((p, i) => p.addEventListener("click", () => { stop(); go(i); }));
+  track.addEventListener("keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    stop();
+    go(current + step);
+  });
+  track.addEventListener("pointerdown", stop, { passive: true });
+  track.addEventListener("wheel", (event) => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) stop(); }, { passive: true });
+  root.addEventListener("mouseenter", pause);
+  root.addEventListener("mouseleave", play);
+  root.addEventListener("focusin", pause);
+  root.addEventListener("focusout", (event) => { if (!root.contains(event.relatedTarget)) play(); });
+
+  // Only autoplay while the gallery is on screen
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? play() : pause()));
+    }, { threshold: 0.4 }).observe(root);
+  }
+  document.addEventListener("visibilitychange", () => (document.hidden ? pause() : play()));
+
+  mark(0);
+})();
