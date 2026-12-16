@@ -483,7 +483,7 @@ async function refreshYouTubeBatchPreview({ force = false } = {}) {
 
     renderYouTubeBatchPreview();
     refreshImportLimitNote();
-    setStatus(`${NotebookToolsYouTubeBatchPreview.getVideos().length} videos loaded. Uncheck any you do not want.`);
+    setStatus(T("Videos loaded: {n}. Uncheck any you do not want.", { n: NotebookToolsYouTubeBatchPreview.getVideos().length }));
   } catch (error) {
     youtubeBatchPanel?.setAttribute("hidden", "");
     youtubeBatchActive = false;
@@ -814,7 +814,7 @@ async function runStudioImport() {
       targetNotebook.id,
       result.artifact.id
     );
-    setStatus(`${result.artifactLabel} ready.`, { done: true });
+    setStatus(T("Ready: {thing}", { thing: T(result.artifactLabel) }), { done: true });
   } catch (error) {
     setStatus(error.message || T("Studio import failed."), { type: "error" });
   } finally {
@@ -1044,6 +1044,10 @@ async function initSidePanel() {
   NotebookToolsSettings.onChange(async (next) => {
     await NotebookToolsI18n.init(next.language);
     NotebookToolsI18n.apply(document);
+    if (studioArtifactType) {
+      NotebookToolsStudioImport.populateArtifactOptions(studioArtifactType, studioArtifactType.value);
+      NotebookToolsStudioImport.syncStudioButton(studioButton, studioArtifactType.value);
+    }
     updateModeUi();
   });
 

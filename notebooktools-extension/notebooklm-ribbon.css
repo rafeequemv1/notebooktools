@@ -267,6 +267,17 @@
   display: none;
 }
 
+/* Last resort, for long translations on narrow windows: plain buttons
+   become icons (their names stay in the tooltip and aria-label). */
+.ntr-seg.fit-5 .ntr-btn:not(.ntr-chip):not(.ntr-icon) .ntr-label {
+  display: none;
+}
+
+.ntr-seg.fit-5 .ntr-btn:not(.ntr-chip):not(.ntr-icon) {
+  justify-content: center;
+  padding: 0 6px;
+}
+
 /* Menus + toast (appended to body) */
 .ntr-menu {
   --ntr-bg: #ffffff;

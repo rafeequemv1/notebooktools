@@ -69,7 +69,7 @@ function syncStudioUi() {
   const artifactLabel = getArtifactLabel();
 
   if (headerTitle) {
-    headerTitle.textContent = `${artifactLabel} from video`;
+    headerTitle.textContent = T("{thing} from video", { thing: T(artifactLabel) });
   }
 
   NotebookToolsStudioImport.syncStudioButton(importButton, getSelectedArtifactType());
@@ -108,7 +108,7 @@ async function runImport() {
         targetNotebook.id,
         result.artifact.id
       );
-      setStatus(`${result.artifactLabel} ready.`, { done: true });
+      setStatus(T("Ready: {thing}", { thing: T(result.artifactLabel) }), { done: true });
     } else {
       setStatus(T("Sending to NotebookLM…"), { loading: true });
       await NotebookToolsNotebookLM.addYoutubeToNotebookLm(targetNotebook.id, youtubeUrl);

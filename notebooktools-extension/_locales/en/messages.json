@@ -863,6 +863,9 @@
  "xuo2kx7": {
   "message": "This document is empty."
  },
+ "xr8a3gw": {
+  "message": "Notebooks loaded: {n}"
+ },
  "x1q0c7rm": {
   "message": "Nothing to import. Close this panel and try again."
  },
@@ -874,6 +877,9 @@
  },
  "x17o4v1i": {
   "message": "Conversation"
+ },
+ "x1rpdhl7": {
+  "message": "Segments: {n}"
  },
  "x1erwiku": {
   "message": "Preparing import…"
@@ -1121,6 +1127,9 @@
  "x12log9p": {
   "message": "Select videos to import"
  },
+ "xc0hijm": {
+  "message": "Videos loaded: {n}. Uncheck any you do not want."
+ },
  "xa58sun": {
   "message": "Could not load playlist videos."
  },
@@ -1187,6 +1196,9 @@
  "x1a22xvy": {
   "message": "This page cannot be imported."
  },
+ "x1o8pb40": {
+  "message": "Ready: {thing}"
+ },
  "xr6r2e9": {
   "message": "Studio import failed."
  },
@@ -1229,6 +1241,9 @@
  "x15ujca7": {
   "message": "Starting {thing}…"
  },
+ "xh5dfc1": {
+  "message": "Couldn't start: {thing}"
+ },
  "x1h10063": {
   "message": "Generating {thing}…"
  },
@@ -1249,6 +1264,9 @@
  },
  "xq9f63u": {
   "message": "Preparing notebook…"
+ },
+ "x19dkh7s": {
+  "message": "{thing} from video"
  },
  "x1ifchje": {
   "message": "No YouTube video URL was found."

@@ -143,8 +143,9 @@
   }
 
   // Shrink in steps until everything fits: group names, tighter spacing,
-  // secondary labels, the ▾ carets, and only then icons without names.
-  const FIT_LEVELS = ["fit-1", "fit-tight", "fit-2", "fit-3", "fit-4"];
+  // secondary labels, the ▾ carets, smaller buttons, and only then (long
+  // translations on narrow windows) icons without names.
+  const FIT_LEVELS = ["fit-1", "fit-tight", "fit-2", "fit-3", "fit-4", "fit-5"];
 
   function fitRibbon(ribbon) {
     if (!ribbon) return;

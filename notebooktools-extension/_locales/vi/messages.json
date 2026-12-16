@@ -863,6 +863,9 @@
  "xuo2kx7": {
   "message": "Tài liệu này trống."
  },
+ "xr8a3gw": {
+  "message": "Đã tải sổ ghi chú: {n}"
+ },
  "x1q0c7rm": {
   "message": "Không có gì để nhập. Hãy đóng bảng này và thử lại."
  },
@@ -874,6 +877,9 @@
  },
  "x17o4v1i": {
   "message": "Cuộc trò chuyện"
+ },
+ "x1rpdhl7": {
+  "message": "Phân đoạn: {n}"
  },
  "x1erwiku": {
   "message": "Đang chuẩn bị nhập…"
@@ -1121,6 +1127,9 @@
  "x12log9p": {
   "message": "Chọn video để nhập"
  },
+ "xc0hijm": {
+  "message": "Đã tải video: {n}. Bỏ chọn những video bạn không muốn."
+ },
  "xa58sun": {
   "message": "Không thể tải video trong danh sách phát."
  },
@@ -1187,6 +1196,9 @@
  "x1a22xvy": {
   "message": "Không thể nhập trang này."
  },
+ "x1o8pb40": {
+  "message": "Đã sẵn sàng: {thing}"
+ },
  "xr6r2e9": {
   "message": "Nhập Studio không thành công."
  },
@@ -1229,6 +1241,9 @@
  "x15ujca7": {
   "message": "Đang bắt đầu {thing}…"
  },
+ "xh5dfc1": {
+  "message": "Không thể bắt đầu: {thing}"
+ },
  "x1h10063": {
   "message": "Đang tạo {thing}…"
  },
@@ -1249,6 +1264,9 @@
  },
  "xq9f63u": {
   "message": "Đang chuẩn bị sổ ghi chú…"
+ },
+ "x19dkh7s": {
+  "message": "{thing} từ video"
  },
  "x1ifchje": {
   "message": "Không tìm thấy URL video YouTube."

@@ -452,5 +452,11 @@
  "{name} is still loading. Try again in a moment.": "{name} est en cours de chargement. Réessayez dans un instant.",
  "{n} couldn't be added.": "Impossible d'ajouter {n} élément(s).",
  "{n} snapshots waiting.": "{n} captures en attente.",
- "← Notebooks": "← Notebooks"
+ "← Notebooks": "← Notebooks",
+ "Videos loaded: {n}. Uncheck any you do not want.": "Vidéos chargées : {n}. Décochez celles que vous ne voulez pas.",
+ "Ready: {thing}": "Prêt : {thing}",
+ "Couldn't start: {thing}": "Impossible de démarrer : {thing}",
+ "Notebooks loaded: {n}": "Notebooks chargés : {n}",
+ "Segments: {n}": "Segments : {n}",
+ "{thing} from video": "{thing} à partir de la vidéo"
 }

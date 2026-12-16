@@ -863,6 +863,9 @@
  "xuo2kx7": {
   "message": "這份文件是空的。"
  },
+ "xr8a3gw": {
+  "message": "已載入筆記本：{n}"
+ },
  "x1q0c7rm": {
   "message": "沒有可匯入的內容。請關閉這個面板，然後再試一次。"
  },
@@ -874,6 +877,9 @@
  },
  "x17o4v1i": {
   "message": "對話"
+ },
+ "x1rpdhl7": {
+  "message": "片段：{n}"
  },
  "x1erwiku": {
   "message": "正在準備匯入…"
@@ -1121,6 +1127,9 @@
  "x12log9p": {
   "message": "選取要匯入的影片"
  },
+ "xc0hijm": {
+  "message": "已載入影片：{n} 部。取消勾選不需要的影片。"
+ },
  "xa58sun": {
   "message": "無法載入播放清單影片。"
  },
@@ -1187,6 +1196,9 @@
  "x1a22xvy": {
   "message": "無法匯入這個網頁。"
  },
+ "x1o8pb40": {
+  "message": "已就緒：{thing}"
+ },
  "xr6r2e9": {
   "message": "Studio 匯入失敗。"
  },
@@ -1229,6 +1241,9 @@
  "x15ujca7": {
   "message": "正在開始{thing}…"
  },
+ "xh5dfc1": {
+  "message": "無法啟動：{thing}"
+ },
  "x1h10063": {
   "message": "正在產生{thing}…"
  },
@@ -1249,6 +1264,9 @@
  },
  "xq9f63u": {
   "message": "正在準備筆記本…"
+ },
+ "x19dkh7s": {
+  "message": "根據影片產生的{thing}"
  },
  "x1ifchje": {
   "message": "找不到 YouTube 影片網址。"

@@ -259,4 +259,8 @@ globalThis.ntName ||= (label) => String(label).toLowerCase();
     render();
     syncVisibility();
   });
+
+  // Redraw in the user's language once it has loaded, and when it changes
+  globalThis.NotebookToolsI18n?.ready?.then(() => { if (!open) render(); });
+  globalThis.NotebookToolsI18n?.onChange?.(() => { if (!open) render(); });
 })();

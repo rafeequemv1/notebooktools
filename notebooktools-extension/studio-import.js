@@ -130,7 +130,7 @@ const NotebookToolsStudioImport = {
     );
 
     if (!artifact?.id) {
-      throw new Error(`${artifactLabel} could not be started.`);
+      throw new Error(ntT("Couldn't start: {thing}", { thing: ntT(artifactLabel) }));
     }
 
     onStatus?.({

@@ -95,7 +95,7 @@ async function refreshNotebookList({ silent = false } = {}) {
     }
 
     if (!silent) {
-      setStatus(`${notebookLmNotebooks.length} notebook${notebookLmNotebooks.length === 1 ? "" : "s"} ready.`);
+      setStatus(T("Notebooks loaded: {n}", { n: notebookLmNotebooks.length }));
     }
   } catch (error) {
     notebookLmNotebooks = [];
@@ -184,7 +184,7 @@ async function loadImportPayload() {
   }
 
   sourceTitle.textContent = importPayload.title || T("Conversation");
-  sourcePreview.textContent = `${importPayload.messageCount || 1} segment${importPayload.messageCount === 1 ? "" : "s"} · ${importPayload.url || ""}`;
+  sourcePreview.textContent = `${T("Segments: {n}", { n: importPayload.messageCount || 1 })} · ${importPayload.url || ""}`;
 }
 
 async function importConversation() {

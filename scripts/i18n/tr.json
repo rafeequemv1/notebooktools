@@ -452,5 +452,11 @@
  "{name} is still loading. Try again in a moment.": "{name} hâlâ yükleniyor. Biraz sonra tekrar deneyin.",
  "{n} couldn't be added.": "{n} öğe eklenemedi.",
  "{n} snapshots waiting.": "{n} anlık görüntü bekliyor.",
- "← Notebooks": "← Not defterleri"
+ "← Notebooks": "← Not defterleri",
+ "Videos loaded: {n}. Uncheck any you do not want.": "Yüklenen videolar: {n}. İstemediklerinizin işaretini kaldırın.",
+ "Ready: {thing}": "Hazır: {thing}",
+ "Couldn't start: {thing}": "Başlatılamadı: {thing}",
+ "Notebooks loaded: {n}": "Yüklenen not defterleri: {n}",
+ "Segments: {n}": "Bölümler: {n}",
+ "{thing} from video": "Videodan {thing}"
 }

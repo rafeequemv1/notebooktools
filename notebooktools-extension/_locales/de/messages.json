@@ -863,6 +863,9 @@
  "xuo2kx7": {
   "message": "Dieses Dokument ist leer."
  },
+ "xr8a3gw": {
+  "message": "Geladene Notebooks: {n}"
+ },
  "x1q0c7rm": {
   "message": "Nichts zu importieren. Schließen Sie diesen Bereich und versuchen Sie es erneut."
  },
@@ -874,6 +877,9 @@
  },
  "x17o4v1i": {
   "message": "Unterhaltung"
+ },
+ "x1rpdhl7": {
+  "message": "Abschnitte: {n}"
  },
  "x1erwiku": {
   "message": "Import wird vorbereitet…"
@@ -1121,6 +1127,9 @@
  "x12log9p": {
   "message": "Videos zum Importieren auswählen"
  },
+ "xc0hijm": {
+  "message": "Geladene Videos: {n}. Entfernen Sie das Häkchen bei unerwünschten Videos."
+ },
  "xa58sun": {
   "message": "Playlist-Videos konnten nicht geladen werden."
  },
@@ -1187,6 +1196,9 @@
  "x1a22xvy": {
   "message": "Diese Seite kann nicht importiert werden."
  },
+ "x1o8pb40": {
+  "message": "Fertig: {thing}"
+ },
  "xr6r2e9": {
   "message": "Studio-Import fehlgeschlagen."
  },
@@ -1229,6 +1241,9 @@
  "x15ujca7": {
   "message": "Wird gestartet: {thing}…"
  },
+ "xh5dfc1": {
+  "message": "Konnte nicht gestartet werden: {thing}"
+ },
  "x1h10063": {
   "message": "Wird generiert: {thing}…"
  },
@@ -1249,6 +1264,9 @@
  },
  "xq9f63u": {
   "message": "Notebook wird vorbereitet…"
+ },
+ "x19dkh7s": {
+  "message": "{thing} aus Video"
  },
  "x1ifchje": {
   "message": "Keine YouTube-Video-URL gefunden."

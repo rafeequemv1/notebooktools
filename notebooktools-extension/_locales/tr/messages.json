@@ -863,6 +863,9 @@
  "xuo2kx7": {
   "message": "Bu doküman boş."
  },
+ "xr8a3gw": {
+  "message": "Yüklenen not defterleri: {n}"
+ },
  "x1q0c7rm": {
   "message": "İçe aktarılacak bir şey yok. Bu paneli kapatıp tekrar deneyin."
  },
@@ -874,6 +877,9 @@
  },
  "x17o4v1i": {
   "message": "Görüşme"
+ },
+ "x1rpdhl7": {
+  "message": "Bölümler: {n}"
  },
  "x1erwiku": {
   "message": "İçe aktarma hazırlanıyor…"
@@ -1121,6 +1127,9 @@
  "x12log9p": {
   "message": "İçe aktarılacak videoları seçin"
  },
+ "xc0hijm": {
+  "message": "Yüklenen videolar: {n}. İstemediklerinizin işaretini kaldırın."
+ },
  "xa58sun": {
   "message": "Oynatma listesi videoları yüklenemedi."
  },
@@ -1187,6 +1196,9 @@
  "x1a22xvy": {
   "message": "Bu sayfa içe aktarılamıyor."
  },
+ "x1o8pb40": {
+  "message": "Hazır: {thing}"
+ },
  "xr6r2e9": {
   "message": "Studio içe aktarma başarısız oldu."
  },
@@ -1229,6 +1241,9 @@
  "x15ujca7": {
   "message": "{thing} başlatılıyor…"
  },
+ "xh5dfc1": {
+  "message": "Başlatılamadı: {thing}"
+ },
  "x1h10063": {
   "message": "{thing} oluşturuluyor…"
  },
@@ -1249,6 +1264,9 @@
  },
  "xq9f63u": {
   "message": "Not defteri hazırlanıyor…"
+ },
+ "x19dkh7s": {
+  "message": "Videodan {thing}"
  },
  "x1ifchje": {
   "message": "YouTube video URL'si bulunamadı."

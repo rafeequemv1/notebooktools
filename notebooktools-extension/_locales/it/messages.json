@@ -863,6 +863,9 @@
  "xuo2kx7": {
   "message": "Questo documento è vuoto."
  },
+ "xr8a3gw": {
+  "message": "Notebook caricati: {n}"
+ },
  "x1q0c7rm": {
   "message": "Niente da importare. Chiudi questo pannello e riprova."
  },
@@ -874,6 +877,9 @@
  },
  "x17o4v1i": {
   "message": "Conversazione"
+ },
+ "x1rpdhl7": {
+  "message": "Segmenti: {n}"
  },
  "x1erwiku": {
   "message": "Preparazione importazione…"
@@ -1121,6 +1127,9 @@
  "x12log9p": {
   "message": "Seleziona i video da importare"
  },
+ "xc0hijm": {
+  "message": "Video caricati: {n}. Deseleziona quelli che non vuoi."
+ },
  "xa58sun": {
   "message": "Impossibile caricare i video della playlist."
  },
@@ -1187,6 +1196,9 @@
  "x1a22xvy": {
   "message": "Questa pagina non può essere importata."
  },
+ "x1o8pb40": {
+  "message": "Pronto: {thing}"
+ },
  "xr6r2e9": {
   "message": "Importazione Studio non riuscita."
  },
@@ -1229,6 +1241,9 @@
  "x15ujca7": {
   "message": "Avvio: {thing}…"
  },
+ "xh5dfc1": {
+  "message": "Impossibile avviare: {thing}"
+ },
  "x1h10063": {
   "message": "Generazione: {thing}…"
  },
@@ -1249,6 +1264,9 @@
  },
  "xq9f63u": {
   "message": "Preparazione notebook…"
+ },
+ "x19dkh7s": {
+  "message": "{thing} dal video"
  },
  "x1ifchje": {
   "message": "Nessun URL di video YouTube trovato."

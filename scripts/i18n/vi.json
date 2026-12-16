@@ -452,5 +452,11 @@
  "{name} is still loading. Try again in a moment.": "{name} vẫn đang tải. Hãy thử lại sau giây lát.",
  "{n} couldn't be added.": "Không thể thêm {n} mục.",
  "{n} snapshots waiting.": "{n} ảnh chụp đang chờ.",
- "← Notebooks": "← Sổ ghi chú"
+ "← Notebooks": "← Sổ ghi chú",
+ "Videos loaded: {n}. Uncheck any you do not want.": "Đã tải video: {n}. Bỏ chọn những video bạn không muốn.",
+ "Ready: {thing}": "Đã sẵn sàng: {thing}",
+ "Couldn't start: {thing}": "Không thể bắt đầu: {thing}",
+ "Notebooks loaded: {n}": "Đã tải sổ ghi chú: {n}",
+ "Segments: {n}": "Phân đoạn: {n}",
+ "{thing} from video": "{thing} từ video"
 }

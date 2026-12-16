@@ -863,6 +863,9 @@
  "xuo2kx7": {
   "message": "이 문서는 비어 있습니다."
  },
+ "xr8a3gw": {
+  "message": "불러온 노트북: {n}"
+ },
  "x1q0c7rm": {
   "message": "가져올 항목이 없습니다. 이 패널을 닫고 다시 시도하세요."
  },
@@ -874,6 +877,9 @@
  },
  "x17o4v1i": {
   "message": "대화"
+ },
+ "x1rpdhl7": {
+  "message": "세그먼트: {n}"
  },
  "x1erwiku": {
   "message": "가져오기 준비 중…"
@@ -1121,6 +1127,9 @@
  "x12log9p": {
   "message": "가져올 동영상 선택"
  },
+ "xc0hijm": {
+  "message": "불러온 동영상: {n}개. 원하지 않는 항목은 선택 해제하세요."
+ },
  "xa58sun": {
   "message": "재생목록 동영상을 로드할 수 없습니다."
  },
@@ -1187,6 +1196,9 @@
  "x1a22xvy": {
   "message": "이 페이지는 가져올 수 없습니다."
  },
+ "x1o8pb40": {
+  "message": "준비됨: {thing}"
+ },
  "xr6r2e9": {
   "message": "스튜디오 가져오기에 실패했습니다."
  },
@@ -1229,6 +1241,9 @@
  "x15ujca7": {
   "message": "{thing} 시작 중…"
  },
+ "xh5dfc1": {
+  "message": "시작할 수 없음: {thing}"
+ },
  "x1h10063": {
   "message": "{thing} 생성 중…"
  },
@@ -1249,6 +1264,9 @@
  },
  "xq9f63u": {
   "message": "노트북 준비 중…"
+ },
+ "x19dkh7s": {
+  "message": "동영상으로 만든 {thing}"
  },
  "x1ifchje": {
   "message": "YouTube 동영상 URL을 찾을 수 없습니다."
