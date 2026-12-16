@@ -34,8 +34,17 @@
     plus: '<path d="M12 5v14M5 12h14"/>',
     queue: '<path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15l4 3-4 3z" fill="currentColor"/>',
     cards: '<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/><path d="M7 12h5M7 15.5h3"/>',
-    caret: '<path d="m7 10 5 5 5-5"/>'
+    caret: '<path d="m7 10 5 5 5-5"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>',
+    key: '<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7.5 14h9"/>',
+    user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    tour: '<path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7Z"/>'
   };
+
+  // Keyboard shortcuts on the notebook page (shown in tooltips and the NotebookTools menu)
+  const SHORTCUTS = { export: "Alt+Shift+E", queue: "Alt+Shift+Q", hub: "Alt+Shift+N" };
+  const TOUR_KEY = "notebooktoolsRibbonTourDone";
 
   function icon(name, size = 16) {
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name]}</svg>`;
@@ -218,9 +227,9 @@
     if (!slot) return;
     const s = await organizeState();
     slot.innerHTML = `
-      <button type="button" class="ntr-btn ntr-chip" data-ntr="folder" title="Move this notebook to a folder">${icon("folder")}<span class="ntr-label">${esc(s.folder || "Add to folder")}</span>${icon("caret", 13)}</button>
-      <button type="button" class="ntr-btn ntr-chip" data-ntr="tags" title="Tag this notebook">${icon("tag")}<span class="ntr-label">${s.tags.length ? esc(s.tags.slice(0, 2).join(", ")) + (s.tags.length > 2 ? ` +${s.tags.length - 2}` : "") : "Tags"}</span>${icon("caret", 13)}</button>
-      <button type="button" class="ntr-btn ntr-icon${s.favorite ? " is-on" : ""}" data-ntr="favorite" title="${s.favorite ? "Remove from favorites" : "Add to favorites"}" aria-pressed="${s.favorite}">${icon("star")}</button>`;
+      <button type="button" class="ntr-btn ntr-chip" data-ntr="folder" title="Move this notebook to a folder" aria-label="Folder: ${esc(s.folder || "none")}. Move this notebook to a folder">${icon("folder")}<span class="ntr-label">${esc(s.folder || "Folder")}</span>${icon("caret", 13)}</button>
+      <button type="button" class="ntr-btn ntr-chip" data-ntr="tags" title="Tag this notebook" aria-label="Tags: ${esc(s.tags.join(", ") || "none")}. Tag this notebook">${icon("tag")}<span class="ntr-label">${s.tags.length ? esc(s.tags.slice(0, 2).join(", ")) + (s.tags.length > 2 ? ` +${s.tags.length - 2}` : "") : "Tags"}</span>${icon("caret", 13)}</button>
+      <button type="button" class="ntr-btn ntr-icon${s.favorite ? " is-on" : ""}" data-ntr="favorite" title="${s.favorite ? "Remove from favorites" : "Add to favorites"}" aria-label="Favorite" aria-pressed="${s.favorite}">${icon("star")}</button>`;
     fitRibbon(ribbon);
   }
 
@@ -237,7 +246,9 @@
     closeMenu();
     const menu = document.createElement("div");
     menu.className = `ntr-menu${isDarkPage() ? " is-dark" : ""}`;
+    menu.setAttribute("role", "menu");
     menu.innerHTML = html;
+    menu.querySelectorAll(".ntr-menu-item").forEach((el) => el.setAttribute("role", "menuitem"));
     document.body.append(menu);
     const rect = anchor.getBoundingClientRect();
     const width = menu.offsetWidth;
@@ -291,25 +302,43 @@
     });
   }
 
+  // What the chat holds right now, so menu items can be greyed out before a click
+  function chatState() {
+    try {
+      const payload = window.NotebookToolsNotebookLmChatExtract?.extractNotebookLmChat?.();
+      const messages = payload?.messages || [];
+      return { any: messages.length > 0, answer: messages.some((m) => m.role && m.role !== "You") };
+    } catch {
+      return { any: false, answer: false };
+    }
+  }
+
+  function menuItem(value, ic, label, { note = "", disabled = false, why = "" } = {}) {
+    const small = disabled ? "" : note;
+    return `<button type="button" class="ntr-menu-item" data-value="${esc(value)}"${disabled ? ` disabled aria-disabled="true" title="${esc(why)}"` : ""}>${icon(ic, 15)}<span>${esc(label)}${small ? `<small>${esc(small)}</small>` : ""}</span></button>`;
+  }
+
   function exportMenu(anchor) {
     const formats = window.NotebookToolsChatExport?.listFormats?.() || [];
-    if (!formats.length) return toast("Export is not available on this page.", true);
+    const chat = chatState();
+    const noAnswer = { disabled: !chat.answer, why: "No answer yet. Ask a question in the chat first." };
+    const noChat = { disabled: !chat.any, why: "No chat yet. Ask a question in the chat first." };
     const answer = [
       ["answer:pdf", "doc", "PDF (print-ready)"],
       ["answer:word", "doc", "Word (.doc)"],
       ["answer:markdown", "copy", "Markdown"],
       ["answer:cite", "copy", "Copy with citations"]
-    ].map(([v, ic, label]) => `<button type="button" class="ntr-menu-item" data-value="${v}">${icon(ic, 15)}<span>${esc(label)}</span></button>`).join("");
-    const items = formats.map((f) => `<button type="button" class="ntr-menu-item" data-value="${esc(f.id)}">${icon("download", 15)}<span>${esc(f.label)}</span></button>`).join("");
-    const whole = `<button type="button" class="ntr-menu-item" data-value="notebook:zip">${icon("download", 15)}<span>Sources and notes (ZIP)</span></button>`;
-    const study = `<button type="button" class="ntr-menu-item" data-value="study">${icon("copy", 15)}<span>Flashcards &amp; quizzes<small>Anki, Quizlet, Kahoot, Wayground, Moodle, print</small></span></button>`;
-    openMenu(anchor, `<p class="ntr-menu-title">Last answer only</p>${answer}<p class="ntr-menu-title">Whole chat</p>${items}<p class="ntr-menu-title">Whole notebook</p>${whole}${study}`, async (formatId) => {
+    ].map(([v, ic, label]) => menuItem(v, ic, label, noAnswer)).join("");
+    const items = menuItem("copy-chat", "copy", "Copy chat as Markdown", noChat)
+      + formats.map((f) => menuItem(f.id, "download", f.label, noChat)).join("");
+    const whole = menuItem("notebook:zip", "download", "Sources and notes (ZIP)");
+    const why = (state) => (state.disabled ? `<p class="ntr-menu-why">${esc(state.why)}</p>` : "");
+    openMenu(anchor, `<p class="ntr-menu-title">Last answer</p>${why(noAnswer)}${answer}<p class="ntr-menu-title">Whole chat</p>${why(noChat)}${items}<p class="ntr-menu-title">Whole notebook</p>${whole}`, async (formatId) => {
       closeMenu();
       try {
-        if (formatId === "study") return openStudyExport();
+        if (formatId === "copy-chat") return copyChat();
         if (formatId === "notebook:zip") {
-          const title = (document.title || "").replace(/\s*[-–|]\s*(NotebookLM|Gemini Notebook).*$/i, "").trim();
-          return void window.NotebookToolsNotebookExport?.openDialog([{ id: notebookId(), title: title || "This notebook" }]);
+          return void window.NotebookToolsNotebookExport?.openDialog([{ id: notebookId(), title: notebookTitle() }]);
         }
         // Answers and whole-chat exports: 5 free a day
         if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.use("chat-export"))) return;
@@ -330,6 +359,58 @@
     });
   }
 
+  function notebookTitle() {
+    return (document.title || "").replace(/\s*[-–|]\s*(NotebookLM|Gemini Notebook).*$/i, "").trim() || "This notebook";
+  }
+
+  // NotebookTools: one home for the items that aren't about one panel
+  function toolsMenu(anchor, ribbon) {
+    const sc = (k) => (SHORTCUTS[k] ? `<kbd class="ntr-kbd">${SHORTCUTS[k]}</kbd>` : "");
+    const row = (value, ic, label, note = "", key = "") =>
+      `<button type="button" class="ntr-menu-item" data-value="${value}">${icon(ic, 15)}<span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ""}</span>${sc(key)}</button>`;
+    openMenu(anchor, `<p class="ntr-menu-title">NotebookTools</p>
+      ${row("hub", "grid", "All notebooks", "Folders, tags and search in a table", "hub")}
+      ${row("manage-prompts", "slash", "Manage my prompts")}
+      ${row("settings", "gear", "Settings")}
+      ${row("account", "user", "Account and plan")}
+      <div class="ntr-menu-sep"></div>
+      ${row("labels", "chevron", collapsed ? "Show button names" : "Hide button names")}
+      ${row("shortcuts", "key", "Keyboard shortcuts")}
+      ${row("tour", "tour", "Show the tour again")}
+      ${row("help", "help", "Help and support")}`, (value) => {
+      closeMenu();
+      switch (value) {
+        case "hub": return handle("hub", anchor, ribbon);
+        case "manage-prompts": return openHub("prompts");
+        case "settings": send({ type: "notebooktools-ribbon-open-panel", query: "settings=1" }); return;
+        case "account": send({ type: "notebooktools-ribbon-open-panel", query: "account=1" }); return;
+        case "labels": return toggleLabels(ribbon);
+        case "shortcuts": return showShortcuts(anchor);
+        case "tour": return startTour(ribbon, true);
+        case "help": window.open("https://www.notebooktools.com/support", "_blank", "noopener"); return;
+        default:
+      }
+    });
+  }
+
+  function showShortcuts(anchor) {
+    const line = (label, key) => `<div class="ntr-menu-item is-static"><span>${esc(label)}</span><kbd class="ntr-kbd">${key}</kbd></div>`;
+    openMenu(anchor, `<p class="ntr-menu-title">Keyboard shortcuts</p>${line("Export", SHORTCUTS.export)}${line("Prompt queue", SHORTCUTS.queue)}${line("All notebooks", SHORTCUTS.hub)}${line("Insert a prompt", "/ in the chat box")}${line("Close any menu or panel", "Esc")}`, () => closeMenu());
+  }
+
+  function openHub(view) {
+    send({ type: "notebooktools-ribbon-open-hub", ...(view ? { view } : {}) });
+    toast(view === "prompts" ? "Your prompts opened in a new tab." : "All notebooks opened in a new tab.");
+  }
+
+  function toggleLabels(ribbon) {
+    collapsed = !collapsed;
+    chrome.storage.local.set({ [COLLAPSE_KEY]: collapsed });
+    ribbon.classList.toggle("is-collapsed", collapsed);
+    fitRibbon(ribbon);
+    fitRow(sizedRow || findPanelRow(), ribbon);
+  }
+
   // Create: things NotebookTools makes from this notebook. Each item runs the
   // same action (and Pro check) its old button did.
   function createMenu(anchor, ribbon) {
@@ -338,7 +419,8 @@
       ["carousel", "carousel", "Carousel", "from a slide deck"],
       ["snapdoc", "camera", "Snapshots", "capture, review, write"],
       ["editdeck", "studio", "Edit a slide deck", "editable text, PowerPoint"],
-      ["editinfographic", "studio", "Edit an infographic", "editable text, PNG"]
+      ["editinfographic", "studio", "Edit an infographic", "editable text, PNG"],
+      ["study", "cards", "Export flashcards & quizzes", "Anki, Quizlet, Kahoot, print"]
     ].map(([value, ic, label, hint]) => `<button type="button" class="ntr-menu-item" data-value="${value}">${icon(ic, 15)}<span>${esc(label)} <small class="ntr-menu-hint">${esc(hint)}</small></span></button>`).join("");
     openMenu(anchor, `<p class="ntr-menu-title">Create from this notebook</p>${items}`, (value) => {
       closeMenu();
@@ -375,12 +457,13 @@
     const canSave = Boolean(text) && !text.startsWith("/");
     const item = (value, ic, label, note = "") =>
       `<button type="button" class="ntr-menu-item${value === "save" && !canSave ? " is-quiet" : ""}" data-value="${value}">${icon(ic, 15)}<span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ""}</span></button>`;
-    openMenu(anchor, `<p class="ntr-menu-title">Prompts</p>${item("insert", "copy", "Insert a prompt", "Type / in the chat box")}${item("save", "plus", "Save chat box text as a prompt", canSave ? "" : "Write a prompt in the chat box first")}${item("queue", "queue", "Prompt queue", "Run several prompts one after another")}${item("manage", "grid", "Manage my prompts")}`, (value) => {
+    openMenu(anchor, `<p class="ntr-menu-title">Prompts</p>${item("insert", "copy", "Insert a prompt", "Type / in the chat box")}${item("save", "plus", "Save chat box text as a prompt", canSave ? "" : "Write a prompt in the chat box first")}${item("queue", "queue", "Prompt queue", `Run several prompts in a row · ${SHORTCUTS.queue}`)}${item("manage", "grid", "Manage my prompts", "Opens in a new tab")}`, async (value) => {
       closeMenu();
       if (value === "queue") return openQueue();
+      if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.can("prompt-library"))) return window.NotebookToolsPlan.showUpgrade("prompt-library");
       if (value === "insert") return insertPrompt();
       if (value === "save") return saveChatPrompt();
-      if (value === "manage") return send({ type: "notebooktools-ribbon-open-hub", view: "prompts" });
+      if (value === "manage") return openHub("prompts");
     });
   }
 
@@ -446,7 +529,6 @@
     blog: "blog-maker",
     carousel: "carousel-maker",
     snapdoc: "snapshots",
-    prompts: "prompt-library",
     hub: "notebooks-hub",
   };
 
@@ -487,21 +569,15 @@
       case "prompts": return promptsMenu(button);
       case "queue": return openQueue();
       case "study": return openStudyExport();
-      case "hub": return send({ type: "notebooktools-ribbon-open-hub" });
-      case "collapse":
-        collapsed = !collapsed;
-        chrome.storage.local.set({ [COLLAPSE_KEY]: collapsed });
-        ribbon.classList.toggle("is-collapsed", collapsed);
-        button.title = collapsed ? "Show labels" : "Compact ribbon";
-        fitRibbon(ribbon);
-        return fitRow(sizedRow || findPanelRow(), ribbon);
+      case "hub": return openHub();
+      case "tools": return toolsMenu(button, ribbon);
       default:
     }
   }
 
   /* ---------- Build ---------- */
-  function btn(action, iconName, label, title, extra = "") {
-    return `<button type="button" class="ntr-btn${extra}" data-ntr="${action}" title="${esc(title || label)}">${icon(iconName)}<span class="ntr-label">${esc(label)}</span></button>`;
+  function btn(action, iconName, label, title, extra = "", caret = false) {
+    return `<button type="button" class="ntr-btn${extra}${caret ? " has-caret" : ""}" data-ntr="${action}" title="${esc(title || label)}" aria-label="${esc(label)}"${caret ? ' aria-haspopup="menu"' : ""}>${icon(iconName)}<span class="ntr-label">${esc(label)}</span>${caret ? icon("caret", 13) : ""}</button>`;
   }
 
   function buildRibbon() {
@@ -512,31 +588,23 @@
     ribbon.setAttribute("aria-label", "NotebookTools");
     ribbon.innerHTML = `
       <div class="ntr-seg" data-seg="sources" role="group" aria-label="Sources tools">
-        <div class="ntr-brand" title="NotebookTools"><img src="${chrome.runtime.getURL("icons/icon48.png")}" alt="" width="18" height="18"></div>
         <div class="ntr-group" data-group="Sources"><div class="ntr-items">
-          ${btn("manage-sources", "list", "Manage", "Search, filter, de-duplicate, refresh and delete sources")}
+          ${btn("manage-sources", "list", "Manage", "Manage sources: search, filter, find duplicates, re-sync and delete")}
         </div></div>
-        <div class="ntr-group" data-group="Filter"><div class="ntr-items" data-ntr-typefilter></div></div>
       </div>
-      <div class="ntr-seg" data-seg="chat" role="group" aria-label="Chat tools">
-        <div class="ntr-group" data-group="Organize"><div class="ntr-items" data-ntr-organize></div></div>
-        <div class="ntr-group" data-group="Chat"><div class="ntr-items">
-          ${btn("copy", "copy", "Copy", "Copy the chat as Markdown", " is-tertiary")}
-          ${btn("queue", "queue", "Queue", "Prompt queue: run several prompts one after another, each when the last answer is done", " is-tertiary")}
-        </div></div>
+      <div class="ntr-seg" data-seg="chat" role="group" aria-label="Notebook and chat tools">
+        <div class="ntr-group" data-group="Notebook"><div class="ntr-items" data-ntr-organize></div></div>
         <div class="ntr-spacer"></div>
-        <div class="ntr-end">
-          <button type="button" class="ntr-btn ntr-pill" data-ntr="prompts" title="Insert a saved prompt (type / in the chat)">${icon("slash")}<span class="ntr-label">Prompts</span></button>
-          ${btn("hub", "grid", "All notebooks", "Open the NotebookTools notebooks table", " is-tertiary")}
-          ${btn("export", "download", "Export", "Save the last answer as a PDF or Word document, or export the whole chat", " has-caret")}
-          <button type="button" class="ntr-btn ntr-icon ntr-collapse" data-ntr="collapse" title="${collapsed ? "Show labels" : "Compact ribbon"}">${icon("chevron", 15)}</button>
+        <div class="ntr-end" data-group="Chat">
+          ${btn("prompts", "slash", "Prompts", "Insert or save a prompt, or run a prompt queue (type / in the chat box)", " ntr-pill", true)}
+          ${btn("export", "download", "Export", `Export the last answer, the whole chat or the notebook (${SHORTCUTS.export})`, "", true)}
+          <button type="button" class="ntr-btn ntr-brandbtn has-caret" data-ntr="tools" title="NotebookTools: all notebooks, my prompts, settings, shortcuts and help" aria-label="NotebookTools menu" aria-haspopup="menu"><img src="${chrome.runtime.getURL("icons/icon48.png")}" alt="" width="16" height="16"><span class="ntr-label">NotebookTools</span>${icon("caret", 13)}</button>
         </div>
       </div>
       <div class="ntr-seg" data-seg="studio" role="group" aria-label="Studio tools">
         <div class="ntr-group" data-group="Studio"><div class="ntr-items">
-          ${btn("studio-files", "studio", "Manage", "Search, open, download and delete this notebook's Studio files")}
-          <button type="button" class="ntr-btn has-caret" data-ntr="create" title="Blog post, carousel or snapshot document from this notebook">${icon("plus")}<span class="ntr-label">Create</span>${icon("caret", 13)}</button>
-          ${btn("study", "cards", "Flashcards", "Export this notebook's flashcards and quizzes to Anki, Quizlet, Kahoot, Wayground, Moodle, CSV or print")}
+          ${btn("studio-files", "studio", "Files", "Studio files: search, open, download and delete")}
+          ${btn("create", "plus", "Create", "Blog post, carousel, snapshots, slide or infographic editing, flashcard export", "", true)}
         </div></div>
         <div class="ntr-group" data-group="Filter"><div class="ntr-items" data-ntr-studiofilter></div></div>
       </div>`;
@@ -564,7 +632,6 @@
       existing.classList.toggle("is-dark", isDarkPage());
       layoutSegments(existing, row);
       fitRibbon(existing);
-      window.NotebookToolsSourceFilter?.refresh();
       window.NotebookToolsStudioFilter?.refresh();
       return;
     }
@@ -573,10 +640,6 @@
     row.parentElement.insertBefore(ribbon, row);
     document.documentElement.classList.add("ntr-on");
     renderOrganize(ribbon);
-    window.NotebookToolsSourceFilter?.attach(ribbon.querySelector("[data-ntr-typefilter]"), () => {
-      const panelRow = findPanelRow();
-      return panelRow ? findColumns(panelRow)?.sources || null : null;
-    });
     window.NotebookToolsStudioFilter?.attach(ribbon.querySelector("[data-ntr-studiofilter]"), () => {
       const panelRow = findPanelRow();
       return panelRow ? findColumns(panelRow)?.studio || null : null;
@@ -584,6 +647,59 @@
     layoutSegments(ribbon, row);
     fitRibbon(ribbon);
     fitRow(row, ribbon);
+    window.setTimeout(() => startTour(ribbon, false), 1200);
+  }
+
+  /* ---------- First-run tour ---------- */
+  const TOUR = [
+    ["[data-ntr-organize]", "Organize", "Star this notebook, put it in a folder and add tags. See them all in the notebooks table."],
+    ['[data-ntr="prompts"]', "Prompts", "Insert a saved prompt (or type / in the chat), save your own, and run several in a row with the prompt queue."],
+    ['[data-ntr="export"]', "Export", "Save an answer or the whole chat as PDF, Word or Markdown, or download the notebook's sources."],
+    ['[data-ntr="create"]', "Create", "Make a blog post or carousel, edit slide decks and infographics, and export flashcards to Anki or Quizlet."]
+  ];
+  let tourStep = -1;
+
+  function endTour() {
+    document.querySelector(".ntr-tour")?.remove();
+    tourStep = -1;
+    chrome.storage.local.set({ [TOUR_KEY]: true });
+  }
+
+  async function startTour(ribbon, force) {
+    if (!ribbon?.isConnected || tourStep >= 0) return;
+    if (!force) {
+      const stored = await chrome.storage.local.get(TOUR_KEY);
+      if (stored[TOUR_KEY]) return;
+    }
+    tourStep = 0;
+    showTourStep(ribbon);
+  }
+
+  function showTourStep(ribbon) {
+    document.querySelector(".ntr-tour")?.remove();
+    const step = TOUR[tourStep];
+    if (!step) return endTour();
+    const target = ribbon.querySelector(step[0]);
+    const r = target?.getBoundingClientRect();
+    if (!r || !r.width) { tourStep += 1; return showTourStep(ribbon); }
+    const last = tourStep === TOUR.length - 1;
+    const tip = document.createElement("div");
+    tip.className = `ntr-tour${ribbon.classList.contains("is-dark") ? " is-dark" : ""}`;
+    tip.setAttribute("role", "dialog");
+    tip.setAttribute("aria-label", `NotebookTools tip: ${step[1]}`);
+    tip.innerHTML = `<p class="ntr-tour-step">${tourStep + 1} of ${TOUR.length}</p><p class="ntr-tour-title">${esc(step[1])}</p><p class="ntr-tour-text">${esc(step[2])}</p>
+      <div class="ntr-tour-row"><button type="button" class="ntr-tour-skip" data-tour="skip">${last ? "" : "Skip"}</button><button type="button" class="ntr-tour-next" data-tour="next">${last ? "Done" : "Next"}</button></div>`;
+    document.body.append(tip);
+    const width = tip.offsetWidth;
+    tip.style.top = `${Math.round(r.bottom + 10)}px`;
+    tip.style.left = `${Math.round(Math.min(Math.max(8, r.left + r.width / 2 - width / 2), window.innerWidth - width - 8))}px`;
+    tip.style.setProperty("--ntr-tour-arrow", `${Math.round(r.left + r.width / 2 - parseFloat(tip.style.left))}px`);
+    tip.addEventListener("click", (event) => {
+      const action = event.target.closest("[data-tour]")?.dataset.tour;
+      if (action === "skip") return endTour();
+      if (action === "next") { tourStep += 1; return showTourStep(ribbon); }
+    });
+    tip.querySelector(".ntr-tour-next").focus({ preventScroll: true });
   }
 
   function schedule() {
@@ -608,8 +724,20 @@
     if (menu && !menu.contains(event.target) && !event.target.closest?.(`#${RIBBON_ID}`)) closeMenu();
   }, true);
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
-  });
+    if (event.key === "Escape") {
+      if (document.querySelector(".ntr-tour")) { event.stopPropagation(); return endTour(); }
+      if (document.querySelector(".ntr-menu:not(.ntr-sf-menu)")) { event.preventDefault(); event.stopPropagation(); closeMenu(); }
+      return;
+    }
+    if (!event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || !isNotebookPage()) return;
+    const ribbon = document.getElementById(RIBBON_ID);
+    if (!ribbon) return;
+    const action = { KeyE: "export", KeyQ: "queue", KeyN: "hub" }[event.code];
+    if (!action) return;
+    event.preventDefault();
+    event.stopPropagation();
+    handle(action, ribbon.querySelector('[data-ntr="export"]') || ribbon, ribbon);
+  }, true);
   window.addEventListener("resize", () => {
     const ribbon = document.getElementById(RIBBON_ID);
     if (ribbon) layoutSegments(ribbon, sizedRow || findPanelRow());

@@ -1117,6 +1117,9 @@ async function initSidePanel() {
   if (params.get("account") === "1") {
     NotebookToolsAccountUI.open?.();
   }
+  if (params.get("settings") === "1") {
+    void NotebookToolsSettingsUI.show?.();
+  }
   if (params.get("upgrade") && NotebookToolsPlan.isProFeature(params.get("upgrade"))) {
     NotebookToolsPlan.showUpgrade(params.get("upgrade"));
   }

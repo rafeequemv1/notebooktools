@@ -125,6 +125,10 @@
     if (type !== "all" && !list.some(([t]) => t === type)) type = "all";
     // Short names so they fit the narrow Studio bar (the menus say it in full)
     const typeLabel = type === "all" ? "Type" : type;
+    // Nothing to filter yet: hide the filter instead of showing a dead button
+    const group = slot.closest(".ntr-group");
+    if (group) group.hidden = !items.length;
+    if (!items.length) { slot.innerHTML = ""; return; }
     slot.innerHTML = `
       <button type="button" class="ntr-btn has-caret ntr-sf${type !== "all" ? " is-on" : ""}" data-sf="type" title="Show one type of Studio file"${items.length ? "" : " disabled"}>
         ${type === "all" ? svg("all") : svg(type, 16, tint(type))}<span class="ntr-label">${esc(typeLabel)}</span>${svg("caret", 13)}

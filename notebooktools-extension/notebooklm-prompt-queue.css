@@ -51,7 +51,7 @@
 .ntq-mark { align-items: center; background: var(--ntq-soft); border-radius: 50%; color: var(--ntq-accent); display: inline-flex; flex: none; height: 32px; justify-content: center; width: 32px; }
 .ntq-titles { flex: 1; min-width: 0; }
 .ntq-title { font: 500 16px/1.25 "Google Sans", Roboto, Arial, sans-serif; }
-.ntq-sub { color: var(--ntq-muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ntq-sub { color: var(--ntq-muted); font-size: 12.5px; line-height: 1.35; overflow-wrap: anywhere; }
 
 .ntq-icon { align-items: center; background: none; border: 0; border-radius: 999px; color: var(--ntq-muted); cursor: pointer; display: inline-flex; flex: none; height: 30px; justify-content: center; padding: 0; width: 30px; }
 .ntq-icon:hover:not(:disabled) { background: var(--ntq-hover); color: var(--ntq-ink); }

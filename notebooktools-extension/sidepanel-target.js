@@ -158,7 +158,7 @@
           ? `<form class="sp-target-create" data-create-form><input type="text" class="sp-target-create-input" placeholder="New notebook name" maxlength="80" aria-label="New notebook name"><button type="submit" class="sp-target-create-btn">Use</button></form>`
           : `<button type="button" class="sp-target-item is-new" data-new><svg class="sp-target-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>New notebook…</span></button>`}
         <div class="sp-target-foot" data-autoopen-slot></div>
-        <button type="button" class="sp-target-refresh" data-refresh>Refresh list</button>
+        <button type="button" class="sp-target-refresh" data-refresh>Refresh</button>
       </div>`;
   }
 

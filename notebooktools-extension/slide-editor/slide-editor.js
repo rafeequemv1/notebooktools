@@ -71,8 +71,8 @@
           <span class="se-chip" id="seProgress" hidden></span>
         </div>
         <div class="se-bar-group">
-          <button type="button" class="se-btn is-icon" data-act="undo" title="Undo (Ctrl+Z)">${ico("undo")}</button>
-          <button type="button" class="se-btn is-icon" data-act="redo" title="Redo (Ctrl+Shift+Z)">${ico("redo")}</button>
+          <button type="button" class="se-btn is-icon" data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)">${ico("undo")}</button>
+          <button type="button" class="se-btn is-icon" data-act="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo (Ctrl+Shift+Z)">${ico("redo")}</button>
           <span class="se-sep"></span>
           <button type="button" class="se-btn" data-act="add-text" title="Add a text box">${ico("text")}<span>Text</span></button>
           <button type="button" class="se-btn" data-pop="shapes" title="Add a shape">${ico("shapes")}<span>Shape</span>${ico("caret", 12)}</button>
@@ -84,7 +84,7 @@
         </div>
         <div class="se-bar-group">
           <button type="button" class="se-btn" data-act="present" title="Present from this slide (F5)">${ico("play")}<span>Present</span></button>
-          <button type="button" class="se-btn is-icon" data-act="full" title="Full-screen editor">${ico("expand")}</button>
+          <button type="button" class="se-btn is-icon" data-act="full" title="Full-screen editor" aria-label="Full-screen editor">${ico("expand")}</button>
           <div class="se-split">
             <button type="button" class="se-btn is-primary" data-act="${PRIMARY.act}">${ico("download")}<span>${PRIMARY.label}</span></button>
             <button type="button" class="se-btn is-primary is-caret" data-act="menu" aria-label="More formats" aria-haspopup="menu">${ico("caret")}</button>
@@ -1565,7 +1565,7 @@
         <p class="se-pop-title">Layer</p>
         ${item("front", "front", "Bring to front", "Ctrl+Shift+]")}${item("forward", "forward", "Bring forward", "Ctrl+]")}${item("backward", "backward", "Send backward", "Ctrl+[")}${item("back", "back", "Send to back", "Ctrl+Shift+[")}
         <p class="se-pop-sub">Line up with the slide</p>
-        <div class="se-row">${[["al-l", "alL", "Left"], ["al-c", "alC", "Centre"], ["al-r", "alR", "Right"], ["al-t", "alT", "Top"], ["al-m", "alM", "Middle"], ["al-b", "alB", "Bottom"]].map(([a, ic, l]) => `<button type="button" class="se-btn is-icon" data-act="${a}" title="Align ${l.toLowerCase()} on slide">${ico(ic)}</button>`).join("")}</div>`;
+        <div class="se-row">${[["al-l", "alL", "Left"], ["al-c", "alC", "Centre"], ["al-r", "alR", "Right"], ["al-t", "alT", "Top"], ["al-m", "alM", "Middle"], ["al-b", "alB", "Bottom"]].map(([a, ic, l]) => `<button type="button" class="se-btn is-icon" data-act="${a}" title="Align ${l.toLowerCase()} on slide" aria-label="Align ${l.toLowerCase()} on slide">${ico(ic)}</button>`).join("")}</div>`;
       popFor = { kind, btn };
     }
     if (kind === "translate") {
@@ -1641,9 +1641,9 @@
   const tail = (el) => `
     <span class="se-fmt-fill"></span>
     <button type="button" class="se-btn" data-pop="arrange" title="Layer order and alignment">${ico("layers")}<span>Arrange</span></button>
-    <button type="button" class="se-btn is-icon${el.locked ? " is-on" : ""}" data-act="lock" title="${el.locked ? "Unlock" : "Lock position"} (Ctrl+L)">${ico(el.locked ? "lock" : "unlock")}</button>
-    <button type="button" class="se-btn is-icon" data-act="dup" title="Duplicate (Ctrl+D)">${ico("copy")}</button>
-    <button type="button" class="se-btn is-icon is-danger" data-act="del" title="Delete (Del)">${ico("trash")}</button>`;
+    <button type="button" class="se-btn is-icon${el.locked ? " is-on" : ""}" data-act="lock" title="${el.locked ? "Unlock" : "Lock position"} (Ctrl+L)" aria-label="${el.locked ? "Unlock" : "Lock position"} (Ctrl+L)">${ico(el.locked ? "lock" : "unlock")}</button>
+    <button type="button" class="se-btn is-icon" data-act="dup" title="Duplicate (Ctrl+D)" aria-label="Duplicate (Ctrl+D)">${ico("copy")}</button>
+    <button type="button" class="se-btn is-icon is-danger" data-act="del" title="Delete (Del)" aria-label="Delete (Del)">${ico("trash")}</button>`;
   const outline = (el) => `
     ${colorBtn("stroke", "Outline colour", el.strokeWidth ? el.stroke : "none", ico("rect"), "outline")}
     <label class="se-mini" title="Outline width">${ico("minus")}<select data-prop="strokeWidth" aria-label="Outline width">${opts(WIDTHS, Number(el.strokeWidth || 0), (v) => (v ? `${v} pt` : "None"))}</select></label>`;
@@ -1669,9 +1669,9 @@
       fmt.innerHTML = `
         <select class="se-font" data-prop="fontFamily" aria-label="Font" style="font-family:${S.cssFamily(el.fontFamily)}">${FONTS.map((f) => `<option${f === el.fontFamily ? " selected" : ""} style="font-family:${S.cssFamily(f)}">${f}</option>`).join("")}</select>
         <span class="se-num">
-          <button type="button" class="se-btn is-icon" data-act="size-down" title="Smaller (Ctrl+Shift+<)">${ico("minus", 14)}</button>
+          <button type="button" class="se-btn is-icon" data-act="size-down" title="Smaller (Ctrl+Shift+<)" aria-label="Smaller (Ctrl+Shift+<)">${ico("minus", 14)}</button>
           <input type="number" min="6" max="400" value="${Math.round(el.fontSize)}" data-prop="fontSize" aria-label="Font size">
-          <button type="button" class="se-btn is-icon" data-act="size-up" title="Bigger (Ctrl+Shift+>)">${ico("plus", 14)}</button>
+          <button type="button" class="se-btn is-icon" data-act="size-up" title="Bigger (Ctrl+Shift+>)" aria-label="Bigger (Ctrl+Shift+>)">${ico("plus", 14)}</button>
         </span>
         <span class="se-sep"></span>
         ${tog("toggle", "bold", el.bold, "Bold (Ctrl+B)", "<b>B</b>")}
@@ -1803,7 +1803,7 @@
         </div></div>` : ""}
       <div class="se-field"><span>Opacity · ${Math.round((el.opacity ?? 1) * 100)}%</span><input type="range" min="5" max="100" value="${Math.round((el.opacity ?? 1) * 100)}" data-prop="opacity" aria-label="Opacity"></div>
       <div class="se-field"><span>Line up with the slide</span>
-        <div class="se-row">${[["al-l", "alL", "left"], ["al-c", "alC", "centre"], ["al-r", "alR", "right"], ["al-t", "alT", "top"], ["al-m", "alM", "middle"], ["al-b", "alB", "bottom"]].map(([a, ic, l]) => `<button type="button" class="se-btn is-icon se-boxed" data-act="${a}" title="Align ${l} on slide">${ico(ic)}</button>`).join("")}</div>
+        <div class="se-row">${[["al-l", "alL", "left"], ["al-c", "alC", "centre"], ["al-r", "alR", "right"], ["al-t", "alT", "top"], ["al-m", "alM", "middle"], ["al-b", "alB", "bottom"]].map(([a, ic, l]) => `<button type="button" class="se-btn is-icon se-boxed" data-act="${a}" title="Align ${l} on slide" aria-label="Align ${l} on slide">${ico(ic)}</button>`).join("")}</div>
       </div>`;
   }
 

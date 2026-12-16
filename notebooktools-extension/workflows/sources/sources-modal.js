@@ -115,7 +115,8 @@
     dupBtn.disabled = busy || state.sources.length < 2;
     const refreshBtn = root.querySelector("[data-refresh]");
     refreshBtn.disabled = busy || !refreshable.length;
-    refreshBtn.textContent = refreshable.length ? `Refresh (${refreshable.length})` : "Refresh";
+    refreshBtn.textContent = refreshable.length ? `Re-sync (${refreshable.length})` : "Re-sync";
+    refreshBtn.title = refreshable.length ? "Fetch the latest version of the selected Google Drive sources" : "Select Google Drive sources to fetch their latest version";
     const delBtn = root.querySelector("[data-delete]");
     delBtn.disabled = busy || !selected.length;
     delBtn.textContent = state.confirmDelete ? `Confirm delete (${selected.length})` : selected.length ? `Delete (${selected.length})` : "Delete";
@@ -219,7 +220,7 @@
           <span class="nts-status" data-status></span>
           <button type="button" class="nts-btn" data-reload hidden>Reload page</button>
           <button type="button" class="nts-btn" data-dupes>Select duplicates</button>
-          <button type="button" class="nts-btn" data-refresh disabled>Refresh</button>
+          <button type="button" class="nts-btn" data-refresh disabled title="Select Google Drive sources to fetch their latest version">Re-sync</button>
           <button type="button" class="nts-btn is-danger" data-delete disabled>Delete</button>
         </footer>
       </div>`;

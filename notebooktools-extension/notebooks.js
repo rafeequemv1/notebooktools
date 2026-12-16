@@ -962,7 +962,7 @@ function folderCell(notebookId) {
 
 function emptyState() {
   if (!notebooks.length) {
-    return `<div class="nbx-empty"><strong>No notebooks yet</strong><p>Sign in to Gemini Notebook in this browser, then refresh. Or create your first notebook.</p></div>`;
+    return `<div class="nbx-empty"><strong>No notebooks yet</strong><p>Sign in to NotebookLM in this browser, then refresh. Or create your first notebook.</p></div>`;
   }
   // (with a search, matches inside notebooks are listed above: say it's the names that don't match)
   const inside = (searchInput?.value || "").trim().length >= 2 && window.NotebookToolsSearch;
@@ -1025,7 +1025,7 @@ function renderList(allItems) {
                   <td class="nbx-col-folder">${folderCell(notebook.id)}</td>
                   <td class="nbx-col-studio">${studioCell(notebook)}</td>
                   <td class="nbx-col-act">
-                    <a class="nbx-iconbtn" href="${notebookUrl(notebook.id)}" target="_blank" rel="noopener noreferrer" title="Open in Gemini Notebook" aria-label="Open in Gemini Notebook">${ICON.open}</a>
+                    <a class="nbx-iconbtn" href="${notebookUrl(notebook.id)}" target="_blank" rel="noopener noreferrer" title="Open in NotebookLM" aria-label="Open in NotebookLM">${ICON.open}</a>
                     <button type="button" class="nbx-iconbtn nb-menu-btn" data-menu-id="${notebook.id}" title="More actions" aria-label="More actions">${ICON.more}</button>
                   </td>
                 </tr>`;
@@ -1798,7 +1798,7 @@ async function loadNotebooks({ force = false } = {}) {
   } catch (error) {
     if (!notebooks.length) {
       renderAll();
-      mainEl.innerHTML = `<div class="nbx-empty"><strong>Can't load your notebooks</strong><p>${esc(error.message || "Could not load notebooks.")}</p><a class="nbx-ghost nbx-ghost-link" href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">Open Gemini Notebook</a></div>`;
+      mainEl.innerHTML = `<div class="nbx-empty"><strong>Can't load your notebooks</strong><p>${esc(error.message || "Could not load notebooks.")}</p><a class="nbx-ghost nbx-ghost-link" href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">Open NotebookLM</a></div>`;
       setPageStatus(error.message || "Could not load notebooks.", "error");
     } else {
       setPageStatus("");

@@ -113,7 +113,7 @@ function extractNotebookLmChat() {
   const messages = extractNotebookLmMessages();
 
   if (!messages.length) {
-    throw new Error("No chat messages found yet. Ask NotebookLM something first.");
+    throw new Error("No chat messages yet. Ask a question in the chat first.");
   }
 
   const title = getNotebookLmTitle();
