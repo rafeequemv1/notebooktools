@@ -56,10 +56,12 @@ const CONVERSATION_PLATFORMS = new Set(["chatgpt", "gemini", "claude", "perplexi
 // Platforms that keep the original full-width top bar when no header anchor exists.
 const BAR_FALLBACK_PLATFORMS = new Set(["x"]);
 // Google Docs is imported as a pasted-text copy, so say so on the button.
-const GOOGLE_DOCS_LABEL = "Copy text to NotebookLM";
+// Translated by English text (i18n.js); English if it isn't loaded
+const T = (text) => (window.NotebookToolsI18n ? window.NotebookToolsI18n.tr(text) : text);
+const googleDocsLabel = () => T("Copy text to NotebookLM");
 // What the pill says everywhere else: the action, not just the app's name
-const SEND_LABEL = "Send to NotebookLM";
-const GOOGLE_DOCS_NOTE = "Saved as text and won't sync. For a synced source, add it from Google Drive in NotebookLM.";
+const sendLabel = () => T("Send to NotebookLM");
+const googleDocsNote = () => T("Saved as text and won't sync. For a synced source, add it from Google Drive in NotebookLM.");
 // Floating pill position per platform (default: top-right, below the site header).
 const FLOAT_BOTTOM_PLATFORMS = new Set(["googledocs"]);
 
@@ -242,7 +244,7 @@ async function openPanel(wrapper) {
   try {
     extracted = await NotebookToolsExtractors.extractForPlatform(platform);
   } catch (error) {
-    window.alert(error.message || "Nothing to import on this page yet.");
+    window.alert(error.message || T("Nothing to import on this page yet."));
     return;
   } finally {
     wrapper.classList.remove("is-loading");
@@ -265,7 +267,7 @@ async function openPanel(wrapper) {
 
   panel.id = PLATFORM_PANEL_ID;
   panel.className = "notebooktools-platform-panel";
-  panel.title = platform === "googledocs" ? GOOGLE_DOCS_LABEL : SEND_LABEL;
+  panel.title = platform === "googledocs" ? googleDocsLabel() : sendLabel();
   panel.src = frameUrl.toString();
   panel.addEventListener("load", () => {
     sendPayloadToPanel(panel);
@@ -292,6 +294,26 @@ function togglePanel(wrapper) {
   openPanel(wrapper);
 }
 
+function labelButton(button, text) {
+  const isGoogleDocs = currentPlatform === "googledocs";
+  text.textContent = isGoogleDocs ? googleDocsLabel() : sendLabel();
+  button.title = isGoogleDocs
+    ? `${googleDocsLabel()}. ${googleDocsNote()}`
+    : CONVERSATION_PLATFORMS.has(currentPlatform)
+      ? T("Send this conversation to a NotebookLM notebook as a source")
+      : T("Send this page to a NotebookLM notebook as a source");
+}
+
+// Relabel the button once the chosen language loads, and when it changes
+function relabelButton() {
+  const wrapper = document.getElementById(PLATFORM_BUTTON_ID);
+  const button = wrapper?.querySelector("button");
+  const text = wrapper?.querySelector(".notebooktools-platform-text");
+  if (button && text) labelButton(button, text);
+}
+window.NotebookToolsI18n?.ready?.then(relabelButton, () => {});
+window.NotebookToolsI18n?.onChange?.(relabelButton);
+
 function createButton() {
   const wrapper = document.createElement("span");
   const button = document.createElement("button");
@@ -314,15 +336,8 @@ function createButton() {
   markImg.height = 16;
   mark.append(markImg);
   text.className = "notebooktools-platform-text";
-  const isGoogleDocs = currentPlatform === "googledocs";
-  text.textContent = isGoogleDocs ? GOOGLE_DOCS_LABEL : SEND_LABEL;
-
   button.type = "button";
-  button.title = isGoogleDocs
-    ? `${GOOGLE_DOCS_LABEL}. ${GOOGLE_DOCS_NOTE}`
-    : CONVERSATION_PLATFORMS.has(currentPlatform)
-      ? "Send this conversation to a NotebookLM notebook as a source"
-      : "Send this page to a NotebookLM notebook as a source";
+  labelButton(button, text);
   button.setAttribute("aria-expanded", "false");
   button.append(mark, text);
   wrapper.append(button);

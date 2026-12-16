@@ -53,7 +53,7 @@ const NotebookToolsSettings = {
     const raw = stored[APP_SETTINGS_KEY] || {};
 
     return {
-      language: typeof raw.language === "string" ? raw.language : "en",
+      language: typeof raw.language === "string" ? raw.language : "auto",
       cardTags: {
         ...DEFAULT_CARD_TAGS,
         ...(raw.cardTags && typeof raw.cardTags === "object" ? raw.cardTags : {})

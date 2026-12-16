@@ -1,3 +1,6 @@
+// Translation (i18n.js); falls back to English when it isn't loaded
+globalThis.ntT ||= (text, subs) => String(text).replace(/\{(\w+)\}/g, (m, k) => subs?.[k] ?? m);
+globalThis.ntName ||= (label) => String(label).toLowerCase();
 const NotebookToolsStudioImport = {
   getSelectedArtifactType(selectEl) {
     const value = selectEl?.value || "";
@@ -16,7 +19,7 @@ const NotebookToolsStudioImport = {
     }
 
     selectEl.innerHTML = NotebookToolsSettings.YOUTUBE_STUDIO_ARTIFACT_TYPES.map(
-      (type) => `<option value="${type.id}">${type.label}</option>`
+      (type) => `<option value="${type.id}">${ntT(type.label)}</option>`
     ).join("");
     selectEl.value = selectedType;
   },
@@ -27,21 +30,21 @@ const NotebookToolsStudioImport = {
     }
 
     const artifactLabel = this.getArtifactLabel(type);
-    buttonEl.textContent = `Create ${artifactLabel.toLowerCase()}`;
+    buttonEl.textContent = ntT("Create {thing}", { thing: ntName(artifactLabel) });
   },
 
   formatWaitMessage(phase, artifactLabel, sourceKind = "page") {
     if (phase === "processing") {
       return sourceKind === "youtube"
-        ? "Video added. Waiting for NotebookLM to finish processing..."
-        : "Page added. Waiting for NotebookLM to finish processing...";
+        ? ntT("Video added. Waiting for NotebookLM to finish processing…")
+        : ntT("Page added. Waiting for NotebookLM to finish processing…");
     }
 
     if (phase === "generating") {
-      return `Creating ${artifactLabel.toLowerCase()}...`;
+      return ntT("Creating {thing}…", { thing: ntName(artifactLabel) });
     }
 
-    return "Sending to NotebookLM...";
+    return ntT("Sending to NotebookLM…");
   },
 
   async initControls({ typeSelect, openTabToggle, studioButton, onTypeChange } = {}) {
@@ -85,7 +88,7 @@ const NotebookToolsStudioImport = {
     }
 
     onStatus?.({
-      message: sourceKind === "youtube" ? "Adding video..." : "Adding page...",
+      message: sourceKind === "youtube" ? ntT("Adding video…") : ntT("Adding page…"),
       loading: true
     });
 
@@ -113,7 +116,7 @@ const NotebookToolsStudioImport = {
         : await NotebookToolsNotebookLM.waitForWebSourceReady(targetNotebookId, url, waitOptions);
 
     onStatus?.({
-      message: `Starting ${artifactLabel.toLowerCase()}...`,
+      message: ntT("Starting {thing}…", { thing: ntName(artifactLabel) }),
       loading: true
     });
 
@@ -131,14 +134,14 @@ const NotebookToolsStudioImport = {
     }
 
     onStatus?.({
-      message: `Generating ${artifactLabel.toLowerCase()}...`,
+      message: ntT("Generating {thing}…", { thing: ntName(artifactLabel) }),
       loading: true
     });
 
     await NotebookToolsNotebookLM.waitForNotebookLmArtifactReady(targetNotebookId, artifact.id, {
       onProgress: () => {
         onStatus?.({
-          message: `Generating ${artifactLabel.toLowerCase()}...`,
+          message: ntT("Generating {thing}…", { thing: ntName(artifactLabel) }),
           loading: true
         });
       }

@@ -1,4 +1,4 @@
-# Chrome Web Store listing: NotebookTools v0.17.1
+# Chrome Web Store listing: NotebookTools v0.18.0
 
 NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so this is an
 **update**: upload the new package, then update the listing text, images and privacy tab.
@@ -9,7 +9,7 @@ NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so t
 bash scripts/build-extension-zip.sh
 ```
 
-Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.17.1).
+Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.18.0).
 
 ## Images
 
@@ -74,7 +74,7 @@ NotebookTools is independent and is not affiliated with, endorsed by, or sponsor
 ## Category, language, URLs
 
 - Category: **Productivity**
-- Language: **English**
+- Language: **English** (default). The add-on ships in 13 languages: English, German, Spanish, French, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Turkish, Vietnamese, Chinese (Simplified) and Chinese (Traditional). The store name and short description come from `notebooktools-extension/_locales/<lang>/messages.json` (`extName`, `extDescription`), so each language's store page shows them translated. In the developer dashboard you can also add a translated long description per language.
 - Homepage: `https://www.notebooktools.com/`
 - Privacy policy: `https://www.notebooktools.com/privacy`
 - Support: `https://www.notebooktools.com/support`

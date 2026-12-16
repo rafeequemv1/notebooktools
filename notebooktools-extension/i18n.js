@@ -256,63 +256,211 @@ const NotebookToolsI18n = (() => {
     }
   };
 
+  // Languages the add-on ships in. id is what Settings stores; locale is the
+  // _locales folder. "auto" follows the browser's language.
   const LANGUAGES = [
-    { id: "en", label: "English" },
-    { id: "es", label: "Español" },
-    { id: "de", label: "Deutsch" },
-    { id: "fr", label: "Français" },
-    { id: "pt", label: "Português" },
-    { id: "ja", label: "日本語" },
-    { id: "zh", label: "中文" }
+    { id: "auto", label: "" },
+    { id: "en", label: "English", locale: "en" },
+    { id: "de", label: "Deutsch", locale: "de" },
+    { id: "es", label: "Español", locale: "es" },
+    { id: "fr", label: "Français", locale: "fr" },
+    { id: "id", label: "Bahasa Indonesia", locale: "id" },
+    { id: "it", label: "Italiano", locale: "it" },
+    { id: "pt", label: "Português (Brasil)", locale: "pt_BR" },
+    { id: "tr", label: "Türkçe", locale: "tr" },
+    { id: "vi", label: "Tiếng Việt", locale: "vi" },
+    { id: "ja", label: "日本語", locale: "ja" },
+    { id: "ko", label: "한국어", locale: "ko" },
+    { id: "zh", label: "简体中文", locale: "zh_CN" },
+    { id: "zh-TW", label: "繁體中文", locale: "zh_TW" }
   ];
+  const BY_ID = Object.fromEntries(LANGUAGES.filter((l) => l.locale).map((l) => [l.id, l]));
+  const HTML_LANG = { zh: "zh-CN", "zh-TW": "zh-TW", pt: "pt-BR" };
+  const isExtensionPage = typeof location !== "undefined" && location.protocol === "chrome-extension:";
+  const hasChromeI18n = typeof chrome !== "undefined" && !!chrome.i18n?.getMessage;
 
   let currentLang = "en";
+  let mode = "auto"; // "auto" uses chrome.i18n (browser language); otherwise `pack`
+  let pack = null; // messages.json of the chosen language
+  const listeners = new Set();
 
-  function t(key, fallback = "") {
-    const pack = MESSAGES[currentLang] || MESSAGES.en;
-    return pack[key] ?? MESSAGES.en[key] ?? (fallback || key);
+  // Closest shipped language for a browser language such as "pt-PT" or "zh-HK"
+  function matchLanguage(tag) {
+    const lower = String(tag || "").toLowerCase().replace("_", "-");
+    if (/^zh-(tw|hk|mo|hant)/.test(lower)) return "zh-TW";
+    const base = lower.split("-")[0];
+    if (base === "in") return "id";
+    return BY_ID[base] ? base : "en";
   }
 
-  function setLanguage(lang) {
-    currentLang = MESSAGES[lang] ? lang : "en";
-    document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang;
+  function browserLanguage() {
+    try {
+      return matchLanguage(hasChromeI18n && chrome.i18n.getUILanguage ? chrome.i18n.getUILanguage() : navigator.language);
+    } catch {
+      return "en";
+    }
+  }
+
+  function fill(text, subs) {
+    if (!subs) return text;
+    return String(text).replace(/\{(\w+)\}/g, (m, name) => (subs[name] ?? m));
+  }
+
+  // t("key", "English text", { n: 3 }): English is the fallback, so code stays readable.
+  function t(key, fallback = "", subs) {
+    let text = "";
+    if (mode === "auto") {
+      if (hasChromeI18n && currentLang !== "en") {
+        try { text = chrome.i18n.getMessage(key) || ""; } catch { text = ""; }
+      }
+    } else if (pack) {
+      text = pack[key]?.message || "";
+    }
+    if (!text && currentLang !== "en") text = MESSAGES[currentLang]?.[key] || "";
+    if (!text) text = MESSAGES.en[key] || fallback || key;
+    return fill(text, subs);
+  }
+
+  // Key for an English string: "x" + FNV-1a hash. scripts/i18n-extract.py
+  // computes the same key when it collects T("…") strings into _locales.
+  function keyOf(english) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < english.length; i += 1) {
+      h ^= english.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return `x${h.toString(36)}`;
+  }
+
+  // tr("Moved to {folder}", { folder }): translate by the English text itself
+  function tr(english, subs) {
+    return t(keyOf(english), english, subs);
+  }
+
+  async function loadPack(locale) {
+    const url = chrome.runtime.getURL(`_locales/${locale}/messages.json`);
+    if (isExtensionPage) {
+      const response = await fetch(url);
+      return response.ok ? response.json() : null;
+    }
+    // Content scripts can't read extension files directly; the background can.
+    const reply = await chrome.runtime.sendMessage({ type: "nt-i18n-pack", locale });
+    return reply?.ok ? reply.pack : null;
+  }
+
+  async function setLanguage(setting) {
+    const wanted = !setting || setting === "auto" ? "auto" : BY_ID[setting] ? setting : "auto";
+    const browser = browserLanguage();
+    currentLang = wanted === "auto" ? browser : wanted;
+    // The browser's own language needs no file: chrome.i18n already has it.
+    mode = wanted === "auto" || wanted === browser ? "auto" : "pack";
+    pack = null;
+    if (mode === "pack" && currentLang !== "en") {
+      try {
+        pack = await loadPack(BY_ID[currentLang].locale);
+      } catch {
+        pack = null;
+      }
+    }
+    if (isExtensionPage && typeof document !== "undefined") {
+      document.documentElement.lang = HTML_LANG[currentLang] || currentLang;
+    }
   }
 
   function apply(root = document) {
     root.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.dataset.i18n;
-
-      if (key) {
-        node.textContent = t(key);
-      }
+      if (key) node.textContent = t(key, node.dataset.i18nEn || (node.dataset.i18nEn = node.textContent.trim()));
     });
+
+    // data-tr: the element's own English text is the key (see tr)
+    root.querySelectorAll("[data-tr]").forEach((node) => {
+      if (!node.dataset.trEn) node.dataset.trEn = node.textContent.trim();
+      node.textContent = tr(node.dataset.trEn);
+    });
+    for (const attr of ["placeholder", "title", "aria-label"]) {
+      const data = `data-tr-${attr}`;
+      root.querySelectorAll(`[${data}]`).forEach((node) => {
+        const en = node.getAttribute(data) || node.getAttribute(attr) || "";
+        if (!node.getAttribute(data)) node.setAttribute(data, en);
+        node.setAttribute(attr, tr(en));
+      });
+    }
 
     root.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
       const key = node.dataset.i18nPlaceholder;
-
-      if (key) {
-        node.setAttribute("placeholder", t(key));
-      }
+      if (!key) return;
+      if (!node.dataset.i18nPlaceholderEn) node.dataset.i18nPlaceholderEn = node.getAttribute("placeholder") || "";
+      node.setAttribute("placeholder", t(key, node.dataset.i18nPlaceholderEn));
     });
 
     root.querySelectorAll("[data-i18n-title]").forEach((node) => {
       const key = node.dataset.i18nTitle;
+      if (!key) return;
+      if (!node.dataset.i18nTitleEn) node.dataset.i18nTitleEn = node.getAttribute("title") || node.getAttribute("aria-label") || "";
+      node.setAttribute("title", t(key, node.dataset.i18nTitleEn));
+      node.setAttribute("aria-label", t(key, node.dataset.i18nTitleEn));
+    });
 
-      if (key) {
-        node.setAttribute("title", t(key));
-        node.setAttribute("aria-label", t(key));
-      }
+    root.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+      const key = node.dataset.i18nAria;
+      if (!key) return;
+      if (!node.dataset.i18nAriaEn) node.dataset.i18nAriaEn = node.getAttribute("aria-label") || "";
+      node.setAttribute("aria-label", t(key, node.dataset.i18nAriaEn));
     });
   }
 
   async function init(language) {
-    setLanguage(language || "en");
-    apply();
+    await setLanguage(language);
+    if (typeof document !== "undefined") apply();
   }
 
-  return { LANGUAGES, t, setLanguage, apply, init, getLanguage: () => currentLang };
+  // Reads the saved choice. Content scripts await this before drawing UI.
+  const SETTINGS_KEY = "notebooktoolsAppSettings";
+  async function readSetting() {
+    try {
+      const stored = await chrome.storage.local.get(SETTINGS_KEY);
+      return stored[SETTINGS_KEY]?.language || "auto";
+    } catch {
+      return "auto";
+    }
+  }
+  const ready = (async () => {
+    // Show the browser's language straight away, then the saved choice
+    currentLang = browserLanguage();
+    await setLanguage(await readSetting());
+  })();
+
+  try {
+    chrome.storage.onChanged.addListener(async (changes, area) => {
+      if (area !== "local" || !changes[SETTINGS_KEY]) return;
+      const before = changes[SETTINGS_KEY].oldValue?.language || "auto";
+      const after = changes[SETTINGS_KEY].newValue?.language || "auto";
+      if (before === after) return;
+      await setLanguage(after);
+      listeners.forEach((fn) => { try { fn(currentLang); } catch {} });
+    });
+  } catch {}
+
+  return {
+    LANGUAGES,
+    t,
+    tr,
+    keyOf,
+    setLanguage,
+    apply,
+    init,
+    ready,
+    matchLanguage,
+    onChange: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
+    getLanguage: () => currentLang
+  };
 })();
 
 if (typeof window !== "undefined") {
   window.NotebookToolsI18n = NotebookToolsI18n;
 }
+// Short globals for shared files: ntT("English {n}", { n }) and ntName("Mind map"),
+// a Studio output name inside a sentence (lower case in English only).
+globalThis.ntT = NotebookToolsI18n.tr;
+globalThis.ntName = (label) => (NotebookToolsI18n.getLanguage() === "en" ? String(label).toLowerCase() : NotebookToolsI18n.tr(label));

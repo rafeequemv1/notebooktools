@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "message": "Configurações"
+ },
+ "theme": {
+  "message": "Tema"
+ },
+ "themeLight": {
+  "message": "Claro"
+ },
+ "themeDark": {
+  "message": "Escuro"
+ },
+ "language": {
+  "message": "Idioma"
+ },
+ "cardTags": {
+  "message": "Tags nos cards"
+ },
+ "cardTagsHint": {
+  "message": "Escolha quais etiquetas aparecem nos cards."
+ },
+ "importButtons": {
+  "message": "Botões de importação nos sites"
+ },
+ "importButtonsHint": {
+  "message": "Desative o botão Enviar para o NotebookLM nos sites onde não o quer. A importação pelo clique direito e o botão da barra continuam funcionando."
+ },
+ "done": {
+  "message": "Concluir"
+ },
+ "tabImport": {
+  "message": "Importar"
+ },
+ "tabBulk": {
+  "message": "Em lote"
+ },
+ "tabPrompts": {
+  "message": "Prompts"
+ },
+ "openNotebooks": {
+  "message": "Abrir notebooks"
+ },
+ "yourNotebooks": {
+  "message": "Seus notebooks"
+ },
+ "searchNotebooks": {
+  "message": "Buscar notebooks"
+ },
+ "newNotebook": {
+  "message": "Novo notebook"
+ },
+ "tabSources": {
+  "message": "Fontes"
+ },
+ "tabStudio": {
+  "message": "Estúdio"
+ },
+ "backNotebooks": {
+  "message": "← Notebooks"
+ },
+ "openInNotebookLM": {
+  "message": "Abrir no NotebookLM"
+ },
+ "tagNotebookSources": {
+  "message": "Contagem de fontes"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "Badge de fontes nos cards"
+ },
+ "tagNotebookFolder": {
+  "message": "Coluna de pasta"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "Pasta na lista"
+ },
+ "tagSourceType": {
+  "message": "Tipo de fonte"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Web, PDF, YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "Pastas de fontes"
+ },
+ "tagSourceFolderDesc": {
+  "message": "Labels de pasta nas fontes"
+ },
+ "tagPromptType": {
+  "message": "Tipo de prompt"
+ },
+ "tagPromptTypeDesc": {
+  "message": "Texto, slides, podcast"
+ },
+ "tagPromptCategory": {
+  "message": "Estilo do modelo"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "Business, pop, artístico"
+ },
+ "autoOpen": {
+  "message": "Abrir auto"
+ }
+}

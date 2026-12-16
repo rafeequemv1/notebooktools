@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "message": "Ajustes"
+ },
+ "theme": {
+  "message": "Tema"
+ },
+ "themeLight": {
+  "message": "Claro"
+ },
+ "themeDark": {
+  "message": "Oscuro"
+ },
+ "language": {
+  "message": "Idioma"
+ },
+ "cardTags": {
+  "message": "Etiquetas en tarjetas"
+ },
+ "cardTagsHint": {
+  "message": "Elige qué etiquetas se muestran en tarjetas y listas."
+ },
+ "importButtons": {
+  "message": "Botones de importación en sitios web"
+ },
+ "importButtonsHint": {
+  "message": "Desactiva el botón Enviar a NotebookLM en los sitios donde no lo quieras. La importación con clic derecho y el botón de la barra siguen funcionando."
+ },
+ "done": {
+  "message": "Listo"
+ },
+ "tabImport": {
+  "message": "Importar"
+ },
+ "tabBulk": {
+  "message": "Masivo"
+ },
+ "tabPrompts": {
+  "message": "Prompts"
+ },
+ "openNotebooks": {
+  "message": "Abrir cuadernos"
+ },
+ "yourNotebooks": {
+  "message": "Tus cuadernos"
+ },
+ "searchNotebooks": {
+  "message": "Buscar cuadernos"
+ },
+ "newNotebook": {
+  "message": "Nuevo cuaderno"
+ },
+ "tabSources": {
+  "message": "Fuentes"
+ },
+ "tabStudio": {
+  "message": "Estudio"
+ },
+ "backNotebooks": {
+  "message": "← Cuadernos"
+ },
+ "openInNotebookLM": {
+  "message": "Abrir en NotebookLM"
+ },
+ "tagNotebookSources": {
+  "message": "Recuento de fuentes"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "Etiqueta de fuentes en tarjetas"
+ },
+ "tagNotebookFolder": {
+  "message": "Columna de carpeta"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "Carpeta en vista de lista"
+ },
+ "tagSourceType": {
+  "message": "Tipo de fuente"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Web, PDF, YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "Carpetas de fuentes"
+ },
+ "tagSourceFolderDesc": {
+  "message": "Etiquetas de carpeta en fuentes"
+ },
+ "tagPromptType": {
+  "message": "Tipo de prompt"
+ },
+ "tagPromptTypeDesc": {
+  "message": "Texto, diapositivas, podcast"
+ },
+ "tagPromptCategory": {
+  "message": "Estilo de plantilla"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "Negocios, pop, artístico"
+ },
+ "autoOpen": {
+  "message": "Abrir auto"
+ }
+}

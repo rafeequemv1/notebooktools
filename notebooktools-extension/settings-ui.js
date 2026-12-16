@@ -57,7 +57,7 @@ const NotebookToolsSettingsUI = (() => {
     }
 
     if (languageSelect) {
-      languageSelect.value = settings.language || "en";
+      languageSelect.value = settings.language || "auto";
     }
 
     renderCardTagToggles(settings);
@@ -67,7 +67,7 @@ const NotebookToolsSettingsUI = (() => {
 
   async function saveFromForm() {
     const theme = modalEl?.querySelector("#settingsTheme")?.value || "light";
-    const language = modalEl?.querySelector("#settingsLanguage")?.value || "en";
+    const language = modalEl?.querySelector("#settingsLanguage")?.value || "auto";
     const cardTags = {};
 
     const importButtons = {};
@@ -130,7 +130,7 @@ const NotebookToolsSettingsUI = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     const prompts = Array.isArray(data.notebooktoolsCustomPrompts) ? data.notebooktoolsCustomPrompts.length : 0;
     const folders = data.notebooktoolsNotebookFolders?.folders?.length || 0;
-    backupStatus(`Backup downloaded: ${prompts} prompt${prompts === 1 ? "" : "s"}, ${folders} folder${folders === 1 ? "" : "s"}.`);
+    backupStatus(NotebookToolsI18n.tr("Backup downloaded. Prompts: {prompts}, folders: {folders}.", { prompts, folders }));
   }
 
   async function restoreBackup(fileInput) {
@@ -139,14 +139,14 @@ const NotebookToolsSettingsUI = (() => {
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
-      if (parsed?.app !== "notebooktools" || typeof parsed.data !== "object" || !parsed.data) throw new Error("This isn't a NotebookTools backup file.");
+      if (parsed?.app !== "notebooktools" || typeof parsed.data !== "object" || !parsed.data) throw new Error(NotebookToolsI18n.tr("This isn't a NotebookTools backup file."));
       const data = Object.fromEntries(Object.entries(parsed.data).filter(([key]) => isBackupKey(key)));
-      if (!Object.keys(data).length) throw new Error("The backup file is empty.");
-      if (!window.confirm("Replace your current prompts, folders, tags, favorites and settings with this backup?")) return;
+      if (!Object.keys(data).length) throw new Error(NotebookToolsI18n.tr("The backup file is empty."));
+      if (!window.confirm(NotebookToolsI18n.tr("Replace your current prompts, folders, tags, favorites and settings with this backup?"))) return;
       await chrome.storage.local.set(data);
-      backupStatus("Backup restored.");
+      backupStatus(NotebookToolsI18n.tr("Backup restored."));
     } catch (error) {
-      backupStatus(error instanceof SyntaxError ? "This isn't a NotebookTools backup file." : error.message || "Couldn't restore the backup.");
+      backupStatus(error instanceof SyntaxError ? NotebookToolsI18n.tr("This isn't a NotebookTools backup file.") : error.message || NotebookToolsI18n.tr("Couldn't restore the backup."));
     }
   }
 
@@ -193,16 +193,16 @@ const NotebookToolsSettingsUI = (() => {
             <label class="settings-field">
               <span class="settings-field-label" data-i18n="theme">Theme</span>
               <select id="settingsTheme" class="settings-select">
-                <option value="light">White</option>
-                <option value="dark">Dark</option>
-                <option value="midnight">Midnight blue</option>
+                <option value="light" data-tr>White</option>
+                <option value="dark" data-tr>Dark</option>
+                <option value="midnight" data-tr>Midnight blue</option>
               </select>
             </label>
             <label class="settings-field">
               <span class="settings-field-label" data-i18n="language">Language</span>
               <select id="settingsLanguage" class="settings-select">
                 ${NotebookToolsI18n.LANGUAGES.map(
-                  (lang) => `<option value="${lang.id}">${lang.label}</option>`
+                  (lang) => lang.id === "auto" ? `<option value="auto" data-tr>Same as browser</option>` : `<option value="${lang.id}" lang="${lang.id}">${lang.label}</option>`
                 ).join("")}
               </select>
             </label>
@@ -218,11 +218,11 @@ const NotebookToolsSettingsUI = (() => {
             <div class="settings-toggle-list settings-toggle-grid" id="settingsImportButtons"></div>
           </div>
           <div class="settings-section">
-            <h3 class="settings-section-title">Back up your data</h3>
-            <p class="settings-section-hint">Your prompts, prompt queues, folders, tags, favorites and settings live only in this browser. Download a backup file to keep them safe or move them to another computer.</p>
+            <h3 class="settings-section-title" data-tr>Back up your data</h3>
+            <p class="settings-section-hint" data-tr>Your prompts, prompt queues, folders, tags, favorites and settings live only in this browser. Download a backup file to keep them safe or move them to another computer.</p>
             <div class="settings-backup-row">
-              <button type="button" class="button compact secondary" data-backup="download">Download backup</button>
-              <button type="button" class="button compact secondary" data-backup="restore">Restore from backup…</button>
+              <button type="button" class="button compact secondary" data-backup="download" data-tr>Download backup</button>
+              <button type="button" class="button compact secondary" data-backup="restore" data-tr>Restore from backup…</button>
               <input type="file" accept="application/json,.json" data-backup-file hidden>
             </div>
             <p class="settings-section-hint" data-backup-status role="status"></p>

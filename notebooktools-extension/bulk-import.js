@@ -1,3 +1,5 @@
+// Translation (i18n.js); falls back to English when it isn't loaded
+globalThis.ntT ||= (text, subs) => String(text).replace(/\{(\w+)\}/g, (m, k) => subs?.[k] ?? m);
 const NotebookToolsBulkImportUI = (() => {
   let root = null;
   let picker = null;
@@ -68,7 +70,7 @@ const NotebookToolsBulkImportUI = (() => {
           <span class="bulk-queue-url">${NotebookToolsStore.escapeHtml(item.url)}</span>
           ${item.error ? `<span class="bulk-queue-error">${NotebookToolsStore.escapeHtml(item.error)}</span>` : ""}
         </div>
-        <span class="bulk-type-pill is-${item.type}">${({ youtube: "YouTube", webpage: "Web", pdf: "PDF", text: "Text" })[item.type] || item.type}</span>
+        <span class="bulk-type-pill is-${item.type}">${({ youtube: "YouTube", webpage: ntT("Web"), pdf: "PDF", text: ntT("Text") })[item.type] || item.type}</span>
       </div>
     `;
   }
@@ -89,7 +91,7 @@ const NotebookToolsBulkImportUI = (() => {
     }
 
     if (!items.length) {
-      list.innerHTML = '<p class="bulk-queue-empty">Add open tabs or paste links to build your queue.</p>';
+      list.innerHTML = `<p class="bulk-queue-empty">${ntT("Add open tabs or paste links to build your queue.")}</p>`;
       return;
     }
 
@@ -106,7 +108,7 @@ const NotebookToolsBulkImportUI = (() => {
     const adding = pendingCount || 0;
 
     if (!adding && !bulkNotebookState.notebookId && !bulkNotebookState.isNewNotebook) {
-      limitNote.textContent = `NotebookLM supports about ${NotebookToolsBulkQueue.NOTEBOOK_SOURCE_LIMIT} sources per notebook.`;
+      limitNote.textContent = ntT("NotebookLM supports about {n} sources per notebook.", { n: NotebookToolsBulkQueue.NOTEBOOK_SOURCE_LIMIT });
       limitNote.classList.remove("is-warning", "is-error");
       return;
     }
@@ -123,8 +125,8 @@ const NotebookToolsBulkImportUI = (() => {
     }
 
     importButton.textContent = pendingCount
-      ? `Import ${pendingCount} source${pendingCount === 1 ? "" : "s"}`
-      : "Import queue";
+      ? (pendingCount === 1 ? ntT("Import 1 source") : ntT("Import {n} sources", { n: pendingCount }))
+      : ntT("Import queue");
     importButton.disabled = running || !pendingCount;
   }
 
@@ -171,18 +173,18 @@ const NotebookToolsBulkImportUI = (() => {
     const result = NotebookToolsBulkQueue.addMany(candidates);
     await NotebookToolsBulkQueue.persist();
 
-    const parts = [`Added ${result.added}`];
+    const parts = [ntT("Added: {n}", { n: result.added })];
 
     if (result.skipped) {
-      parts.push(`${result.skipped} duplicates skipped`);
+      parts.push(ntT("Duplicates skipped: {n}", { n: result.skipped }));
     }
 
     if (!result.added && !candidates.length) {
-      setStatus("No importable tabs in this window.", { type: "error" });
+      setStatus(ntT("No importable tabs in this window."), { type: "error" });
       return;
     }
 
-    setStatus(parts.join(" · ") + ".");
+    setStatus(parts.join(" · "));
   }
 
   async function addPastedLinks() {
@@ -193,38 +195,38 @@ const NotebookToolsBulkImportUI = (() => {
     await NotebookToolsBulkQueue.persist();
 
     if (!parsed.length) {
-      setStatus("Paste one URL per line.", { type: "error" });
+      setStatus(ntT("Paste one URL per line."), { type: "error" });
       return;
     }
 
-    const parts = [`Added ${result.added}`];
+    const parts = [ntT("Added: {n}", { n: result.added })];
 
     if (result.skipped) {
-      parts.push(`${result.skipped} duplicates skipped`);
+      parts.push(ntT("Duplicates skipped: {n}", { n: result.skipped }));
     }
 
     const invalidCount = parsed.length - result.added - result.skipped;
 
     if (invalidCount > 0) {
-      parts.push(`${invalidCount} invalid lines skipped`);
+      parts.push(ntT("Invalid lines skipped: {n}", { n: invalidCount }));
     }
 
-    setStatus(parts.join(" · ") + ".");
+    setStatus(parts.join(" · "));
   }
 
   async function extractLinksFromActiveTab() {
     if (!chrome?.tabs?.query) {
-      setStatus("Link extraction is not available here.", { type: "error" });
+      setStatus(ntT("Link extraction is not available here."), { type: "error" });
       return;
     }
 
-    setStatus("Extracting links from page...", { loading: true });
+    setStatus(ntT("Extracting links from page…"), { loading: true });
 
     try {
       const [tab] = await chrome.tabs.query({ active: true, windowId: await NotebookToolsStore.browserWindowId() });
 
       if (!tab?.id) {
-        throw new Error("No active tab found.");
+        throw new Error(ntT("No active tab found."));
       }
 
       const response = await chrome.runtime.sendMessage({
@@ -233,13 +235,13 @@ const NotebookToolsBulkImportUI = (() => {
       });
 
       if (!response?.ok) {
-        throw new Error(response?.error || "Could not extract links.");
+        throw new Error(response?.error || ntT("Could not extract links."));
       }
 
       const links = response.links || [];
 
       if (!links.length) {
-        setStatus("No links found on this page.", { type: "error" });
+        setStatus(ntT("No links found on this page."), { type: "error" });
         return;
       }
 
@@ -249,10 +251,10 @@ const NotebookToolsBulkImportUI = (() => {
 
       const importable = NotebookToolsLinkExtract.filterImportableLinks(links);
       setStatus(
-        `Found ${links.length} link${links.length === 1 ? "" : "s"} in main content (${importable.length} importable). Review below, then click Paste links.`
+        ntT("Links found in the main content: {n} ({ok} can be imported). Review them below, then click Add.", { n: links.length, ok: importable.length })
       );
     } catch (error) {
-      setStatus(error.message || "Could not extract links.", { type: "error" });
+      setStatus(error.message || ntT("Could not extract links."), { type: "error" });
     }
   }
 
@@ -270,7 +272,7 @@ const NotebookToolsBulkImportUI = (() => {
 
     const importable = NotebookToolsLinkExtract.filterImportableLinks(payload.links);
     setStatus(
-      `Extracted ${payload.links.length} link${payload.links.length === 1 ? "" : "s"} from main content on ${payload.pageTitle || "page"} (${importable.length} importable).`
+      ntT("Links taken from {page}: {n} ({ok} can be imported).", { page: payload.pageTitle || ntT("this page"), n: payload.links.length, ok: importable.length })
     );
 
     await chrome.storage.session.remove("pendingLinkExtract");
@@ -282,7 +284,7 @@ const NotebookToolsBulkImportUI = (() => {
       const selected = NotebookToolsYouTubeBatchPreview.getSelected();
 
       if (!selected.length) {
-        throw new Error("Select at least one video to import.");
+        throw new Error(ntT("Select at least one video to import."));
       }
 
       return {
@@ -294,7 +296,7 @@ const NotebookToolsBulkImportUI = (() => {
     const [tab] = await chrome.tabs.query({ active: true, windowId: await NotebookToolsStore.browserWindowId() });
 
     if (!NotebookToolsStore.isYouTubeBatchUrl(tab?.url || "")) {
-      throw new Error("Open a YouTube playlist or channel /videos page first.");
+      throw new Error(ntT("Open a YouTube playlist or channel /videos page first."));
     }
 
     const collection = await NotebookToolsYouTubeCollector.collectFromTab(tab.id);
@@ -302,8 +304,8 @@ const NotebookToolsBulkImportUI = (() => {
     if (!collection?.videos?.length) {
       throw new Error(
         collection?.playlistUrl
-          ? "No videos found. Try opening the full playlist page or scroll the playlist panel."
-          : "No videos found. Open a playlist or channel /videos page first."
+          ? ntT("No videos found. Try opening the full playlist page or scroll the playlist panel.")
+          : ntT("No videos found. Open a playlist or channel /videos page first.")
       );
     }
 
@@ -345,8 +347,8 @@ const NotebookToolsBulkImportUI = (() => {
 
     if (oneClick) {
       oneClick.textContent = selected
-        ? `Import ${selected} selected to new notebook`
-        : "Import selected to new notebook";
+        ? ntT("Import {n} selected to a new notebook", { n: selected })
+        : ntT("Import selected to a new notebook");
       oneClick.disabled = running || youtubeBatchLoading || !selected;
     }
 
@@ -368,7 +370,7 @@ const NotebookToolsBulkImportUI = (() => {
 
     youtubeBatchLoading = true;
     renderBulkYouTubePreview();
-    setStatus("Loading playlist videos...", { loading: true });
+    setStatus(ntT("Loading playlist videos…"), { loading: true });
 
     try {
       await NotebookToolsYouTubeBatchPreview.loadFromActiveTab({ force });
@@ -380,11 +382,11 @@ const NotebookToolsBulkImportUI = (() => {
 
       renderBulkYouTubePreview();
       void updateLimitNote(NotebookToolsYouTubeBatchPreview.selectedCount());
-      setStatus(`${NotebookToolsYouTubeBatchPreview.getVideos().length} videos loaded. Uncheck any you do not want.`);
+      setStatus(ntT("Videos loaded: {n}. Uncheck any you don't want.", { n: NotebookToolsYouTubeBatchPreview.getVideos().length }));
     } catch (error) {
       NotebookToolsYouTubeBatchPreview.reset();
       renderBulkYouTubePreview();
-      setStatus(error.message || "Could not load YouTube page.", { type: "error" });
+      setStatus(error.message || ntT("Could not load YouTube page."), { type: "error" });
     } finally {
       youtubeBatchLoading = false;
       renderBulkYouTubePreview();
@@ -392,7 +394,7 @@ const NotebookToolsBulkImportUI = (() => {
   }
 
   async function addYouTubeBatchToQueue() {
-    setStatus("Reading videos from YouTube...", { loading: true });
+    setStatus(ntT("Reading videos from YouTube…"), { loading: true });
 
     try {
       const { collection, videos } = await readYouTubeCollection();
@@ -406,19 +408,19 @@ const NotebookToolsBulkImportUI = (() => {
       await NotebookToolsBulkQueue.persist();
       picker.setNewNotebookName(NotebookToolsStore.suggestBatchNotebookName(collection));
 
-      const parts = [`Added ${result.added} videos`];
+      const parts = [ntT("Videos added: {n}", { n: result.added })];
 
       if (result.skipped) {
-        parts.push(`${result.skipped} duplicates skipped`);
+        parts.push(ntT("Duplicates skipped: {n}", { n: result.skipped }));
       }
 
       if (videos.length > NotebookToolsBulkQueue.NOTEBOOK_SOURCE_LIMIT) {
-        parts.push(`will split across ${Math.ceil(videos.length / NotebookToolsBulkQueue.NOTEBOOK_SOURCE_LIMIT)} notebooks`);
+        parts.push(ntT("Will be split across {n} notebooks", { n: Math.ceil(videos.length / NotebookToolsBulkQueue.NOTEBOOK_SOURCE_LIMIT) }));
       }
 
-      setStatus(parts.join(" · ") + ".");
+      setStatus(parts.join(" · "));
     } catch (error) {
-      setStatus(error.message || "Could not read YouTube page.", { type: "error" });
+      setStatus(error.message || ntT("Could not read YouTube page."), { type: "error" });
     }
   }
 
@@ -443,8 +445,8 @@ const NotebookToolsBulkImportUI = (() => {
       shouldCancel: () => cancelRequested,
       onProgress: ({ item, summary: liveSummary, phase }) => {
         if (phase === "importing" && progressLabel) {
-          const label = chunkCount > 1 ? `Part ${chunkIndex + 1}/${chunkCount} · ` : "";
-          progressLabel.textContent = `${label}Importing ${Math.min(completed + 1, total)} of ${total}...`;
+          const label = chunkCount > 1 ? `${ntT("Part {i}/{n}", { i: chunkIndex + 1, n: chunkCount })} · ` : "";
+          progressLabel.textContent = `${label}${ntT("Importing {i} of {n}…", { i: Math.min(completed + 1, total), n: total })}`;
         }
 
         if (phase === "done" || phase === "failed") {
@@ -462,7 +464,7 @@ const NotebookToolsBulkImportUI = (() => {
         }
 
         if (liveSummary?.stoppedByLimit && phase === "failed") {
-          setStatus("Notebook source limit reached. Remaining items skipped.", { type: "error" });
+          setStatus(ntT("Notebook source limit reached. Remaining items skipped."), { type: "error" });
         }
       }
     });
@@ -509,11 +511,11 @@ const NotebookToolsBulkImportUI = (() => {
         const partLabel = chunks.length > 1 ? ` (${index + 1}/${chunks.length})` : "";
         const notebookName = `${baseName}${partLabel}`.slice(0, 80);
 
-        setStatus(`Creating "${notebookName}"...`, { loading: true });
+        setStatus(ntT("Creating \"{name}\"…", { name: notebookName }), { loading: true });
         const notebook = await NotebookToolsNotebookLM.createNotebookLmNotebook(notebookName);
         createdNotebooks.push(notebook);
 
-        setStatus(`Importing ${chunks[index].length} videos...`, { loading: true });
+        setStatus(chunks[index].length === 1 ? ntT("Importing 1 video…") : ntT("Importing {n} videos…", { n: chunks[index].length }), { loading: true });
 
         const summary = await runNotebookChunkImport({
           notebookId: notebook.id,
@@ -522,7 +524,7 @@ const NotebookToolsBulkImportUI = (() => {
           chunkCount: chunks.length,
           onItemProgress: ({ item, phase }) => {
             if (phase === "importing") {
-              setStatus(`Importing ${item.title.slice(0, 48)}...`, { loading: true });
+              setStatus(ntT("Importing {name}…", { name: item.title.slice(0, 48) }), { loading: true });
             }
           }
         });
@@ -536,7 +538,7 @@ const NotebookToolsBulkImportUI = (() => {
       }
 
       if (!createdNotebooks.length) {
-        throw new Error("Could not create a notebook for this import.");
+        throw new Error(ntT("Could not create a notebook for this import."));
       }
 
       const lastNotebook = createdNotebooks[createdNotebooks.length - 1];
@@ -553,21 +555,21 @@ const NotebookToolsBulkImportUI = (() => {
       await NotebookToolsSettings.openNotebookIfEnabled(lastNotebook.id);
 
       const summaryParts = [
-        `${totalSuccess} videos added`,
-        createdNotebooks.length > 1 ? `${createdNotebooks.length} notebooks` : `notebook "${baseName}"`,
-        totalFailed ? `${totalFailed} failed` : "",
-        cancelRequested ? "cancelled" : ""
+        ntT("Videos added: {n}", { n: totalSuccess }),
+        createdNotebooks.length > 1 ? ntT("Notebooks: {n}", { n: createdNotebooks.length }) : ntT("Notebook: \"{name}\"", { name: baseName }),
+        totalFailed ? ntT("Failed: {n}", { n: totalFailed }) : "",
+        cancelRequested ? ntT("Cancelled") : ""
       ].filter(Boolean);
 
       if (summaryEl) {
         summaryEl.textContent = summaryParts.join(" · ");
       }
 
-      setStatus(`Playlist import complete: ${summaryParts.join(", ")}.`, {
+      setStatus(`${ntT("Playlist import complete.")} ${summaryParts.join(" · ")}`, {
         done: totalFailed === 0 && !cancelRequested
       });
     } catch (error) {
-      setStatus(error.message || "Playlist import failed.", { type: "error" });
+      setStatus(error.message || ntT("Playlist import failed."), { type: "error" });
     } finally {
       setRunning(false);
 
@@ -590,14 +592,14 @@ const NotebookToolsBulkImportUI = (() => {
     if (card) card.hidden = !batch;
 
     if (!batch) {
-      youtubeBatchHint.textContent = "Open a playlist or channel /videos page, then import in one click.";
+      youtubeBatchHint.textContent = ntT("Open a playlist or channel /videos page, then import in one click.");
       return;
     }
 
     youtubeBatchHint.textContent =
       batch.type === "playlist"
-        ? "Playlist detected. Videos load below for review."
-        : "Channel detected. Videos load below for review.";
+        ? ntT("Playlist detected. Videos load below for review.")
+        : ntT("Channel detected. Videos load below for review.");
 
     void loadYouTubeBatchPreview();
   }
@@ -606,12 +608,12 @@ const NotebookToolsBulkImportUI = (() => {
     const pending = NotebookToolsBulkQueue.getSelectedPending();
 
     if (!pending.length) {
-      setStatus("Add sources to the queue first.", { type: "error" });
+      setStatus(ntT("Add sources to the queue first."), { type: "error" });
       return;
     }
 
     setRunning(true);
-    setStatus("Preparing bulk import...", { loading: true });
+    setStatus(ntT("Preparing bulk import…"), { loading: true });
 
     try {
       await NotebookToolsSourceLimits.assertCanImport({
@@ -636,9 +638,9 @@ const NotebookToolsBulkImportUI = (() => {
 
           if (phase === "importing") {
             if (progressLabel) {
-              progressLabel.textContent = `Importing ${Math.min(completed + 1, total)} of ${total}...`;
+              progressLabel.textContent = ntT("Importing {i} of {n}…", { i: Math.min(completed + 1, total), n: total });
             }
-            setStatus(`Importing ${item.title.slice(0, 48)}...`, { loading: true });
+            setStatus(ntT("Importing {name}…", { name: item.title.slice(0, 48) }), { loading: true });
           }
 
           if (phase === "done" || phase === "failed") {
@@ -650,11 +652,11 @@ const NotebookToolsBulkImportUI = (() => {
           }
 
           if (progressLabel && (phase === "done" || phase === "failed")) {
-            progressLabel.textContent = `${completed} of ${total} processed`;
+            progressLabel.textContent = ntT("{i} of {n} processed", { i: completed, n: total });
           }
 
           if (liveSummary && phase === "failed" && liveSummary.stoppedByLimit) {
-            setStatus("Notebook source limit reached. Remaining items skipped.", { type: "error" });
+            setStatus(ntT("Notebook source limit reached. Remaining items skipped."), { type: "error" });
           }
         }
       });
@@ -680,21 +682,21 @@ const NotebookToolsBulkImportUI = (() => {
       await NotebookToolsSettings.openNotebookIfEnabled(targetNotebook.id);
 
       const summaryParts = [
-        `${summary.success} added`,
-        summary.failed ? `${summary.failed} failed` : "",
-        summary.skipped ? `${summary.skipped} skipped` : "",
-        summary.cancelled ? "cancelled" : ""
+        ntT("Added: {n}", { n: summary.success }),
+        summary.failed ? ntT("Failed: {n}", { n: summary.failed }) : "",
+        summary.skipped ? ntT("Skipped: {n}", { n: summary.skipped }) : "",
+        summary.cancelled ? ntT("Cancelled") : ""
       ].filter(Boolean);
 
       if (summaryEl) {
         summaryEl.textContent = summaryParts.join(" · ");
       }
 
-      setStatus(`Bulk import complete: ${summaryParts.join(", ")}.`, {
+      setStatus(`${ntT("Bulk import complete.")} ${summaryParts.join(" · ")}`, {
         done: summary.failed === 0 && !summary.cancelled
       });
     } catch (error) {
-      setStatus(error.message || "Bulk import failed.", { type: "error" });
+      setStatus(error.message || ntT("Bulk import failed."), { type: "error" });
     } finally {
       setRunning(false);
       if (progressFill) {
@@ -752,14 +754,14 @@ const NotebookToolsBulkImportUI = (() => {
       if (!text) return;
       const links = NotebookToolsStore.linksFromCsv(text);
       if (!links) {
-        setStatus("No links found in that file.", { type: "error" });
+        setStatus(ntT("No links found in that file."), { type: "error" });
         return;
       }
       pasteInput.value = [pasteInput.value.trim(), links].filter(Boolean).join("\n");
       await addPastedLinks();
     });
     if (new URLSearchParams(location.search).get("csv") === "1") {
-      setStatus("Click CSV file to choose your file.", { type: "success" });
+      setStatus(ntT("Click CSV file to choose your file."), { type: "success" });
       root.querySelector("#bulkCsvButton")?.classList.add("is-highlight");
     }
 
@@ -781,14 +783,14 @@ const NotebookToolsBulkImportUI = (() => {
     root.querySelector("#bulkRetryFailedButton")?.addEventListener("click", async () => {
       NotebookToolsBulkQueue.resetFailedToPending();
       await NotebookToolsBulkQueue.persist();
-      setStatus("Failed items moved back to queue.");
+      setStatus(ntT("Failed items moved back to queue."));
     });
 
     importButton?.addEventListener("click", runBulkImport);
 
     cancelButton?.addEventListener("click", () => {
       cancelRequested = true;
-      setStatus("Cancelling after current item...");
+      setStatus(ntT("Cancelling after current item…"));
     });
 
     root.querySelector("#bulkQueueList")?.addEventListener("change", (event) => {
@@ -812,33 +814,33 @@ const NotebookToolsBulkImportUI = (() => {
     root.innerHTML = `
       <div class="bulk-import sp-stack">
         <section class="sp-card bulk-youtube-card" hidden>
-          <h2 class="sp-label">Playlist / channel</h2>
+          <h2 class="sp-label" data-tr>Playlist / channel</h2>
           <p class="bulk-youtube-hint" id="bulkYouTubeHint">Open a playlist or channel page, then load videos here.</p>
-          <button type="button" class="bulk-secondary-btn bulk-youtube-btn" id="bulkYouTubeLoadButton">Load from tab</button>
+          <button type="button" class="bulk-secondary-btn bulk-youtube-btn" id="bulkYouTubeLoadButton" data-tr>Load from tab</button>
           <details class="youtube-batch-panel" id="bulkYouTubeDetails" hidden>
             <summary class="youtube-batch-summary">
               <span class="youtube-batch-summary-title" id="bulkYouTubeBatchTitle">Playlist</span>
               <span class="youtube-batch-summary-meta" id="bulkYouTubeBatchMeta"></span>
             </summary>
             <div class="youtube-batch-tools">
-              <button type="button" class="youtube-batch-tool" id="bulkYouTubeSelectAll">All</button>
-              <button type="button" class="youtube-batch-tool" id="bulkYouTubeSelectNone">None</button>
+              <button type="button" class="youtube-batch-tool" id="bulkYouTubeSelectAll" data-tr>All</button>
+              <button type="button" class="youtube-batch-tool" id="bulkYouTubeSelectNone" data-tr>None</button>
             </div>
             <div class="youtube-batch-list" id="bulkYouTubeVideoList"></div>
             <p class="youtube-batch-selected" id="bulkYouTubeBatchSelected"></p>
           </details>
           <div class="bulk-youtube-actions">
             <button type="button" class="button bulk-youtube-primary" id="bulkYouTubeOneClickButton">Import to new notebook</button>
-            <button type="button" class="bulk-secondary-btn" id="bulkYouTubeQueueButton">Add to queue</button>
+            <button type="button" class="bulk-secondary-btn" id="bulkYouTubeQueueButton" data-tr>Add to queue</button>
           </div>
         </section>
 
         <section class="sp-card bulk-source-actions">
-          <h2 class="sp-label">Add links</h2>
+          <h2 class="sp-label" data-tr>Add links</h2>
           <div class="bulk-action-row">
-            <button type="button" class="bulk-secondary-btn" id="bulkExtractLinksButton" title="Every link on the page you're on">From page</button>
-            <button type="button" class="bulk-secondary-btn" id="bulkAddTabsButton" title="Every website tab in this window">Open tabs</button>
-            <button type="button" class="bulk-secondary-btn" id="bulkCsvButton" title="Import every link in a CSV or text file">CSV file</button>
+            <button type="button" class="bulk-secondary-btn" id="bulkExtractLinksButton" title="Every link on the page you're on" data-tr-title data-tr>From page</button>
+            <button type="button" class="bulk-secondary-btn" id="bulkAddTabsButton" title="Every website tab in this window" data-tr-title data-tr>Open tabs</button>
+            <button type="button" class="bulk-secondary-btn" id="bulkCsvButton" title="Import every link in a CSV or text file" data-tr-title data-tr>CSV file</button>
           </div>
           <div class="bulk-paste-row">
             <textarea
@@ -847,23 +849,23 @@ const NotebookToolsBulkImportUI = (() => {
               placeholder="Or paste links, one per line"
               rows="2"
               aria-label="Paste links"
-            ></textarea>
-            <button type="button" class="bulk-secondary-btn bulk-paste-add" id="bulkAddPasteButton">Add</button>
+             data-tr-aria-label data-tr-placeholder></textarea>
+            <button type="button" class="bulk-secondary-btn bulk-paste-add" id="bulkAddPasteButton" data-tr>Add</button>
           </div>
         </section>
 
         <section class="sp-card bulk-queue-section">
           <div class="bulk-queue-head">
             <div>
-              <h2 class="sp-label sp-label-inline">Queue</h2>
-              <p class="bulk-queue-meta" id="bulkQueueMeta">0 items</p>
+              <h2 class="sp-label sp-label-inline" data-tr>Queue</h2>
+              <p class="bulk-queue-meta" id="bulkQueueMeta" data-tr>0 items</p>
             </div>
           </div>
           <div class="bulk-queue-tools">
-            <button type="button" class="bulk-text-btn" id="bulkSelectAllButton">All</button>
-            <button type="button" class="bulk-text-btn" id="bulkClearSelectedButton">Remove</button>
-            <button type="button" class="bulk-text-btn" id="bulkRetryFailedButton">Retry</button>
-            <button type="button" class="bulk-text-btn" id="bulkClearAllButton">Clear</button>
+            <button type="button" class="bulk-text-btn" id="bulkSelectAllButton" data-tr>All</button>
+            <button type="button" class="bulk-text-btn" id="bulkClearSelectedButton" data-tr>Remove</button>
+            <button type="button" class="bulk-text-btn" id="bulkRetryFailedButton" data-tr>Retry</button>
+            <button type="button" class="bulk-text-btn" id="bulkClearAllButton" data-tr>Clear</button>
           </div>
           <div class="bulk-queue-list" id="bulkQueueList">
             <p class="bulk-queue-empty">Add tabs or paste links to build your queue.</p>
@@ -871,13 +873,13 @@ const NotebookToolsBulkImportUI = (() => {
         </section>
 
         <section class="sp-card bulk-destination">
-          <h2 class="sp-label">Notebook</h2>
+          <h2 class="sp-label" data-tr>Notebook</h2>
           <div class="sp-fields">
-            <input id="bulkNotebookSearch" type="search" placeholder="Search notebooks" autocomplete="off" aria-label="Search notebooks">
-            <select id="bulkNotebookSelect" aria-label="Notebook">
+            <input id="bulkNotebookSearch" type="search" placeholder="Search notebooks" autocomplete="off" aria-label="Search notebooks" data-tr-aria-label data-tr-placeholder>
+            <select id="bulkNotebookSelect" aria-label="Notebook" data-tr-aria-label>
               <option value="">Loading notebooks...</option>
             </select>
-            <input id="bulkNewNotebookName" type="text" placeholder="Or create new notebook" aria-label="New notebook name">
+            <input id="bulkNewNotebookName" type="text" placeholder="Or create new notebook" aria-label="New notebook name" data-tr-aria-label data-tr-placeholder>
           </div>
         </section>
         <p class="bulk-limit-note" id="bulkLimitNote" hidden></p>
@@ -889,16 +891,17 @@ const NotebookToolsBulkImportUI = (() => {
 
         <div class="bulk-footer-actions">
           <button type="button" class="button sp-primary" id="bulkImportButton">Import queue</button>
-          <button type="button" class="bulk-cancel-btn" id="bulkCancelButton">Cancel</button>
+          <button type="button" class="bulk-cancel-btn" id="bulkCancelButton" data-tr>Cancel</button>
           <p class="bulk-summary" id="bulkSummary"></p>
           <div class="sp-actions">
-            <button type="button" class="text-button" id="bulkRefreshButton">Refresh</button>
+            <button type="button" class="text-button" id="bulkRefreshButton" data-tr>Refresh</button>
             <a class="text-button" id="bulkOpenNotebookLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open notebook</a>
           </div>
           <div class="status" id="bulkStatus" role="status"></div>
         </div>
       </div>
     `;
+    globalThis.NotebookToolsI18n?.apply(root);
 
     statusBox = root.querySelector("#bulkStatus");
     importButton = root.querySelector("#bulkImportButton");

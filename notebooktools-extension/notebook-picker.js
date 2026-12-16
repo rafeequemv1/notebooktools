@@ -1,3 +1,6 @@
+// Translation (i18n.js); falls back to English when it isn't loaded
+globalThis.ntT ||= (text, subs) => String(text).replace(/\{(\w+)\}/g, (m, k) => subs?.[k] ?? m);
+globalThis.ntName ||= (label) => String(label).toLowerCase();
 const LAST_NOTEBOOK_KEY = "lastNotebookId";
 
 function formatNotebookLabel(notebook) {
@@ -107,7 +110,7 @@ function createNotebookPicker(config) {
     }
 
     if (!silent) {
-      onStatus("Loading notebooks...", { loading: true });
+      onStatus(ntT("Loading notebooks…"), { loading: true });
     }
 
     try {
@@ -139,7 +142,7 @@ function createNotebookPicker(config) {
       }
 
       if (!silent) {
-        onStatus(error.message || "Could not load notebooks.", { type: "error" });
+        onStatus(error.message || ntT("Could not load notebooks."), { type: "error" });
       }
     } finally {
       setBusy(false);
@@ -150,7 +153,7 @@ function createNotebookPicker(config) {
     const newName = selectedNotebookName();
 
     if (newName) {
-      onStatus("Creating notebook...", { loading: true });
+      onStatus(ntT("Creating notebook…"), { loading: true });
       const created = await NotebookToolsNotebookLM.createNotebookLmNotebook(newName);
       await rememberNotebook(created.id);
       return created;
@@ -159,7 +162,7 @@ function createNotebookPicker(config) {
     const target = getNotebookById(selectedNotebookId());
 
     if (!target) {
-      throw new Error("Choose a notebook or enter a new name.");
+      throw new Error(ntT("Choose a notebook or enter a new name."));
     }
 
     await rememberNotebook(target.id);

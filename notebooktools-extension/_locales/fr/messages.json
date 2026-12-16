@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "message": "Paramètres"
+ },
+ "theme": {
+  "message": "Thème"
+ },
+ "themeLight": {
+  "message": "Clair"
+ },
+ "themeDark": {
+  "message": "Sombre"
+ },
+ "language": {
+  "message": "Langue"
+ },
+ "cardTags": {
+  "message": "Tags sur les cartes"
+ },
+ "cardTagsHint": {
+  "message": "Choisissez les étiquettes affichées sur les cartes."
+ },
+ "importButtons": {
+  "message": "Boutons d'import sur les sites"
+ },
+ "importButtonsHint": {
+  "message": "Désactivez le bouton Envoyer vers NotebookLM sur les sites où vous n'en voulez pas. L'import par clic droit et le bouton de la barre d'outils restent disponibles."
+ },
+ "done": {
+  "message": "Terminé"
+ },
+ "tabImport": {
+  "message": "Importer"
+ },
+ "tabBulk": {
+  "message": "Lot"
+ },
+ "tabPrompts": {
+  "message": "Prompts"
+ },
+ "openNotebooks": {
+  "message": "Ouvrir les notebooks"
+ },
+ "yourNotebooks": {
+  "message": "Vos notebooks"
+ },
+ "searchNotebooks": {
+  "message": "Rechercher"
+ },
+ "newNotebook": {
+  "message": "Nouveau notebook"
+ },
+ "tabSources": {
+  "message": "Sources"
+ },
+ "tabStudio": {
+  "message": "Studio"
+ },
+ "backNotebooks": {
+  "message": "← Notebooks"
+ },
+ "openInNotebookLM": {
+  "message": "Ouvrir dans NotebookLM"
+ },
+ "tagNotebookSources": {
+  "message": "Nombre de sources"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "Badge sources sur les cartes"
+ },
+ "tagNotebookFolder": {
+  "message": "Colonne dossier"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "Dossier en vue liste"
+ },
+ "tagSourceType": {
+  "message": "Type de source"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Web, PDF, YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "Dossiers sources"
+ },
+ "tagSourceFolderDesc": {
+  "message": "Labels dossier sur les sources"
+ },
+ "tagPromptType": {
+  "message": "Type de prompt"
+ },
+ "tagPromptTypeDesc": {
+  "message": "Texte, slides, podcast"
+ },
+ "tagPromptCategory": {
+  "message": "Style modèle"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "Business, pop, artistique"
+ },
+ "autoOpen": {
+  "message": "Ouverture auto"
+ }
+}

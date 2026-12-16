@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "message": "设置"
+ },
+ "theme": {
+  "message": "主题"
+ },
+ "themeLight": {
+  "message": "浅色"
+ },
+ "themeDark": {
+  "message": "深色"
+ },
+ "language": {
+  "message": "语言"
+ },
+ "cardTags": {
+  "message": "卡片标签"
+ },
+ "cardTagsHint": {
+  "message": "选择卡片和列表中显示的标签。"
+ },
+ "importButtons": {
+  "message": "网站上的导入按钮"
+ },
+ "importButtonsHint": {
+  "message": "在不需要的网站上关闭“发送到 NotebookLM”按钮。右键导入和工具栏按钮仍可使用。"
+ },
+ "done": {
+  "message": "完成"
+ },
+ "tabImport": {
+  "message": "导入"
+ },
+ "tabBulk": {
+  "message": "批量"
+ },
+ "tabPrompts": {
+  "message": "提示词"
+ },
+ "openNotebooks": {
+  "message": "打开笔记本"
+ },
+ "yourNotebooks": {
+  "message": "你的笔记本"
+ },
+ "searchNotebooks": {
+  "message": "搜索笔记本"
+ },
+ "newNotebook": {
+  "message": "新建笔记本"
+ },
+ "tabSources": {
+  "message": "来源"
+ },
+ "tabStudio": {
+  "message": "工作室"
+ },
+ "backNotebooks": {
+  "message": "← 笔记本"
+ },
+ "openInNotebookLM": {
+  "message": "在 NotebookLM 中打开"
+ },
+ "tagNotebookSources": {
+  "message": "来源数量"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "卡片上的来源数"
+ },
+ "tagNotebookFolder": {
+  "message": "文件夹列"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "列表视图中的文件夹"
+ },
+ "tagSourceType": {
+  "message": "来源类型"
+ },
+ "tagSourceTypeDesc": {
+  "message": "网页、PDF、YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "来源文件夹"
+ },
+ "tagSourceFolderDesc": {
+  "message": "来源行的文件夹标签"
+ },
+ "tagPromptType": {
+  "message": "提示词类型"
+ },
+ "tagPromptTypeDesc": {
+  "message": "文本、幻灯片、播客"
+ },
+ "tagPromptCategory": {
+  "message": "模板风格"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "商务、流行、艺术"
+ },
+ "autoOpen": {
+  "message": "自动打开"
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "message": "Einstellungen"
+ },
+ "theme": {
+  "message": "Design"
+ },
+ "themeLight": {
+  "message": "Hell"
+ },
+ "themeDark": {
+  "message": "Dunkel"
+ },
+ "language": {
+  "message": "Sprache"
+ },
+ "cardTags": {
+  "message": "Karten-Tags"
+ },
+ "cardTagsHint": {
+  "message": "Wähle, welche Labels auf Karten erscheinen."
+ },
+ "importButtons": {
+  "message": "Import-Buttons auf Websites"
+ },
+ "importButtonsHint": {
+  "message": "Schalte den Button „An NotebookLM senden“ auf Seiten aus, wo du ihn nicht willst. Import per Rechtsklick und der Toolbar-Button funktionieren weiter."
+ },
+ "done": {
+  "message": "Fertig"
+ },
+ "tabImport": {
+  "message": "Import"
+ },
+ "tabBulk": {
+  "message": "Bulk"
+ },
+ "tabPrompts": {
+  "message": "Prompts"
+ },
+ "openNotebooks": {
+  "message": "Notebooks öffnen"
+ },
+ "yourNotebooks": {
+  "message": "Deine Notebooks"
+ },
+ "searchNotebooks": {
+  "message": "Notebooks suchen"
+ },
+ "newNotebook": {
+  "message": "Neues Notebook"
+ },
+ "tabSources": {
+  "message": "Quellen"
+ },
+ "tabStudio": {
+  "message": "Studio"
+ },
+ "backNotebooks": {
+  "message": "← Notebooks"
+ },
+ "openInNotebookLM": {
+  "message": "In NotebookLM öffnen"
+ },
+ "tagNotebookSources": {
+  "message": "Quellenanzahl"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "Quellen-Badge auf Karten"
+ },
+ "tagNotebookFolder": {
+  "message": "Ordnerspalte"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "Ordner in Listenansicht"
+ },
+ "tagSourceType": {
+  "message": "Quellentyp"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Web, PDF, YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "Quellenordner"
+ },
+ "tagSourceFolderDesc": {
+  "message": "Ordner-Labels bei Quellen"
+ },
+ "tagPromptType": {
+  "message": "Prompt-Typ"
+ },
+ "tagPromptTypeDesc": {
+  "message": "Text, Folien, Podcast"
+ },
+ "tagPromptCategory": {
+  "message": "Vorlagenstil"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "Business, Pop, Artistic"
+ },
+ "autoOpen": {
+  "message": "Auto-öffnen"
+ }
+}

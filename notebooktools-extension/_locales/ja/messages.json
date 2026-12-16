@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "message": "設定"
+ },
+ "theme": {
+  "message": "テーマ"
+ },
+ "themeLight": {
+  "message": "ライト"
+ },
+ "themeDark": {
+  "message": "ダーク"
+ },
+ "language": {
+  "message": "言語"
+ },
+ "cardTags": {
+  "message": "カードタグ"
+ },
+ "cardTagsHint": {
+  "message": "カードに表示するラベルを選びます。"
+ },
+ "importButtons": {
+  "message": "サイト上のインポートボタン"
+ },
+ "importButtonsHint": {
+  "message": "不要なサイトでは「NotebookLM に送信」ボタンをオフにできます。右クリックからのインポートとツールバーのボタンは引き続き使えます。"
+ },
+ "done": {
+  "message": "完了"
+ },
+ "tabImport": {
+  "message": "インポート"
+ },
+ "tabBulk": {
+  "message": "一括"
+ },
+ "tabPrompts": {
+  "message": "プロンプト"
+ },
+ "openNotebooks": {
+  "message": "ノートブックを開く"
+ },
+ "yourNotebooks": {
+  "message": "ノートブック"
+ },
+ "searchNotebooks": {
+  "message": "検索"
+ },
+ "newNotebook": {
+  "message": "新規ノートブック"
+ },
+ "tabSources": {
+  "message": "ソース"
+ },
+ "tabStudio": {
+  "message": "スタジオ"
+ },
+ "backNotebooks": {
+  "message": "← ノートブック"
+ },
+ "openInNotebookLM": {
+  "message": "NotebookLMで開く"
+ },
+ "tagNotebookSources": {
+  "message": "ソース数"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "カードのソース数"
+ },
+ "tagNotebookFolder": {
+  "message": "フォルダ列"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "リストのフォルダ名"
+ },
+ "tagSourceType": {
+  "message": "ソース種別"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Web、PDF、YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "ソースフォルダ"
+ },
+ "tagSourceFolderDesc": {
+  "message": "ソース行のフォルダ"
+ },
+ "tagPromptType": {
+  "message": "プロンプト種別"
+ },
+ "tagPromptTypeDesc": {
+  "message": "テキスト、スライドなど"
+ },
+ "tagPromptCategory": {
+  "message": "テンプレート"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "ビジネス、ポップなど"
+ },
+ "autoOpen": {
+  "message": "自動で開く"
+ }
+}

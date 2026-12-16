@@ -10,6 +10,8 @@
   const RIBBON_ID = "notebooktools-ribbon";
   const COLLAPSE_KEY = "notebooktoolsRibbonCollapsed";
   const store = window.NotebookToolsNotebookFolders;
+  // Translate by English text (i18n.js); falls back to English
+  const T = (text, subs) => (window.NotebookToolsI18n ? window.NotebookToolsI18n.tr(text, subs) : String(text).replace(/\{(\w+)\}/g, (m, k) => subs?.[k] ?? m));
   let renderTimer = 0;
   let lastUrl = location.href;
   let collapsed = false;
@@ -227,9 +229,9 @@
     if (!slot) return;
     const s = await organizeState();
     slot.innerHTML = `
-      <button type="button" class="ntr-btn ntr-chip" data-ntr="folder" title="Move this notebook to a folder" aria-label="Folder: ${esc(s.folder || "none")}. Move this notebook to a folder">${icon("folder")}<span class="ntr-label">${esc(s.folder || "Folder")}</span>${icon("caret", 13)}</button>
-      <button type="button" class="ntr-btn ntr-chip" data-ntr="tags" title="Tag this notebook" aria-label="Tags: ${esc(s.tags.join(", ") || "none")}. Tag this notebook">${icon("tag")}<span class="ntr-label">${s.tags.length ? esc(s.tags.slice(0, 2).join(", ")) + (s.tags.length > 2 ? ` +${s.tags.length - 2}` : "") : "Tags"}</span>${icon("caret", 13)}</button>
-      <button type="button" class="ntr-btn ntr-icon${s.favorite ? " is-on" : ""}" data-ntr="favorite" title="${s.favorite ? "Remove from favorites" : "Add to favorites"}" aria-label="Favorite" aria-pressed="${s.favorite}">${icon("star")}</button>`;
+      <button type="button" class="ntr-btn ntr-chip" data-ntr="folder" title="${esc(T("Move this notebook to a folder"))}" aria-label="${esc(T("Folder: {name}. Move this notebook to a folder", { name: s.folder || T("none") }))}">${icon("folder")}<span class="ntr-label">${esc(s.folder || T("Folder"))}</span>${icon("caret", 13)}</button>
+      <button type="button" class="ntr-btn ntr-chip" data-ntr="tags" title="${esc(T("Tag this notebook"))}" aria-label="${esc(T("Tags: {names}. Tag this notebook", { names: s.tags.join(", ") || T("none") }))}">${icon("tag")}<span class="ntr-label">${s.tags.length ? esc(s.tags.slice(0, 2).join(", ")) + (s.tags.length > 2 ? ` +${s.tags.length - 2}` : "") : esc(T("Tags"))}</span>${icon("caret", 13)}</button>
+      <button type="button" class="ntr-btn ntr-icon${s.favorite ? " is-on" : ""}" data-ntr="favorite" title="${esc(s.favorite ? T("Remove from favorites") : T("Add to favorites"))}" aria-label="${esc(T("Favorite"))}" aria-pressed="${s.favorite}">${icon("star")}</button>`;
     fitRibbon(ribbon);
   }
 
@@ -270,9 +272,9 @@
   async function folderMenu(anchor, ribbon) {
     const s = await organizeState();
     const items = ["", ...s.folders]
-      .map((f) => `<button type="button" class="ntr-menu-item${s.folder === f ? " is-active" : ""}" data-value="${esc(f)}">${icon(f ? "folder" : "list", 15)}<span>${esc(f || "Unfiled")}</span></button>`)
+      .map((f) => `<button type="button" class="ntr-menu-item${s.folder === f ? " is-active" : ""}" data-value="${esc(f)}">${icon(f ? "folder" : "list", 15)}<span>${esc(f || T("Unfiled"))}</span></button>`)
       .join("");
-    openMenu(anchor, `<p class="ntr-menu-title">Move to folder</p>${items}<div class="ntr-menu-new"><input type="text" placeholder="New folder…" maxlength="40"></div>`, async (value) => {
+    openMenu(anchor, `<p class="ntr-menu-title">${esc(T("Move to folder"))}</p>${items}<div class="ntr-menu-new"><input type="text" placeholder="${esc(T("New folder…"))}" maxlength="40"></div>`, async (value) => {
       let folder = value;
       if (value.startsWith("new:")) {
         folder = value.slice(4);
@@ -280,7 +282,7 @@
       }
       await store.setNotebookFolder(notebookId(), folder);
       closeMenu();
-      toast(folder ? `Moved to ${folder}` : "Moved to Unfiled");
+      toast(folder ? T("Moved to {folder}", { folder }) : T("Moved to Unfiled"));
       renderOrganize(ribbon);
     });
   }
@@ -289,8 +291,8 @@
     const s = await organizeState();
     const items = s.allTags.length
       ? s.allTags.map((t) => `<button type="button" class="ntr-menu-item${s.tags.includes(t) ? " is-active" : ""}" data-value="${esc(t)}">${icon("tag", 15)}<span>${esc(t)}</span>${s.tags.includes(t) ? '<b class="ntr-check">✓</b>' : ""}</button>`).join("")
-      : `<p class="ntr-menu-empty">No tags yet</p>`;
-    openMenu(anchor, `<p class="ntr-menu-title">Tags</p>${items}<div class="ntr-menu-new"><input type="text" placeholder="New tag…" maxlength="32"></div>`, async (value) => {
+      : `<p class="ntr-menu-empty">${esc(T("No tags yet"))}</p>`;
+    openMenu(anchor, `<p class="ntr-menu-title">${esc(T("Tags"))}</p>${items}<div class="ntr-menu-new"><input type="text" placeholder="${esc(T("New tag…"))}" maxlength="32"></div>`, async (value) => {
       let tag = value;
       if (value.startsWith("new:")) {
         tag = value.slice(4);
@@ -321,19 +323,19 @@
   function exportMenu(anchor) {
     const formats = window.NotebookToolsChatExport?.listFormats?.() || [];
     const chat = chatState();
-    const noAnswer = { disabled: !chat.answer, why: "No answer yet. Ask a question in the chat first." };
-    const noChat = { disabled: !chat.any, why: "No chat yet. Ask a question in the chat first." };
+    const noAnswer = { disabled: !chat.answer, why: T("No answer yet. Ask a question in the chat first.") };
+    const noChat = { disabled: !chat.any, why: T("No chat yet. Ask a question in the chat first.") };
     const answer = [
-      ["answer:pdf", "doc", "PDF (print-ready)"],
+      ["answer:pdf", "doc", T("PDF (print-ready)")],
       ["answer:word", "doc", "Word (.doc)"],
       ["answer:markdown", "copy", "Markdown"],
-      ["answer:cite", "copy", "Copy with citations"]
+      ["answer:cite", "copy", T("Copy with citations")]
     ].map(([v, ic, label]) => menuItem(v, ic, label, noAnswer)).join("");
-    const items = menuItem("copy-chat", "copy", "Copy chat as Markdown", noChat)
-      + formats.map((f) => menuItem(f.id, "download", f.label, noChat)).join("");
-    const whole = menuItem("notebook:zip", "download", "Sources and notes (ZIP)");
+    const items = menuItem("copy-chat", "copy", T("Copy chat as Markdown"), noChat)
+      + formats.map((f) => menuItem(f.id, "download", T(f.label), noChat)).join("");
+    const whole = menuItem("notebook:zip", "download", T("Sources and notes (ZIP)"));
     const why = (state) => (state.disabled ? `<p class="ntr-menu-why">${esc(state.why)}</p>` : "");
-    openMenu(anchor, `<p class="ntr-menu-title">Last answer</p>${why(noAnswer)}${answer}<p class="ntr-menu-title">Whole chat</p>${why(noChat)}${items}<p class="ntr-menu-title">Whole notebook</p>${whole}`, async (formatId) => {
+    openMenu(anchor, `<p class="ntr-menu-title">${esc(T("Last answer"))}</p>${why(noAnswer)}${answer}<p class="ntr-menu-title">${esc(T("Whole chat"))}</p>${why(noChat)}${items}<p class="ntr-menu-title">${esc(T("Whole notebook"))}</p>${whole}`, async (formatId) => {
       closeMenu();
       try {
         if (formatId === "copy-chat") return copyChat();
@@ -343,24 +345,24 @@
         // Answers and whole-chat exports: 5 free a day
         if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.use("chat-export"))) return;
         if (formatId === "answer:cite") {
-          if (!window.NotebookToolsAnswerExport?.copyWithCitations) throw new Error("Export is still loading. Try again in a moment.");
+          if (!window.NotebookToolsAnswerExport?.copyWithCitations) throw new Error(T("Export is still loading. Try again in a moment."));
           return toast(await window.NotebookToolsAnswerExport.copyWithCitations());
         }
         if (formatId.startsWith("answer:")) {
-          if (!window.NotebookToolsAnswerExport) throw new Error("Export is still loading. Try again in a moment.");
+          if (!window.NotebookToolsAnswerExport) throw new Error(T("Export is still loading. Try again in a moment."));
           return toast(await window.NotebookToolsAnswerExport.exportLastAnswer(formatId.slice(7)));
         }
         const payload = window.NotebookToolsNotebookLmChatExtract.extractNotebookLmChat();
         const result = await window.NotebookToolsChatExport.exportConversation(payload, formatId);
-        toast(result?.openedPrintDialog ? "PDF view opened. Choose Save as PDF." : `Exported ${result?.filename || "chat"}`);
+        toast(result?.openedPrintDialog ? T("PDF view opened. Choose Save as PDF.") : T("Exported {file}", { file: result?.filename || T("chat") }));
       } catch (error) {
-        toast(error.message || "Export failed.", true);
+        toast(error.message || T("Export failed."), true);
       }
     });
   }
 
   function notebookTitle() {
-    return (document.title || "").replace(/\s*[-–|]\s*(NotebookLM|Gemini Notebook).*$/i, "").trim() || "This notebook";
+    return (document.title || "").replace(/\s*[-–|]\s*(NotebookLM|Gemini Notebook).*$/i, "").trim() || T("This notebook");
   }
 
   // NotebookTools: one home for the items that aren't about one panel
@@ -370,16 +372,16 @@
     const row = (value, ic, label, note = "", key = "") =>
       `<button type="button" class="ntr-menu-item" data-value="${value}">${icon(ic, 15)}<span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ""}</span>${sc(key)}</button>`;
     openMenu(anchor, `<p class="ntr-menu-title">NotebookTools</p>
-      ${row("hub", "grid", "All notebooks", "Folders, tags and search in a table", "hub")}
-      ${row("manage-prompts", "slash", "Manage my prompts")}
-      ${row("settings", "gear", "Settings")}
-      ${row("account", "user", pro ? "Account · Pro" : "Account · Free", pro ? "Pro is active on this browser" : "Sign in, or upgrade to Pro")}
+      ${row("hub", "grid", T("All notebooks"), T("Folders, tags and search in a table"), "hub")}
+      ${row("manage-prompts", "slash", T("Manage my prompts"))}
+      ${row("settings", "gear", T("Settings"))}
+      ${row("account", "user", pro ? T("Account · Pro") : T("Account · Free"), pro ? T("Pro is active on this browser") : T("Sign in, or upgrade to Pro"))}
       <div class="ntr-menu-sep"></div>
-      ${row("labels", "chevron", collapsed ? "Show button names" : "Hide button names")}
-      ${row("shortcuts", "key", "Keyboard shortcuts")}
-      ${row("tour", "tour", "Show the tour again")}
-      ${row("help", "help", "Help and support")}
-      ${row("report", "doc", "Report a problem", "Emails us with your version and this page")}`, (value) => {
+      ${row("labels", "chevron", collapsed ? T("Show button names") : T("Hide button names"))}
+      ${row("shortcuts", "key", T("Keyboard shortcuts"))}
+      ${row("tour", "tour", T("Show the tour again"))}
+      ${row("help", "help", T("Help and support"))}
+      ${row("report", "doc", T("Report a problem"), T("Emails us with your version and this page"))}`, (value) => {
       closeMenu();
       switch (value) {
         case "hub": return handle("hub", anchor, ribbon);
@@ -405,12 +407,12 @@
 
   function showShortcuts(anchor) {
     const line = (label, key) => `<div class="ntr-menu-item is-static"><span>${esc(label)}</span><kbd class="ntr-kbd">${key}</kbd></div>`;
-    openMenu(anchor, `<p class="ntr-menu-title">Keyboard shortcuts</p>${line("Export", SHORTCUTS.export)}${line("Prompt queue", SHORTCUTS.queue)}${line("All notebooks", SHORTCUTS.hub)}${line("Insert a prompt", "/ in the chat box")}${line("Close any menu or panel", "Esc")}`, () => closeMenu());
+    openMenu(anchor, `<p class="ntr-menu-title">${esc(T("Keyboard shortcuts"))}</p>${line(T("Export"), SHORTCUTS.export)}${line(T("Prompt queue"), SHORTCUTS.queue)}${line(T("All notebooks"), SHORTCUTS.hub)}${line(T("Insert a prompt"), esc(T("/ in the chat box")))}${line(T("Close any menu or panel"), "Esc")}`, () => closeMenu());
   }
 
   function openHub(view) {
     send({ type: "notebooktools-ribbon-open-hub", ...(view ? { view } : {}) });
-    toast(view === "prompts" ? "Your prompts opened in a new tab." : "All notebooks opened in a new tab.");
+    toast(view === "prompts" ? T("Your prompts opened in a new tab.") : T("All notebooks opened in a new tab."));
   }
 
   function toggleLabels(ribbon) {
@@ -426,14 +428,14 @@
   async function createMenu(anchor, ribbon) {
     const pro = window.NotebookToolsPlan ? await window.NotebookToolsPlan.isPro().catch(() => false) : true;
     const items = [
-      ["blog", "doc", "Blog post", "with slide images"],
-      ["carousel", "carousel", "Carousel", "from a slide deck"],
-      ["snapdoc", "camera", "Snapshots", "capture, review, write"],
-      ["editdeck", "studio", "Edit a slide deck", "editable text, PowerPoint"],
-      ["editinfographic", "studio", "Edit an infographic", "editable text, PNG"],
-      ["study", "cards", "Export flashcards & quizzes", "Anki, Quizlet, Kahoot, print"]
+      ["blog", "doc", T("Blog post"), T("with slide images")],
+      ["carousel", "carousel", T("Carousel"), T("from a slide deck")],
+      ["snapdoc", "camera", T("Snapshots"), T("capture, review, write")],
+      ["editdeck", "studio", T("Edit a slide deck"), T("editable text, PowerPoint")],
+      ["editinfographic", "studio", T("Edit an infographic"), T("editable text, PNG")],
+      ["study", "cards", T("Export flashcards & quizzes"), T("Anki, Quizlet, Kahoot, print")]
     ].map(([value, ic, label, hint]) => `<button type="button" class="ntr-menu-item" data-value="${value}">${icon(ic, 15)}<span>${esc(label)} <small class="ntr-menu-hint">${esc(hint)}</small></span>${!pro && PRO_ACTIONS[value] ? '<span class="ntr-pro">Pro</span>' : ""}</button>`).join("");
-    openMenu(anchor, `<p class="ntr-menu-title">Create from this notebook</p>${items}`, (value) => {
+    openMenu(anchor, `<p class="ntr-menu-title">${esc(T("Create from this notebook"))}</p>${items}`, (value) => {
       closeMenu();
       handle(value, anchor, ribbon);
     });
@@ -444,11 +446,11 @@
     try {
       const payload = window.NotebookToolsNotebookLmChatExtract.extractNotebookLmChat();
       const text = payload?.markdown || payload?.plainText;
-      if (!text) throw new Error("No chat messages to copy yet.");
+      if (!text) throw new Error(T("No chat messages to copy yet."));
       await navigator.clipboard.writeText(text);
-      toast(`Copied ${payload.messages?.length || 1} message${payload.messages?.length === 1 ? "" : "s"} as Markdown`);
+      toast((payload.messages?.length || 1) === 1 ? T("Copied 1 message as Markdown") : T("Copied {n} messages as Markdown", { n: payload.messages.length }));
     } catch (error) {
-      toast(error.message || "Could not copy the chat.", true);
+      toast(error.message || T("Could not copy the chat."), true);
     }
   }
 
@@ -468,7 +470,7 @@
     const canSave = Boolean(text) && !text.startsWith("/");
     const item = (value, ic, label, note = "") =>
       `<button type="button" class="ntr-menu-item${value === "save" && !canSave ? " is-quiet" : ""}" data-value="${value}">${icon(ic, 15)}<span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ""}</span></button>`;
-    openMenu(anchor, `<p class="ntr-menu-title">Prompts</p>${item("insert", "copy", "Insert a prompt", "Type / in the chat box")}${item("save", "plus", "Save chat box text as a prompt", canSave ? "" : "Write a prompt in the chat box first")}${item("queue", "queue", "Prompt queue", `Run several prompts in a row · ${SHORTCUTS.queue}`)}${item("manage", "grid", "Manage my prompts", "Opens in a new tab")}`, async (value) => {
+    openMenu(anchor, `<p class="ntr-menu-title">${esc(T("Prompts"))}</p>${item("insert", "copy", T("Insert a prompt"), T("Type / in the chat box"))}${item("save", "plus", T("Save chat box text as a prompt"), canSave ? "" : T("Write a prompt in the chat box first"))}${item("queue", "queue", T("Prompt queue"), `${T("Run several prompts in a row")} · ${SHORTCUTS.queue}`)}${item("manage", "grid", T("Manage my prompts"), T("Opens in a new tab"))}`, async (value) => {
       closeMenu();
       if (value === "queue") return openQueue();
       if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.can("prompt-library"))) return window.NotebookToolsPlan.showUpgrade("prompt-library");
@@ -480,40 +482,40 @@
 
   // Free: flashcards and quizzes out to Anki, Quizlet, Kahoot and more (study-export.js)
   function openStudyExport() {
-    if (!window.NotebookToolsStudyExport) return toast("Flashcard export is still loading. Try again in a moment.", true);
+    if (!window.NotebookToolsStudyExport) return toast(T("Flashcard export is still loading. Try again in a moment."), true);
     const title = (document.title || "").replace(/\s*[-–|]\s*(NotebookLM|Gemini Notebook).*$/i, "").trim();
-    window.NotebookToolsStudyExport.open({ notebookId: notebookId(), notebookTitle: title || "This notebook" }).catch((error) => toast(error.message || "Couldn't open flashcard export.", true));
+    window.NotebookToolsStudyExport.open({ notebookId: notebookId(), notebookTitle: title || T("This notebook") }).catch((error) => toast(error.message || T("Couldn't open flashcard export."), true));
   }
 
   function openQueue() {
-    if (!window.NotebookToolsPromptQueue) return toast("Prompt queue is still loading. Try again in a moment.", true);
+    if (!window.NotebookToolsPromptQueue) return toast(T("Prompt queue is still loading. Try again in a moment."), true);
     window.NotebookToolsPromptQueue.open();
   }
 
   function insertPrompt() {
     const input = findChatInput();
-    if (!input) return toast("Chat box not found.", true);
+    if (!input) return toast(T("Chat box not found."), true);
     input.focus();
-    if (input.value.trim() && !input.value.startsWith("/")) return toast("Clear the chat box to pick a prompt, or save this text as a prompt.");
+    if (input.value.trim() && !input.value.startsWith("/")) return toast(T("Clear the chat box to pick a prompt, or save this text as a prompt."));
     if (!input.value.startsWith("/")) setChatText(input, "/");
   }
 
   async function saveChatPrompt() {
     const input = findChatInput();
     const text = (input?.value || "").trim();
-    if (!text || text.startsWith("/")) return toast("Write or paste a prompt in the chat box first.", true);
+    if (!text || text.startsWith("/")) return toast(T("Write or paste a prompt in the chat box first."), true);
     const suggested = text.split(/\n/)[0].replace(/\s+/g, " ").slice(0, 60);
-    const title = window.prompt("Name this prompt", suggested);
+    const title = window.prompt(T("Name this prompt"), suggested);
     if (title === null) return;
     try {
       const stored = await chrome.storage.local.get(CUSTOM_PROMPTS_KEY);
       const items = Array.isArray(stored[CUSTOM_PROMPTS_KEY]) ? stored[CUSTOM_PROMPTS_KEY] : [];
       const now = Date.now();
-      items.unshift({ id: `custom-${now}-${Math.random().toString(36).slice(2, 8)}`, title: title.trim() || suggested || "Untitled prompt", prompt: text, type: "text", createdAt: now, updatedAt: now });
+      items.unshift({ id: `custom-${now}-${Math.random().toString(36).slice(2, 8)}`, title: title.trim() || suggested || T("Untitled prompt"), prompt: text, type: "text", createdAt: now, updatedAt: now });
       await chrome.storage.local.set({ [CUSTOM_PROMPTS_KEY]: items });
-      toast(`Saved "${title.trim() || suggested}". Type / to use it in any notebook.`);
+      toast(T("Saved \"{name}\". Type / to use it in any notebook.", { name: title.trim() || suggested }));
     } catch (error) {
-      toast(error.message || "Could not save the prompt.", true);
+      toast(error.message || T("Could not save the prompt."), true);
     }
   }
 
@@ -522,7 +524,7 @@
   // clicked so their menus open right below it.
   function clickWorkflow(selector, name, from) {
     const button = document.querySelector(selector);
-    if (!button) return toast(`${name} is still loading. Try again in a moment.`, true);
+    if (!button) return toast(T("{name} is still loading. Try again in a moment.", { name }), true);
     const rect = from.getBoundingClientRect();
     const root = document.documentElement.style;
     root.setProperty("--ntr-anchor-top", `${Math.round(rect.bottom - 2)}px`);
@@ -562,21 +564,21 @@
       case "add-links": return send({ type: "notebooktools-ribbon-open-panel", query: "panel=bulk" });
       case "from-tabs": return send({ type: "notebooktools-ribbon-open-panel", query: "panel=bulk&tabs=1" });
       case "manage-sources":
-        if (!window.NotebookToolsSourcesModal) return toast("Manage is still loading. Try again in a moment.", true);
+        if (!window.NotebookToolsSourcesModal) return toast(T("{name} is still loading. Try again in a moment.", { name: T("Manage") }), true);
         return window.NotebookToolsSourcesModal.open(notebookId());
       case "studio-files":
-        if (!window.NotebookToolsStudioModal) return toast("Manage is still loading. Try again in a moment.", true);
+        if (!window.NotebookToolsStudioModal) return toast(T("{name} is still loading. Try again in a moment.", { name: T("Files") }), true);
         return window.NotebookToolsStudioModal.open(notebookId());
       case "create": return createMenu(button, ribbon);
-      case "blog": return clickWorkflow(".notebooktools-blog-workflow-btn", "Blog workflow", button);
+      case "blog": return clickWorkflow(".notebooktools-blog-workflow-btn", T("Blog post"), button);
       case "editdeck":
         return window.NotebookToolsStudioModal?.open(notebookId(), { type: "Slide deck" });
       case "editinfographic":
         return window.NotebookToolsStudioModal?.open(notebookId(), { type: "Infographic" });
       case "carousel":
-        if (!window.NotebookToolsCarousel) return toast("Carousel is still loading. Try again in a moment.", true);
+        if (!window.NotebookToolsCarousel) return toast(T("{name} is still loading. Try again in a moment.", { name: T("Carousel") }), true);
         return window.NotebookToolsCarousel.open(notebookId());
-      case "snapdoc": return clickWorkflow(".notebooktools-snapshot-workflow-btn", "Snapshots", button);
+      case "snapdoc": return clickWorkflow(".notebooktools-snapshot-workflow-btn", T("Snapshots"), button);
       case "prompts": return promptsMenu(button);
       case "queue": return openQueue();
       case "study": return openStudyExport();
@@ -598,24 +600,24 @@
     ribbon.setAttribute("role", "toolbar");
     ribbon.setAttribute("aria-label", "NotebookTools");
     ribbon.innerHTML = `
-      <div class="ntr-seg" data-seg="sources" role="group" aria-label="Sources tools">
+      <div class="ntr-seg" data-seg="sources" role="group" aria-label="${esc(T("Sources tools"))}">
         <div class="ntr-group" data-group="Sources"><div class="ntr-items">
-          ${btn("manage-sources", "list", "Manage", "Manage sources: search, filter, find duplicates, re-sync and delete")}
+          ${btn("manage-sources", "list", T("Manage"), T("Manage sources: search, filter, find duplicates, re-sync and delete"))}
         </div></div>
       </div>
-      <div class="ntr-seg" data-seg="chat" role="group" aria-label="Notebook and chat tools">
+      <div class="ntr-seg" data-seg="chat" role="group" aria-label="${esc(T("Notebook and chat tools"))}">
         <div class="ntr-group" data-group="Notebook"><div class="ntr-items" data-ntr-organize></div></div>
         <div class="ntr-spacer"></div>
         <div class="ntr-end" data-group="Chat">
-          ${btn("prompts", "slash", "Prompts", "Insert or save a prompt, or run a prompt queue (type / in the chat box)", " ntr-pill", true)}
-          ${btn("export", "download", "Export", `Export the last answer, the whole chat or the notebook (${SHORTCUTS.export})`, "", true)}
-          <button type="button" class="ntr-btn ntr-brandbtn has-caret" data-ntr="tools" title="NotebookTools: all notebooks, my prompts, settings, shortcuts and help" aria-label="NotebookTools menu" aria-haspopup="menu"><img src="${chrome.runtime.getURL("icons/icon48.png")}" alt="" width="16" height="16"><span class="ntr-label">NotebookTools</span>${icon("caret", 13)}</button>
+          ${btn("prompts", "slash", T("Prompts"), T("Insert or save a prompt, or run a prompt queue (type / in the chat box)"), " ntr-pill", true)}
+          ${btn("export", "download", T("Export"), `${T("Export the last answer, the whole chat or the notebook")} (${SHORTCUTS.export})`, "", true)}
+          <button type="button" class="ntr-btn ntr-brandbtn has-caret" data-ntr="tools" title="${esc(T("NotebookTools: all notebooks, my prompts, settings, shortcuts and help"))}" aria-label="${esc(T("NotebookTools menu"))}" aria-haspopup="menu"><img src="${chrome.runtime.getURL("icons/icon48.png")}" alt="" width="16" height="16"><span class="ntr-label">NotebookTools</span>${icon("caret", 13)}</button>
         </div>
       </div>
-      <div class="ntr-seg" data-seg="studio" role="group" aria-label="Studio tools">
+      <div class="ntr-seg" data-seg="studio" role="group" aria-label="${esc(T("Studio tools"))}">
         <div class="ntr-group" data-group="Studio"><div class="ntr-items">
-          ${btn("studio-files", "studio", "Files", "Studio files: search, open, download and delete")}
-          ${btn("create", "plus", "Create", "Blog post, carousel, snapshots, slide or infographic editing, flashcard export", "", true)}
+          ${btn("studio-files", "studio", T("Files"), T("Studio files: search, open, download and delete"))}
+          ${btn("create", "plus", T("Create"), T("Blog post, carousel, snapshots, slide or infographic editing, flashcard export"), "", true)}
         </div></div>
         <div class="ntr-group" data-group="Filter"><div class="ntr-items" data-ntr-studiofilter></div></div>
       </div>`;
@@ -662,11 +664,12 @@
   }
 
   /* ---------- First-run tour ---------- */
-  const TOUR = [
-    ["[data-ntr-organize]", "Organize", "Star this notebook, put it in a folder and add tags. See them all in the notebooks table."],
-    ['[data-ntr="prompts"]', "Prompts", "Insert a saved prompt (or type / in the chat), save your own, and run several in a row with the prompt queue."],
-    ['[data-ntr="export"]', "Export", "Save an answer or the whole chat as PDF, Word or Markdown, or download the notebook's sources."],
-    ['[data-ntr="create"]', "Create", "Make a blog post or carousel, edit slide decks and infographics, and export flashcards to Anki or Quizlet."]
+  // Built when shown, so it's in the current language
+  const tourSteps = () => [
+    ["[data-ntr-organize]", T("Organize"), T("Star this notebook, put it in a folder and add tags. See them all in the notebooks table.")],
+    ['[data-ntr="prompts"]', T("Prompts"), T("Insert a saved prompt (or type / in the chat), save your own, and run several in a row with the prompt queue.")],
+    ['[data-ntr="export"]', T("Export"), T("Save an answer or the whole chat as PDF, Word or Markdown, or download the notebook's sources.")],
+    ['[data-ntr="create"]', T("Create"), T("Make a blog post or carousel, edit slide decks and infographics, and export flashcards to Anki or Quizlet.")]
   ];
   let tourStep = -1;
 
@@ -688,6 +691,7 @@
 
   function showTourStep(ribbon) {
     document.querySelector(".ntr-tour")?.remove();
+    const TOUR = tourSteps();
     const step = TOUR[tourStep];
     if (!step) return endTour();
     const target = ribbon.querySelector(step[0]);
@@ -697,9 +701,9 @@
     const tip = document.createElement("div");
     tip.className = `ntr-tour${ribbon.classList.contains("is-dark") ? " is-dark" : ""}`;
     tip.setAttribute("role", "dialog");
-    tip.setAttribute("aria-label", `NotebookTools tip: ${step[1]}`);
-    tip.innerHTML = `<p class="ntr-tour-step">${tourStep + 1} of ${TOUR.length}</p><p class="ntr-tour-title">${esc(step[1])}</p><p class="ntr-tour-text">${esc(step[2])}</p>
-      <div class="ntr-tour-row"><button type="button" class="ntr-tour-skip" data-tour="skip">${last ? "" : "Skip"}</button><button type="button" class="ntr-tour-next" data-tour="next">${last ? "Done" : "Next"}</button></div>`;
+    tip.setAttribute("aria-label", T("NotebookTools tip: {title}", { title: step[1] }));
+    tip.innerHTML = `<p class="ntr-tour-step">${esc(T("{i} of {n}", { i: tourStep + 1, n: TOUR.length }))}</p><p class="ntr-tour-title">${esc(step[1])}</p><p class="ntr-tour-text">${esc(step[2])}</p>
+      <div class="ntr-tour-row"><button type="button" class="ntr-tour-skip" data-tour="skip">${last ? "" : esc(T("Skip"))}</button><button type="button" class="ntr-tour-next" data-tour="next">${esc(last ? T("Done") : T("Next"))}</button></div>`;
     document.body.append(tip);
     const width = tip.offsetWidth;
     tip.style.top = `${Math.round(r.bottom + 10)}px`;
@@ -762,8 +766,17 @@
     }
   });
 
-  chrome.storage.local.get(COLLAPSE_KEY, (stored) => {
+  // Rebuild in the new language when it changes in Settings
+  window.NotebookToolsI18n?.onChange(() => {
+    closeMenu();
+    document.getElementById(RIBBON_ID)?.remove();
+    schedule();
+  });
+
+  const languageReady = Promise.race([window.NotebookToolsI18n?.ready, new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
+  chrome.storage.local.get(COLLAPSE_KEY, async (stored) => {
     collapsed = Boolean(stored?.[COLLAPSE_KEY]);
+    await languageReady;
     new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
     window.addEventListener("popstate", onNavigation);
     window.setInterval(onNavigation, 600);

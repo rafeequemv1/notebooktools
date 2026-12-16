@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  // Translated by English text (i18n.js); English if it isn't loaded
+  const T = (text) => (window.NotebookToolsI18n ? window.NotebookToolsI18n.tr(text) : text.replace("{app}", "NotebookLM"));
 
   const WATCH_BTN_ID = "notebooktools-youtube-action";
   const STUDIO_BTN_ID = "notebooktools-youtube-studio";
@@ -320,7 +322,7 @@
 
     panel.id = WATCH_PANEL_ID;
     panel.className = `notebooktools-youtube-panel${mode === "studio" ? " is-studio" : ""}`;
-    panel.title = mode === "studio" ? "Create from video" : "Import to NotebookLM";
+    panel.title = mode === "studio" ? T("Create from video") : T("Import to NotebookLM");
     panel.src = frameUrl.toString();
     dropdown.append(panel);
     dropdown.classList.add("is-open");
@@ -334,6 +336,12 @@
     });
   }
 
+  function relabelButtons() {
+    for (const id of [WATCH_BTN_ID, STUDIO_BTN_ID]) document.getElementById(id)?.ntRelabel?.();
+  }
+  window.NotebookToolsI18n?.ready?.then(relabelButtons, () => {});
+  window.NotebookToolsI18n?.onChange?.(relabelButtons);
+
   function createActionButton({ id, label, title, mode, variant = "" }) {
     const wrapper = document.createElement("span");
     const button = document.createElement("button");
@@ -345,15 +353,28 @@
     wrapper.className = `notebooktools-youtube-action${variant ? ` ${variant}` : ""}`;
     text.className = "notebooktools-youtube-text";
 
-    // "Send to NotebookLM" shortens to "NotebookLM" when the action row is tight.
-    if (label.startsWith("Send to ")) {
-      const prefix = document.createElement("span");
-      prefix.className = "notebooktools-youtube-text-prefix";
-      prefix.textContent = "Send to ";
-      text.append(prefix, label.slice("Send to ".length));
-    } else {
-      text.textContent = label;
-    }
+    // "Send to NotebookLM" shortens to "NotebookLM" when the action row is
+    // tight: the words around the app name hide (before or after it,
+    // depending on the language).
+    const relabel = () => {
+      const value = typeof label === "function" ? label() : label;
+      text.replaceChildren();
+      if (value.includes("{app}")) {
+        const [before, after = ""] = value.split("{app}");
+        for (const [part, app] of [[before, false], ["NotebookLM", true], [after, false]]) {
+          if (!part) continue;
+          if (app) { text.append(part); continue; }
+          const span = document.createElement("span");
+          span.className = "notebooktools-youtube-text-prefix";
+          span.textContent = part;
+          text.append(span);
+        }
+      } else {
+        text.textContent = value;
+      }
+      button.title = typeof title === "function" ? title() : title;
+    };
+    wrapper.ntRelabel = relabel;
     mark.className = "notebooktools-youtube-mark";
     mark.setAttribute("aria-hidden", "true");
     markImg.src = chrome.runtime.getURL("icons/icon16.png");
@@ -363,7 +384,7 @@
     mark.append(markImg);
 
     button.type = "button";
-    button.title = title;
+    relabel();
     button.setAttribute("aria-expanded", "false");
     button.append(mark, text);
     wrapper.append(button);
@@ -380,8 +401,8 @@
   function createWatchButton() {
     return createActionButton({
       id: WATCH_BTN_ID,
-      label: "Send to NotebookLM",
-      title: "Send this video to a NotebookLM notebook as a source",
+      label: () => T("Send to {app}"),
+      title: () => T("Send this video to a NotebookLM notebook as a source"),
       mode: "import"
     });
   }
@@ -389,8 +410,8 @@
   function createStudioButton() {
     return createActionButton({
       id: STUDIO_BTN_ID,
-      label: "Studio",
-      title: "Import video and create slides, podcast, flashcards, and more",
+      label: () => T("Studio"),
+      title: () => T("Import video and create slides, podcast, flashcards, and more"),
       mode: "studio",
       variant: "is-studio"
     });

@@ -6,6 +6,10 @@
    are hidden; this bar is the only notebook control people see, and it
    writes the choice into every picker, including ones mounted later.
    ========================================================================== */
+// Translation (i18n.js); falls back to English when it isn't loaded
+globalThis.ntT ||= (text, subs) => String(text).replace(/\{(\w+)\}/g, (m, k) => subs?.[k] ?? m);
+globalThis.ntName ||= (label) => String(label).toLowerCase();
+
 (function () {
   "use strict";
 
@@ -125,16 +129,16 @@
 
   function label() {
     if (current.newName) {
-      return `<span class="sp-target-new">New</span><span class="sp-target-name">${esc(current.newName)}</span>`;
+      return `<span class="sp-target-new">${esc(ntT("New"))}</span><span class="sp-target-name">${esc(current.newName)}</span>`;
     }
     const nb = notebooks.find((n) => n.id === current.id);
     if (nb) {
       return `<span class="sp-target-name">${esc(nb.title)}</span>${nb.count != null ? `<span class="sp-target-count">${nb.count}</span>` : ""}`;
     }
     const state = loadingState();
-    if (state === "loading") return '<span class="sp-target-name is-muted">Loading notebooks…</span>';
-    if (state === "signin") return '<span class="sp-target-name is-muted">Sign in to NotebookLM</span>';
-    return '<span class="sp-target-name is-muted">Choose a notebook</span>';
+    if (state === "loading") return `<span class="sp-target-name is-muted">${esc(ntT("Loading notebooks…"))}</span>`;
+    if (state === "signin") return `<span class="sp-target-name is-muted">${esc(ntT("Sign in to NotebookLM"))}</span>`;
+    return `<span class="sp-target-name is-muted">${esc(ntT("Choose a notebook"))}</span>`;
   }
 
   function menuHtml() {
@@ -148,17 +152,17 @@
             ${n.count != null ? `<span class="sp-target-item-count">${n.count}</span>` : ""}
             ${n.id === current.id && !current.newName ? '<b class="sp-target-check">✓</b>' : ""}
           </button>`).join("")
-      : `<p class="sp-target-empty">${notebooks.length ? "No notebook matches." : loadingState() === "loading" ? "Loading your notebooks…" : loadingState() === "signin" ? "Sign in to NotebookLM in this browser, then refresh." : "No notebooks yet."}</p>`;
+      : `<p class="sp-target-empty">${esc(notebooks.length ? ntT("No notebook matches.") : loadingState() === "loading" ? ntT("Loading your notebooks…") : loadingState() === "signin" ? ntT("Sign in to NotebookLM in this browser, then refresh.") : ntT("No notebooks yet."))}</p>`;
     return `
-      <div class="sp-target-menu" role="dialog" aria-label="Choose a notebook">
-        <input type="search" class="sp-target-search" placeholder="Search notebooks" value="${esc(query)}" aria-label="Search notebooks">
-        <p class="sp-target-title">Add to notebook</p>
+      <div class="sp-target-menu" role="dialog" aria-label="${esc(ntT("Choose a notebook"))}">
+        <input type="search" class="sp-target-search" placeholder="${esc(ntT("Search notebooks"))}" value="${esc(query)}" aria-label="${esc(ntT("Search notebooks"))}">
+        <p class="sp-target-title">${esc(ntT("Add to notebook"))}</p>
         <div class="sp-target-list">${list}</div>
         ${creating
-          ? `<form class="sp-target-create" data-create-form><input type="text" class="sp-target-create-input" placeholder="New notebook name" maxlength="80" aria-label="New notebook name"><button type="submit" class="sp-target-create-btn">Use</button></form>`
-          : `<button type="button" class="sp-target-item is-new" data-new><svg class="sp-target-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>New notebook…</span></button>`}
+          ? `<form class="sp-target-create" data-create-form><input type="text" class="sp-target-create-input" placeholder="${esc(ntT("New notebook name"))}" maxlength="80" aria-label="${esc(ntT("New notebook name"))}"><button type="submit" class="sp-target-create-btn">${esc(ntT("Use"))}</button></form>`
+          : `<button type="button" class="sp-target-item is-new" data-new><svg class="sp-target-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(ntT("New notebook…"))}</span></button>`}
         <div class="sp-target-foot" data-autoopen-slot></div>
-        <button type="button" class="sp-target-refresh" data-refresh>Refresh</button>
+        <button type="button" class="sp-target-refresh" data-refresh>${esc(ntT("Refresh"))}</button>
       </div>`;
   }
 
@@ -166,7 +170,7 @@
     readNotebooks();
     bar.classList.toggle("is-open", open);
     bar.innerHTML = `
-      <span class="sp-target-label">Add to</span>
+      <span class="sp-target-label">${esc(ntT("Add to"))}</span>
       <button type="button" class="sp-target-btn" aria-haspopup="dialog" aria-expanded="${open}">
         ${label()}
         <svg class="sp-target-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>

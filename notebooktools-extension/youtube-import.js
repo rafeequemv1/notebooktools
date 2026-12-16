@@ -2,7 +2,8 @@ const SUCCESS_CLOSE_DELAY_MS = 1400;
 
 const params = new URLSearchParams(window.location.search);
 const youtubeUrl = params.get("url") || "";
-const pageTitle = params.get("title") || "YouTube video";
+const T = (text, subs) => NotebookToolsI18n.tr(text, subs);
+const pageTitle = params.get("title") || "";
 const modeParam = params.get("mode") || "import";
 const isStudioMode = modeParam === "studio" || modeParam === "mindmap";
 
@@ -55,12 +56,12 @@ function showOpenNotebook(notebookId, artifactId = "") {
   openNotebookLink.hidden = false;
 
   if (artifactId && NotebookToolsStore.notebookArtifactUrl) {
-    openNotebookLink.textContent = `Open ${getArtifactLabel().toLowerCase()}`;
+    openNotebookLink.textContent = T("Open {thing}", { thing: ntName(getArtifactLabel()) });
     openNotebookLink.href = NotebookToolsStore.notebookArtifactUrl(notebookId, artifactId);
     return;
   }
 
-  openNotebookLink.textContent = "Open notebook";
+  openNotebookLink.textContent = T("Open notebook");
   openNotebookLink.href = `https://notebook.google.com/notebook/${encodeURIComponent(notebookId)}`;
 }
 
@@ -76,13 +77,13 @@ function syncStudioUi() {
 
 async function runImport() {
   picker.setBusy(true);
-  setStatus(isStudioMode ? `Preparing ${getArtifactLabel().toLowerCase()}...` : "Adding video...", {
+  setStatus(isStudioMode ? T("Preparing {thing}…", { thing: ntName(getArtifactLabel()) }) : T("Adding video…"), {
     loading: true
   });
 
   try {
     if (!youtubeUrl) {
-      throw new Error("No YouTube video URL was found.");
+      throw new Error(T("No YouTube video URL was found."));
     }
 
     const targetNotebook = await picker.resolveTarget();
@@ -109,12 +110,12 @@ async function runImport() {
       );
       setStatus(`${result.artifactLabel} ready.`, { done: true });
     } else {
-      setStatus("Sending to NotebookLM...", { loading: true });
+      setStatus(T("Sending to NotebookLM…"), { loading: true });
       await NotebookToolsNotebookLM.addYoutubeToNotebookLm(targetNotebook.id, youtubeUrl);
       void globalThis.NotebookToolsStats?.recordImport();
       showOpenNotebook(targetNotebook.id);
       await NotebookToolsSettings.openNotebookIfEnabled(targetNotebook.id);
-      setStatus(`Added to "${targetNotebook.title}"`, { done: true });
+      setStatus(T("Added to \"{name}\"", { name: targetNotebook.title }), { done: true });
     }
 
     document.querySelector("#newNotebookLmName").value = "";
@@ -125,7 +126,7 @@ async function runImport() {
       window.parent.postMessage({ type: "notebooktools-import-success" }, "*");
     }, SUCCESS_CLOSE_DELAY_MS);
   } catch (error) {
-    setStatus(error.message || "Import failed.", { type: "error" });
+    setStatus(error.message || T("Import failed."), { type: "error" });
   } finally {
     picker.setBusy(false);
   }
@@ -148,17 +149,20 @@ async function initStudioOptions() {
   syncStudioUi();
 }
 
-if (headerTitle && !isStudioMode) {
-  headerTitle.textContent = "Send to NotebookLM";
-}
-
-if (importButton && !isStudioMode) {
-  importButton.textContent = "Send to notebook";
+function labelPanel() {
+  NotebookToolsI18n.apply(document);
+  if (headerTitle && !isStudioMode) headerTitle.textContent = T("Send to NotebookLM");
+  if (importButton && !isStudioMode) importButton.textContent = T("Send to notebook");
+  videoTitle.textContent = pageTitle || T("YouTube video");
 }
 
 importButton.addEventListener("click", runImport);
-picker.bind();
-initStudioOptions();
+NotebookToolsI18n.onChange(labelPanel);
 
-videoTitle.textContent = pageTitle;
-picker.refresh({ silent: true });
+// Start once the chosen language is loaded
+NotebookToolsI18n.ready.catch(() => {}).then(() => {
+  labelPanel();
+  picker.bind();
+  initStudioOptions();
+  picker.refresh({ silent: true });
+});

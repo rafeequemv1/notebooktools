@@ -1,3 +1,6 @@
+// Translation (i18n.js); falls back to English when it isn't loaded
+globalThis.ntT ||= (text, subs) => String(text).replace(/\{(\w+)\}/g, (m, k) => subs?.[k] ?? m);
+globalThis.ntName ||= (label) => String(label).toLowerCase();
 const NotebookToolsYouTubeBatchPreview = (() => {
   let collection = null;
   let videos = [];
@@ -66,8 +69,8 @@ const NotebookToolsYouTubeBatchPreview = (() => {
         reset();
         throw new Error(
           nextCollection?.playlistUrl
-            ? "No videos found. Scroll the playlist panel or open the full playlist page."
-            : "No videos found on this YouTube page."
+            ? ntT("No videos found. Scroll the playlist panel or open the full playlist page.")
+            : ntT("No videos found on this YouTube page.")
         );
       }
 
@@ -87,10 +90,10 @@ const NotebookToolsYouTubeBatchPreview = (() => {
 
   function summaryLabel() {
     if (!collection) {
-      return "Playlist / channel";
+      return ntT("Playlist / channel");
     }
 
-    const kind = collection.type === "channel" ? "Channel" : "Playlist";
+    const kind = collection.type === "channel" ? ntT("Channel") : ntT("Playlist");
     const title = NotebookToolsStore.cleanNotebookName(collection.title || collection.notebookName || kind);
     return `${kind}: ${title}`;
   }
@@ -169,11 +172,11 @@ const NotebookToolsYouTubeBatchPreview = (() => {
     const selected = getSelected();
 
     if (!selected.length) {
-      throw new Error("Select at least one video to import.");
+      throw new Error(ntT("Select at least one video to import."));
     }
 
     if (!collection) {
-      throw new Error("Load the playlist or channel first.");
+      throw new Error(ntT("Load the playlist or channel first."));
     }
 
     const limit = NotebookToolsBulkQueue.NOTEBOOK_SOURCE_LIMIT;
@@ -193,17 +196,17 @@ const NotebookToolsYouTubeBatchPreview = (() => {
       if (forceNewNotebook || index > 0) {
         const partLabel = chunks.length > 1 ? ` (${index + 1}/${chunks.length})` : "";
         const notebookName = `${baseName}${partLabel}`.slice(0, 80);
-        onStatus(`Creating "${notebookName}"...`, { loading: true });
+        onStatus(ntT("Creating \"{name}\"…", { name: notebookName }), { loading: true });
         targetNotebook = await NotebookToolsNotebookLM.createNotebookLmNotebook(notebookName);
       } else if (picker) {
-        onStatus("Preparing notebook...", { loading: true });
+        onStatus(ntT("Preparing notebook…"), { loading: true });
         targetNotebook = await picker.resolveTarget();
       } else {
-        throw new Error("Choose a notebook or enter a new name.");
+        throw new Error(ntT("Choose a notebook or enter a new name."));
       }
 
       createdNotebooks.push(targetNotebook);
-      onStatus(`Importing ${chunks[index].length} videos...`, { loading: true });
+      onStatus(chunks[index].length === 1 ? ntT("Importing 1 video…") : ntT("Importing {n} videos…", { n: chunks[index].length }), { loading: true });
 
       const queueItems = chunks[index].map((video, itemIndex) => ({
         id: `yt-selected-${index}-${itemIndex}-${video.url}`,
