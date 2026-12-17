@@ -1,6 +1,6 @@
-# Is NotebookLM Free? Yes: 100 Notebooks, 50 Sources (2026)
+# NotebookLM Free: What You Get & How to Start (2026 Guide)
 
-> Yes, NotebookLM (now Gemini Notebook) is free with a Google account: 100 notebooks and 50 sources each. See what the free plan includes and what Google AI Plus, Pro and Ultra add.
+> NotebookLM (now Gemini Notebook) is free with any Google account: 100 notebooks, 50 sources each, Audio Overviews included. Free vs paid limits, how to start in 2 minutes, and student tips.
 > Source: https://www.notebooktools.com/blog/is-notebooklm-free
 
 ![Is NotebookLM free? Free vs paid plans](https://www.notebooktools.com/assets/blog/is-notebooklm-free.webp)

@@ -11,11 +11,11 @@ Short answer
 
 post-cta
 
-Keep up with NotebookLM without the busywork
+Edit your NotebookLM slides, free
 
-Imports are free. Pro ($49 one-time, lifetime) unlocks the notebooks dashboard, source manager (duplicate scan, Drive refresh), Studio files, blog and carousel makers, snapshots, a prompt library with / commands, and chat export to PDF/Word.
+Open a NotebookLM slide deck PDF in our free editor, change any text, then download an editable PowerPoint. It runs in your browser and nothing is uploaded. The Chrome extension adds one-click import and a notebooks table.
 
-[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [See all NotebookTools features →](https://www.notebooktools.com/features)
+[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Open the free slide editor →](https://www.notebooktools.com/tools/edit-notebooklm-slides)
 
 /post-cta
 

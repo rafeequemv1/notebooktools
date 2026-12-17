@@ -163,11 +163,11 @@ Best for: AI products, enterprise software, research-to-product stories.
 
 post-cta
 
-Pick a slide style in one click
+Edit your NotebookLM slides, free
 
-NotebookTools puts these slide styles inside NotebookLM: type / in the chat and choose one. Then turn the finished deck into a blog post or a LinkedIn carousel.
+Open a NotebookLM slide deck PDF in our free editor, change any text, then download an editable PowerPoint. It runs in your browser and nothing is uploaded. The Chrome extension adds one-click import and a notebooks table.
 
-[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Browse all slide styles →](https://www.notebooktools.com/notebooklm-slide-styles)
+[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Open the free slide editor →](https://www.notebooktools.com/tools/edit-notebooklm-slides)
 
 /post-cta
 

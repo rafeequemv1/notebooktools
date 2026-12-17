@@ -1,6 +1,6 @@
-# ¿NotebookLM es gratuito? Sí: plan gratis vs de pago (2026)
+# NotebookLM gratis: qué incluye y cómo usarlo paso a paso (2026)
 
-> Sí, NotebookLM (ahora Gemini Notebook) es gratis con una cuenta de Google: 100 cuadernos y 50 fuentes en cada uno. Qué incluye el plan gratuito y qué añaden Google AI Plus, Pro y Ultra.
+> NotebookLM (ahora Gemini Notebook) es gratis con tu cuenta de Google: 100 cuadernos y 50 fuentes en cada uno. Cómo usarlo paso a paso, límites gratis vs de pago y consejos para estudiantes.
 > Source: https://www.notebooktools.com/es/es-notebooklm-gratis
 
 ![¿NotebookLM es gratis? Plan gratuito frente a planes de pago](https://www.notebooktools.com/assets/blog/is-notebooklm-free.webp)
@@ -79,11 +79,11 @@ Estudiantes, docentes y la mayoría de los investigadores que trabajan solos est
 3. **Junta fuentes pequeñas.** Diez artículos cortos pegados en un solo Documento de Google cuentan como una fuente.
 4. **Importa en bloque, no una a una.** Ahorras tiempo, aunque no espacios.
 
-La [extensión gratuita NotebookTools](https://www.notebooktools.com/features) te ayuda con cada uno de estos puntos. Muestra un medidor de fuentes en cada cuaderno, detecta fuentes duplicadas (Pro) e importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez. Su [tabla de cuadernos](https://www.notebooktools.com/features/notebooks-hub) también mantiene ordenados tus 100 cuadernos con carpetas y etiquetas.
+La [extensión gratuita NotebookTools](https://www.notebooktools.com/es/features) te ayuda con cada uno de estos puntos. Muestra un medidor de fuentes en cada cuaderno, detecta fuentes duplicadas (Pro) e importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez. Su [tabla de cuadernos](https://www.notebooktools.com/features/notebooks-hub) también mantiene ordenados tus 100 cuadernos con carpetas y etiquetas.
 
 ## Cómo se compara con las herramientas de IA de pago
 
-ChatGPT Plus, Claude Pro y Perplexity Pro cuestan unos $20 al mes cada uno y son asistentes generales. NotebookLM es distinto: responde solo a partir del material que le das, con una cita para cada afirmación, y lo esencial es gratis. Mucha gente paga un asistente general y usa NotebookLM gratis a la vez. Consulta [NotebookLM vs ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) y [NotebookLM vs Gemini](https://www.notebooktools.com/blog/notebooklm-vs-gemini).
+ChatGPT Plus, Claude Pro y Perplexity Pro cuestan unos $20 al mes cada uno y son asistentes generales. NotebookLM es distinto: responde solo a partir del material que le das, con una cita para cada afirmación, y lo esencial es gratis. Mucha gente paga un asistente general y usa NotebookLM gratis a la vez. Consulta [NotebookLM vs ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) y [NotebookLM vs Gemini](https://www.notebooktools.com/es/blog/notebooklm-vs-gemini).
 
 ## Diferencia entre ChatGPT y NotebookLM
 
@@ -95,7 +95,7 @@ ChatGPT es un asistente general que responde con lo que aprendió en su entrenam
 2. Crea un cuaderno y añade un PDF, un enlace o un video de YouTube.
 3. Haz una pregunta, o abre Studio y genera un Resumen de audio.
 
-¿Eres nuevo? Nuestro [tutorial para principiantes](https://www.notebooktools.com/blog/notebooklm-tutorial-beginners) te guía paso a paso por tu primer cuaderno.
+¿Eres nuevo? Nuestro [tutorial para principiantes](https://www.notebooktools.com/es/blog/notebooklm-tutorial-beginners) te guía paso a paso por tu primer cuaderno.
 
 ## Preguntas frecuentes
 

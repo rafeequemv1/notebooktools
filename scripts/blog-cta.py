@@ -16,7 +16,7 @@ from pathlib import Path
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 # Posts that place the markers themselves; the box stays where they put it
-MANUAL = {"is-notebooklm-free"}
+MANUAL = {"is-notebooklm-free", "notebooklm-source-limits", "notebooklm-updates", "notebooklm-vs-gemini"}
 
 
 class TopHeadings(HTMLParser):
@@ -62,7 +62,7 @@ GENERAL = (
 )
 LIMITS = (
     "Make the free plan go further",
-    "NotebookTools shows a source meter on every notebook, finds duplicate sources, and imports links, open tabs and YouTube playlists in one run. Free Chrome extension.",
+    "NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. Pro ($49 once) finds duplicate sources and cleans up notebooks in bulk.",
     ("Manage sources in bulk", "/features/manage-sources"),
 )
 PROMPTS = (
@@ -71,14 +71,16 @@ PROMPTS = (
     ("See the prompt library", "/features/prompts"),
 )
 
+SLIDES = (
+    "Edit your NotebookLM slides, free",
+    "Open a NotebookLM slide deck PDF in our free editor, change any text, then download an editable PowerPoint. It runs in your browser and nothing is uploaded. The Chrome extension adds one-click import and a notebooks table.",
+    ("Open the free slide editor", "/tools/edit-notebooklm-slides"),
+)
+
 TOPICS = {
     "20-notebooklm-prompts": PROMPTS,
     "best-notebooklm-prompts": PROMPTS,
-    "notebooklm-slide-prompts": (
-        "Pick a slide style in one click",
-        "NotebookTools puts these slide styles inside NotebookLM: type / in the chat and choose one. Then turn the finished deck into a blog post or a LinkedIn carousel.",
-        ("Browse all slide styles", "/notebooklm-slide-styles"),
-    ),
+    "notebooklm-slide-prompts": SLIDES,
     "how-to-use-notebooklm-to-study": (
         "Study faster with NotebookTools",
         "Import a whole lecture playlist in one click, keep one notebook per subject, and save answers as clean PDF notes. Free Chrome extension for NotebookLM.",
@@ -102,12 +104,13 @@ TOPICS = {
     "is-notebooklm-free": LIMITS,
     "notebooklm-pricing-plans": LIMITS,
     "notebooklm-source-limits": LIMITS,
-    "notebooklm-review-2026": GENERAL,
-    "notebooklm-vs-chatgpt": GENERAL,
-    "notebooklm-vs-gemini": GENERAL,
+    "notebooklm-review-2026": SLIDES,
+    "notebooklm-vs-chatgpt": SLIDES,
+    "notebooklm-vs-gemini": SLIDES,
     "best-notebooklm-alternatives": GENERAL,
-    "what-is-notebooklm": GENERAL,
-    "notebooklm-tutorial-beginners": GENERAL,
+    "notebooklm-updates": SLIDES,
+    "what-is-notebooklm": SLIDES,
+    "notebooklm-tutorial-beginners": SLIDES,
 }
 
 CHROME_ICON = (

@@ -1,6 +1,6 @@
-# NotebookLM Source Limits (2026): 50 Free, 300 on Pro
+# NotebookLM Source Limit Reached? Limits by Plan + 4 Fixes (2026)
 
-> How many sources can you add to NotebookLM? 50 per notebook and 100 notebooks free; 100 on Google AI Plus, 300 on Pro. File size cap: 500,000 words or 200 MB.
+> Free NotebookLM allows 50 sources per notebook and 100 notebooks; Plus 100, Pro 300, Ultra 500+. What to do when a notebook hits its source limit, file size caps and what counts as a source.
 > Source: https://www.notebooktools.com/blog/notebooklm-source-limits
 
 ![NotebookLM source limits explained (2026)](https://www.notebooktools.com/assets/blog/notebooklm-source-limits.webp)

@@ -10,6 +10,7 @@ Safe to run again.
 from __future__ import annotations
 
 import html
+import sys
 import re
 from pathlib import Path
 
@@ -17,8 +18,8 @@ SITE = Path(__file__).resolve().parent.parent / "website"
 
 META = {
     "index.html": (
-        "NotebookTools: Free Chrome Extension for NotebookLM & Gemini Notebook",
-        "NotebookTools (Notebook Tools) is the free Chrome extension for NotebookLM, now Gemini Notebook: bulk import YouTube, webpages and AI chats, organise notebooks in a table, export answers and more.",
+        "NotebookTools: Free NotebookLM Tools, Slide Editor & YouTube Import",
+        "Free NotebookLM tools in one Chrome extension (now Gemini Notebook): edit NotebookLM slides as PowerPoint, bulk import YouTube, webpages and AI chats, organise notebooks in a table and export answers.",
     ),
     "features/index.html": (
         "NotebookTools Features: Import, Organise & Export for NotebookLM",
@@ -53,8 +54,8 @@ META = {
         "Send the page you're reading to NotebookLM (Gemini Notebook) as a clean source in one click, or add just the text you highlight. Free Chrome extension.",
     ),
     "features/add-youtube.html": (
-        "Add YouTube Videos & Playlists to NotebookLM | NotebookTools",
-        "Import a YouTube video, a whole playlist or a channel into NotebookLM (Gemini Notebook) with one click from the watch page. Free Chrome extension.",
+        "YouTube to NotebookLM: Add Videos & Whole Playlists in 1 Click",
+        "Add a YouTube video, a whole playlist or a channel to NotebookLM (Gemini Notebook) straight from the watch page, no copying links. Free Chrome extension; works with public videos that have captions.",
     ),
     "features/bulk-import.html": (
         "Bulk Import Links, Tabs & Playlists into NotebookLM | NotebookTools",
@@ -101,12 +102,24 @@ META = {
         "Add an X (Twitter) post or a whole thread to NotebookLM (Gemini Notebook) as a clean source in one click. Free Chrome extension.",
     ),
     "blog/is-notebooklm-free.html": (
-        "Is NotebookLM Free? Yes: Free vs Paid Limits Compared (2026)",
-        "Yes, NotebookLM (now Gemini Notebook) is free with a Google account: 100 notebooks and 50 sources each. See what the free plan includes and what Google AI Plus, Pro and Ultra add.",
+        "NotebookLM Free: What You Get & How to Start (2026 Guide)",
+        "NotebookLM (now Gemini Notebook) is free with any Google account: 100 notebooks, 50 sources each, Audio Overviews included. Free vs paid limits, how to start in 2 minutes, and student tips.",
     ),
     "blog/what-is-notebooklm.html": (
         "What Is NotebookLM (“Notebook LLM”)? Google's AI Notebook Explained",
         "NotebookLM, often searched as “Notebook LLM” and now called Gemini Notebook, is Google's free AI notebook: add PDFs, links and videos, then get cited answers, study guides and Audio Overviews.",
+    ),
+    "blog/notebooklm-source-limits.html": (
+        "NotebookLM Source Limit Reached? Limits by Plan + 4 Fixes (2026)",
+        "Free NotebookLM allows 50 sources per notebook and 100 notebooks; Plus 100, Pro 300, Ultra 500+. What to do when a notebook hits its source limit, file size caps and what counts as a source.",
+    ),
+    "blog/youtube-to-notebooklm.html": (
+        'How to Add YouTube Videos to NotebookLM (+ Playlists, 2026)',
+        "Paste a public YouTube link with captions as a source and NotebookLM reads its transcript, so you can summarize and quiz yourself on it. How to add whole playlists and fix videos that won't import.",
+    ),
+    "es/es-notebooklm-gratis.html": (
+        "NotebookLM gratis: qué incluye y cómo usarlo paso a paso (2026)",
+        "NotebookLM (ahora Gemini Notebook) es gratis con tu cuenta de Google: 100 cuadernos y 50 fuentes en cada uno. Cómo usarlo paso a paso, límites gratis vs de pago y consejos para estudiantes.",
     ),
 }
 
@@ -134,7 +147,10 @@ def apply(path: Path, title: str, desc: str) -> bool:
 
 def main() -> None:
     changed = 0
+    only = set(sys.argv[1:])
     for rel, (title, desc) in META.items():
+        if only and rel not in only:
+            continue
         path = SITE / rel
         if not path.exists():
             print("missing", rel)

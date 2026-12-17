@@ -1,6 +1,6 @@
-# Add YouTube Videos & Playlists to NotebookLM | NotebookTools
+# YouTube to NotebookLM: Add Videos & Whole Playlists in 1 Click
 
-> Import a YouTube video, a whole playlist or a channel into NotebookLM (Gemini Notebook) with one click from the watch page. Free Chrome extension.
+> Add a YouTube video, a whole playlist or a channel to NotebookLM (Gemini Notebook) straight from the watch page, no copying links. Free Chrome extension; works with public videos that have captions.
 > Source: https://www.notebooktools.com/features/add-youtube
 
 Feature

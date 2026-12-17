@@ -1,6 +1,6 @@
-# YouTube to NotebookLM: Add Videos & Playlists (2026)
+# How to Add YouTube Videos to NotebookLM (+ Playlists, 2026)
 
-> To add a YouTube video to NotebookLM, paste its link as a source. It must be public with captions. How to add playlists, summarize videos and fix errors.
+> Paste a public YouTube link with captions as a source and NotebookLM reads its transcript, so you can summarize and quiz yourself on it. How to add whole playlists and fix videos that won't import.
 > Source: https://www.notebooktools.com/blog/youtube-to-notebooklm
 
 ![YouTube to NotebookLM: how to add videos and playlists (2026)](https://www.notebooktools.com/assets/blog/youtube-to-notebooklm.webp)
