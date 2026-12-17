@@ -217,6 +217,16 @@ Perplexity Pages, Mem, Notion AI, Elicit, Recall, ChatGPT Projects, with the bes
 
 **How many sources can NotebookLM hold?**
 50 sources per notebook and 100 notebooks on the free plan; 100 sources on Google AI Plus, 300 on Google AI Pro, 500+ on Ultra. Each source up to 500,000 words or 200 MB. "This notebook has reached its source limit" means the notebook is full: delete, merge, split or upgrade. Full guide: https://www.notebooktools.com/blog/notebooklm-source-limits
+- NotebookLM flashcards and quizzes (options, studying, Nov 2026 update, export to Anki/Quizlet/Kahoot): https://www.notebooktools.com/blog/notebooklm-flashcards-quizzes
+- NotebookLM Reports (Briefing Doc, Study Guide, Blog Post, custom formats, export): https://www.notebooktools.com/blog/notebooklm-reports
+- NotebookLM Deep Research and Discover sources (Fast vs Deep Research, limits, import): https://www.notebooktools.com/blog/notebooklm-deep-research
+- Sharing NotebookLM notebooks (Viewer vs Editor, public links, chat view, limits, unsharing): https://www.notebooktools.com/blog/notebooklm-sharing
+- NotebookLM / Gemini Notebook comics (how to make, options, prompts, revise, share): https://www.notebooktools.com/blog/notebooklm-comic
+- NotebookLM interactive sites (make me a site, sharing, prompts): https://www.notebooktools.com/blog/notebooklm-interactive-sites
+- NotebookLM notes (save to note, convert to source, export): https://www.notebooktools.com/blog/notebooklm-notes
+- NotebookLM mobile app (Android, iOS, offline audio, what works vs web): https://www.notebooktools.com/blog/notebooklm-mobile-app
+- NotebookLM notebooks in the Gemini app and Google Docs (Connected App, Gems, study notebooks): https://www.notebooktools.com/blog/notebooklm-gemini-app
+- NotebookLM supported file types and sources (full list, limits, gotchas): https://www.notebooktools.com/blog/notebooklm-source-types
 
 **Where can I get help with NotebookTools?**
 Support: https://www.notebooktools.com/support
