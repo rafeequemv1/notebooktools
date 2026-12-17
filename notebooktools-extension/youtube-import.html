@@ -19,27 +19,27 @@
           </div>
         </header>
 
-        <span class="ntp-label">Add to</span>
-        <input id="notebookSearch" type="search" placeholder="Search notebooks" autocomplete="off" aria-label="Search notebooks">
-        <select id="notebookLmSelect" aria-label="Notebook">
+        <span class="ntp-label" data-tr>Add to</span>
+        <input id="notebookSearch" type="search" placeholder="Search notebooks" autocomplete="off" aria-label="Search notebooks" data-tr-aria-label data-tr-placeholder>
+        <select id="notebookLmSelect" aria-label="Notebook" data-tr-aria-label>
           <option value="">Loading notebooks...</option>
         </select>
-        <input id="newNotebookLmName" type="text" placeholder="Or create a new notebook" aria-label="New notebook name">
+        <input id="newNotebookLmName" type="text" placeholder="Or create a new notebook" aria-label="New notebook name" data-tr-aria-label data-tr-placeholder>
 
         <div id="studioOptions" class="studio-options" hidden>
-          <label for="studioArtifactType">Also create in Studio</label>
-          <select id="studioArtifactType" aria-label="Studio output type"></select>
+          <label for="studioArtifactType" data-tr>Also create in Studio</label>
+          <select id="studioArtifactType" aria-label="Studio output type" data-tr-aria-label></select>
           <label class="embedded-toggle" for="studioOpenTabToggle">
             <input type="checkbox" id="studioOpenTabToggle" checked>
             <span class="embedded-toggle-ui" aria-hidden="true"></span>
-            <span class="embedded-toggle-text">Open notebook in new tab</span>
+            <span class="embedded-toggle-text" data-tr>Open notebook in new tab</span>
           </label>
         </div>
 
         <button class="button ntp-primary" id="importButton" type="button">Send to notebook</button>
 
         <div class="ntp-foot">
-          <button class="text-button" id="refreshButton" type="button">Refresh list</button>
+          <button class="text-button" id="refreshButton" type="button" data-tr>Refresh list</button>
           <a class="text-button" id="openNotebookLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open notebook</a>
         </div>
 
@@ -47,6 +47,7 @@
       </section>
     </main>
 
+    <script src="i18n.js"></script>
     <script src="utils.js"></script>
     <script src="stats.js"></script>
     <script src="notebooklm-client.js"></script>

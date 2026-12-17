@@ -260,7 +260,7 @@
         ? `<p class="nse-warn">${esc(state.error)}</p>`
         : state.sets.length
           ? `<div class="nse-sets">${state.sets.map((s) => { const r = state.read.get(s.id); return `<button type="button" class="nse-set${state.selected === s.id ? " is-on" : ""}" data-set="${esc(s.id)}"><span class="nse-set-ic">${r ? (r.kind === "quiz" ? "?" : "▤") : "•"}</span><span class="nse-set-t">${esc(s.title)}</span>${r ? `<span class="nse-set-n">${r.items.length} ${r.kind === "quiz" ? "questions" : "cards"}</span>` : ""}</button>`; }).join("")}</div>`
-          : `<p class="nse-muted">No flashcards or quizzes in this notebook yet. Make them in NotebookLM's Studio panel, then come back.</p>`;
+          : `<p class="nse-muted">No flashcards or quizzes in this notebook yet. Make them in the Studio panel, then come back.</p>`;
     const fmts = state.set
       ? `<p class="nse-label">Export ${state.set.kind === "quiz" ? "this quiz" : "these flashcards"} to</p><div class="nse-formats">${formats(state.set.kind).map((f) => `<button type="button" class="nse-format" data-format="${f.id}"><b>${esc(f.label)}</b><span>${esc(f.hint)}</span></button>`).join("")}</div>`
       : state.reading ? `<p class="nse-muted">Reading the set…</p>` : state.sets.length ? `<p class="nse-muted">Choose a set above.</p>` : "";

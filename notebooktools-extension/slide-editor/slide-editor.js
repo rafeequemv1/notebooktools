@@ -71,8 +71,8 @@
           <span class="se-chip" id="seProgress" hidden></span>
         </div>
         <div class="se-bar-group">
-          <button type="button" class="se-btn is-icon" data-act="undo" title="Undo (Ctrl+Z)">${ico("undo")}</button>
-          <button type="button" class="se-btn is-icon" data-act="redo" title="Redo (Ctrl+Shift+Z)">${ico("redo")}</button>
+          <button type="button" class="se-btn is-icon" data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)">${ico("undo")}</button>
+          <button type="button" class="se-btn is-icon" data-act="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo (Ctrl+Shift+Z)">${ico("redo")}</button>
           <span class="se-sep"></span>
           <button type="button" class="se-btn" data-act="add-text" title="Add a text box">${ico("text")}<span>Text</span></button>
           <button type="button" class="se-btn" data-pop="shapes" title="Add a shape">${ico("shapes")}<span>Shape</span>${ico("caret", 12)}</button>
@@ -84,7 +84,7 @@
         </div>
         <div class="se-bar-group">
           <button type="button" class="se-btn" data-act="present" title="Present from this slide (F5)">${ico("play")}<span>Present</span></button>
-          <button type="button" class="se-btn is-icon" data-act="full" title="Full-screen editor">${ico("expand")}</button>
+          <button type="button" class="se-btn is-icon" data-act="full" title="Full-screen editor" aria-label="Full-screen editor">${ico("expand")}</button>
           <div class="se-split">
             <button type="button" class="se-btn is-primary" data-act="${PRIMARY.act}">${ico("download")}<span>${PRIMARY.label}</span></button>
             <button type="button" class="se-btn is-primary is-caret" data-act="menu" aria-label="More formats" aria-haspopup="menu">${ico("caret")}</button>
@@ -98,6 +98,7 @@
           </div>
         </div>
       </header>
+      <div class="se-readbar" id="seReadBar" hidden role="progressbar" aria-label="Reading the slides" aria-valuemin="0" aria-valuemax="100"><i></i></div>
       <div class="se-fmt" id="seFmt" role="toolbar" aria-label="Format"></div>
       <div class="se-body">
         <aside class="se-pages" aria-label="Slides">
@@ -246,6 +247,23 @@
   const onWeb = /^https?:$/.test(location.protocol);
   const track = (name, props) => { try { if (onWeb && typeof window.piqo === "function") window.piqo(name, IG ? { ...props, mode: "infographic" } : props); } catch (_e) { /* analytics never breaks the editor */ } };
   const STORE_URL = "https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj";
+  // Website only: a quiet, always-there way to get the editor inside NotebookLM
+  (() => {
+    if (!onWeb) return;
+    const browser = document.documentElement.getAttribute("data-browser") || "chrome";
+    if (browser === "mobile" || browser === "other") return;
+    const after = document.querySelector('#seEditor .se-pages [data-act="add-slide"]');
+    if (!after) return;
+    const a = document.createElement("a");
+    a.className = "se-side-install";
+    a.href = STORE_URL;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.title = "Free extension: an Edit deck button on every slide deck in NotebookLM";
+    a.innerHTML = `<img src="/assets/logo-mark-32.png" alt="" width="20" height="20"><span><b>Edit decks inside NotebookLM</b><small>Free extension · no PDF download</small></span>`;
+    a.addEventListener("click", () => track("Editor install prompt", { action: "sidebar" }));
+    after.after(a);
+  })();
   // After a download on the website: the extension puts this editor inside NotebookLM
   function installPrompt(kind) {
     if (!onWeb || document.querySelector(".se-install")) return;
@@ -261,10 +279,18 @@
     card.className = "se-install";
     card.setAttribute("role", "status");
     card.innerHTML = `
-      <img src="/assets/logo-mark-32.png" alt="" width="28" height="28">
       <div class="se-install-text">
-        <p class="se-install-title">${what} Next time, skip the PDF download.</p>
-        <p>With the free NotebookTools extension, an <b>Edit deck</b> button appears on every slide deck in NotebookLM and opens it straight in this editor, with your edits saved. It also adds one-click import and flashcard export.</p>
+        <p class="se-install-kicker">${what}</p>
+        <p class="se-install-title">Next deck: one click in NotebookLM, no PDF</p>
+        <div class="se-install-demo" aria-hidden="true">
+          <span class="se-install-deck"><i></i><b>Slide deck</b><small>12 slides</small></span>
+          <span class="se-install-edit">${ico("text", 14)} Edit deck</span>
+        </div>
+        <ul class="se-install-points">
+          <li>An <b>Edit deck</b> button on every NotebookLM slide deck</li>
+          <li>Opens here already read, with your edits saved</li>
+          <li>Free · no account needed</li>
+        </ul>
         <div class="se-install-actions">
           <a class="se-btn is-primary" href="${STORE_URL}" target="_blank" rel="noopener noreferrer" data-install="go">${browser === "edge" ? "Add to Edge, free" : "Add to Chrome, free"}</a>
           <button type="button" class="se-btn" data-install="later">Not now</button>
@@ -651,18 +677,19 @@
     track("Slide deck opened", { slides: deck.slides.length, from: files.some((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) ? "pdf" : "images", ocr: ocr ? "on" : "off" });
     renderAll();
     scheduleSave(200);
-    status(ocr ? "Reading the text on each slide. You can start editing slides that are ready." : "Opened. Text stays part of the slide image.");
+    status(ocr ? "Reading the text on each slide. A slide is ready to edit as soon as its spinner goes; the rest follow in order." : "Opened. Text stays part of the slide image.");
+    const reading = ocr ? startReading(deck.slides.length) : null;
     deck.slides.forEach((s, i) => {
       queue = queue.then(async () => {
         if (!deck.slides.includes(s)) return;
         if (!ocr) {
           S.skipAnalysis(s);
         } else {
-          showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length}`);
+          reading?.update(i, 0);
           s.status = "working";
           markScanning();
           try {
-            await S.analyze(s, (p) => showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length} · ${Math.round(p * 100)}%`), readOpts(objectsOn));
+            await S.analyze(s, (p) => reading?.update(i, p), readOpts(objectsOn));
           } catch (_error) {
             S.skipAnalysis(s);
             s.status = "error";
@@ -677,6 +704,7 @@
         }
         if (i === deck.slides.length - 1) {
           showProgress("");
+          reading?.finish();
           const failed = deck.slides.filter((x) => x.status === "error").length;
           if (ocr) track("Slide deck read", { slides: deck.slides.length, failed, seconds: Math.round((Date.now() - readStart) / 1000) });
           const textCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.type === "text").length, 0);
@@ -717,6 +745,52 @@
   function markScanning() {
     deck.slides.forEach((x, i) => $(`.se-thumb[data-slide="${i}"]`)?.classList.toggle("is-scanning", x.status === "working"));
     $("#seStage")?.classList.toggle("is-scanning", deck.slides[cur]?.status === "working");
+  }
+
+  // Reading progress for the whole deck: a bar under the top bar, overall
+  // percent, time left, and how many slides are ready to edit. Also records
+  // people who leave before reading finishes, so the wait can be measured.
+  let activeReading = null;
+  function startReading(total) {
+    activeReading?.finish(true);
+    const bar = $("#seReadBar");
+    const started = Date.now();
+    let done = 0, last = 0, left = false, finished = false;
+    const onHide = () => {
+      if (document.visibilityState !== "hidden" || left || finished) return;
+      left = true;
+      track("Slide deck read abandoned", { slides: total, ready: done, percent: Math.round(last * 100), seconds: Math.round((Date.now() - started) / 1000) });
+    };
+    document.addEventListener("visibilitychange", onHide);
+    bar.hidden = false;
+    const r = {
+      update(i, p) {
+        done = i;
+        const overall = Math.min(1, (i + Math.max(0, Math.min(1, p))) / total);
+        last = overall;
+        bar.firstElementChild.style.width = `${Math.max(2, overall * 100)}%`;
+        bar.setAttribute("aria-valuenow", String(Math.round(overall * 100)));
+        const secs = (Date.now() - started) / 1000;
+        let eta = "";
+        if (overall > 0.06 && secs > 3) {
+          const rem = Math.round((secs / overall) * (1 - overall));
+          eta = rem < 5 ? " · almost done" : rem < 60 ? ` · about ${Math.ceil(rem / 5) * 5}s left` : ` · about ${Math.round(rem / 60)} min left`;
+        }
+        const ready = i > 0 ? ` · ${i} ready to edit` : "";
+        showProgress(`Reading text ${Math.round(overall * 100)}%${eta}${ready}`);
+      },
+      finish(silent) {
+        finished = true;
+        document.removeEventListener("visibilitychange", onHide);
+        bar.hidden = true;
+        bar.firstElementChild.style.width = "0";
+        if (activeReading === r) activeReading = null;
+        if (silent) return;
+      }
+    };
+    activeReading = r;
+    r.update(0, 0);
+    return r;
   }
 
   function showProgress(text) {
@@ -1491,7 +1565,7 @@
         <p class="se-pop-title">Layer</p>
         ${item("front", "front", "Bring to front", "Ctrl+Shift+]")}${item("forward", "forward", "Bring forward", "Ctrl+]")}${item("backward", "backward", "Send backward", "Ctrl+[")}${item("back", "back", "Send to back", "Ctrl+Shift+[")}
         <p class="se-pop-sub">Line up with the slide</p>
-        <div class="se-row">${[["al-l", "alL", "Left"], ["al-c", "alC", "Centre"], ["al-r", "alR", "Right"], ["al-t", "alT", "Top"], ["al-m", "alM", "Middle"], ["al-b", "alB", "Bottom"]].map(([a, ic, l]) => `<button type="button" class="se-btn is-icon" data-act="${a}" title="Align ${l.toLowerCase()} on slide">${ico(ic)}</button>`).join("")}</div>`;
+        <div class="se-row">${[["al-l", "alL", "Left"], ["al-c", "alC", "Centre"], ["al-r", "alR", "Right"], ["al-t", "alT", "Top"], ["al-m", "alM", "Middle"], ["al-b", "alB", "Bottom"]].map(([a, ic, l]) => `<button type="button" class="se-btn is-icon" data-act="${a}" title="Align ${l.toLowerCase()} on slide" aria-label="Align ${l.toLowerCase()} on slide">${ico(ic)}</button>`).join("")}</div>`;
       popFor = { kind, btn };
     }
     if (kind === "translate") {
@@ -1567,9 +1641,9 @@
   const tail = (el) => `
     <span class="se-fmt-fill"></span>
     <button type="button" class="se-btn" data-pop="arrange" title="Layer order and alignment">${ico("layers")}<span>Arrange</span></button>
-    <button type="button" class="se-btn is-icon${el.locked ? " is-on" : ""}" data-act="lock" title="${el.locked ? "Unlock" : "Lock position"} (Ctrl+L)">${ico(el.locked ? "lock" : "unlock")}</button>
-    <button type="button" class="se-btn is-icon" data-act="dup" title="Duplicate (Ctrl+D)">${ico("copy")}</button>
-    <button type="button" class="se-btn is-icon is-danger" data-act="del" title="Delete (Del)">${ico("trash")}</button>`;
+    <button type="button" class="se-btn is-icon${el.locked ? " is-on" : ""}" data-act="lock" title="${el.locked ? "Unlock" : "Lock position"} (Ctrl+L)" aria-label="${el.locked ? "Unlock" : "Lock position"} (Ctrl+L)">${ico(el.locked ? "lock" : "unlock")}</button>
+    <button type="button" class="se-btn is-icon" data-act="dup" title="Duplicate (Ctrl+D)" aria-label="Duplicate (Ctrl+D)">${ico("copy")}</button>
+    <button type="button" class="se-btn is-icon is-danger" data-act="del" title="Delete (Del)" aria-label="Delete (Del)">${ico("trash")}</button>`;
   const outline = (el) => `
     ${colorBtn("stroke", "Outline colour", el.strokeWidth ? el.stroke : "none", ico("rect"), "outline")}
     <label class="se-mini" title="Outline width">${ico("minus")}<select data-prop="strokeWidth" aria-label="Outline width">${opts(WIDTHS, Number(el.strokeWidth || 0), (v) => (v ? `${v} pt` : "None"))}</select></label>`;
@@ -1595,9 +1669,9 @@
       fmt.innerHTML = `
         <select class="se-font" data-prop="fontFamily" aria-label="Font" style="font-family:${S.cssFamily(el.fontFamily)}">${FONTS.map((f) => `<option${f === el.fontFamily ? " selected" : ""} style="font-family:${S.cssFamily(f)}">${f}</option>`).join("")}</select>
         <span class="se-num">
-          <button type="button" class="se-btn is-icon" data-act="size-down" title="Smaller (Ctrl+Shift+<)">${ico("minus", 14)}</button>
+          <button type="button" class="se-btn is-icon" data-act="size-down" title="Smaller (Ctrl+Shift+<)" aria-label="Smaller (Ctrl+Shift+<)">${ico("minus", 14)}</button>
           <input type="number" min="6" max="400" value="${Math.round(el.fontSize)}" data-prop="fontSize" aria-label="Font size">
-          <button type="button" class="se-btn is-icon" data-act="size-up" title="Bigger (Ctrl+Shift+>)">${ico("plus", 14)}</button>
+          <button type="button" class="se-btn is-icon" data-act="size-up" title="Bigger (Ctrl+Shift+>)" aria-label="Bigger (Ctrl+Shift+>)">${ico("plus", 14)}</button>
         </span>
         <span class="se-sep"></span>
         ${tog("toggle", "bold", el.bold, "Bold (Ctrl+B)", "<b>B</b>")}
@@ -1729,7 +1803,7 @@
         </div></div>` : ""}
       <div class="se-field"><span>Opacity · ${Math.round((el.opacity ?? 1) * 100)}%</span><input type="range" min="5" max="100" value="${Math.round((el.opacity ?? 1) * 100)}" data-prop="opacity" aria-label="Opacity"></div>
       <div class="se-field"><span>Line up with the slide</span>
-        <div class="se-row">${[["al-l", "alL", "left"], ["al-c", "alC", "centre"], ["al-r", "alR", "right"], ["al-t", "alT", "top"], ["al-m", "alM", "middle"], ["al-b", "alB", "bottom"]].map(([a, ic, l]) => `<button type="button" class="se-btn is-icon se-boxed" data-act="${a}" title="Align ${l} on slide">${ico(ic)}</button>`).join("")}</div>
+        <div class="se-row">${[["al-l", "alL", "left"], ["al-c", "alC", "centre"], ["al-r", "alR", "right"], ["al-t", "alT", "top"], ["al-m", "alM", "middle"], ["al-b", "alB", "bottom"]].map(([a, ic, l]) => `<button type="button" class="se-btn is-icon se-boxed" data-act="${a}" title="Align ${l} on slide" aria-label="Align ${l} on slide">${ico(ic)}</button>`).join("")}</div>
       </div>`;
   }
 

@@ -339,7 +339,7 @@ async function getNotebookLmTokens(options = {}) {
       response = await fetch(url.toString(), { credentials: "include", redirect: "follow" });
     } catch (_error) {
       lastError = lastError || new Error(
-        "Can't reach Gemini Notebook. Check your internet connection, or allow notebook.google.com if an ad blocker or firewall is active."
+        "Can't reach NotebookLM. Check your internet connection, or allow notebook.google.com if an ad blocker or firewall is active."
       );
       continue;
     }
@@ -355,21 +355,21 @@ async function getNotebookLmTokens(options = {}) {
     if (/accounts\.google\.com$/.test(finalHost)) {
       lastError = new Error(
         authUser !== null
-          ? "This Google account isn't signed in to Gemini Notebook. Open notebook.google.com, sign in, then refresh."
-          : "Sign in to Gemini Notebook (notebook.google.com) in this browser, then refresh."
+          ? "This Google account isn't signed in to NotebookLM. Open notebook.google.com, sign in, then refresh."
+          : "Sign in to NotebookLM (notebook.google.com) in this browser, then refresh."
       );
       continue;
     }
 
     if (!response.ok) {
-      lastError = lastError || new Error(`Open Gemini Notebook and sign in before importing (status ${response.status}).`);
+      lastError = lastError || new Error(`Open NotebookLM and sign in before importing (status ${response.status}).`);
       continue;
     }
 
     const html = await response.text();
 
     if (!extractNotebookLmBootstrapValue("SNlM0e", html)) {
-      lastError = lastError || new Error("Could not read the Gemini Notebook session. Open notebook.google.com once, then try again.");
+      lastError = lastError || new Error("Could not read the NotebookLM session. Open notebook.google.com once, then try again.");
       continue;
     }
 
@@ -378,7 +378,7 @@ async function getNotebookLmTokens(options = {}) {
   }
 
   if (!page) {
-    throw lastError || new Error("Open Gemini Notebook and sign in before importing.");
+    throw lastError || new Error("Open NotebookLM and sign in before importing.");
   }
 
   rememberNotebookLmOrigin(page.origin);
@@ -395,7 +395,7 @@ async function getNotebookLmTokens(options = {}) {
   }
 
   if (!atToken || !blToken) {
-    throw new Error("Could not read the Gemini Notebook session. Refresh notebook.google.com once, then try again.");
+    throw new Error("Could not read the NotebookLM session. Refresh notebook.google.com once, then try again.");
   }
 
   const tokens = {

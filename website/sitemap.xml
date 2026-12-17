@@ -264,6 +264,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/privacy"/>
   </url>
   <url>
+    <loc>https://www.notebooktools.com/terms</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/terms"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/refunds</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/refunds"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/refunds"/>
+  </url>
+  <url>
     <loc>https://www.notebooktools.com/features</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>

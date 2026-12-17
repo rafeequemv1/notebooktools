@@ -1139,6 +1139,12 @@ select:focus {
   gap: 10px;
   justify-content: space-between;
   padding: 10px 0;
+  /* Undo the global form-label style (uppercase, 14px top margin). */
+  color: var(--nt-ink);
+  font-size: inherit;
+  letter-spacing: normal;
+  margin: 0;
+  text-transform: none;
 }
 
 .settings-toggle-copy {
@@ -1165,6 +1171,23 @@ select:focus {
   flex-shrink: 0;
   height: 16px;
   width: 16px;
+}
+
+/* Import buttons on websites: short site names, two per row. */
+.settings-toggle-list.settings-toggle-grid {
+  column-gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.settings-toggle-grid .settings-toggle-row {
+  min-height: 0;
+  padding: 8px 0;
+}
+
+.settings-toggle-grid .settings-toggle-label {
+  margin: 0;
+  padding: 0;
 }
 
 /* Account card (account-ui.js) */
@@ -2006,3 +2029,17 @@ html.is-popup .sidepanel-tabs {
 .acct-google:disabled { cursor: default; opacity: 0.6; }
 .acct-or { align-items: center; color: var(--nt-muted, #80868b); display: flex; font-size: 12px; gap: 10px; }
 .acct-or::before, .acct-or::after { background: rgba(128, 128, 128, 0.3); content: ""; flex: 1; height: 1px; }
+
+.settings-backup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.settings-backup-row .button {
+  flex: 1 1 0;
+  margin: 0;
+  min-height: 34px;
+  width: auto;
+}

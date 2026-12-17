@@ -1,3 +1,8 @@
+// Translate by English text (i18n.js)
+const T = (text, subs) => NotebookToolsI18n.tr(text, subs);
+// Studio output names in a sentence: lower case in English only
+const escT = (text, subs) => T(text, subs).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const lcName = (label) => (NotebookToolsI18n.getLanguage() === "en" ? String(label).toLowerCase() : T(label));
 const params = new URLSearchParams(window.location.search);
 // Shown as the toolbar dropdown (?popup=1). The background may have pointed
 // the dropdown at a URL with extra options (a tab to open); reset it so the
@@ -100,32 +105,32 @@ const googleAccount = (() => {
 
   function renderButton() {
     const acc = current();
-    const name = acc ? accountsApi.label(acc) : loading ? "Checking…" : "Not signed in to Google";
+    const name = acc ? accountsApi.label(acc) : loading ? T("Checking…") : T("Not signed in to Google");
     button.innerHTML = `${acc ? avatar(acc) : `<span class="sp-gacct-avatar is-empty" aria-hidden="true">?</span>`}<span class="sp-gacct-btn-email">${escHtml(name)}</span>${CARET}`;
-    button.title = `Google account used for NotebookLM: ${name}`;
+    button.title = T("Google account used for NotebookLM: {name}", { name });
     button.setAttribute("aria-label", button.title);
   }
 
   function renderMenu() {
     const acc = current();
     menu.innerHTML = `
-      <div class="sp-gacct-head">Google account for NotebookLM</div>
-      <p class="sp-gacct-note">Which Google account's notebooks you see and add to. Separate from your NotebookTools sign-in.</p>
+      <div class="sp-gacct-head">${escHtml(T("Google account for NotebookLM"))}</div>
+      <p class="sp-gacct-note">${escHtml(T("Which Google account's notebooks you see and add to. Separate from your NotebookTools sign-in."))}</p>
       ${accounts.length ? accounts.map((a) => `
         <button type="button" class="sp-gacct-item${a === acc ? " is-active" : ""}" role="menuitemradio" aria-checked="${a === acc}" data-auth-user="${escHtml(a.authUser)}">
           ${avatar(a, " is-sm")}
           <span class="sp-gacct-text"><span class="sp-gacct-email">${escHtml(accountsApi.label(a))}</span>
-          ${a === acc ? `<span class="sp-gacct-sub">In use</span>` : ""}</span>
+          ${a === acc ? `<span class="sp-gacct-sub">${escHtml(T("In use"))}</span>` : ""}</span>
           ${a === acc ? `<svg class="sp-gacct-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>` : ""}
-        </button>`).join("") : `<p class="sp-gacct-empty">${loading ? "Looking for accounts…" : "No signed-in Google account can open NotebookLM. Sign in first."}</p>`}
+        </button>`).join("") : `<p class="sp-gacct-empty">${escHtml(loading ? T("Looking for accounts…") : T("No signed-in Google account can open NotebookLM. Sign in first."))}</p>`}
       <div class="sp-gacct-sep"></div>
       <button type="button" class="sp-gacct-item is-action" role="menuitem" data-add-account>
         <span class="sp-gacct-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M19 8v6M16 11h6"/></svg></span>
-        <span class="sp-gacct-text">Add another Google account</span>
+        <span class="sp-gacct-text">${escHtml(T("Add another Google account"))}</span>
       </button>
       <button type="button" class="sp-gacct-item is-action" role="menuitem" data-refresh-accounts${loading ? " disabled" : ""}>
         <span class="sp-gacct-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></span>
-        <span class="sp-gacct-text">${loading ? "Checking accounts…" : "Refresh account list"}</span>
+        <span class="sp-gacct-text">${escHtml(loading ? T("Checking accounts…") : T("Refresh account list"))}</span>
       </button>`;
   }
 
@@ -217,7 +222,13 @@ if (IS_POPUP) {
   if (bulkPanel) {
     const note = document.createElement("p");
     note.className = "sp-popup-note";
-    note.innerHTML = 'Keep this open while it imports, or <button type="button" class="sp-link-btn">open it in its own window</button>.';
+    // "{link}" marks where the button goes in the translated sentence
+    const [before, after = ""] = T("Keep this open while it imports, or {link}.").split("{link}");
+    const link = document.createElement("button");
+    link.type = "button";
+    link.className = "sp-link-btn";
+    link.textContent = T("open it in its own window");
+    note.append(before, link, after);
     note.querySelector("button").addEventListener("click", popOut);
     bulkPanel.append(note);
   }
@@ -247,15 +258,15 @@ async function startSnapshot() {
     if (!tab?.id || tab.url?.startsWith(chrome.runtime.getURL(""))) {
       [tab] = await chrome.tabs.query({ active: true, windowType: "normal" });
     }
-    if (!tab?.id) throw new Error("Click the page you want to capture first.");
-    if (!NotebookToolsSnapshotStore.isCapturableUrl(tab.url)) throw new Error("This page can't be captured. Open a regular website tab first.");
+    if (!tab?.id) throw new Error(T("Click the page you want to capture first."));
+    if (!NotebookToolsSnapshotStore.isCapturableUrl(tab.url)) throw new Error(T("This page can't be captured. Open a regular website tab first."));
     const response = await chrome.runtime.sendMessage({ type: "notebooktools-start-snapshot-overlay", tabId: tab.id });
-    if (!response?.ok) throw new Error(response?.error || "Could not start the capture.");
+    if (!response?.ok) throw new Error(response?.error || T("Could not start the capture."));
     await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
     if (IS_POPUP) window.close();
-    else show("Drag on the page to capture an area.", "success");
+    else show(T("Drag on the page to capture an area."), "success");
   } catch (error) {
-    show(error.message || "Could not start the capture.");
+    show(error.message || T("Could not start the capture."));
   }
 }
 
@@ -293,16 +304,16 @@ async function addOpenTabs() {
   const button = document.querySelector("#tabBulk");
   try {
     const items = await openWebsiteTabs();
-    if (!items.length) throw new Error("No website tabs to add in this window.");
+    if (!items.length) throw new Error(T("No website tabs to add in this window."));
     await NotebookToolsSourceLimits.assertCanImport({ ...importNotebookState, adding: items.length });
     addingTabs = true;
     if (button) button.disabled = true;
-    setStatus(`Adding ${items.length} tab${items.length === 1 ? "" : "s"}…`, { loading: true });
+    setStatus(items.length === 1 ? T("Adding 1 tab…") : T("Adding {n} tabs…", { n: items.length }), { loading: true });
     const target = await picker.resolveTarget();
     const summary = await NotebookToolsBulkRunner.run({
       items,
       notebookId: target.id,
-      onProgress: ({ index }) => setStatus(`Adding tab ${index + 1} of ${items.length}… keep this open until it's done.`, { loading: true })
+      onProgress: ({ index }) => setStatus(T("Adding tab {i} of {n}… keep this open until it's done.", { i: index + 1, n: items.length }), { loading: true })
     });
     document.querySelector("#newNotebookLmName").value = "";
     await picker.refresh({ silent: true });
@@ -311,11 +322,11 @@ async function addOpenTabs() {
       document.dispatchEvent(new CustomEvent("notebooktools-target", { detail: { id: target.id } }));
       showOpenNotebook(target.id);
     }
-    const failed = summary.failed ? `, ${summary.failed} couldn't be added` : "";
-    const limit = summary.stoppedByLimit ? " The notebook is full (source limit)." : "";
-    setStatus(`Added ${summary.success} of ${items.length} tab${items.length === 1 ? "" : "s"}${failed}.${limit}`, summary.failed || summary.stoppedByLimit ? { type: "error" } : { done: true });
+    const failed = summary.failed ? ` ${T("{n} couldn't be added.", { n: summary.failed })}` : "";
+    const limit = summary.stoppedByLimit ? ` ${T("The notebook is full (source limit).")}` : "";
+    setStatus(`${T("Added {done} of {n} tabs.", { done: summary.success, n: items.length })}${failed}${limit}`, summary.failed || summary.stoppedByLimit ? { type: "error" } : { done: true });
   } catch (error) {
-    setStatus(error.message || "Could not add your tabs.", { type: "error" });
+    setStatus(error.message || T("Could not add your tabs."), { type: "error" });
   } finally {
     addingTabs = false;
     if (button) button.disabled = false;
@@ -328,15 +339,15 @@ async function refreshSnapshotCount() {
   const list = await NotebookToolsSnapshotStore.list?.().catch(() => []) || [];
   badge.hidden = !list.length;
   badge.textContent = String(list.length);
-  badge.title = `${list.length} snapshot${list.length === 1 ? "" : "s"} waiting. Review and send them from Snapshots on your notebook page.`;
+  badge.title = `${list.length === 1 ? T("1 snapshot waiting.") : T("{n} snapshots waiting.", { n: list.length })} ${T("Review and send them from Snapshots on your notebook page.")}`;
 }
 
 function markProTabs() {
   const snap = document.querySelector("#tabSnapshots");
-  if (snap && !snap.querySelector(".sp-pro-tag")) snap.insertAdjacentHTML("beforeend", ' <span class="sp-pro-tag" title="Pro feature">Pro</span>');
+  if (snap && !snap.querySelector(".sp-pro-tag")) snap.insertAdjacentHTML("beforeend", ` <span class="sp-pro-tag" title="${escT("Pro feature")}">Pro</span>`);
   panelTabs.forEach((tab) => {
     if (PRO_PANELS[tab.dataset.panel] && !tab.querySelector(".sp-pro-tag")) {
-      tab.insertAdjacentHTML("beforeend", ' <span class="sp-pro-tag" title="Pro feature">Pro</span>');
+      tab.insertAdjacentHTML("beforeend", ` <span class="sp-pro-tag" title="${escT("Pro feature")}">Pro</span>`);
     }
   });
 }
@@ -357,11 +368,14 @@ let importNotebookState = { notebookId: "", isNewNotebook: false, cachedSourceCo
 let youtubeBatchActive = false;
 let youtubeBatchLoading = false;
 
+// Getters, so they follow the current language
 const MODE_LABELS = {
-  webpage: "Add page to notebook",
-  youtube: "Add video to notebook",
-  text: "Add text to notebook"
+  get webpage() { return T("Add page to notebook"); },
+  get youtube() { return T("Add video to notebook"); },
+  get text() { return T("Add text to notebook"); }
 };
+const importLabel = () => MODE_LABELS[activeMode] || T("Import");
+const importSelectedLabel = (n) => (n === 1 ? T("Import 1 selected video") : T("Import {n} selected videos", { n }));
 
 const picker = NotebookToolsPicker.create({
   searchInput: document.querySelector("#notebookSearch"),
@@ -424,8 +438,8 @@ function updateYouTubeImportButton() {
 
   const selected = NotebookToolsYouTubeBatchPreview.selectedCount();
   importButton.textContent = selected
-    ? `Import ${selected} selected video${selected === 1 ? "" : "s"}`
-    : "Select videos to import";
+    ? importSelectedLabel(selected)
+    : T("Select videos to import");
   importButton.disabled = youtubeBatchLoading || !selected;
 }
 
@@ -452,7 +466,7 @@ async function refreshYouTubeBatchPreview({ force = false } = {}) {
   youtubeBatchPanel?.removeAttribute("hidden");
   youtubeBatchLoading = true;
   renderYouTubeBatchPreview();
-  setStatus("Loading playlist videos...", { loading: true });
+  setStatus(T("Loading playlist videos…"), { loading: true });
 
   try {
     const result = await NotebookToolsYouTubeBatchPreview.loadFromActiveTab({ force });
@@ -469,12 +483,12 @@ async function refreshYouTubeBatchPreview({ force = false } = {}) {
 
     renderYouTubeBatchPreview();
     refreshImportLimitNote();
-    setStatus(`${NotebookToolsYouTubeBatchPreview.getVideos().length} videos loaded. Uncheck any you do not want.`);
+    setStatus(T("Videos loaded: {n}. Uncheck any you do not want.", { n: NotebookToolsYouTubeBatchPreview.getVideos().length }));
   } catch (error) {
     youtubeBatchPanel?.setAttribute("hidden", "");
     youtubeBatchActive = false;
     NotebookToolsYouTubeBatchPreview.reset();
-    setStatus(error.message || "Could not load playlist videos.", { type: "error" });
+    setStatus(error.message || T("Could not load playlist videos."), { type: "error" });
     updateModeUi();
   } finally {
     youtubeBatchLoading = false;
@@ -500,12 +514,12 @@ function showOpenNotebook(notebookId, artifactId = "", artifactLabel = "") {
   openNotebookLink.hidden = false;
 
   if (artifactId && NotebookToolsStore.notebookArtifactUrl) {
-    openNotebookLink.textContent = `Open ${(artifactLabel || "output").toLowerCase()}`;
+    openNotebookLink.textContent = T("Open {thing}", { thing: lcName(artifactLabel || "output") });
     openNotebookLink.href = NotebookToolsStore.notebookArtifactUrl(notebookId, artifactId);
     return;
   }
 
-  openNotebookLink.textContent = "Open notebook";
+  openNotebookLink.textContent = T("Open notebook");
   openNotebookLink.href = `https://notebook.google.com/notebook/${encodeURIComponent(notebookId)}`;
 }
 
@@ -554,14 +568,12 @@ function updateStudioSectionVisibility() {
   }
 
   if (hintEl) {
-    if (!visible) {
-      hintEl.textContent = "Import this page and create a NotebookLM studio output.";
-    } else if (available) {
-      hintEl.textContent = "Import this page and create a NotebookLM studio output.";
+    if (!visible || available) {
+      hintEl.textContent = T("Import this page and create a Studio output in one go.");
     } else if (activeMode === "youtube") {
-      hintEl.textContent = "Open a YouTube watch page to use Studio.";
+      hintEl.textContent = T("Open a YouTube watch page to use Studio.");
     } else {
-      hintEl.textContent = "Open an article, blog, or PDF page to use Studio.";
+      hintEl.textContent = T("Open an article, blog, or PDF page to use Studio.");
     }
   }
 }
@@ -591,7 +603,7 @@ function setActivePanel(panelName) {
   if (viewbar) {
     viewbar.hidden = panelName === "import";
     const title = document.querySelector("#spViewbarTitle");
-    if (title) title.textContent = panelName === "snapshots" ? "Snapshots" : "Bulk import";
+    if (title) title.textContent = panelName === "snapshots" ? T("Snapshots") : T("Bulk import");
   }
   document.documentElement.dataset.view = panelName;
 
@@ -637,19 +649,19 @@ function setActivePanel(panelName) {
 
   if (panelName === "import") {
     pageContext.textContent = activeMode === "youtube"
-      ? "YouTube video"
+      ? T("YouTube video")
       : activeMode === "text"
-        ? "Selected text"
-        : "Current webpage";
+        ? T("Selected text")
+        : T("Current webpage");
     void refreshYouTubeBatchPreview();
   } else if (panelName === "bulk") {
-    pageContext.textContent = "Bulk import queue";
+    pageContext.textContent = T("Bulk import queue");
 
     if (bulkMounted && window.NotebookToolsBulkImportUI?.refreshYouTubeHint) {
       NotebookToolsBulkImportUI.refreshYouTubeHint();
     }
   } else if (panelName === "snapshots") {
-    pageContext.textContent = "Capture & send screenshots";
+    pageContext.textContent = T("Capture & send screenshots");
   }
 }
 
@@ -662,8 +674,8 @@ async function loadPendingText() {
   pendingText = stored.pendingTextImport || null;
 
   if (!pendingText?.text) {
-    pageContext.textContent = "No text selected";
-    sourcePreview.textContent = "Highlight text on a page, then right-click → Add to NotebookLM.";
+    pageContext.textContent = T("No text selected");
+    sourcePreview.textContent = T("Highlight text on a page, then right-click → Add to NotebookLM.");
     return;
   }
 
@@ -672,7 +684,7 @@ async function loadPendingText() {
   }
 
   activeMode = "text";
-  pageContext.textContent = "Selected text";
+  pageContext.textContent = T("Selected text");
   sourcePreview.textContent = pendingText.text.slice(0, 140) + (pendingText.text.length > 140 ? "..." : "");
 }
 
@@ -682,7 +694,7 @@ function updateModeUi() {
     button.hidden = button.dataset.mode === "text" && !pendingText?.text;
   }
 
-  importButton.textContent = MODE_LABELS[activeMode] || "Import";
+  importButton.textContent = importLabel();
   importButton.disabled = false;
 
   if (activeMode === "youtube" && youtubeBatchActive) {
@@ -701,14 +713,14 @@ function updateModeUi() {
   if (activeMode === "youtube") {
     sourcePreview.textContent = youtubeUrl
       ? (activeTab?.title || youtubeUrl)
-      : "Open a YouTube video to import it.";
+      : T("Open a YouTube video to import it.");
     updateStudioSectionVisibility();
     return;
   }
 
   sourcePreview.textContent = webpageUrl
     ? (activeTab?.title || webpageUrl)
-    : "Open any webpage to import it as a NotebookLM source.";
+    : T("Open any webpage to import it as a NotebookLM source.");
 
   updateStudioSectionVisibility();
 }
@@ -719,12 +731,12 @@ function setActiveMode(mode) {
   }
 
   if (mode === "youtube" && !NotebookToolsStore.isYouTubeUrl(activeTab?.url || "")) {
-    setStatus("Open a YouTube video first.", { type: "error" });
+    setStatus(T("Open a YouTube video first."), { type: "error" });
     return;
   }
 
   if (mode === "webpage" && !NotebookToolsStore.normalizeWebpageUrl(activeTab?.url || "")) {
-    setStatus("This page cannot be imported as a webpage.", { type: "error" });
+    setStatus(T("This page cannot be imported as a webpage."), { type: "error" });
     return;
   }
 
@@ -745,15 +757,15 @@ function setActiveMode(mode) {
 async function runStudioImport() {
   const artifactType = NotebookToolsStudioImport.getSelectedArtifactType(studioArtifactType);
   const artifactLabel = NotebookToolsStudioImport.getArtifactLabel(artifactType);
-  const idleLabel = `Create ${artifactLabel.toLowerCase()}`;
+  const idleLabel = T("Create {thing}", { thing: lcName(artifactLabel) });
 
   NotebookToolsUI.setImportButtonState(studioButton, true, idleLabel);
   picker.setBusy(true);
-  setStatus(`Preparing ${artifactLabel.toLowerCase()}...`, { loading: true });
+  setStatus(T("Preparing {thing}…", { thing: lcName(artifactLabel) }), { loading: true });
 
   try {
     if (!isStudioAvailable()) {
-      throw new Error("Studio is not available for this page.");
+      throw new Error(T("Studio is not available for this page."));
     }
 
     await NotebookToolsSourceLimits.assertCanImport({
@@ -769,7 +781,7 @@ async function runStudioImport() {
         : NotebookToolsStore.normalizeWebpageUrl(activeTab?.url || "");
 
     if (!sourceUrl) {
-      throw new Error(kind === "youtube" ? "Open a YouTube video first." : "This page cannot be imported.");
+      throw new Error(kind === "youtube" ? T("Open a YouTube video first.") : T("This page cannot be imported."));
     }
 
     showOpenNotebook(targetNotebook.id);
@@ -802,9 +814,9 @@ async function runStudioImport() {
       targetNotebook.id,
       result.artifact.id
     );
-    setStatus(`${result.artifactLabel} ready.`, { done: true });
+    setStatus(T("Ready: {thing}", { thing: T(result.artifactLabel) }), { done: true });
   } catch (error) {
-    setStatus(error.message || "Studio import failed.", { type: "error" });
+    setStatus(error.message || T("Studio import failed."), { type: "error" });
   } finally {
     NotebookToolsUI.setImportButtonState(studioButton, false, idleLabel);
     picker.setBusy(false);
@@ -814,18 +826,18 @@ async function runStudioImport() {
 async function runImport() {
   const batchSelected = youtubeBatchActive ? NotebookToolsYouTubeBatchPreview.selectedCount() : 0;
   const idleLabel = youtubeBatchActive
-    ? `Import ${batchSelected} selected video${batchSelected === 1 ? "" : "s"}`
-    : MODE_LABELS[activeMode] || "Import";
+    ? importSelectedLabel(batchSelected)
+    : importLabel();
 
   NotebookToolsUI.setImportButtonState(importButton, true, idleLabel);
-  setStatus("Preparing import...", { loading: true });
+  setStatus(T("Preparing import…"), { loading: true });
 
   try {
     if (youtubeBatchActive) {
       const selectedCount = NotebookToolsYouTubeBatchPreview.selectedCount();
 
       if (!selectedCount) {
-        throw new Error("Select at least one video to import.");
+        throw new Error(T("Select at least one video to import."));
       }
 
       await NotebookToolsSourceLimits.assertCanImport({
@@ -853,7 +865,7 @@ async function runImport() {
       }
 
       refreshImportLimitNote();
-      setStatus(`Imported ${result.totalSuccess} video${result.totalSuccess === 1 ? "" : "s"}.`, {
+      setStatus(result.totalSuccess === 1 ? T("Imported 1 video.") : T("Imported {n} videos.", { n: result.totalSuccess }), {
         done: result.totalFailed === 0
       });
       return;
@@ -866,19 +878,19 @@ async function runImport() {
 
     const targetNotebook = await picker.resolveTarget();
 
-    setStatus("Sending to NotebookLM...", { loading: true });
+    setStatus(T("Sending to NotebookLM…"), { loading: true });
 
     if (activeMode === "youtube") {
       const youtubeUrl = NotebookToolsStore.normalizeYouTubeVideoUrl(activeTab?.url || "");
 
       if (!youtubeUrl) {
-        throw new Error("Open a YouTube video first.");
+        throw new Error(T("Open a YouTube video first."));
       }
 
       await NotebookToolsNotebookLM.addYoutubeToNotebookLm(targetNotebook.id, youtubeUrl);
     } else if (activeMode === "text") {
       if (!pendingText?.text) {
-        throw new Error("No selected text found.");
+        throw new Error(T("No selected text found."));
       }
 
       await NotebookToolsNotebookLM.addTextToNotebookLm(
@@ -891,7 +903,7 @@ async function runImport() {
       const webpageUrl = NotebookToolsStore.normalizeWebpageUrl(activeTab?.url || "");
 
       if (!webpageUrl) {
-        throw new Error("This page cannot be imported as a webpage.");
+        throw new Error(T("This page cannot be imported as a webpage."));
       }
 
       await NotebookToolsNotebookLM.addWebpageToNotebookLm(targetNotebook.id, webpageUrl);
@@ -912,14 +924,14 @@ async function runImport() {
     refreshImportLimitNote();
     showOpenNotebook(targetNotebook.id);
     await NotebookToolsSettings.openNotebookIfEnabled(targetNotebook.id);
-    setStatus(`Added to "${targetNotebook.title}"`, { done: true });
+    setStatus(T("Added to \"{name}\"", { name: targetNotebook.title }), { done: true });
   } catch (error) {
-    setStatus(error.message || "Import failed.", { type: "error" });
+    setStatus(error.message || T("Import failed."), { type: "error" });
   } finally {
     NotebookToolsUI.setImportButtonState(
       importButton,
       false,
-      youtubeBatchActive ? idleLabel : MODE_LABELS[activeMode] || "Import"
+      youtubeBatchActive ? idleLabel : importLabel()
     );
   }
 }
@@ -966,8 +978,8 @@ function renderUpgradeHint() {
   card.className = "sp-nudge sp-nudge-hint";
   card.dataset.nudge = "upgrade";
   card.innerHTML = `
-    <p>Keep notebooks tidy: find duplicate sources and refresh Drive files (3 free runs a day, unlimited with Pro). <a href="#" data-act="see-pro">See Pro</a></p>
-    <button type="button" class="sp-nudge-close" data-act="close" title="Dismiss" aria-label="Dismiss">&times;</button>`;
+    <p>${escT("Keep notebooks tidy: find duplicate sources and refresh Drive files (3 free runs a day, unlimited with Pro).")} <a href="#" data-act="see-pro">${escT("See Pro")}</a></p>
+    <button type="button" class="sp-nudge-close" data-act="close" title="${escT("Dismiss")}" aria-label="${escT("Dismiss")}">&times;</button>`;
   card.querySelector("[data-act='see-pro']").addEventListener("click", (event) => {
     event.preventDefault();
     NotebookToolsPlan.showUpgrade("manage-sources");
@@ -1032,6 +1044,11 @@ async function initSidePanel() {
   NotebookToolsSettings.onChange(async (next) => {
     await NotebookToolsI18n.init(next.language);
     NotebookToolsI18n.apply(document);
+    if (studioArtifactType) {
+      NotebookToolsStudioImport.populateArtifactOptions(studioArtifactType, studioArtifactType.value);
+      NotebookToolsStudioImport.syncStudioButton(studioButton, studioArtifactType.value);
+    }
+    updateModeUi();
   });
 
   activeTab = await getActiveTab();
@@ -1117,6 +1134,9 @@ async function initSidePanel() {
   if (params.get("account") === "1") {
     NotebookToolsAccountUI.open?.();
   }
+  if (params.get("settings") === "1") {
+    void NotebookToolsSettingsUI.show?.();
+  }
   if (params.get("upgrade") && NotebookToolsPlan.isProFeature(params.get("upgrade"))) {
     NotebookToolsPlan.showUpgrade(params.get("upgrade"));
   }
@@ -1147,7 +1167,7 @@ initSidePanel().catch((error) => {
   const status = document.querySelector("#status");
 
   if (status) {
-    status.textContent = error?.message || "Side panel failed to load.";
+    status.textContent = error?.message || T("Side panel failed to load.");
     status.classList.add("error");
   }
 });

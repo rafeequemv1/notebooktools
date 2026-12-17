@@ -258,7 +258,7 @@
 
   /* ---------- Results ---------- */
   function answersMarkdown() {
-    const title = document.querySelector("h1")?.textContent?.trim() || document.title.replace(/\s*-\s*NotebookLM.*$/i, "") || "Notebook";
+    const title = document.querySelector("h1")?.textContent?.trim() || document.title.replace(/\s*[-–|]\s*(NotebookLM|Gemini Notebook).*$/i, "") || "Notebook";
     const parts = [`# ${title}: prompt queue answers`, ""];
     state.items.filter((it) => it.answer).forEach((it, i) => parts.push(`## ${i + 1}. ${it.text.split("\n")[0].slice(0, 120)}`, "", `> ${it.text.replace(/\n/g, "\n> ")}`, "", it.answer, ""));
     return parts.join("\n");
@@ -310,9 +310,9 @@
     const head = `
       <div class="ntq-head">
         <span class="ntq-mark">${icon("queue", 18)}</span>
-        <div class="ntq-titles"><p class="ntq-title">Prompt queue</p><p class="ntq-sub">${total ? `${done} of ${total} answered${state.running ? (now ? ` · ${now.status === "sending" ? "sending" : "answering"} #${state.items.indexOf(now) + 1}` : " · running") : ""}` : "Prompts run one after another, each when the last answer is done"}</p></div>
-        <button type="button" class="ntq-icon" data-q="collapse" title="${state.collapsed ? "Expand" : "Minimise"}">${icon("min")}</button>
-        <button type="button" class="ntq-icon" data-q="close" title="Close${state.running ? " (the queue keeps running)" : ""}">${icon("close")}</button>
+        <div class="ntq-titles"><p class="ntq-title">Prompt queue</p><p class="ntq-sub">${total ? `${done} of ${total} answered${state.running ? (now ? ` · ${now.status === "sending" ? "sending" : "answering"} #${state.items.indexOf(now) + 1}` : " · running") : ""}` : "Sends each prompt after the last answer"}</p></div>
+        <button type="button" class="ntq-icon" data-q="collapse" title="${state.collapsed ? "Expand" : "Minimise"}" aria-label="${state.collapsed ? "Expand prompt queue" : "Minimise prompt queue"}">${icon("min")}</button>
+        <button type="button" class="ntq-icon" data-q="close" title="Close${state.running ? " (the queue keeps running)" : ""}" aria-label="Close prompt queue${state.running ? " (the queue keeps running)" : ""}">${icon("close")}</button>
       </div>`;
     if (state.collapsed) {
       panel.innerHTML = head;
@@ -324,11 +324,11 @@
           <div class="ntq-text"><p title="${esc(it.text)}">${esc(it.text)}</p>${it.error ? `<small class="ntq-err">${esc(it.error)}</small>` : ""}</div>
           <span class="ntq-chip">${STATUS[it.status] || it.status}</span>
           ${state.running ? "" : `<span class="ntq-tools">
-            <button type="button" class="ntq-icon" data-q="up" title="Move up"${i === 0 ? " disabled" : ""}>${icon("up", 14)}</button>
-            <button type="button" class="ntq-icon" data-q="down" title="Move down"${i === total - 1 ? " disabled" : ""}>${icon("down", 14)}</button>
-            <button type="button" class="ntq-icon" data-q="remove" title="Remove">${icon("trash", 14)}</button>
+            <button type="button" class="ntq-icon" data-q="up" title="Move up" aria-label="Move prompt ${i + 1} up"${i === 0 ? " disabled" : ""}>${icon("up", 14)}</button>
+            <button type="button" class="ntq-icon" data-q="down" title="Move down" aria-label="Move prompt ${i + 1} down"${i === total - 1 ? " disabled" : ""}>${icon("down", 14)}</button>
+            <button type="button" class="ntq-icon" data-q="remove" title="Remove" aria-label="Remove prompt ${i + 1}">${icon("trash", 14)}</button>
           </span>`}
-        </li>`).join("")}</ol>` : `<p class="ntq-empty">Add the prompts you want answered. Each one is sent when NotebookLM has finished the one before.</p>`;
+        </li>`).join("")}</ol>` : `<p class="ntq-empty">Add the prompts you want answered. Each one is sent when the previous answer is finished.</p>`;
     const adder = state.running ? "" : `
       <div class="ntq-add">
         <textarea class="ntq-input" rows="2" placeholder="Write a prompt, then press Enter to add it"${total >= MAX_ITEMS ? " disabled" : ""}></textarea>
@@ -409,6 +409,14 @@
   }
 
   function onKey(event) {
+    if (event.key === "Escape" && !event.isComposing) {
+      event.preventDefault();
+      event.stopPropagation();
+      const saved = panel.querySelector(".ntq-saved");
+      if (saved && !saved.hidden) { saved.hidden = true; return; }
+      close();
+      return;
+    }
     const box = event.target.closest?.(".ntq-input");
     if (box && event.key === "Enter" && !event.shiftKey && !event.isComposing) {
       event.preventDefault();
@@ -438,6 +446,15 @@
     render();
     panel.querySelector(".ntq-input")?.focus();
   }
+
+  // Escape also closes the panel when focus has left it (but not over another open menu or dialog)
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.defaultPrevented || !panel || panel.hidden || state.collapsed) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && !panel.contains(active)) return;
+    if (document.querySelector("[role='dialog'][aria-modal='true']:not([hidden]), .cdk-overlay-pane")) return;
+    close();
+  });
 
   function close() {
     if (!panel) return;

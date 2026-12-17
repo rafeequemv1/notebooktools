@@ -1,0 +1,1406 @@
+{
+ "extName": {
+  "message": "NotebookTools — Impor ke NotebookLM"
+ },
+ "extDescription": {
+  "message": "Impor ChatGPT, Claude, YouTube, X, Reddit, halaman web, dll. ke NotebookLM, lalu atur semua notebook dalam satu tabel."
+ },
+ "extActionTitle": {
+  "message": "NotebookTools — Impor ke NotebookLM"
+ },
+ "cmdCaptureSnapshot": {
+  "message": "Ambil area tangkapan (tarik untuk memilih, lalu beri anotasi)"
+ },
+ "settings": {
+  "message": "Setelan"
+ },
+ "theme": {
+  "message": "Tema"
+ },
+ "themeLight": {
+  "message": "Terang"
+ },
+ "themeDark": {
+  "message": "Gelap"
+ },
+ "language": {
+  "message": "Bahasa"
+ },
+ "cardTags": {
+  "message": "Tag kartu"
+ },
+ "cardTagsHint": {
+  "message": "Pilih label yang muncul di kartu dan daftar."
+ },
+ "importButtons": {
+  "message": "Tombol impor di situs"
+ },
+ "importButtonsHint": {
+  "message": "Nonaktifkan tombol Kirim ke NotebookLM di situs yang tidak Anda inginkan. Impor lewat klik kanan dan tombol toolbar tetap berfungsi."
+ },
+ "done": {
+  "message": "Selesai"
+ },
+ "tabImport": {
+  "message": "Impor"
+ },
+ "tabBulk": {
+  "message": "Massal"
+ },
+ "tabPrompts": {
+  "message": "Prompt"
+ },
+ "openNotebooks": {
+  "message": "Buka notebook-notebook"
+ },
+ "yourNotebooks": {
+  "message": "Notebook Anda"
+ },
+ "searchNotebooks": {
+  "message": "Telusuri notebook"
+ },
+ "newNotebook": {
+  "message": "Notebook baru"
+ },
+ "tabSources": {
+  "message": "Sumber"
+ },
+ "tabStudio": {
+  "message": "Studio"
+ },
+ "backNotebooks": {
+  "message": "← Notebook"
+ },
+ "openInNotebookLM": {
+  "message": "Buka di NotebookLM"
+ },
+ "tagNotebookSources": {
+  "message": "Jumlah sumber"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "Label sumber di kartu notebook"
+ },
+ "tagNotebookStudio": {
+  "message": "Jumlah Studio"
+ },
+ "tagNotebookStudioDesc": {
+  "message": "Jumlah output Studio yang di-cache pada kartu"
+ },
+ "tagNotebookFolder": {
+  "message": "Kolom folder"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "Nama folder di tampilan daftar"
+ },
+ "tagSourceType": {
+  "message": "Jenis sumber"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Badge Web, PDF, YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "Folder sumber"
+ },
+ "tagSourceFolderDesc": {
+  "message": "Label folder di baris sumber"
+ },
+ "tagPromptType": {
+  "message": "Jenis prompt"
+ },
+ "tagPromptTypeDesc": {
+  "message": "Teks, slide, podcast pada prompt Anda"
+ },
+ "tagPromptCategory": {
+  "message": "Gaya template"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "Bisnis, pop, artistik pada template"
+ },
+ "autoOpen": {
+  "message": "Buka otomatis"
+ },
+ "xw9nig3": {
+  "message": "Login"
+ },
+ "xmfp3qa": {
+  "message": "Buat akun"
+ },
+ "xsquy21": {
+  "message": "Reset sandi"
+ },
+ "x1qg1xu0": {
+  "message": "Kirim link reset"
+ },
+ "xew9em3": {
+  "message": "Batal"
+ },
+ "x8l4umz": {
+  "message": "Lanjutkan dengan Google"
+ },
+ "xpdbnlz": {
+  "message": "atau gunakan email"
+ },
+ "xinbfc7": {
+  "message": "Email"
+ },
+ "x1g04es": {
+  "message": "Sandi (6+ karakter)"
+ },
+ "xcf437c": {
+  "message": "Sandi"
+ },
+ "x1djypx2": {
+  "message": "Harap tunggu…"
+ },
+ "x1nx7b0z": {
+  "message": "Buat akun baru"
+ },
+ "x1qt9b3c": {
+  "message": "Lupa sandi?"
+ },
+ "xv8095u": {
+  "message": "Saya sudah punya akun"
+ },
+ "xpdsptb": {
+  "message": "Kembali ke login"
+ },
+ "x7va5tn": {
+  "message": "Gratis"
+ },
+ "x1xwdqkb": {
+  "message": "Paket Pro"
+ },
+ "xrzoxv2": {
+  "message": "Paket gratis"
+ },
+ "x1v9djig": {
+  "message": "Login ke NotebookTools"
+ },
+ "x15nzl87": {
+  "message": "Login agar paket Anda tersedia di setiap perangkat."
+ },
+ "x12niv00": {
+  "message": "Logout"
+ },
+ "xqxbps8": {
+  "message": "NotebookTools Pro · seumur hidup. Terima kasih!"
+ },
+ "xiu8b2": {
+  "message": "Upgrade ke Pro — {price}"
+ },
+ "xihdljx": {
+  "message": "Periksa paket saya lagi"
+ },
+ "x28r6qc": {
+  "message": "Perbarui"
+ },
+ "x4zfbbf": {
+  "message": "Pembayaran diterima. Anda sekarang menggunakan Pro."
+ },
+ "x1o1vo5p": {
+  "message": "Masih menunggu pembayaran. Klik Perbarui setelah checkout selesai."
+ },
+ "xzuywu": {
+  "message": "Masukkan email Anda."
+ },
+ "x1s7onpk": {
+  "message": "Gunakan sandi minimal 6 karakter."
+ },
+ "x1qt3whi": {
+  "message": "Periksa kotak masuk Anda dan buka link konfirmasi, lalu login di sini."
+ },
+ "xk33whd": {
+  "message": "Jika email tersebut memiliki akun, link reset sedang dikirim."
+ },
+ "x1h17g40": {
+  "message": "Terjadi masalah."
+ },
+ "x1wutoh2": {
+  "message": "Login dengan Google tidak selesai."
+ },
+ "xuwp5al": {
+  "message": "Checkout Pro akan segera dibuka. Sementara itu, semua fitur berfungsi di paket Gratis."
+ },
+ "x1yf8dp0": {
+  "message": "Selesaikan checkout di tab baru. Paket Anda akan beralih ke Pro secara otomatis."
+ },
+ "xoyp43g": {
+  "message": "Akun"
+ },
+ "xvqmn1t": {
+  "message": "Web"
+ },
+ "xh8361q": {
+  "message": "Teks"
+ },
+ "x1ms6v2q": {
+  "message": "Tambahkan tab yang terbuka atau tempel link untuk menyusun antrean."
+ },
+ "x1vp2qog": {
+  "message": "NotebookLM mendukung sekitar {n} sumber per notebook."
+ },
+ "xo600dk": {
+  "message": "Impor 1 sumber"
+ },
+ "x1t6t4ke": {
+  "message": "Impor {n} sumber"
+ },
+ "x1h1gpqr": {
+  "message": "Antrean impor"
+ },
+ "xf7b9x5": {
+  "message": "Ditambahkan: {n}"
+ },
+ "x1gb2swb": {
+  "message": "Duplikat dilewati: {n}"
+ },
+ "x8b77xq": {
+  "message": "Tidak ada tab yang dapat diimpor di jendela ini."
+ },
+ "xt4lhsa": {
+  "message": "Tempel satu URL per baris."
+ },
+ "x1krkuhr": {
+  "message": "Baris tidak valid dilewati: {n}"
+ },
+ "x1re6dpk": {
+  "message": "Ekstraksi link tidak tersedia di sini."
+ },
+ "x7go4gm": {
+  "message": "Mengekstrak link dari halaman…"
+ },
+ "x28zkcj": {
+  "message": "Tab aktif tidak ditemukan."
+ },
+ "x1cv0l5z": {
+  "message": "Tidak dapat mengekstrak link."
+ },
+ "x1nnzfm3": {
+  "message": "Tidak ada link yang ditemukan di halaman ini."
+ },
+ "xhizoj": {
+  "message": "Link ditemukan di konten utama: {n} ({ok} dapat diimpor). Tinjau di bawah, lalu klik Tambahkan."
+ },
+ "x22b7em": {
+  "message": "Link diambil dari {page}: {n} ({ok} dapat diimpor)."
+ },
+ "x1e1z2mg": {
+  "message": "halaman ini"
+ },
+ "x1m6ghrk": {
+  "message": "Pilih minimal satu video untuk diimpor."
+ },
+ "x17xjfyb": {
+  "message": "Buka playlist YouTube atau halaman /videos channel terlebih dahulu."
+ },
+ "xzdpr0x": {
+  "message": "Tidak ada video yang ditemukan. Coba buka halaman playlist lengkap atau scroll panel playlist."
+ },
+ "x13qln8r": {
+  "message": "Tidak ada video yang ditemukan. Buka playlist atau halaman /videos channel terlebih dahulu."
+ },
+ "xb20un4": {
+  "message": "Impor {n} yang dipilih ke notebook baru"
+ },
+ "x1vgg2sw": {
+  "message": "Impor yang dipilih ke notebook baru"
+ },
+ "x1msn8d": {
+  "message": "Memuat video playlist…"
+ },
+ "x558x0c": {
+  "message": "Video dimuat: {n}. Hapus centang yang tidak Anda inginkan."
+ },
+ "x1m7wu3r": {
+  "message": "Tidak dapat memuat halaman YouTube."
+ },
+ "xpkltyg": {
+  "message": "Membaca video dari YouTube…"
+ },
+ "xw96xhz": {
+  "message": "Video ditambahkan: {n}"
+ },
+ "xbluppt": {
+  "message": "Akan dibagi ke {n} notebook"
+ },
+ "xi7ap03": {
+  "message": "Tidak dapat membaca halaman YouTube."
+ },
+ "x1j4s1b8": {
+  "message": "Bagian {i}/{n}"
+ },
+ "x1yceb52": {
+  "message": "Mengimpor {i} dari {n}…"
+ },
+ "x1caiuaw": {
+  "message": "Batas sumber notebook tercapai. Item yang tersisa dilewati."
+ },
+ "x13an2xl": {
+  "message": "Membuat \"{name}\"…"
+ },
+ "x7ejafy": {
+  "message": "Mengimpor 1 video…"
+ },
+ "xs1c1im": {
+  "message": "Mengimpor {n} video…"
+ },
+ "x1yz4q51": {
+  "message": "Mengimpor {name}…"
+ },
+ "xlcpjnx": {
+  "message": "Tidak dapat membuat notebook untuk impor ini."
+ },
+ "x1l97tb9": {
+  "message": "Notebook: {n}"
+ },
+ "xt8vofh": {
+  "message": "Notebook: \"{name}\""
+ },
+ "xqm3lmi": {
+  "message": "Gagal: {n}"
+ },
+ "x1a3t1vg": {
+  "message": "Dibatalkan"
+ },
+ "x1p35j0j": {
+  "message": "Impor playlist selesai."
+ },
+ "x1b4rbo9": {
+  "message": "Impor playlist gagal."
+ },
+ "x1ahh4el": {
+  "message": "Buka playlist atau halaman /videos channel, lalu impor dengan sekali klik."
+ },
+ "x18hr7wf": {
+  "message": "Playlist terdeteksi. Video dimuat di bawah untuk ditinjau."
+ },
+ "x1ehmkz4": {
+  "message": "Channel terdeteksi. Video dimuat di bawah untuk ditinjau."
+ },
+ "x1nw1uw9": {
+  "message": "Tambahkan sumber ke antrean terlebih dahulu."
+ },
+ "xu98h94": {
+  "message": "Menyiapkan impor massal…"
+ },
+ "x121s4y1": {
+  "message": "{i} dari {n} diproses"
+ },
+ "xsd7krn": {
+  "message": "Dilewati: {n}"
+ },
+ "x14mmqkl": {
+  "message": "Impor massal selesai."
+ },
+ "x1hp13l3": {
+  "message": "Impor massal gagal."
+ },
+ "xwqtcgz": {
+  "message": "Tidak ada link yang ditemukan di file tersebut."
+ },
+ "xjae5ug": {
+  "message": "Klik File CSV untuk memilih file Anda."
+ },
+ "x1p6wb16": {
+  "message": "Item yang gagal dikembalikan ke antrean."
+ },
+ "xlolh1n": {
+  "message": "Membatalkan setelah item saat ini…"
+ },
+ "x14ei6rd": {
+  "message": "Playlist / channel"
+ },
+ "x1x3f3yk": {
+  "message": "Muat dari tab"
+ },
+ "xwnjk2s": {
+  "message": "Semua"
+ },
+ "xdeku7v": {
+  "message": "Tidak ada"
+ },
+ "x1lgsthi": {
+  "message": "Tambahkan ke antrean"
+ },
+ "x1uca219": {
+  "message": "Tambahkan link"
+ },
+ "x1ee0e9g": {
+  "message": "Dari halaman"
+ },
+ "x13trunn": {
+  "message": "Tab yang terbuka"
+ },
+ "x13y023v": {
+  "message": "File CSV"
+ },
+ "x17rv3f8": {
+  "message": "Tambahkan"
+ },
+ "x16wbfbs": {
+  "message": "Antrean"
+ },
+ "x1dmiqpj": {
+  "message": "0 item"
+ },
+ "x9c35st": {
+  "message": "Hapus"
+ },
+ "xzkouah": {
+  "message": "Coba lagi"
+ },
+ "x1aeugy": {
+  "message": "Hapus"
+ },
+ "x17rbhhc": {
+  "message": "Notebook"
+ },
+ "xo1xbiv": {
+  "message": "Semua link di halaman yang sedang Anda buka"
+ },
+ "x1rsodah": {
+  "message": "Semua tab situs di jendela ini"
+ },
+ "xq8m3ar": {
+  "message": "Impor semua link dalam file CSV atau teks"
+ },
+ "xkdl869": {
+  "message": "Tempel link"
+ },
+ "xol9ej1": {
+  "message": "Atau tempel link, satu per baris"
+ },
+ "x8alu0v": {
+  "message": "Telusuri notebook"
+ },
+ "x1jf20v5": {
+  "message": "Nama notebook baru"
+ },
+ "xyrodo3": {
+  "message": "Atau buat notebook baru"
+ },
+ "x9fzdrb": {
+  "message": "Inggris {n}"
+ },
+ "xs3q14d": {
+  "message": "Memuat notebook…"
+ },
+ "x46mhkz": {
+  "message": "Tidak dapat memuat notebook."
+ },
+ "xpmuhi7": {
+  "message": "Membuat notebook…"
+ },
+ "x1bvwpqp": {
+  "message": "Pilih notebook atau masukkan nama baru."
+ },
+ "xqke2lr": {
+  "message": "Pindahkan notebook ini ke folder"
+ },
+ "x8enmia": {
+  "message": "Folder: {name}. Pindahkan notebook ini ke folder"
+ },
+ "x1c6lasb": {
+  "message": "tidak ada"
+ },
+ "x1q0oot": {
+  "message": "Folder"
+ },
+ "x1133536": {
+  "message": "Beri tag notebook ini"
+ },
+ "xxenutn": {
+  "message": "Tag: {names}. Beri tag notebook ini"
+ },
+ "xwy2g8w": {
+  "message": "Tag"
+ },
+ "x1hwar2e": {
+  "message": "Hapus dari favorit"
+ },
+ "x2pfr4k": {
+  "message": "Tambahkan ke favorit"
+ },
+ "xyithwt": {
+  "message": "Favorit"
+ },
+ "xahajrc": {
+  "message": "Tanpa folder"
+ },
+ "x4e3gu3": {
+  "message": "Pindahkan ke folder"
+ },
+ "x16jal5f": {
+  "message": "Folder baru…"
+ },
+ "x1blejln": {
+  "message": "Dipindahkan ke {folder}"
+ },
+ "x15h6poa": {
+  "message": "Dipindahkan ke Tanpa folder"
+ },
+ "xqbr0wl": {
+  "message": "Belum ada tag"
+ },
+ "x1xrjlvp": {
+  "message": "Tag baru…"
+ },
+ "xdgt6sw": {
+  "message": "Belum ada jawaban. Ajukan pertanyaan di chat terlebih dahulu."
+ },
+ "x1vxljso": {
+  "message": "Belum ada chat. Ajukan pertanyaan di chat terlebih dahulu."
+ },
+ "xaq6zxh": {
+  "message": "PDF (siap cetak)"
+ },
+ "xajc7lu": {
+  "message": "Salin dengan kutipan"
+ },
+ "xpt5923": {
+  "message": "Salin chat sebagai Markdown"
+ },
+ "x1rrj1ur": {
+  "message": "Sumber dan catatan (ZIP)"
+ },
+ "x1tbywvh": {
+  "message": "Jawaban terakhir"
+ },
+ "x1ctadt6": {
+  "message": "Seluruh chat"
+ },
+ "x8da259": {
+  "message": "Seluruh notebook"
+ },
+ "x11ogvyk": {
+  "message": "Ekspor masih dimuat. Coba lagi sebentar lagi."
+ },
+ "x560vuh": {
+  "message": "Tampilan PDF dibuka. Pilih Simpan sebagai PDF."
+ },
+ "x23ljng": {
+  "message": "{file} diekspor"
+ },
+ "x1914xwr": {
+  "message": "chat"
+ },
+ "x1rlkk9e": {
+  "message": "Ekspor gagal."
+ },
+ "x1rey89a": {
+  "message": "Notebook ini"
+ },
+ "x1ddm4xm": {
+  "message": "Semua notebook"
+ },
+ "x1knvpku": {
+  "message": "Folder, tag, dan penelusuran dalam tabel"
+ },
+ "x1efch1v": {
+  "message": "Kelola prompt saya"
+ },
+ "xktdb8o": {
+  "message": "Setelan"
+ },
+ "xbe836q": {
+  "message": "Akun · Pro"
+ },
+ "xooktq9": {
+  "message": "Akun · Gratis"
+ },
+ "xyybnu1": {
+  "message": "Pro aktif di browser ini"
+ },
+ "x1ts2mo4": {
+  "message": "Login, atau upgrade ke Pro"
+ },
+ "x1x5os1s": {
+  "message": "Tampilkan nama tombol"
+ },
+ "x1sqt1kf": {
+  "message": "Sembunyikan nama tombol"
+ },
+ "xdum0fr": {
+  "message": "Pintasan keyboard"
+ },
+ "x1i1j87f": {
+  "message": "Tampilkan tur lagi"
+ },
+ "xcs25iw": {
+  "message": "Bantuan dan dukungan"
+ },
+ "xy5il7r": {
+  "message": "Laporkan masalah"
+ },
+ "x1y17nv5": {
+  "message": "Mengirim email kepada kami berisi versi Anda dan halaman ini"
+ },
+ "x1sh99lf": {
+  "message": "Ekspor"
+ },
+ "xbhe7gs": {
+  "message": "Antrean prompt"
+ },
+ "xoa7l0v": {
+  "message": "Sisipkan prompt"
+ },
+ "xd8ye49": {
+  "message": "/ di kotak chat"
+ },
+ "x1b2xlaz": {
+  "message": "Tutup menu atau panel apa pun"
+ },
+ "x1sl0lnz": {
+  "message": "Prompt Anda dibuka di tab baru."
+ },
+ "xn6koya": {
+  "message": "Semua notebook dibuka di tab baru."
+ },
+ "x1mvmoyt": {
+  "message": "Postingan blog"
+ },
+ "x10t68p2": {
+  "message": "dengan gambar slide"
+ },
+ "x1nnm0r7": {
+  "message": "Carousel"
+ },
+ "x19twxp8": {
+  "message": "dari presentasi slide"
+ },
+ "xz5d7y2": {
+  "message": "Tangkapan"
+ },
+ "x1scnl4s": {
+  "message": "ambil, tinjau, tulis"
+ },
+ "xfaevc": {
+  "message": "Edit presentasi slide"
+ },
+ "x1m6hkql": {
+  "message": "teks yang dapat diedit, PowerPoint"
+ },
+ "xmw5pv4": {
+  "message": "Edit infografis"
+ },
+ "x1gg9aen": {
+  "message": "teks yang dapat diedit, PNG"
+ },
+ "xuugo93": {
+  "message": "Ekspor kartu flash & kuis"
+ },
+ "x1qcm2zx": {
+  "message": "Anki, Quizlet, Kahoot, cetak"
+ },
+ "xf5lbq2": {
+  "message": "Buat dari notebook ini"
+ },
+ "x7670du": {
+  "message": "Belum ada pesan chat untuk disalin."
+ },
+ "x1cuml3c": {
+  "message": "1 pesan disalin sebagai Markdown"
+ },
+ "xv766l2": {
+  "message": "{n} pesan disalin sebagai Markdown"
+ },
+ "x1bana5z": {
+  "message": "Tidak dapat menyalin chat."
+ },
+ "xcfzmk8": {
+  "message": "Prompt"
+ },
+ "x1bsmd03": {
+  "message": "Ketik / di kotak chat"
+ },
+ "x12s6vt": {
+  "message": "Simpan teks kotak chat sebagai prompt"
+ },
+ "x1s3oo5u": {
+  "message": "Tulis prompt di kotak chat terlebih dahulu"
+ },
+ "xgnh74r": {
+  "message": "Jalankan beberapa prompt secara berurutan"
+ },
+ "x1d8l53b": {
+  "message": "Terbuka di tab baru"
+ },
+ "x1yeev2w": {
+  "message": "Ekspor kartu flash masih dimuat. Coba lagi sebentar lagi."
+ },
+ "x1mxtogd": {
+  "message": "Tidak dapat membuka ekspor kartu flash."
+ },
+ "xu5jgbx": {
+  "message": "Antrean prompt masih dimuat. Coba lagi sebentar lagi."
+ },
+ "xxv1qcj": {
+  "message": "Kotak chat tidak ditemukan."
+ },
+ "x1a1vlid": {
+  "message": "Kosongkan kotak chat untuk memilih prompt, atau simpan teks ini sebagai prompt."
+ },
+ "xpxw2vi": {
+  "message": "Tulis atau tempel prompt di kotak chat terlebih dahulu."
+ },
+ "x1a349u4": {
+  "message": "Beri nama prompt ini"
+ },
+ "x1r33sgu": {
+  "message": "Prompt tanpa judul"
+ },
+ "xarohi9": {
+  "message": "\"{name}\" disimpan. Ketik / untuk menggunakannya di notebook mana pun."
+ },
+ "x14tsh17": {
+  "message": "Tidak dapat menyimpan prompt."
+ },
+ "xwvh4xh": {
+  "message": "{name} masih dimuat. Coba lagi sebentar lagi."
+ },
+ "x1nufuae": {
+  "message": "Kelola"
+ },
+ "x1s4j38w": {
+  "message": "File"
+ },
+ "x5gvay": {
+  "message": "Alat sumber"
+ },
+ "x1iis6i6": {
+  "message": "Kelola sumber: telusuri, filter, temukan duplikat, sinkronkan ulang, dan hapus"
+ },
+ "x9s8uji": {
+  "message": "Alat notebook dan chat"
+ },
+ "x192z1ng": {
+  "message": "Sisipkan atau simpan prompt, atau jalankan antrean prompt (ketik / di kotak chat)"
+ },
+ "x6xpn2n": {
+  "message": "Ekspor jawaban terakhir, seluruh chat, atau notebook"
+ },
+ "xzyj6cv": {
+  "message": "NotebookTools: semua notebook, prompt saya, setelan, pintasan, dan bantuan"
+ },
+ "x1jewgue": {
+  "message": "Menu NotebookTools"
+ },
+ "x1ajhrns": {
+  "message": "Alat Studio"
+ },
+ "x196u3hy": {
+  "message": "File Studio: telusuri, buka, download, dan hapus"
+ },
+ "x16gte2l": {
+  "message": "Buat"
+ },
+ "x1t12f9c": {
+  "message": "Postingan blog, carousel, tangkapan, edit slide atau infografis, ekspor kartu flash"
+ },
+ "xuhbht8": {
+  "message": "Atur"
+ },
+ "x1ur1sqf": {
+  "message": "Beri bintang notebook ini, masukkan ke folder, dan tambahkan tag. Lihat semuanya di tabel notebook."
+ },
+ "xh9g7dz": {
+  "message": "Sisipkan prompt tersimpan (atau ketik / di chat), simpan prompt Anda sendiri, dan jalankan beberapa secara berurutan dengan antrean prompt."
+ },
+ "xhptrtn": {
+  "message": "Simpan jawaban atau seluruh chat sebagai PDF, Word, atau Markdown, atau download sumber notebook."
+ },
+ "x1hp05oj": {
+  "message": "Buat postingan blog atau carousel, edit presentasi slide dan infografis, serta ekspor kartu flash ke Anki atau Quizlet."
+ },
+ "x4pgzos": {
+  "message": "Tips NotebookTools: {title}"
+ },
+ "x1omqhoh": {
+  "message": "{i} dari {n}"
+ },
+ "x1hpqu3m": {
+  "message": "Lewati"
+ },
+ "x13cn9g1": {
+  "message": "Selesai"
+ },
+ "x1padbm0": {
+  "message": "Berikutnya"
+ },
+ "xymrab2": {
+  "message": "Salin teks ke NotebookLM"
+ },
+ "x18egysi": {
+  "message": "Kirim ke NotebookLM"
+ },
+ "x1oi2po1": {
+  "message": "Disimpan sebagai teks dan tidak akan disinkronkan. Untuk sumber yang tersinkron, tambahkan dari Google Drive di NotebookLM."
+ },
+ "x1yib8m": {
+  "message": "Belum ada yang dapat diimpor di halaman ini."
+ },
+ "x1pmsozp": {
+  "message": "Kirim percakapan ini ke notebook NotebookLM sebagai sumber"
+ },
+ "x1gfd4pt": {
+  "message": "Kirim halaman ini ke notebook NotebookLM sebagai sumber"
+ },
+ "xvi6fqt": {
+  "message": "Tambahkan ke"
+ },
+ "x1m9oq84": {
+  "message": "Perbarui daftar"
+ },
+ "x1dzgc4i": {
+  "message": "Atau buat notebook baru"
+ },
+ "x3nn2k5": {
+  "message": "Kirim ke notebook"
+ },
+ "xjwa7pw": {
+  "message": "Tidak dapat membaca dokumen ini. Pastikan Anda sudah login dan diizinkan mendownloadnya."
+ },
+ "xuo2kx7": {
+  "message": "Dokumen ini kosong."
+ },
+ "xr8a3gw": {
+  "message": "Notebook dimuat: {n}"
+ },
+ "x1q0c7rm": {
+  "message": "Tidak ada yang dapat diimpor. Tutup panel ini dan coba lagi."
+ },
+ "x1wvusj8": {
+  "message": "Dokumen"
+ },
+ "xylgjju": {
+  "message": "Membaca dokumen…"
+ },
+ "x17o4v1i": {
+  "message": "Percakapan"
+ },
+ "x1rpdhl7": {
+  "message": "Segmen: {n}"
+ },
+ "x1erwiku": {
+  "message": "Menyiapkan impor…"
+ },
+ "x1boqffu": {
+  "message": "Tidak ada yang dapat diimpor."
+ },
+ "x8dosya": {
+  "message": "Mengirim ke NotebookLM…"
+ },
+ "xpuorbl": {
+  "message": "Ditambahkan ke \"{name}\""
+ },
+ "x7kxmp9": {
+  "message": "Impor gagal."
+ },
+ "xjmxnnq": {
+  "message": "Tidak dapat memuat konten."
+ },
+ "x1jo9kng": {
+  "message": "Cadangan didownload. Prompt: {prompts}, folder: {folders}."
+ },
+ "xxkb4kv": {
+  "message": "Ini bukan file cadangan NotebookTools."
+ },
+ "x1csfoi5": {
+  "message": "File cadangan kosong."
+ },
+ "x1hl2t16": {
+  "message": "Ganti prompt, folder, tag, favorit, dan setelan Anda saat ini dengan cadangan ini?"
+ },
+ "xsyofyj": {
+  "message": "Cadangan dipulihkan."
+ },
+ "xyjmlsq": {
+  "message": "Tidak dapat memulihkan cadangan."
+ },
+ "xu7yhom": {
+  "message": "Putih"
+ },
+ "xj8m6w5": {
+  "message": "Gelap"
+ },
+ "xrx2n3b": {
+  "message": "Biru tengah malam"
+ },
+ "xidrfht": {
+  "message": "Sama seperti browser"
+ },
+ "xmkrrwi": {
+  "message": "Cadangkan data Anda"
+ },
+ "x1krsh6g": {
+  "message": "Prompt, antrean prompt, folder, tag, favorit, dan setelan Anda hanya tersimpan di browser ini. Download file cadangan agar tetap aman atau untuk memindahkannya ke komputer lain."
+ },
+ "xqtrymx": {
+  "message": "Download cadangan"
+ },
+ "x16fq72b": {
+  "message": "Pulihkan dari cadangan…"
+ },
+ "x12ludo1": {
+  "message": "Baru"
+ },
+ "xr9pwx2": {
+  "message": "Login ke NotebookLM"
+ },
+ "x1vvro2c": {
+  "message": "Pilih notebook"
+ },
+ "x1jb1ovs": {
+  "message": "Tidak ada notebook yang cocok."
+ },
+ "x1s2f33a": {
+  "message": "Memuat notebook Anda…"
+ },
+ "x16t2ogf": {
+  "message": "Login ke NotebookLM di browser ini, lalu muat ulang."
+ },
+ "x1nfdgj4": {
+  "message": "Belum ada notebook."
+ },
+ "x12qyi0q": {
+  "message": "Tambahkan ke notebook"
+ },
+ "x1fn0bdg": {
+  "message": "Gunakan"
+ },
+ "x3g61ns": {
+  "message": "Notebook baru…"
+ },
+ "x1rvcufp": {
+  "message": "Buka notebook setelah impor"
+ },
+ "x19lhxu8": {
+  "message": "Akun NotebookLM"
+ },
+ "xvyewnp": {
+  "message": "Memeriksa…"
+ },
+ "x7acg4s": {
+  "message": "Muat ulang"
+ },
+ "x1bzasa9": {
+  "message": "Buat juga di Studio"
+ },
+ "xyavjmk": {
+  "message": "Buka notebook di tab baru"
+ },
+ "x1ryquy8": {
+  "message": "Tab terbuka"
+ },
+ "x1l7tp65": {
+  "message": "Tangkapan"
+ },
+ "xakterq": {
+  "message": "Buka di jendela tersendiri"
+ },
+ "x1diyajm": {
+  "message": "Buka notebook setelah mengimpor"
+ },
+ "xno0i60": {
+  "message": "Kembali ke impor"
+ },
+ "xot8m2g": {
+  "message": "Notebook tujuan"
+ },
+ "xvmkaj8": {
+  "message": "Jenis impor"
+ },
+ "x1hzxlnc": {
+  "message": "Jenis output Studio"
+ },
+ "xnhld7e": {
+  "message": "Cara lain untuk menambahkan"
+ },
+ "x1sz3q6n": {
+  "message": "Tambahkan semua tab situs di jendela ini ke notebook"
+ },
+ "xb5klvv": {
+  "message": "Tarik di halaman untuk mengambil area (Alt+Shift+S). Tinjau dan kirim tangkapan dari Tangkapan di halaman notebook Anda."
+ },
+ "x1nzhcgh": {
+  "message": "Belum login ke Google"
+ },
+ "x1uqcn5m": {
+  "message": "Akun Google yang digunakan untuk NotebookLM: {name}"
+ },
+ "x4xhk9w": {
+  "message": "Akun Google untuk NotebookLM"
+ },
+ "x1cc3n98": {
+  "message": "Akun Google yang notebook-nya Anda lihat dan tambahkan. Terpisah dari login NotebookTools Anda."
+ },
+ "xjtpxy5": {
+  "message": "Digunakan"
+ },
+ "xmqiz5z": {
+  "message": "Mencari akun…"
+ },
+ "x1ase21s": {
+  "message": "Tidak ada Akun Google yang login yang dapat membuka NotebookLM. Login terlebih dahulu."
+ },
+ "xh0mcml": {
+  "message": "Tambahkan Akun Google lain"
+ },
+ "x12hhle3": {
+  "message": "Memeriksa akun…"
+ },
+ "x83d00l": {
+  "message": "Perbarui daftar akun"
+ },
+ "x1w3cm3z": {
+  "message": "Biarkan tetap terbuka selama impor, atau {link}."
+ },
+ "xwo57ip": {
+  "message": "buka di jendela tersendiri"
+ },
+ "x1pmawfr": {
+  "message": "Klik halaman yang ingin Anda ambil terlebih dahulu."
+ },
+ "xo0k9tl": {
+  "message": "Halaman ini tidak dapat diambil. Buka tab situs biasa terlebih dahulu."
+ },
+ "x1ifpxkg": {
+  "message": "Tidak dapat memulai pengambilan."
+ },
+ "x5kanp": {
+  "message": "Tarik di halaman untuk mengambil area."
+ },
+ "x77qk76": {
+  "message": "Tidak ada tab situs untuk ditambahkan di jendela ini."
+ },
+ "xyyjmvy": {
+  "message": "Menambahkan 1 tab…"
+ },
+ "xsjaxru": {
+  "message": "Menambahkan {n} tab…"
+ },
+ "xwqrx57": {
+  "message": "Menambahkan tab {i} dari {n}… biarkan tetap terbuka sampai selesai."
+ },
+ "xf1a7gs": {
+  "message": "{n} tidak dapat ditambahkan."
+ },
+ "x1hhygpp": {
+  "message": "Notebook penuh (batas sumber)."
+ },
+ "xbcrlm2": {
+  "message": "{done} dari {n} tab ditambahkan."
+ },
+ "x1kh6wmh": {
+  "message": "Tidak dapat menambahkan tab Anda."
+ },
+ "x11sq677": {
+  "message": "1 tangkapan menunggu."
+ },
+ "xq45nn9": {
+  "message": "{n} tangkapan menunggu."
+ },
+ "x1t53f1h": {
+  "message": "Tinjau dan kirim dari Tangkapan di halaman notebook Anda."
+ },
+ "x1kb81ly": {
+  "message": "Fitur Pro"
+ },
+ "x1wk3gv1": {
+  "message": "Tambahkan halaman ke notebook"
+ },
+ "x16ki8a5": {
+  "message": "Tambahkan video ke notebook"
+ },
+ "x1e1pfht": {
+  "message": "Tambahkan teks ke notebook"
+ },
+ "xo7fto4": {
+  "message": "Impor"
+ },
+ "x10plsrb": {
+  "message": "Impor 1 video yang dipilih"
+ },
+ "xisww6b": {
+  "message": "Impor {n} video yang dipilih"
+ },
+ "x12log9p": {
+  "message": "Pilih video untuk diimpor"
+ },
+ "xc0hijm": {
+  "message": "Video dimuat: {n}. Hapus centang yang tidak Anda inginkan."
+ },
+ "xa58sun": {
+  "message": "Tidak dapat memuat video playlist."
+ },
+ "x1r1zwpv": {
+  "message": "Buka {thing}"
+ },
+ "xgyqj1y": {
+  "message": "Buka notebook"
+ },
+ "x1kpbtd9": {
+  "message": "Impor halaman ini dan buat output Studio sekaligus."
+ },
+ "x15zjx2z": {
+  "message": "Buka halaman tonton YouTube untuk menggunakan Studio."
+ },
+ "x12s791u": {
+  "message": "Buka halaman artikel, blog, atau PDF untuk menggunakan Studio."
+ },
+ "x1dr0sba": {
+  "message": "Impor massal"
+ },
+ "xdnr1ip": {
+  "message": "Video YouTube"
+ },
+ "xllkrgb": {
+  "message": "Teks yang dipilih"
+ },
+ "xy7fldf": {
+  "message": "Halaman web saat ini"
+ },
+ "x1oo8bhh": {
+  "message": "Antrean impor massal"
+ },
+ "x1lsqa7q": {
+  "message": "Ambil & kirim screenshot"
+ },
+ "xow8cqe": {
+  "message": "Tidak ada teks yang dipilih"
+ },
+ "x1tvcgfr": {
+  "message": "Sorot teks di halaman, lalu klik kanan → Tambahkan ke NotebookLM."
+ },
+ "x1iwlfbf": {
+  "message": "Buka video YouTube untuk mengimpornya."
+ },
+ "x1f7fi1j": {
+  "message": "Buka halaman web mana pun untuk mengimpornya sebagai sumber NotebookLM."
+ },
+ "xmh7rv8": {
+  "message": "Buka video YouTube terlebih dahulu."
+ },
+ "xwh3anw": {
+  "message": "Halaman ini tidak dapat diimpor sebagai halaman web."
+ },
+ "xhp03xz": {
+  "message": "Buat {thing}"
+ },
+ "x7uzte9": {
+  "message": "Menyiapkan {thing}…"
+ },
+ "xug60r": {
+  "message": "Studio tidak tersedia untuk halaman ini."
+ },
+ "x1a22xvy": {
+  "message": "Halaman ini tidak dapat diimpor."
+ },
+ "x1o8pb40": {
+  "message": "Siap: {thing}"
+ },
+ "xr6r2e9": {
+  "message": "Impor Studio gagal."
+ },
+ "xc04hhl": {
+  "message": "1 video diimpor."
+ },
+ "x1cxclor": {
+  "message": "{n} video diimpor."
+ },
+ "x18dtf3s": {
+  "message": "Teks yang dipilih tidak ditemukan."
+ },
+ "xswebqi": {
+  "message": "Jaga notebook tetap rapi: temukan sumber duplikat dan muat ulang file Drive (3 kali gratis per hari, tanpa batas dengan Pro)."
+ },
+ "xtq236z": {
+  "message": "Lihat Pro"
+ },
+ "xan1pf7": {
+  "message": "Tutup"
+ },
+ "xumv1a0": {
+  "message": "Panel samping gagal dimuat."
+ },
+ "x12ge2y9": {
+  "message": "Video ditambahkan. Menunggu NotebookLM selesai memproses…"
+ },
+ "xmat0v": {
+  "message": "Halaman ditambahkan. Menunggu NotebookLM selesai memproses…"
+ },
+ "xnf4nce": {
+  "message": "Membuat {thing}…"
+ },
+ "x1rz2r7n": {
+  "message": "Menambahkan video…"
+ },
+ "xmv2kkz": {
+  "message": "Menambahkan halaman…"
+ },
+ "x15ujca7": {
+  "message": "Memulai {thing}…"
+ },
+ "xh5dfc1": {
+  "message": "Tidak dapat memulai: {thing}"
+ },
+ "x1h10063": {
+  "message": "Menghasilkan {thing}…"
+ },
+ "xy99qns": {
+  "message": "Tidak ada video yang ditemukan. Scroll panel playlist atau buka halaman playlist lengkap."
+ },
+ "x1c9kjwf": {
+  "message": "Tidak ada video yang ditemukan di halaman YouTube ini."
+ },
+ "xs4ids4": {
+  "message": "Channel"
+ },
+ "xasqu8b": {
+  "message": "Playlist"
+ },
+ "x1xgul7i": {
+  "message": "Muat playlist atau channel terlebih dahulu."
+ },
+ "xq9f63u": {
+  "message": "Menyiapkan notebook…"
+ },
+ "x19dkh7s": {
+  "message": "{thing} dari video"
+ },
+ "x1ifchje": {
+  "message": "URL video YouTube tidak ditemukan."
+ },
+ "x7j7dcw": {
+  "message": "Buat dari video"
+ },
+ "xddxal9": {
+  "message": "Impor ke NotebookLM"
+ },
+ "xoqs28r": {
+  "message": "Kirim ke {app}"
+ },
+ "x1c4nphn": {
+  "message": "Kirim video ini ke notebook NotebookLM sebagai sumber"
+ },
+ "x27712b": {
+  "message": "Studio"
+ },
+ "x14hxv97": {
+  "message": "Impor video lalu buat slide, podcast, kartu flash, dan lainnya"
+ },
+ "xynu7lh": {
+  "message": "Dasbor notebook"
+ },
+ "x1ahx7pb": {
+  "message": "Folder, tag, dan favorit"
+ },
+ "xua7o8n": {
+  "message": "Pengelola sumber"
+ },
+ "xcwpq3o": {
+  "message": "File Studio"
+ },
+ "x137qkax": {
+  "message": "Buat output Studio saat impor"
+ },
+ "xn1nk2h": {
+  "message": "Pembuat blog"
+ },
+ "x13ynlmr": {
+  "message": "Pembuat carousel"
+ },
+ "xjpc25o": {
+  "message": "Koleksi prompt"
+ },
+ "x1vnyqai": {
+  "message": "Antrean prompt (jalankan prompt satu per satu)"
+ },
+ "x4f8xxj": {
+  "message": "Ekspor chat"
+ },
+ "x1ty7y4c": {
+  "message": "Ekspor seluruh notebook (ZIP)"
+ },
+ "x5uqc16": {
+  "message": "Bandingkan, gabungkan, dan salin sumber antar-notebook"
+ },
+ "x89pbzv": {
+  "message": "Sorotan dan catatan pada sumber"
+ },
+ "x1qp4lh0": {
+  "message": "Tindakan massal di dasbor notebook"
+ },
+ "x1017idp": {
+  "message": "Brand kit: font, warna, dan logo Anda di setiap presentasi"
+ },
+ "x12b3e0c": {
+  "message": "Folder, tag, dan tindakan massal tanpa batas"
+ },
+ "x1nkv2xu": {
+  "message": "Ekspor chat tanpa batas (PDF, Word, Markdown, kutipan)"
+ },
+ "x1mi98qe": {
+  "message": "Prompt tersimpan tanpa batas, antrean berisi 25"
+ },
+ "xovuuek": {
+  "message": "Tangkapan, postingan blog, dan carousel tanpa batas"
+ },
+ "x1gzz0kx": {
+  "message": "Pengelola sumber, ekspor dan penggabungan notebook"
+ },
+ "x1aa5cea": {
+  "message": "Semua fitur Pro mendatang"
+ },
+ "xcxjut8": {
+  "message": "ekspor chat"
+ },
+ "x8693oa": {
+  "message": "tangkapan"
+ },
+ "xtj7fl7": {
+  "message": "penggunaan pengelola sumber"
+ },
+ "x1o3go": {
+  "message": "postingan blog dan carousel"
+ },
+ "xsitt89": {
+  "message": "ekspor seluruh notebook"
+ },
+ "x1wm0ulm": {
+  "message": "folder"
+ },
+ "x1vq54f4": {
+  "message": "tag"
+ },
+ "x1rjysh7": {
+  "message": "prompt tersimpan"
+ },
+ "xi2ra1q": {
+  "message": "prompt dalam satu antrean"
+ },
+ "xpdotyv": {
+  "message": "Fitur ini"
+ },
+ "x1txxh7f": {
+  "message": "Peta pikiran"
+ },
+ "x17esnu7": {
+  "message": "Slide"
+ },
+ "x1ochtfn": {
+  "message": "Podcast"
+ },
+ "x1jj2vhk": {
+  "message": "Kartu flash"
+ },
+ "x9ynr4b": {
+  "message": "Infografis"
+ },
+ "xxr8ow4": {
+  "message": "output"
+ },
+ "x1f1rqam": {
+  "message": "Teks biasa"
+ }
+}

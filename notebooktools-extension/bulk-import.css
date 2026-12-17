@@ -464,3 +464,28 @@
 .button,
 .youtube-batch-tool { border-radius: 999px !important; }
 /* end pill */
+
+/* Long links no longer push the type label out of view */
+.bulk-queue-item {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.bulk-queue-copy {
+  min-width: 0;
+}
+
+.bulk-queue-name,
+.bulk-queue-url {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bulk-type-pill {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 3px 8px;
+  text-transform: none;
+}

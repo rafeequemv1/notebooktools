@@ -17,41 +17,41 @@
         <div class="sidepanel-header-row">
           <span class="nt-brand sidepanel-logo" aria-label="NotebookTools"><img src="icons/icon48.png" alt="" width="20" height="20"><span class="nt-brand-name">NotebookTools</span></span>
           <div class="sidepanel-header-actions">
-            <button type="button" class="header-icon-btn sp-popout-btn" id="popOutButton" title="Open in its own window" aria-label="Open in its own window">
+            <button type="button" class="header-icon-btn sp-popout-btn" id="popOutButton" title="Open in its own window" aria-label="Open in its own window" data-tr-title data-tr-aria-label>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
             </button>
-            <button type="button" class="header-icon-btn" id="openNotebooksButton" title="All notebooks" aria-label="All notebooks">
+            <button type="button" class="header-icon-btn" id="openNotebooksButton" title="All notebooks" aria-label="All notebooks" data-tr-title data-tr-aria-label>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.5h17M9.5 9.5v10" stroke="currentColor" stroke-width="2"/></svg>
             </button>
             <span class="sp-account-slot" id="accountChipSlot"></span>
-            <button type="button" class="header-icon-btn settings-btn" data-open-settings title="Settings" aria-label="Settings">
+            <button type="button" class="header-icon-btn settings-btn" data-open-settings title="Settings" aria-label="Settings" data-tr-title data-tr-aria-label>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
         </div>
         <p class="sidepanel-tagline" id="pageContext" hidden>Import to NotebookLM</p>
         <div hidden id="spAutoOpenHolder">
-          <label class="sp-switch" title="Open the notebook after importing">
+          <label class="sp-switch" title="Open the notebook after importing" data-tr-title>
             <input type="checkbox" id="autoOpenNotebookToggle">
             <span class="sp-switch-ui" aria-hidden="true"></span>
-            <span>Open notebook after import</span>
+            <span data-tr>Open notebook after import</span>
           </label>
         </div>
       </header>
 
       <!-- One screen; Bulk import and Snapshots open as their own view with a Back button -->
       <div class="sp-viewbar" id="spViewbar" hidden>
-        <button type="button" class="sp-back sidepanel-tab" data-panel="import" aria-label="Back to import">
+        <button type="button" class="sp-back sidepanel-tab" data-panel="import" aria-label="Back to import" data-tr-aria-label>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <span class="sp-viewbar-title" id="spViewbarTitle">Bulk import</span>
       </div>
 
-      <div class="sp-target" id="spTarget" aria-label="Destination notebook"></div>
+      <div class="sp-target" id="spTarget" aria-label="Destination notebook" data-tr-aria-label></div>
       <div class="sp-gacct" id="googleAccount">
-        <span class="sp-gacct-lead">NotebookLM account</span>
+        <span class="sp-gacct-lead" data-tr>NotebookLM account</span>
         <button type="button" class="sp-gacct-btn" id="googleAccountButton" aria-haspopup="menu" aria-expanded="false" title="Google account used for NotebookLM">
-          <span class="sp-gacct-avatar is-empty" aria-hidden="true">·</span><span class="sp-gacct-btn-email">Checking…</span>
+          <span class="sp-gacct-avatar is-empty" aria-hidden="true">·</span><span class="sp-gacct-btn-email" data-tr>Checking…</span>
         </button>
         <div class="sp-gacct-menu" id="googleAccountMenu" role="menu" hidden></div>
       </div>
@@ -61,10 +61,10 @@
       <section class="sidepanel-panel is-active" id="panelImport">
         <div class="sp-stack">
           <section class="sp-card sp-source">
-            <div class="import-modes" role="tablist" aria-label="Import type">
-              <button class="import-mode is-active" id="modeWebpage" type="button" data-mode="webpage">Web</button>
+            <div class="import-modes" role="tablist" aria-label="Import type" data-tr-aria-label>
+              <button class="import-mode is-active" id="modeWebpage" type="button" data-mode="webpage" data-tr>Web</button>
               <button class="import-mode" id="modeYouTube" type="button" data-mode="youtube">YouTube</button>
-              <button class="import-mode" id="modeText" type="button" data-mode="text" hidden>Text</button>
+              <button class="import-mode" id="modeText" type="button" data-mode="text" hidden data-tr>Text</button>
             </div>
             <p class="source-preview" id="sourcePreview">Current tab</p>
           </section>
@@ -75,22 +75,22 @@
               <span class="youtube-batch-summary-meta" id="youtubeBatchMeta"></span>
             </summary>
             <div class="youtube-batch-tools">
-              <button type="button" class="youtube-batch-tool" id="youtubeBatchSelectAll">All</button>
-              <button type="button" class="youtube-batch-tool" id="youtubeBatchSelectNone">None</button>
-              <button type="button" class="youtube-batch-tool" id="youtubeBatchReload">Reload</button>
+              <button type="button" class="youtube-batch-tool" id="youtubeBatchSelectAll" data-tr>All</button>
+              <button type="button" class="youtube-batch-tool" id="youtubeBatchSelectNone" data-tr>None</button>
+              <button type="button" class="youtube-batch-tool" id="youtubeBatchReload" data-tr>Reload</button>
             </div>
             <div class="youtube-batch-list" id="youtubeBatchList"></div>
             <p class="youtube-batch-selected" id="youtubeBatchSelected"></p>
           </details>
 
           <section class="sp-card sp-destination">
-            <h2 class="sp-label">Notebook</h2>
+            <h2 class="sp-label" data-tr>Notebook</h2>
             <div class="sp-fields">
-              <input id="notebookSearch" type="search" placeholder="Search notebooks" autocomplete="off" aria-label="Search notebooks">
-              <select id="notebookLmSelect" aria-label="Notebook">
+              <input id="notebookSearch" type="search" placeholder="Search notebooks" autocomplete="off" aria-label="Search notebooks" data-tr-aria-label data-tr-placeholder>
+              <select id="notebookLmSelect" aria-label="Notebook" data-tr-aria-label>
                 <option value="">Loading notebooks...</option>
               </select>
-              <input id="newNotebookLmName" type="text" placeholder="Or create new notebook" aria-label="New notebook name">
+              <input id="newNotebookLmName" type="text" placeholder="Or create new notebook" aria-label="New notebook name" data-tr-aria-label data-tr-placeholder>
             </div>
           </section>
 
@@ -98,14 +98,14 @@
 
           <section class="sp-card sp-studio" id="studioSection" hidden>
             <details class="sp-more">
-            <summary class="sp-more-summary">Also create in Studio</summary>
+            <summary class="sp-more-summary" data-tr>Also create in Studio</summary>
             <p class="sp-studio-hint">Import this page and create a Studio output in one go.</p>
-            <label class="sp-field-label" for="studioArtifactType">Create</label>
-            <select id="studioArtifactType" aria-label="Studio output type"></select>
+            <label class="sp-field-label" for="studioArtifactType" data-tr>Create</label>
+            <select id="studioArtifactType" aria-label="Studio output type" data-tr-aria-label></select>
             <label class="embedded-toggle sp-studio-toggle" for="studioOpenTabToggle">
               <input type="checkbox" id="studioOpenTabToggle" checked>
               <span class="embedded-toggle-ui" aria-hidden="true"></span>
-              <span class="embedded-toggle-text">Open notebook in new tab</span>
+              <span class="embedded-toggle-text" data-tr>Open notebook in new tab</span>
             </label>
             <button class="button secondary sp-studio-btn" id="studioButton" type="button">Create mind map</button>
             </details>
@@ -113,19 +113,19 @@
 
           <button class="button sp-primary" id="importButton" type="button">Add to notebook</button>
 
-          <div class="sp-tools" role="group" aria-label="More ways to add">
-            <button type="button" class="sp-tool" id="tabBulk" data-open-tabs title="Add every website tab in this window to the notebook">
+          <div class="sp-tools" role="group" aria-label="More ways to add" data-tr-aria-label>
+            <button type="button" class="sp-tool" id="tabBulk" data-open-tabs title="Add every website tab in this window to the notebook" data-tr-title>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 4h12a2 2 0 0 1 2 2v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <span>Add open tabs</span><em class="sp-tool-count" id="openTabCount" hidden></em>
+              <span data-tr>Add open tabs</span><em class="sp-tool-count" id="openTabCount" hidden></em>
             </button>
-            <button type="button" class="sp-tool" id="tabSnapshots" data-capture title="Drag on the page to capture an area (Alt+Shift+S). Review and send snapshots from Snapshots on your notebook page.">
+            <button type="button" class="sp-tool" id="tabSnapshots" data-capture title="Drag on the page to capture an area (Alt+Shift+S). Review and send snapshots from Snapshots on your notebook page." data-tr-title>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.3-1.8h5.2L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="1.8"/></svg>
-              <span>Snapshot</span><em class="sp-tool-count" id="snapshotCount" hidden></em>
+              <span data-tr>Snapshot</span><em class="sp-tool-count" id="snapshotCount" hidden></em>
             </button>
           </div>
 
           <div class="sp-actions">
-            <button class="text-button" id="refreshNotebookLmButton" type="button">Refresh</button>
+            <button class="text-button" id="refreshNotebookLmButton" type="button" data-tr>Refresh</button>
             <a class="text-button" id="openNotebookLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open notebook</a>
           </div>
 

@@ -221,6 +221,27 @@ const NLM_BRIDGE_METHODS = new Set([
 // are added to the tab when first used instead of on every page load.
 const LAZY_FILES = new Set(["vendor/pdf-lib/pdf-lib.min.js"]);
 
+// Content scripts ask for a language file when the user picked a language
+// other than the browser's (they can't read extension files themselves).
+const I18N_LOCALES = new Set(["en", "de", "es", "fr", "id", "it", "ja", "ko", "pt_BR", "tr", "vi", "zh_CN", "zh_TW"]);
+const i18nPacks = new Map();
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.type !== "nt-i18n-pack") return false;
+  const locale = String(message.locale || "");
+  if (!I18N_LOCALES.has(locale)) {
+    sendResponse({ ok: false });
+    return false;
+  }
+  if (!i18nPacks.has(locale)) {
+    i18nPacks.set(locale, fetch(chrome.runtime.getURL(`_locales/${locale}/messages.json`)).then((r) => r.json()));
+  }
+  i18nPacks.get(locale).then((pack) => sendResponse({ ok: true, pack }), () => {
+    i18nPacks.delete(locale);
+    sendResponse({ ok: false });
+  });
+  return true;
+});
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === "notebooktools-load-scripts") {
     const files = (Array.isArray(message.files) ? message.files : []).filter((f) => LAZY_FILES.has(f));

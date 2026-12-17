@@ -85,6 +85,34 @@ Also imports from YouTube X Reddit Google Docs LinkedIn any webpage
 
 What you can do
 
+## See where the Send to NotebookLM button appears
+
+It sits inside each site's own layout. Don't want it somewhere? Turn it off for that site in Settings.
+
+- **YouTube**: Under the video, next to Like
+- **ChatGPT**: In the chat header, after Share
+- **Gemini**: In the top bar, next to Share
+- **Claude**: Beside the chat's Share button
+- **Perplexity**: Beside Share, above the answer
+- **Grok**: Beside Share, in dark mode too
+- **Kimi**: Beside the Share button
+- **X**: In the post header
+- **Reddit**: Right under the post
+- **LinkedIn**: In the post's action bar
+- **Google Docs**: In the title bar, before Share
+
+## A home for all your notebooks
+
+Open NotebookTools from the toolbar to see every notebook, source and Studio file in one place.
+
+- **All your notebooks in one table**: Folders, tags, favorites and source counts, with quick filters on top.
+- **Every source, sorted by type**: Filter PDFs, videos, Docs and web pages, and select several at once.
+- **Know when Drive files change**: Changed Docs and Slides are flagged, and one click re-syncs them.
+- **Search sources across notebooks**: Find where a paper or video lives, and spot duplicates.
+- **Every Studio file in one place**: Audio Overviews, quizzes and more from all notebooks, ready to download.
+- **Your Audio Overviews as a playlist**: Play any notebook's podcast without opening it.
+- **Light or dark**: Follows your system, or pick a theme yourself.
+
 ## Everything NotebookLM leaves out: NotebookLM tools in one extension
 
 ### Import from anywhere
@@ -196,7 +224,9 @@ $49 one-time
 
 No limits on anything, now and as new tools arrive.
 
-[Get Pro, $49 once](https://checkout.dodopayments.com/buy/pdt_0NqwhiU4r4xHT1O5izA99?quantity=1&metadata_app=notebooktools&redirect_url=https%3A%2F%2Fwww.notebooktools.com%2F%3Fcheckout%3Dsuccess%23pricing)
+[Get Pro, $49 once](https://checkout.dodopayments.com/buy/pdt_0NqwhiU4r4xHT1O5izA99?quantity=1&metadata_app=notebooktools&singlePage=true&redirect_url=https%3A%2F%2Fwww.notebooktools.com%2F%3Fcheckout%3Dsuccess%23pricing)
+
+[14-day money-back guarantee, no questions asked](https://www.notebooktools.com/refunds)
 
 - Unlimited folders and tags, plus bulk move, tag and delete
 - Unlimited chat export: PDF, Word, Markdown, with citations

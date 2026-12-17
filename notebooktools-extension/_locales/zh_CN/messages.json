@@ -1,0 +1,1406 @@
+{
+ "extName": {
+  "message": "NotebookTools — 导入到 NotebookLM"
+ },
+ "extDescription": {
+  "message": "将 ChatGPT、Claude、YouTube、X、Reddit、网页等导入 NotebookLM，并在一个表格中整理所有笔记本。"
+ },
+ "extActionTitle": {
+  "message": "NotebookTools — 导入到 NotebookLM"
+ },
+ "cmdCaptureSnapshot": {
+  "message": "截取快照区域（拖动选择，然后添加注释）"
+ },
+ "settings": {
+  "message": "设置"
+ },
+ "theme": {
+  "message": "主题"
+ },
+ "themeLight": {
+  "message": "浅色"
+ },
+ "themeDark": {
+  "message": "深色"
+ },
+ "language": {
+  "message": "语言"
+ },
+ "cardTags": {
+  "message": "卡片标签"
+ },
+ "cardTagsHint": {
+  "message": "选择卡片和列表中显示的标签。"
+ },
+ "importButtons": {
+  "message": "网站上的导入按钮"
+ },
+ "importButtonsHint": {
+  "message": "在不需要的网站上关闭“发送到 NotebookLM”按钮。右键导入和工具栏按钮仍可使用。"
+ },
+ "done": {
+  "message": "完成"
+ },
+ "tabImport": {
+  "message": "导入"
+ },
+ "tabBulk": {
+  "message": "批量"
+ },
+ "tabPrompts": {
+  "message": "提示词"
+ },
+ "openNotebooks": {
+  "message": "打开笔记本"
+ },
+ "yourNotebooks": {
+  "message": "你的笔记本"
+ },
+ "searchNotebooks": {
+  "message": "搜索笔记本"
+ },
+ "newNotebook": {
+  "message": "新建笔记本"
+ },
+ "tabSources": {
+  "message": "来源"
+ },
+ "tabStudio": {
+  "message": "工作室"
+ },
+ "backNotebooks": {
+  "message": "← 笔记本"
+ },
+ "openInNotebookLM": {
+  "message": "在 NotebookLM 中打开"
+ },
+ "tagNotebookSources": {
+  "message": "来源数量"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "卡片上的来源数"
+ },
+ "tagNotebookStudio": {
+  "message": "Studio 数量"
+ },
+ "tagNotebookStudioDesc": {
+  "message": "在卡片上显示缓存的 Studio 输出数量"
+ },
+ "tagNotebookFolder": {
+  "message": "文件夹列"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "列表视图中的文件夹"
+ },
+ "tagSourceType": {
+  "message": "来源类型"
+ },
+ "tagSourceTypeDesc": {
+  "message": "网页、PDF、YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "来源文件夹"
+ },
+ "tagSourceFolderDesc": {
+  "message": "来源行的文件夹标签"
+ },
+ "tagPromptType": {
+  "message": "提示词类型"
+ },
+ "tagPromptTypeDesc": {
+  "message": "文本、幻灯片、播客"
+ },
+ "tagPromptCategory": {
+  "message": "模板风格"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "商务、流行、艺术"
+ },
+ "autoOpen": {
+  "message": "自动打开"
+ },
+ "xw9nig3": {
+  "message": "登录"
+ },
+ "xmfp3qa": {
+  "message": "创建账号"
+ },
+ "xsquy21": {
+  "message": "重置密码"
+ },
+ "x1qg1xu0": {
+  "message": "发送重置链接"
+ },
+ "xew9em3": {
+  "message": "取消"
+ },
+ "x8l4umz": {
+  "message": "使用 Google 账号继续"
+ },
+ "xpdbnlz": {
+  "message": "或使用电子邮件"
+ },
+ "xinbfc7": {
+  "message": "电子邮件"
+ },
+ "x1g04es": {
+  "message": "密码（至少 6 个字符）"
+ },
+ "xcf437c": {
+  "message": "密码"
+ },
+ "x1djypx2": {
+  "message": "请稍候…"
+ },
+ "x1nx7b0z": {
+  "message": "创建账号"
+ },
+ "x1qt9b3c": {
+  "message": "忘记密码？"
+ },
+ "xv8095u": {
+  "message": "我已有账号"
+ },
+ "xpdsptb": {
+  "message": "返回登录"
+ },
+ "x7va5tn": {
+  "message": "免费版"
+ },
+ "x1xwdqkb": {
+  "message": "Pro 方案"
+ },
+ "xrzoxv2": {
+  "message": "免费方案"
+ },
+ "x1v9djig": {
+  "message": "登录 NotebookTools"
+ },
+ "x15nzl87": {
+  "message": "登录后可在所有设备上保留您的方案。"
+ },
+ "x12niv00": {
+  "message": "退出登录"
+ },
+ "xqxbps8": {
+  "message": "NotebookTools Pro · 终身版。谢谢！"
+ },
+ "xiu8b2": {
+  "message": "升级到 Pro — {price}"
+ },
+ "xihdljx": {
+  "message": "重新检查方案"
+ },
+ "x28r6qc": {
+  "message": "刷新"
+ },
+ "x4zfbbf": {
+  "message": "已收到付款。您现在使用的是 Pro。"
+ },
+ "x1o1vo5p": {
+  "message": "仍在等待付款。结账完成后请点击“刷新”。"
+ },
+ "xzuywu": {
+  "message": "请输入您的电子邮件地址。"
+ },
+ "x1s7onpk": {
+  "message": "请使用至少 6 个字符的密码。"
+ },
+ "x1qt3whi": {
+  "message": "请查看收件箱并打开确认链接，然后在此登录。"
+ },
+ "xk33whd": {
+  "message": "如果该电子邮件地址有账号，重置链接即将发送。"
+ },
+ "x1h17g40": {
+  "message": "出了点问题。"
+ },
+ "x1wutoh2": {
+  "message": "Google 登录未完成。"
+ },
+ "xuwp5al": {
+  "message": "Pro 结账即将开放。在此期间，免费方案的所有功能均可正常使用。"
+ },
+ "x1yf8dp0": {
+  "message": "请在新标签页中完成结账。您的方案将自动切换为 Pro。"
+ },
+ "xoyp43g": {
+  "message": "账号"
+ },
+ "xvqmn1t": {
+  "message": "网页"
+ },
+ "xh8361q": {
+  "message": "文字"
+ },
+ "x1ms6v2q": {
+  "message": "添加打开的标签页或粘贴链接来创建队列。"
+ },
+ "x1vp2qog": {
+  "message": "NotebookLM 每个笔记本支持约 {n} 个来源。"
+ },
+ "xo600dk": {
+  "message": "导入 1 个来源"
+ },
+ "x1t6t4ke": {
+  "message": "导入 {n} 个来源"
+ },
+ "x1h1gpqr": {
+  "message": "导入队列"
+ },
+ "xf7b9x5": {
+  "message": "已添加：{n}"
+ },
+ "x1gb2swb": {
+  "message": "已跳过重复项：{n}"
+ },
+ "x8b77xq": {
+  "message": "此窗口中没有可导入的标签页。"
+ },
+ "xt4lhsa": {
+  "message": "每行粘贴一个网址。"
+ },
+ "x1krkuhr": {
+  "message": "已跳过无效行：{n}"
+ },
+ "x1re6dpk": {
+  "message": "此处无法提取链接。"
+ },
+ "x7go4gm": {
+  "message": "正在从网页提取链接…"
+ },
+ "x28zkcj": {
+  "message": "未找到活动标签页。"
+ },
+ "x1cv0l5z": {
+  "message": "无法提取链接。"
+ },
+ "x1nnzfm3": {
+  "message": "此网页上未找到链接。"
+ },
+ "xhizoj": {
+  "message": "在主要内容中找到的链接：{n} 个（{ok} 个可导入）。请在下方查看，然后点击“添加”。"
+ },
+ "x22b7em": {
+  "message": "从 {page} 获取的链接：{n} 个（{ok} 个可导入）。"
+ },
+ "x1e1z2mg": {
+  "message": "此网页"
+ },
+ "x1m6ghrk": {
+  "message": "请至少选择一个要导入的视频。"
+ },
+ "x17xjfyb": {
+  "message": "请先打开 YouTube 播放列表或频道的 /videos 页面。"
+ },
+ "xzdpr0x": {
+  "message": "未找到视频。请尝试打开完整的播放列表页面或滚动播放列表面板。"
+ },
+ "x13qln8r": {
+  "message": "未找到视频。请先打开播放列表或频道的 /videos 页面。"
+ },
+ "xb20un4": {
+  "message": "将 {n} 项所选内容导入新笔记本"
+ },
+ "x1vgg2sw": {
+  "message": "将所选内容导入新笔记本"
+ },
+ "x1msn8d": {
+  "message": "正在加载播放列表视频…"
+ },
+ "x558x0c": {
+  "message": "已加载视频：{n}。取消勾选不需要的视频。"
+ },
+ "x1m7wu3r": {
+  "message": "无法加载 YouTube 页面。"
+ },
+ "xpkltyg": {
+  "message": "正在从 YouTube 读取视频…"
+ },
+ "xw96xhz": {
+  "message": "已添加视频：{n}"
+ },
+ "xbluppt": {
+  "message": "将拆分到 {n} 个笔记本中"
+ },
+ "xi7ap03": {
+  "message": "无法读取 YouTube 页面。"
+ },
+ "x1j4s1b8": {
+  "message": "第 {i}/{n} 部分"
+ },
+ "x1yceb52": {
+  "message": "正在导入第 {i}/{n} 项…"
+ },
+ "x1caiuaw": {
+  "message": "已达到笔记本来源数量上限。已跳过剩余项。"
+ },
+ "x13an2xl": {
+  "message": "正在创建“{name}”…"
+ },
+ "x7ejafy": {
+  "message": "正在导入 1 个视频…"
+ },
+ "xs1c1im": {
+  "message": "正在导入 {n} 个视频…"
+ },
+ "x1yz4q51": {
+  "message": "正在导入 {name}…"
+ },
+ "xlcpjnx": {
+  "message": "无法为此次导入创建笔记本。"
+ },
+ "x1l97tb9": {
+  "message": "笔记本：{n}"
+ },
+ "xt8vofh": {
+  "message": "笔记本：“{name}”"
+ },
+ "xqm3lmi": {
+  "message": "失败：{n}"
+ },
+ "x1a3t1vg": {
+  "message": "已取消"
+ },
+ "x1p35j0j": {
+  "message": "播放列表导入已完成。"
+ },
+ "x1b4rbo9": {
+  "message": "播放列表导入失败。"
+ },
+ "x1ahh4el": {
+  "message": "打开播放列表或频道的 /videos 页面，一键导入。"
+ },
+ "x18hr7wf": {
+  "message": "已检测到播放列表。视频将在下方加载供您查看。"
+ },
+ "x1ehmkz4": {
+  "message": "已检测到频道。视频将在下方加载供您查看。"
+ },
+ "x1nw1uw9": {
+  "message": "请先将来源添加到队列。"
+ },
+ "xu98h94": {
+  "message": "正在准备批量导入…"
+ },
+ "x121s4y1": {
+  "message": "已处理 {i}/{n}"
+ },
+ "xsd7krn": {
+  "message": "已跳过：{n}"
+ },
+ "x14mmqkl": {
+  "message": "批量导入已完成。"
+ },
+ "x1hp13l3": {
+  "message": "批量导入失败。"
+ },
+ "xwqtcgz": {
+  "message": "该文件中未找到链接。"
+ },
+ "xjae5ug": {
+  "message": "点击“CSV 文件”选择您的文件。"
+ },
+ "x1p6wb16": {
+  "message": "失败的项已移回队列。"
+ },
+ "xlolh1n": {
+  "message": "将在当前项完成后取消…"
+ },
+ "x14ei6rd": {
+  "message": "播放列表/频道"
+ },
+ "x1x3f3yk": {
+  "message": "从标签页加载"
+ },
+ "xwnjk2s": {
+  "message": "全部"
+ },
+ "xdeku7v": {
+  "message": "无"
+ },
+ "x1lgsthi": {
+  "message": "添加到队列"
+ },
+ "x1uca219": {
+  "message": "添加链接"
+ },
+ "x1ee0e9g": {
+  "message": "来自网页"
+ },
+ "x13trunn": {
+  "message": "打开的标签页"
+ },
+ "x13y023v": {
+  "message": "CSV 文件"
+ },
+ "x17rv3f8": {
+  "message": "添加"
+ },
+ "x16wbfbs": {
+  "message": "队列"
+ },
+ "x1dmiqpj": {
+  "message": "0 项"
+ },
+ "x9c35st": {
+  "message": "移除"
+ },
+ "xzkouah": {
+  "message": "重试"
+ },
+ "x1aeugy": {
+  "message": "清除"
+ },
+ "x17rbhhc": {
+  "message": "笔记本"
+ },
+ "xo1xbiv": {
+  "message": "当前网页上的所有链接"
+ },
+ "x1rsodah": {
+  "message": "此窗口中的所有网站标签页"
+ },
+ "xq8m3ar": {
+  "message": "导入 CSV 或文本文件中的所有链接"
+ },
+ "xkdl869": {
+  "message": "粘贴链接"
+ },
+ "xol9ej1": {
+  "message": "或粘贴链接，每行一个"
+ },
+ "x8alu0v": {
+  "message": "搜索笔记本"
+ },
+ "x1jf20v5": {
+  "message": "新笔记本名称"
+ },
+ "xyrodo3": {
+  "message": "或新建笔记本"
+ },
+ "x9fzdrb": {
+  "message": "英语 {n}"
+ },
+ "xs3q14d": {
+  "message": "正在加载笔记本…"
+ },
+ "x46mhkz": {
+  "message": "无法加载笔记本。"
+ },
+ "xpmuhi7": {
+  "message": "正在创建笔记本…"
+ },
+ "x1bvwpqp": {
+  "message": "请选择笔记本或输入新名称。"
+ },
+ "xqke2lr": {
+  "message": "将此笔记本移至文件夹"
+ },
+ "x8enmia": {
+  "message": "文件夹：{name}。将此笔记本移至文件夹"
+ },
+ "x1c6lasb": {
+  "message": "无"
+ },
+ "x1q0oot": {
+  "message": "文件夹"
+ },
+ "x1133536": {
+  "message": "为此笔记本添加标签"
+ },
+ "xxenutn": {
+  "message": "标签：{names}。为此笔记本添加标签"
+ },
+ "xwy2g8w": {
+  "message": "标签"
+ },
+ "x1hwar2e": {
+  "message": "从收藏中移除"
+ },
+ "x2pfr4k": {
+  "message": "添加到收藏"
+ },
+ "xyithwt": {
+  "message": "收藏"
+ },
+ "xahajrc": {
+  "message": "未归档"
+ },
+ "x4e3gu3": {
+  "message": "移至文件夹"
+ },
+ "x16jal5f": {
+  "message": "新建文件夹…"
+ },
+ "x1blejln": {
+  "message": "已移至 {folder}"
+ },
+ "x15h6poa": {
+  "message": "已移至“未归档”"
+ },
+ "xqbr0wl": {
+  "message": "尚无标签"
+ },
+ "x1xrjlvp": {
+  "message": "新建标签…"
+ },
+ "xdgt6sw": {
+  "message": "尚无回答。请先在聊天中提问。"
+ },
+ "x1vxljso": {
+  "message": "尚无聊天。请先在聊天中提问。"
+ },
+ "xaq6zxh": {
+  "message": "PDF（可直接打印）"
+ },
+ "xajc7lu": {
+  "message": "复制并附带引用"
+ },
+ "xpt5923": {
+  "message": "将聊天复制为 Markdown"
+ },
+ "x1rrj1ur": {
+  "message": "来源和笔记 (ZIP)"
+ },
+ "x1tbywvh": {
+  "message": "最后一条回答"
+ },
+ "x1ctadt6": {
+  "message": "整个聊天"
+ },
+ "x8da259": {
+  "message": "整个笔记本"
+ },
+ "x11ogvyk": {
+  "message": "导出功能仍在加载，请稍后重试。"
+ },
+ "x560vuh": {
+  "message": "已打开 PDF 视图。请选择“另存为 PDF”。"
+ },
+ "x23ljng": {
+  "message": "已导出 {file}"
+ },
+ "x1914xwr": {
+  "message": "聊天"
+ },
+ "x1rlkk9e": {
+  "message": "导出失败。"
+ },
+ "x1rey89a": {
+  "message": "此笔记本"
+ },
+ "x1ddm4xm": {
+  "message": "所有笔记本"
+ },
+ "x1knvpku": {
+  "message": "在表格中使用文件夹、标签和搜索"
+ },
+ "x1efch1v": {
+  "message": "管理我的提示"
+ },
+ "xktdb8o": {
+  "message": "设置"
+ },
+ "xbe836q": {
+  "message": "账号 · Pro"
+ },
+ "xooktq9": {
+  "message": "账号 · 免费版"
+ },
+ "xyybnu1": {
+  "message": "此浏览器已启用 Pro"
+ },
+ "x1ts2mo4": {
+  "message": "登录或升级到 Pro"
+ },
+ "x1x5os1s": {
+  "message": "显示按钮名称"
+ },
+ "x1sqt1kf": {
+  "message": "隐藏按钮名称"
+ },
+ "xdum0fr": {
+  "message": "键盘快捷键"
+ },
+ "x1i1j87f": {
+  "message": "再次显示导览"
+ },
+ "xcs25iw": {
+  "message": "帮助和支持"
+ },
+ "xy5il7r": {
+  "message": "报告问题"
+ },
+ "x1y17nv5": {
+  "message": "向我们发送邮件，附带您的版本和此页面"
+ },
+ "x1sh99lf": {
+  "message": "导出"
+ },
+ "xbhe7gs": {
+  "message": "提示队列"
+ },
+ "xoa7l0v": {
+  "message": "插入提示"
+ },
+ "xd8ye49": {
+  "message": "在聊天框中输入 /"
+ },
+ "x1b2xlaz": {
+  "message": "关闭所有菜单或面板"
+ },
+ "x1sl0lnz": {
+  "message": "已在新标签页中打开您的提示。"
+ },
+ "xn6koya": {
+  "message": "已在新标签页中打开所有笔记本。"
+ },
+ "x1mvmoyt": {
+  "message": "博文"
+ },
+ "x10t68p2": {
+  "message": "附带幻灯片图片"
+ },
+ "x1nnm0r7": {
+  "message": "轮播图"
+ },
+ "x19twxp8": {
+  "message": "来自幻灯片"
+ },
+ "xz5d7y2": {
+  "message": "快照"
+ },
+ "x1scnl4s": {
+  "message": "截取、查看、撰写"
+ },
+ "xfaevc": {
+  "message": "编辑幻灯片"
+ },
+ "x1m6hkql": {
+  "message": "可编辑文字、PowerPoint"
+ },
+ "xmw5pv4": {
+  "message": "编辑信息图"
+ },
+ "x1gg9aen": {
+  "message": "可编辑文字、PNG"
+ },
+ "xuugo93": {
+  "message": "导出闪卡和测验"
+ },
+ "x1qcm2zx": {
+  "message": "Anki、Quizlet、Kahoot、打印"
+ },
+ "xf5lbq2": {
+  "message": "基于此笔记本创建"
+ },
+ "x7670du": {
+  "message": "尚无可复制的聊天消息。"
+ },
+ "x1cuml3c": {
+  "message": "已将 1 条消息复制为 Markdown"
+ },
+ "xv766l2": {
+  "message": "已将 {n} 条消息复制为 Markdown"
+ },
+ "x1bana5z": {
+  "message": "无法复制聊天内容。"
+ },
+ "xcfzmk8": {
+  "message": "提示"
+ },
+ "x1bsmd03": {
+  "message": "在聊天框中输入 /"
+ },
+ "x12s6vt": {
+  "message": "将聊天框文字保存为提示"
+ },
+ "x1s3oo5u": {
+  "message": "请先在聊天框中输入提示"
+ },
+ "xgnh74r": {
+  "message": "连续运行多个提示"
+ },
+ "x1d8l53b": {
+  "message": "在新标签页中打开"
+ },
+ "x1yeev2w": {
+  "message": "闪卡导出仍在加载，请稍后重试。"
+ },
+ "x1mxtogd": {
+  "message": "无法打开闪卡导出。"
+ },
+ "xu5jgbx": {
+  "message": "提示队列仍在加载，请稍后重试。"
+ },
+ "xxv1qcj": {
+  "message": "未找到聊天框。"
+ },
+ "x1a1vlid": {
+  "message": "清空聊天框以选择提示，或将此文字保存为提示。"
+ },
+ "xpxw2vi": {
+  "message": "请先在聊天框中输入或粘贴提示。"
+ },
+ "x1a349u4": {
+  "message": "为此提示命名"
+ },
+ "x1r33sgu": {
+  "message": "未命名提示"
+ },
+ "xarohi9": {
+  "message": "已保存“{name}”。在任意笔记本中输入 / 即可使用。"
+ },
+ "x14tsh17": {
+  "message": "无法保存提示。"
+ },
+ "xwvh4xh": {
+  "message": "{name}仍在加载，请稍后重试。"
+ },
+ "x1nufuae": {
+  "message": "管理"
+ },
+ "x1s4j38w": {
+  "message": "文件"
+ },
+ "x5gvay": {
+  "message": "来源工具"
+ },
+ "x1iis6i6": {
+  "message": "管理来源：搜索、过滤、查找重复项、重新同步和删除"
+ },
+ "x9s8uji": {
+  "message": "笔记本和聊天工具"
+ },
+ "x192z1ng": {
+  "message": "插入或保存提示，或运行提示队列（在聊天框中输入 /）"
+ },
+ "x6xpn2n": {
+  "message": "导出最后一条回答、整个聊天或笔记本"
+ },
+ "xzyj6cv": {
+  "message": "NotebookTools：所有笔记本、我的提示、设置、快捷键和帮助"
+ },
+ "x1jewgue": {
+  "message": "NotebookTools 菜单"
+ },
+ "x1ajhrns": {
+  "message": "Studio 工具"
+ },
+ "x196u3hy": {
+  "message": "Studio 文件：搜索、打开、下载和删除"
+ },
+ "x16gte2l": {
+  "message": "创建"
+ },
+ "x1t12f9c": {
+  "message": "博文、轮播图、快照、幻灯片或信息图编辑、闪卡导出"
+ },
+ "xuhbht8": {
+  "message": "整理"
+ },
+ "x1ur1sqf": {
+  "message": "为此笔记本加星标、放入文件夹并添加标签。在笔记本表格中查看全部。"
+ },
+ "xh9g7dz": {
+  "message": "插入已保存的提示（或在聊天中输入 /），保存您自己的提示，并通过提示队列连续运行多个提示。"
+ },
+ "xhptrtn": {
+  "message": "将回答或整个聊天保存为 PDF、Word 或 Markdown，或下载笔记本的来源。"
+ },
+ "x1hp05oj": {
+  "message": "制作博文或轮播图，编辑幻灯片和信息图，并将闪卡导出到 Anki 或 Quizlet。"
+ },
+ "x4pgzos": {
+  "message": "NotebookTools 提示：{title}"
+ },
+ "x1omqhoh": {
+  "message": "{i}/{n}"
+ },
+ "x1hpqu3m": {
+  "message": "跳过"
+ },
+ "x13cn9g1": {
+  "message": "完成"
+ },
+ "x1padbm0": {
+  "message": "下一步"
+ },
+ "xymrab2": {
+  "message": "将文字复制到 NotebookLM"
+ },
+ "x18egysi": {
+  "message": "发送到 NotebookLM"
+ },
+ "x1oi2po1": {
+  "message": "已保存为文字，不会同步。如需同步的来源，请在 NotebookLM 中从 Google Drive 添加。"
+ },
+ "x1yib8m": {
+  "message": "此网页上暂无可导入的内容。"
+ },
+ "x1pmsozp": {
+  "message": "将此对话作为来源发送到 NotebookLM 笔记本"
+ },
+ "x1gfd4pt": {
+  "message": "将此网页作为来源发送到 NotebookLM 笔记本"
+ },
+ "xvi6fqt": {
+  "message": "添加到"
+ },
+ "x1m9oq84": {
+  "message": "刷新列表"
+ },
+ "x1dzgc4i": {
+  "message": "或新建笔记本"
+ },
+ "x3nn2k5": {
+  "message": "发送到笔记本"
+ },
+ "xjwa7pw": {
+  "message": "无法读取此文档。请确保您已登录且有权下载该文档。"
+ },
+ "xuo2kx7": {
+  "message": "此文档为空。"
+ },
+ "xr8a3gw": {
+  "message": "已加载笔记本：{n}"
+ },
+ "x1q0c7rm": {
+  "message": "没有可导入的内容。请关闭此面板并重试。"
+ },
+ "x1wvusj8": {
+  "message": "文档"
+ },
+ "xylgjju": {
+  "message": "正在读取文档…"
+ },
+ "x17o4v1i": {
+  "message": "对话"
+ },
+ "x1rpdhl7": {
+  "message": "片段：{n}"
+ },
+ "x1erwiku": {
+  "message": "正在准备导入…"
+ },
+ "x1boqffu": {
+  "message": "没有可导入的内容。"
+ },
+ "x8dosya": {
+  "message": "正在发送到 NotebookLM…"
+ },
+ "xpuorbl": {
+  "message": "已添加到“{name}”"
+ },
+ "x7kxmp9": {
+  "message": "导入失败。"
+ },
+ "xjmxnnq": {
+  "message": "无法加载内容。"
+ },
+ "x1jo9kng": {
+  "message": "备份已下载。提示：{prompts}，文件夹：{folders}。"
+ },
+ "xxkb4kv": {
+  "message": "这不是 NotebookTools 备份文件。"
+ },
+ "x1csfoi5": {
+  "message": "备份文件为空。"
+ },
+ "x1hl2t16": {
+  "message": "要用此备份替换您当前的提示、文件夹、标签、收藏和设置吗？"
+ },
+ "xsyofyj": {
+  "message": "备份已恢复。"
+ },
+ "xyjmlsq": {
+  "message": "无法恢复备份。"
+ },
+ "xu7yhom": {
+  "message": "白色"
+ },
+ "xj8m6w5": {
+  "message": "深色"
+ },
+ "xrx2n3b": {
+  "message": "午夜蓝"
+ },
+ "xidrfht": {
+  "message": "与浏览器相同"
+ },
+ "xmkrrwi": {
+  "message": "备份数据"
+ },
+ "x1krsh6g": {
+  "message": "您的提示、提示队列、文件夹、标签、收藏和设置仅保存在此浏览器中。下载备份文件以确保数据安全，或将其迁移到其他电脑。"
+ },
+ "xqtrymx": {
+  "message": "下载备份"
+ },
+ "x16fq72b": {
+  "message": "从备份恢复…"
+ },
+ "x12ludo1": {
+  "message": "新建"
+ },
+ "xr9pwx2": {
+  "message": "登录 NotebookLM"
+ },
+ "x1vvro2c": {
+  "message": "选择笔记本"
+ },
+ "x1jb1ovs": {
+  "message": "没有匹配的笔记本。"
+ },
+ "x1s2f33a": {
+  "message": "正在加载您的笔记本…"
+ },
+ "x16t2ogf": {
+  "message": "请在此浏览器中登录 NotebookLM，然后刷新。"
+ },
+ "x1nfdgj4": {
+  "message": "尚无笔记本。"
+ },
+ "x12qyi0q": {
+  "message": "添加到笔记本"
+ },
+ "x1fn0bdg": {
+  "message": "使用"
+ },
+ "x3g61ns": {
+  "message": "新建笔记本…"
+ },
+ "x1rvcufp": {
+  "message": "导入后打开笔记本"
+ },
+ "x19lhxu8": {
+  "message": "NotebookLM 账号"
+ },
+ "xvyewnp": {
+  "message": "正在检查…"
+ },
+ "x7acg4s": {
+  "message": "重新加载"
+ },
+ "x1bzasa9": {
+  "message": "同时在 Studio 中创建"
+ },
+ "xyavjmk": {
+  "message": "在新标签页中打开笔记本"
+ },
+ "x1ryquy8": {
+  "message": "添加打开的标签页"
+ },
+ "x1l7tp65": {
+  "message": "快照"
+ },
+ "xakterq": {
+  "message": "在独立窗口中打开"
+ },
+ "x1diyajm": {
+  "message": "导入后打开笔记本"
+ },
+ "xno0i60": {
+  "message": "返回导入"
+ },
+ "xot8m2g": {
+  "message": "目标笔记本"
+ },
+ "xvmkaj8": {
+  "message": "导入类型"
+ },
+ "x1hzxlnc": {
+  "message": "Studio 输出类型"
+ },
+ "xnhld7e": {
+  "message": "更多添加方式"
+ },
+ "x1sz3q6n": {
+  "message": "将此窗口中的所有网站标签页添加到笔记本"
+ },
+ "xb5klvv": {
+  "message": "在网页上拖动以截取区域 (Alt+Shift+S)。在笔记本页面的“快照”中查看并发送快照。"
+ },
+ "x1nzhcgh": {
+  "message": "未登录 Google"
+ },
+ "x1uqcn5m": {
+  "message": "用于 NotebookLM 的 Google 账号：{name}"
+ },
+ "x4xhk9w": {
+  "message": "用于 NotebookLM 的 Google 账号"
+ },
+ "x1cc3n98": {
+  "message": "您要查看和添加内容的笔记本所属的 Google 账号。与 NotebookTools 登录账号相互独立。"
+ },
+ "xjtpxy5": {
+  "message": "使用中"
+ },
+ "xmqiz5z": {
+  "message": "正在查找账号…"
+ },
+ "x1ase21s": {
+  "message": "没有可打开 NotebookLM 的已登录 Google 账号。请先登录。"
+ },
+ "xh0mcml": {
+  "message": "添加其他 Google 账号"
+ },
+ "x12hhle3": {
+  "message": "正在检查账号…"
+ },
+ "x83d00l": {
+  "message": "刷新账号列表"
+ },
+ "x1w3cm3z": {
+  "message": "导入期间请保持此页面打开，或{link}。"
+ },
+ "xwo57ip": {
+  "message": "在独立窗口中打开"
+ },
+ "x1pmawfr": {
+  "message": "请先点击您要截取的网页。"
+ },
+ "xo0k9tl": {
+  "message": "无法截取此网页。请先打开普通网站标签页。"
+ },
+ "x1ifpxkg": {
+  "message": "无法开始截取。"
+ },
+ "x5kanp": {
+  "message": "在网页上拖动以截取区域。"
+ },
+ "x77qk76": {
+  "message": "此窗口中没有可添加的网站标签页。"
+ },
+ "xyyjmvy": {
+  "message": "正在添加 1 个标签页…"
+ },
+ "xsjaxru": {
+  "message": "正在添加 {n} 个标签页…"
+ },
+ "xwqrx57": {
+  "message": "正在添加第 {i}/{n} 个标签页…完成前请勿关闭。"
+ },
+ "xf1a7gs": {
+  "message": "{n} 项无法添加。"
+ },
+ "x1hhygpp": {
+  "message": "笔记本已满（来源数量上限）。"
+ },
+ "xbcrlm2": {
+  "message": "已添加 {done}/{n} 个标签页。"
+ },
+ "x1kh6wmh": {
+  "message": "无法添加您的标签页。"
+ },
+ "x11sq677": {
+  "message": "1 张快照待处理。"
+ },
+ "xq45nn9": {
+  "message": "{n} 张快照待处理。"
+ },
+ "x1t53f1h": {
+  "message": "在笔记本页面的“快照”中查看并发送。"
+ },
+ "x1kb81ly": {
+  "message": "Pro 功能"
+ },
+ "x1wk3gv1": {
+  "message": "将网页添加到笔记本"
+ },
+ "x16ki8a5": {
+  "message": "将视频添加到笔记本"
+ },
+ "x1e1pfht": {
+  "message": "将文字添加到笔记本"
+ },
+ "xo7fto4": {
+  "message": "导入"
+ },
+ "x10plsrb": {
+  "message": "导入 1 个所选视频"
+ },
+ "xisww6b": {
+  "message": "导入 {n} 个所选视频"
+ },
+ "x12log9p": {
+  "message": "选择要导入的视频"
+ },
+ "xc0hijm": {
+  "message": "已加载视频：{n} 个。取消勾选不需要的视频。"
+ },
+ "xa58sun": {
+  "message": "无法加载播放列表视频。"
+ },
+ "x1r1zwpv": {
+  "message": "打开{thing}"
+ },
+ "xgyqj1y": {
+  "message": "打开笔记本"
+ },
+ "x1kpbtd9": {
+  "message": "一步导入此网页并创建 Studio 输出。"
+ },
+ "x15zjx2z": {
+  "message": "打开 YouTube 观看页面即可使用 Studio。"
+ },
+ "x12s791u": {
+  "message": "打开文章、博客或 PDF 页面即可使用 Studio。"
+ },
+ "x1dr0sba": {
+  "message": "批量导入"
+ },
+ "xdnr1ip": {
+  "message": "YouTube 视频"
+ },
+ "xllkrgb": {
+  "message": "所选文字"
+ },
+ "xy7fldf": {
+  "message": "当前网页"
+ },
+ "x1oo8bhh": {
+  "message": "批量导入队列"
+ },
+ "x1lsqa7q": {
+  "message": "截取并发送屏幕截图"
+ },
+ "xow8cqe": {
+  "message": "未选择文字"
+ },
+ "x1tvcgfr": {
+  "message": "在网页上选中文字，然后右键点击 → 添加到 NotebookLM。"
+ },
+ "x1iwlfbf": {
+  "message": "打开 YouTube 视频即可导入。"
+ },
+ "x1f7fi1j": {
+  "message": "打开任意网页即可将其导入为 NotebookLM 来源。"
+ },
+ "xmh7rv8": {
+  "message": "请先打开 YouTube 视频。"
+ },
+ "xwh3anw": {
+  "message": "此网页无法作为网页导入。"
+ },
+ "xhp03xz": {
+  "message": "创建{thing}"
+ },
+ "x7uzte9": {
+  "message": "正在准备{thing}…"
+ },
+ "xug60r": {
+  "message": "此网页无法使用 Studio。"
+ },
+ "x1a22xvy": {
+  "message": "无法导入此网页。"
+ },
+ "x1o8pb40": {
+  "message": "已就绪：{thing}"
+ },
+ "xr6r2e9": {
+  "message": "Studio 导入失败。"
+ },
+ "xc04hhl": {
+  "message": "已导入 1 个视频。"
+ },
+ "x1cxclor": {
+  "message": "已导入 {n} 个视频。"
+ },
+ "x18dtf3s": {
+  "message": "未找到所选文字。"
+ },
+ "xswebqi": {
+  "message": "保持笔记本整洁：查找重复来源并刷新云端硬盘文件（每天免费 3 次，Pro 不限次数）。"
+ },
+ "xtq236z": {
+  "message": "查看 Pro"
+ },
+ "xan1pf7": {
+  "message": "关闭"
+ },
+ "xumv1a0": {
+  "message": "侧边栏加载失败。"
+ },
+ "x12ge2y9": {
+  "message": "视频已添加。正在等待 NotebookLM 处理完毕…"
+ },
+ "xmat0v": {
+  "message": "网页已添加。正在等待 NotebookLM 处理完毕…"
+ },
+ "xnf4nce": {
+  "message": "正在创建{thing}…"
+ },
+ "x1rz2r7n": {
+  "message": "正在添加视频…"
+ },
+ "xmv2kkz": {
+  "message": "正在添加网页…"
+ },
+ "x15ujca7": {
+  "message": "正在开始{thing}…"
+ },
+ "xh5dfc1": {
+  "message": "无法启动：{thing}"
+ },
+ "x1h10063": {
+  "message": "正在生成{thing}…"
+ },
+ "xy99qns": {
+  "message": "未找到视频。请滚动播放列表面板或打开完整的播放列表页面。"
+ },
+ "x1c9kjwf": {
+  "message": "此 YouTube 页面上未找到视频。"
+ },
+ "xs4ids4": {
+  "message": "频道"
+ },
+ "xasqu8b": {
+  "message": "播放列表"
+ },
+ "x1xgul7i": {
+  "message": "请先加载播放列表或频道。"
+ },
+ "xq9f63u": {
+  "message": "正在准备笔记本…"
+ },
+ "x19dkh7s": {
+  "message": "根据视频生成的{thing}"
+ },
+ "x1ifchje": {
+  "message": "未找到 YouTube 视频网址。"
+ },
+ "x7j7dcw": {
+  "message": "基于视频创建"
+ },
+ "xddxal9": {
+  "message": "导入到 NotebookLM"
+ },
+ "xoqs28r": {
+  "message": "发送到 {app}"
+ },
+ "x1c4nphn": {
+  "message": "将此视频作为来源发送到 NotebookLM 笔记本"
+ },
+ "x27712b": {
+  "message": "Studio"
+ },
+ "x14hxv97": {
+  "message": "导入视频并创建幻灯片、播客、闪卡等"
+ },
+ "xynu7lh": {
+  "message": "笔记本控制台"
+ },
+ "x1ahx7pb": {
+  "message": "文件夹、标签和收藏"
+ },
+ "xua7o8n": {
+  "message": "来源管理器"
+ },
+ "xcwpq3o": {
+  "message": "Studio 文件"
+ },
+ "x137qkax": {
+  "message": "导入时创建 Studio 输出"
+ },
+ "xn1nk2h": {
+  "message": "博客生成器"
+ },
+ "x13ynlmr": {
+  "message": "轮播图生成器"
+ },
+ "xjpc25o": {
+  "message": "提示库"
+ },
+ "x1vnyqai": {
+  "message": "提示队列（依次运行提示）"
+ },
+ "x4f8xxj": {
+  "message": "聊天导出"
+ },
+ "x1ty7y4c": {
+  "message": "导出整个笔记本 (ZIP)"
+ },
+ "x5uqc16": {
+  "message": "在笔记本之间比较、合并和复制来源"
+ },
+ "x89pbzv": {
+  "message": "来源上的突出显示和笔记"
+ },
+ "x1qp4lh0": {
+  "message": "在笔记本控制台中批量操作"
+ },
+ "x1017idp": {
+  "message": "品牌套件：每份演示文稿都使用您的字体、颜色和徽标"
+ },
+ "x12b3e0c": {
+  "message": "不限数量的文件夹、标签和批量操作"
+ },
+ "x1nkv2xu": {
+  "message": "不限次数导出聊天（PDF、Word、Markdown、引用）"
+ },
+ "x1mi98qe": {
+  "message": "不限数量的已保存提示，队列最多 25 个"
+ },
+ "xovuuek": {
+  "message": "不限数量的快照、博文和轮播图"
+ },
+ "x1gzz0kx": {
+  "message": "来源管理器、笔记本导出和合并"
+ },
+ "x1aa5cea": {
+  "message": "未来所有 Pro 功能"
+ },
+ "xcxjut8": {
+  "message": "聊天导出"
+ },
+ "x8693oa": {
+  "message": "快照"
+ },
+ "xtj7fl7": {
+  "message": "来源管理器运行次数"
+ },
+ "x1o3go": {
+  "message": "博文和轮播图"
+ },
+ "xsitt89": {
+  "message": "整个笔记本导出"
+ },
+ "x1wm0ulm": {
+  "message": "文件夹"
+ },
+ "x1vq54f4": {
+  "message": "标签"
+ },
+ "x1rjysh7": {
+  "message": "已保存的提示"
+ },
+ "xi2ra1q": {
+  "message": "队列运行中的提示"
+ },
+ "xpdotyv": {
+  "message": "此功能"
+ },
+ "x1txxh7f": {
+  "message": "思维导图"
+ },
+ "x17esnu7": {
+  "message": "幻灯片"
+ },
+ "x1ochtfn": {
+  "message": "播客"
+ },
+ "x1jj2vhk": {
+  "message": "闪卡"
+ },
+ "x9ynr4b": {
+  "message": "信息图"
+ },
+ "xxr8ow4": {
+  "message": "输出"
+ },
+ "x1f1rqam": {
+  "message": "纯文本"
+ }
+}

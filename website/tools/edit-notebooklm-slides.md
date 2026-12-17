@@ -50,6 +50,22 @@ Yes. Click Translate, pick one of 36 languages, and every text box (and the spea
 
 No. pdf.js, Tesseract OCR, pdf-lib and PptxGenJS all run in your browser. The deck never leaves your device.
 
+### How do I export NotebookLM slides to PPTX?
+
+NotebookLM only offers the deck as a PDF. Open that PDF here and click Download PowerPoint: you get a .pptx with editable text boxes, separate pictures, your speaker notes, transitions and animations.
+
+### How do I put NotebookLM slides into Google Slides?
+
+Convert the deck here, then in Google Slides choose File → Import slides and pick the .pptx (or open it from Google Drive). The text stays editable in Google Slides.
+
+### Can I edit NotebookLM slides without downloading the PDF?
+
+Yes, with the free NotebookTools Chrome extension: it adds an Edit deck button to every slide deck in NotebookLM that opens it straight in this editor, already read, with your edits saved.
+
+### Is the NotebookLM slide editor free?
+
+Yes. Editing, presenting and downloading PowerPoint, PDF and PNG are free, with no sign-up and no watermark.
+
 ## Related guides
 
 - [PDF slides to images](https://www.notebooktools.com/tools/pdf-to-images)
@@ -59,6 +75,6 @@ No. pdf.js, Tesseract OCR, pdf-lib and PptxGenJS all run in your browser. The de
 
 ## Do it inside NotebookLM
 
-**Get better slides from NotebookLM in the first place.** NotebookTools adds 14 slide style cards to NotebookLM's slide deck dialog and turns any deck into a LinkedIn or Instagram carousel (Pro). Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
+**Skip the PDF next time.** The free NotebookTools extension adds an Edit deck button to every slide deck in NotebookLM: one click opens it here, already read, with your edits saved. Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
 
 NotebookTools is independent and not affiliated with Google.

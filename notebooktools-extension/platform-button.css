@@ -191,6 +191,38 @@ html[data-theme="dark"] .notebooktools-platform-bar,
   opacity: 0.6;
 }
 
+/* Own row under a post (Reddit), list item in old Reddit's link buttons. */
+div.notebooktools-platform-row {
+  display: flex;
+  padding: 8px 0 4px;
+}
+
+div.notebooktools-platform-row .notebooktools-platform-action {
+  margin-left: 0;
+}
+
+li.notebooktools-platform-row {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.notebooktools-platform-action.notebooktools-platform-compact button {
+  font-size: 12px;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px 0 4px;
+}
+
+.notebooktools-platform-action.notebooktools-platform-compact .notebooktools-platform-mark img {
+  height: 14px;
+  width: 14px;
+}
+
+/* Google Docs title bar: sits before Share, spaced like Docs' own buttons. */
+.notebooktools-platform-action.notebooktools-platform-docs:not(.notebooktools-platform-floating) {
+  margin: 0 8px 0 0;
+}
+
 body.notebooktools-platform-bar-active {
   padding-top: 52px;
 }

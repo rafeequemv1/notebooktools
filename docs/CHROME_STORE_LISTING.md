@@ -1,4 +1,4 @@
-# Chrome Web Store listing: NotebookTools v0.16.2
+# Chrome Web Store listing: NotebookTools v0.18.0
 
 NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so this is an
 **update**: upload the new package, then update the listing text, images and privacy tab.
@@ -9,7 +9,7 @@ NotebookTools is live in the store (ID `fhjgbniefbimnklnnomlhkkiekcjddmj`), so t
 bash scripts/build-extension-zip.sh
 ```
 
-Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.16.2).
+Upload `dist/notebooktools-extension.zip` (built from `notebooktools-extension/`, v0.18.0).
 
 ## Images
 
@@ -59,7 +59,7 @@ PRO: $49 ONCE, LIFETIME
 • Every future Pro feature, no subscription
 
 HOW IT WORKS
-1. Sign in to NotebookLM at notebooklm.google.com
+1. Sign in to NotebookLM (notebook.google.com; the older notebooklm.google.com also works)
 2. Install NotebookTools and pin it
 3. Import from any page, the toolbar button or right-click; the NotebookTools toolbar appears inside every notebook
 Imports use your existing NotebookLM sign-in. A NotebookTools account (Google or email) is only needed for Pro.
@@ -74,9 +74,11 @@ NotebookTools is independent and is not affiliated with, endorsed by, or sponsor
 ## Category, language, URLs
 
 - Category: **Productivity**
-- Language: **English**
+- Language: **English** (default). The add-on ships in 13 languages: English, German, Spanish, French, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Turkish, Vietnamese, Chinese (Simplified) and Chinese (Traditional). The store name and short description come from `notebooktools-extension/_locales/<lang>/messages.json` (`extName`, `extDescription`), so each language's store page shows them translated. In the developer dashboard you can also add a translated long description per language.
 - Homepage: `https://www.notebooktools.com/`
 - Privacy policy: `https://www.notebooktools.com/privacy`
+- Terms of service: `https://www.notebooktools.com/terms`
+- Refund policy: `https://www.notebooktools.com/refunds` (full refund within 14 days, no questions asked; also add this URL in the Dodo dashboard's business/store settings)
 - Support: `https://www.notebooktools.com/support`
 
 ---
@@ -84,7 +86,7 @@ NotebookTools is independent and is not affiliated with, endorsed by, or sponsor
 ## Single purpose description
 
 ```
-NotebookTools helps users collect content from the web into their Google NotebookLM notebooks and organize and work with those notebooks: importing pages, videos, posts and selected text, and managing notebooks and their sources.
+NotebookTools is a productivity toolkit for Google NotebookLM (now Gemini Notebook): it brings content from the web into the user's notebooks and helps them organize those notebooks and export what they make.
 ```
 
 ## Permission justifications
@@ -129,9 +131,9 @@ Lets the user sign in to their optional NotebookTools account with Google (chrom
 Injects the snapshot capture overlay into the page the user wants to capture, and shows the upgrade dialog on pages where a keyboard shortcut was used. Only runs after a user action.
 ```
 
-### Host permissions (https://*/*, http://*/*, <all_urls>)
+### Host permissions (<all_urls>)
 ```
-Users import from any website, so the extension must read the page the user chooses to import (URL, title, selected text and links) and capture snapshots of it. It also adds import buttons on YouTube, X, Reddit and AI chat sites, and talks to notebooklm.google.com with the user's own signed-in session to list notebooks and add sources.
+Users import from any website, so the extension must read the page the user chooses to import (URL, title, selected text and links) and capture snapshots of it. It also adds import buttons on YouTube, X, Reddit and AI chat sites, and talks to NotebookLM (notebook.google.com and the older notebooklm.google.com) with the user's own signed-in session to list notebooks and add sources. Taking a snapshot of a tab (chrome.tabs.captureVisibleTab) requires <all_urls>.
 ```
 
 ### Remote code

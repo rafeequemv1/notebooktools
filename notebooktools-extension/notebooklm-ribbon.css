@@ -242,28 +242,40 @@
   display: none;
 }
 
-.ntr-seg.fit-2 .is-secondary .ntr-label,
-.ntr-seg.fit-3 .is-secondary .ntr-label,
-.ntr-seg.fit-3 .is-tertiary .ntr-label,
-.ntr-seg.fit-4 .ntr-btn:not(.ntr-pill) .ntr-label {
-  display: none;
+/* Names stay visible: the last steps make buttons smaller and shorten
+   long chip names instead of leaving bare icons. */
+.ntr-seg.fit-4 .ntr-btn:not(.ntr-icon) {
+  font-size: 12px;
+  gap: 3px;
+  padding: 0 5px;
 }
 
-.ntr-seg.fit-2 .is-secondary,
-.ntr-seg.fit-3 .is-secondary,
-.ntr-seg.fit-3 .is-tertiary,
-.ntr-seg.fit-4 .ntr-btn:not(.ntr-pill):not(.ntr-chip) {
-  justify-content: center;
-  padding: 0;
-  width: 32px;
+.ntr-seg.fit-4 .ntr-btn > svg:first-child {
+  height: 14px;
+  width: 14px;
 }
 
-.ntr-seg.fit-4 .ntr-chip {
-  padding: 0 6px;
+.ntr-seg.fit-4 .ntr-chip .ntr-label,
+.ntr-seg.fit-4 .ntr-brandbtn .ntr-label {
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ntr-seg.fit-4 .ntr-chip svg:last-child {
   display: none;
+}
+
+/* Last resort, for long translations on narrow windows: plain buttons
+   become icons (their names stay in the tooltip and aria-label). */
+.ntr-seg.fit-5 .ntr-btn:not(.ntr-chip):not(.ntr-icon) .ntr-label {
+  display: none;
+}
+
+.ntr-seg.fit-5 .ntr-btn:not(.ntr-chip):not(.ntr-icon) {
+  justify-content: center;
+  padding: 0 6px;
 }
 
 /* Menus + toast (appended to body) */
@@ -280,7 +292,7 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   color: var(--ntr-ink);
   font-family: "Google Sans Text", "Google Sans", Roboto, Arial, sans-serif;
-  max-height: 360px;
+  max-height: min(560px, calc(100vh - 120px));
   min-width: 210px;
   overflow-y: auto;
   padding: 6px;
@@ -632,14 +644,6 @@
   font: 500 13px/1 "Google Sans", "Google Sans Text", Roboto, Arial, sans-serif;
 }
 
-/* Shrunk to icons: round */
-.ntr-seg.fit-2 .is-secondary,
-.ntr-seg.fit-3 .is-secondary,
-.ntr-seg.fit-3 .is-tertiary,
-.ntr-seg.fit-4 .ntr-btn:not(.ntr-pill):not(.ntr-chip) {
-  padding: 0;
-  width: 32px;
-}
 
 .ntr-menu-hint {
   color: var(--ntr-muted, #5f6368);
@@ -711,3 +715,159 @@
 
 /* One menu shape across NotebookTools */
 .ntr-menu { border-radius: 16px !important; }
+
+/* NotebookTools menu button (brand home, right end of the chat bar) */
+.ntr-brandbtn img {
+  border-radius: 4px;
+  flex: none;
+}
+
+/* Disabled menu items say why, instead of failing after the click */
+.ntr-menu-item:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.ntr-menu-item:disabled:hover {
+  background: transparent;
+}
+
+.ntr-menu-item small {
+  color: var(--ntr-muted);
+  display: block;
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.ntr-menu-item.is-static {
+  cursor: default;
+  justify-content: space-between;
+}
+
+.ntr-menu-item.is-static:hover {
+  background: transparent;
+}
+
+.ntr-menu-sep {
+  background: var(--ntr-line);
+  height: 1px;
+  margin: 6px 4px;
+}
+
+.ntr-kbd {
+  background: var(--ntr-hover);
+  border: 1px solid var(--ntr-line);
+  border-radius: 5px;
+  color: var(--ntr-muted);
+  flex: none;
+  font: 500 11px/1 "Google Sans Text", Roboto, Arial, sans-serif;
+  padding: 3px 5px;
+  white-space: nowrap;
+}
+
+/* First-run tour */
+.ntr-tour {
+  --ntr-tour-bg: #1f1f1f;
+  background: var(--ntr-tour-bg);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  font-family: "Google Sans Text", "Google Sans", Roboto, Arial, sans-serif;
+  max-width: 290px;
+  padding: 14px 16px 12px;
+  position: fixed;
+  z-index: 2147483601;
+}
+
+.ntr-tour::before {
+  border: 8px solid transparent;
+  border-bottom-color: var(--ntr-tour-bg);
+  border-top: 0;
+  content: "";
+  left: calc(var(--ntr-tour-arrow, 24px) - 8px);
+  position: absolute;
+  top: -8px;
+}
+
+.ntr-tour.is-dark {
+  --ntr-tour-bg: #e8eaed;
+  color: #1f1f1f;
+}
+
+.ntr-tour-step {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  margin: 0 0 4px;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.ntr-tour-title {
+  font: 500 15px/1.3 "Google Sans", Roboto, Arial, sans-serif;
+  margin: 0 0 4px;
+}
+
+.ntr-tour-text {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0 0 10px;
+}
+
+.ntr-tour-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ntr-tour-skip,
+.ntr-tour-next {
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  font: 500 13px/1 inherit;
+  font-family: inherit;
+  padding: 8px 12px;
+}
+
+.ntr-tour-skip {
+  opacity: 0.75;
+}
+
+.ntr-tour-next {
+  background: #a8c7fa;
+  color: #062e6f;
+}
+
+.ntr-tour.is-dark .ntr-tour-next {
+  background: #0b57d0;
+  color: #ffffff;
+}
+
+/* A group with nothing in it (e.g. the Studio type filter before any files) */
+.ntr-group[hidden] {
+  display: none !important;
+}
+
+/* Very narrow chat bar: the NotebookTools menu keeps its logo only */
+.ntr-seg.fit-4 .ntr-brandbtn .ntr-label {
+  display: none;
+}
+
+.ntr-menu-why {
+  color: var(--ntr-muted);
+  font-size: 12px;
+  margin: -2px 10px 4px;
+}
+
+/* Locked features stay visible with a small Pro badge (click shows the upgrade) */
+.ntr-menu-item .ntr-pro {
+  background: var(--ntr-hover);
+  border-radius: 999px;
+  color: var(--ntr-accent);
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+}

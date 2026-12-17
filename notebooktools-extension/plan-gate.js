@@ -1,3 +1,5 @@
+// Translation (i18n.js); falls back to English when it isn't loaded
+globalThis.ntT ||= (text, subs) => String(text).replace(/\{(\w+)\}/g, (m, k) => subs?.[k] ?? m);
 /* ==========================================================================
    NotebookTools plan gate: which features are Free and which need Pro.
 
@@ -203,6 +205,7 @@
     const params = new URLSearchParams({ quantity: "1", redirect_url: CHECKOUT_RETURN_URL });
     if (state.email) params.set("email", state.email);
     params.set("metadata_app", "notebooktools");
+    params.set("singlePage", "true"); // Dodo single page checkout
     if (state.userId) params.set("metadata_user_id", state.userId);
     return `${CHECKOUT_BASE}${PRODUCT_ID}?${params.toString()}`;
   }
@@ -265,18 +268,19 @@
     "Every future Pro feature",
   ];
   function cardHtml(label, { dismissible, heading, lead, badge }) {
-    const list = PRO_LIST.map((name) => `<li>${name}</li>`).join("");
+    const T = globalThis.ntT;
+    const list = PRO_LIST.map((name) => `<li>${T(name)}</li>`).join("");
     return `
-      <span class="badge">${badge || "Pro feature"}</span>
-      <h2>${heading || `${label} is part of NotebookTools Pro`}</h2>
-      <p>${lead || "Free includes every import, the slide editor and a daily allowance of most tools. Pro removes every limit, for life:"}</p>
+      <span class="badge">${badge || T("Pro feature")}</span>
+      <h2>${heading || T("{feature} is part of NotebookTools Pro", { feature: T(label) })}</h2>
+      <p>${lead || T("Free includes every import, the slide editor and a daily allowance of most tools. Pro removes every limit, for life:")}</p>
       <ul>${list}</ul>
       <div class="actions">
-        <button type="button" class="primary" data-act="buy">Get Pro, ${PRICE_LABEL} once</button>
-        <button type="button" class="ghost" data-act="signin">I already have Pro: sign in</button>
-        ${dismissible ? `<button type="button" class="link" data-act="close">Not now</button>` : ""}
+        <button type="button" class="primary" data-act="buy">${T("Get Pro, {price} once", { price: PRICE_LABEL })}</button>
+        <button type="button" class="ghost" data-act="signin">${T("I already have Pro: sign in")}</button>
+        ${dismissible ? `<button type="button" class="link" data-act="close">${T("Not now")}</button>` : ""}
       </div>
-      <p class="note">One-time payment, lifetime updates. Use the same email in checkout and in the extension.</p>`;
+      <p class="note">${T("One-time payment, lifetime updates. Use the same email in checkout and in the extension.")}</p>`;
   }
 
   function wire(container, close) {
@@ -301,9 +305,17 @@
     const opts = { dismissible: true };
     const lim = limitOf(key);
     const count = String(key).startsWith("count:") ? COUNTS[String(key).slice(6)] : null;
-    if (lim) Object.assign(opts, { badge: "Free limit reached", heading: `You've used ${lim.per === "day" ? "today's" : "this month's"} ${lim.n} free ${lim.what}`, lead: `More free ${lim.what} ${lim.per === "day" ? "tomorrow" : "next month"}. Or go unlimited with Pro, once, for life:` });
-    if (count) Object.assign(opts, { badge: "Free limit reached", heading: `Free includes ${count.n} ${count.what}`, lead: "Pro removes the limit, and every other one, once, for life:" });
-    shadow.innerHTML = `<style>${STYLE}</style><div class="backdrop" role="dialog" aria-modal="true" aria-label="Upgrade to Pro"><div class="card">${cardHtml(label, opts)}</div></div>`;
+    const T = globalThis.ntT;
+    if (lim) {
+      const vars = { n: lim.n, what: T(lim.what) };
+      Object.assign(opts, {
+        badge: T("Free limit reached"),
+        heading: lim.per === "day" ? T("You've used today's {n} free {what}", vars) : T("You've used this month's {n} free {what}", vars),
+        lead: lim.per === "day" ? T("More free {what} tomorrow. Or go unlimited with Pro, once, for life:", vars) : T("More free {what} next month. Or go unlimited with Pro, once, for life:", vars)
+      });
+    }
+    if (count) Object.assign(opts, { badge: T("Free limit reached"), heading: T("Free includes {n} {what}", { n: count.n, what: T(count.what) }), lead: T("Pro removes the limit, and every other one, once, for life:") });
+    shadow.innerHTML = `<style>${STYLE}</style><div class="backdrop" role="dialog" aria-modal="true" aria-label="${T("Upgrade to Pro")}"><div class="card">${cardHtml(label, opts)}</div></div>`;
     const close = () => {
       host.remove();
       if (open === host) open = null;

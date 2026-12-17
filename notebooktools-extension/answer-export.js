@@ -215,7 +215,7 @@
   /** format: "pdf" | "word" | "markdown". Returns a short message for a toast. */
   async function exportLastAnswer(format) {
     const node = lastAnswerNode();
-    if (!node) throw new Error("No answer yet. Ask Gemini Notebook something first.");
+    if (!node) throw new Error("No answer yet. Ask a question in the chat first.");
     const body = cleanHtml(node);
     if (!body.replace(/<[^>]+>/g, "").trim()) throw new Error("The last answer is empty.");
     const docTitle = title();
@@ -271,7 +271,7 @@
 
   async function copyWithCitations() {
     const node = lastAnswerNode();
-    if (!node) throw new Error("No answer yet. Ask Gemini Notebook something first.");
+    if (!node) throw new Error("No answer yet. Ask a question in the chat first.");
     const chips = [];
     const body = cleanHtml(node, { citations: true, chips });
     if (!body.replace(/<[^>]+>/g, "").trim()) throw new Error("The last answer is empty.");

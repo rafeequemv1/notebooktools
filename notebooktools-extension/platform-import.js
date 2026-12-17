@@ -9,7 +9,8 @@ const refreshButton = document.querySelector("#refreshButton");
 const statusBox = document.querySelector("#status");
 
 const isGoogleDocs = new URLSearchParams(window.location.search).get("platform") === "googledocs";
-const IMPORT_LABEL = isGoogleDocs ? "Copy text to NotebookLM" : "Send to notebook";
+const T = (text, subs) => NotebookToolsI18n.tr(text, subs);
+const importLabel = () => (isGoogleDocs ? T("Copy text to NotebookLM") : T("Send to notebook"));
 
 let notebookLmNotebooks = [];
 let importPayload = null;
@@ -30,7 +31,7 @@ async function resolveDeferredText(payload) {
   const contentType = response.headers.get("content-type") || "";
 
   if (!response.ok || /text\/html/i.test(contentType)) {
-    throw new Error("Could not read this document. Make sure you are signed in and allowed to download it.");
+    throw new Error(T("Could not read this document. Make sure you are signed in and allowed to download it."));
   }
 
   const text = String(await response.text())
@@ -41,7 +42,7 @@ async function resolveDeferredText(payload) {
     .trim();
 
   if (!text) {
-    throw new Error("This document is empty.");
+    throw new Error(T("This document is empty."));
   }
 
   return {
@@ -63,7 +64,7 @@ function setStatus(message, options = {}) {
 }
 
 function setBusy(isBusy) {
-  NotebookToolsUI.setImportButtonState(importButton, isBusy, IMPORT_LABEL);
+  NotebookToolsUI.setImportButtonState(importButton, isBusy, importLabel());
   refreshButton.disabled = isBusy;
   notebookLmSelect.disabled = isBusy;
   newNotebookLmName.disabled = isBusy;
@@ -79,7 +80,7 @@ async function refreshNotebookList({ silent = false } = {}) {
   notebookLmSelect.innerHTML = '<option value="">Loading notebooks...</option>';
 
   if (!silent) {
-    setStatus("Loading notebooks...", { loading: true });
+    setStatus(T("Loading notebooks…"), { loading: true });
   }
 
   try {
@@ -94,14 +95,14 @@ async function refreshNotebookList({ silent = false } = {}) {
     }
 
     if (!silent) {
-      setStatus(`${notebookLmNotebooks.length} notebook${notebookLmNotebooks.length === 1 ? "" : "s"} ready.`);
+      setStatus(T("Notebooks loaded: {n}", { n: notebookLmNotebooks.length }));
     }
   } catch (error) {
     notebookLmNotebooks = [];
     notebookLmSelect.innerHTML = '<option value="">Sign in to NotebookLM first</option>';
 
     if (!silent) {
-      setStatus(error.message || "Could not load notebooks.", { type: "error" });
+      setStatus(error.message || T("Could not load notebooks."), { type: "error" });
     }
   } finally {
     refreshButton.disabled = false;
@@ -168,7 +169,7 @@ function waitForImportPayload() {
     });
 
     const timeoutId = window.setTimeout(() => {
-      fail("Nothing to import. Close this panel and try again.");
+      fail(T("Nothing to import. Close this panel and try again."));
     }, 4000);
   });
 }
@@ -177,39 +178,39 @@ async function loadImportPayload() {
   importPayload = await waitForImportPayload();
 
   if (!importPayload.plainText) {
-    sourceTitle.textContent = importPayload.title || "Document";
-    sourcePreview.textContent = "Reading document...";
+    sourceTitle.textContent = importPayload.title || T("Document");
+    sourcePreview.textContent = T("Reading document…");
     importPayload = await resolveDeferredText(importPayload);
   }
 
-  sourceTitle.textContent = importPayload.title || "Conversation";
-  sourcePreview.textContent = `${importPayload.messageCount || 1} segment${importPayload.messageCount === 1 ? "" : "s"} · ${importPayload.url || ""}`;
+  sourceTitle.textContent = importPayload.title || T("Conversation");
+  sourcePreview.textContent = `${T("Segments: {n}", { n: importPayload.messageCount || 1 })} · ${importPayload.url || ""}`;
 }
 
 async function importConversation() {
   setBusy(true);
-  setStatus("Preparing import...", { loading: true });
+  setStatus(T("Preparing import…"), { loading: true });
 
   try {
     if (!importPayload?.plainText) {
-      throw new Error("Nothing to import.");
+      throw new Error(T("Nothing to import."));
     }
 
     const newName = selectedNotebookName();
     let targetNotebook = null;
 
     if (newName) {
-      setStatus("Creating notebook...", { loading: true });
+      setStatus(T("Creating notebook…"), { loading: true });
       targetNotebook = await NotebookToolsNotebookLM.createNotebookLmNotebook(newName);
     } else {
       targetNotebook = notebookLmNotebooks.find((notebook) => notebook.id === notebookLmSelect.value) || null;
 
       if (!targetNotebook) {
-        throw new Error("Choose a notebook or enter a new name.");
+        throw new Error(T("Choose a notebook or enter a new name."));
       }
     }
 
-    setStatus("Sending to NotebookLM...", { loading: true });
+    setStatus(T("Sending to NotebookLM…"), { loading: true });
     await NotebookToolsNotebookLM.addTextToNotebookLm(
       targetNotebook.id,
       importPayload.title,
@@ -220,12 +221,12 @@ async function importConversation() {
     newNotebookLmName.value = "";
     await refreshNotebookList({ silent: true });
     notebookLmSelect.value = targetNotebook.id;
-    setStatus(`Added to "${targetNotebook.title}"`, { done: true });
+    setStatus(T("Added to \"{name}\"", { name: targetNotebook.title }), { done: true });
     window.setTimeout(() => {
       window.parent.postMessage({ type: "notebooktools-import-success" }, "*");
     }, SUCCESS_CLOSE_DELAY_MS);
   } catch (error) {
-    setStatus(error.message || "Import failed.", { type: "error" });
+    setStatus(error.message || T("Import failed."), { type: "error" });
   } finally {
     setBusy(false);
   }
@@ -243,20 +244,29 @@ newNotebookLmName.addEventListener("input", () => {
   }
 });
 
-if (isGoogleDocs) {
-  const sourceNote = document.querySelector("#sourceNote");
-  importButton.textContent = IMPORT_LABEL;
-  importButton.title = "Saved as text and won't sync. For a synced source, add it from Google Drive in NotebookLM.";
-
-  if (sourceNote) {
-    sourceNote.textContent = importButton.title;
-    sourceNote.hidden = false;
+function labelPanel() {
+  NotebookToolsI18n.apply(document);
+  importButton.textContent = importLabel();
+  if (isGoogleDocs) {
+    const sourceNote = document.querySelector("#sourceNote");
+    importButton.title = T("Saved as text and won't sync. For a synced source, add it from Google Drive in NotebookLM.");
+    if (sourceNote) {
+      sourceNote.textContent = importButton.title;
+      sourceNote.hidden = false;
+    }
   }
 }
 
 refreshButton.addEventListener("click", () => refreshNotebookList());
 importButton.addEventListener("click", importConversation);
+NotebookToolsI18n.onChange(labelPanel);
 
-loadImportPayload()
+// Start once the chosen language is loaded (quick: one local file at most)
+NotebookToolsI18n.ready
+  .catch(() => {})
+  .then(() => {
+    labelPanel();
+    return loadImportPayload();
+  })
   .then(() => refreshNotebookList({ silent: true }))
-  .catch((error) => setStatus(error.message || "Could not load content.", { type: "error" }));
+  .catch((error) => setStatus(error.message || T("Could not load content."), { type: "error" }));

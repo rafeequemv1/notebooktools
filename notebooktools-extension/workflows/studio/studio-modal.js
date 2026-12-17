@@ -191,7 +191,7 @@
         <footer class="nts-foot">
           <span class="nts-status" data-status></span>
           <button type="button" class="nts-btn" data-reload hidden>Reload page</button>
-          <button type="button" class="nts-btn" data-refresh>Refresh list</button>
+          <button type="button" class="nts-btn" data-refresh title="Load the list again">Refresh</button>
           <button type="button" class="nts-btn is-danger" data-delete disabled>Delete</button>
         </footer>
       </div>`;

@@ -141,9 +141,9 @@
           <span class="pv-cell-tags">${(p.tags || []).map((t) => `<button type="button" class="pv-tag" data-pv-tag="${esc(t)}">${esc(t)}</button>`).join("") || '<span class="pv-none">—</span>'}</span>
           <span class="pv-cell-date">${esc(relTime(p.updatedAt || p.createdAt))}</span>
           <span class="pv-cell-actions">
-            <button type="button" class="pv-icon" data-pv-copy="${esc(p.id)}" title="Copy">${icon("copy")}</button>
-            <button type="button" class="pv-icon" data-pv-edit="${esc(p.id)}" title="Edit">${icon("edit")}</button>
-            <button type="button" class="pv-icon is-danger" data-pv-delete="${esc(p.id)}" title="Delete">${icon("trash")}</button>
+            <button type="button" class="pv-icon" data-pv-copy="${esc(p.id)}" title="Copy" aria-label="Copy">${icon("copy")}</button>
+            <button type="button" class="pv-icon" data-pv-edit="${esc(p.id)}" title="Edit" aria-label="Edit">${icon("edit")}</button>
+            <button type="button" class="pv-icon is-danger" data-pv-delete="${esc(p.id)}" title="Delete" aria-label="Delete">${icon("trash")}</button>
           </span>
         </div>`).join("") : `<p class="pv-nomatch">No prompt matches.</p>`}`;
   }

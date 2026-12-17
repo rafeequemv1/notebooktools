@@ -1,0 +1,1406 @@
+{
+ "extName": {
+  "message": "NotebookTools — Importar para o NotebookLM"
+ },
+ "extDescription": {
+  "message": "Importe ChatGPT, Claude, YouTube, X, Reddit, páginas da Web e mais para o NotebookLM e organize seus notebooks em uma tabela."
+ },
+ "extActionTitle": {
+  "message": "NotebookTools — Importar para o NotebookLM"
+ },
+ "cmdCaptureSnapshot": {
+  "message": "Capturar área (arraste para selecionar e depois faça anotações)"
+ },
+ "settings": {
+  "message": "Configurações"
+ },
+ "theme": {
+  "message": "Tema"
+ },
+ "themeLight": {
+  "message": "Claro"
+ },
+ "themeDark": {
+  "message": "Escuro"
+ },
+ "language": {
+  "message": "Idioma"
+ },
+ "cardTags": {
+  "message": "Tags nos cards"
+ },
+ "cardTagsHint": {
+  "message": "Escolha quais etiquetas aparecem nos cards."
+ },
+ "importButtons": {
+  "message": "Botões de importação nos sites"
+ },
+ "importButtonsHint": {
+  "message": "Desative o botão Enviar para o NotebookLM nos sites onde não o quer. A importação pelo clique direito e o botão da barra continuam funcionando."
+ },
+ "done": {
+  "message": "Concluir"
+ },
+ "tabImport": {
+  "message": "Importar"
+ },
+ "tabBulk": {
+  "message": "Em lote"
+ },
+ "tabPrompts": {
+  "message": "Prompts"
+ },
+ "openNotebooks": {
+  "message": "Abrir notebooks"
+ },
+ "yourNotebooks": {
+  "message": "Seus notebooks"
+ },
+ "searchNotebooks": {
+  "message": "Buscar notebooks"
+ },
+ "newNotebook": {
+  "message": "Novo notebook"
+ },
+ "tabSources": {
+  "message": "Fontes"
+ },
+ "tabStudio": {
+  "message": "Estúdio"
+ },
+ "backNotebooks": {
+  "message": "← Notebooks"
+ },
+ "openInNotebookLM": {
+  "message": "Abrir no NotebookLM"
+ },
+ "tagNotebookSources": {
+  "message": "Contagem de fontes"
+ },
+ "tagNotebookSourcesDesc": {
+  "message": "Badge de fontes nos cards"
+ },
+ "tagNotebookStudio": {
+  "message": "Contagens do Estúdio"
+ },
+ "tagNotebookStudioDesc": {
+  "message": "Contagem de resultados do Estúdio em cache nos cards"
+ },
+ "tagNotebookFolder": {
+  "message": "Coluna de pasta"
+ },
+ "tagNotebookFolderDesc": {
+  "message": "Pasta na lista"
+ },
+ "tagSourceType": {
+  "message": "Tipo de fonte"
+ },
+ "tagSourceTypeDesc": {
+  "message": "Web, PDF, YouTube"
+ },
+ "tagSourceFolder": {
+  "message": "Pastas de fontes"
+ },
+ "tagSourceFolderDesc": {
+  "message": "Labels de pasta nas fontes"
+ },
+ "tagPromptType": {
+  "message": "Tipo de prompt"
+ },
+ "tagPromptTypeDesc": {
+  "message": "Texto, slides, podcast"
+ },
+ "tagPromptCategory": {
+  "message": "Estilo do modelo"
+ },
+ "tagPromptCategoryDesc": {
+  "message": "Business, pop, artístico"
+ },
+ "autoOpen": {
+  "message": "Abrir auto"
+ },
+ "xw9nig3": {
+  "message": "Fazer login"
+ },
+ "xmfp3qa": {
+  "message": "Criar conta"
+ },
+ "xsquy21": {
+  "message": "Redefinir senha"
+ },
+ "x1qg1xu0": {
+  "message": "Enviar link de redefinição"
+ },
+ "xew9em3": {
+  "message": "Cancelar"
+ },
+ "x8l4umz": {
+  "message": "Continuar com o Google"
+ },
+ "xpdbnlz": {
+  "message": "ou use o e-mail"
+ },
+ "xinbfc7": {
+  "message": "E-mail"
+ },
+ "x1g04es": {
+  "message": "Senha (mínimo de 6 caracteres)"
+ },
+ "xcf437c": {
+  "message": "Senha"
+ },
+ "x1djypx2": {
+  "message": "Aguarde…"
+ },
+ "x1nx7b0z": {
+  "message": "Criar uma conta"
+ },
+ "x1qt9b3c": {
+  "message": "Esqueceu a senha?"
+ },
+ "xv8095u": {
+  "message": "Já tenho uma conta"
+ },
+ "xpdsptb": {
+  "message": "Voltar ao login"
+ },
+ "x7va5tn": {
+  "message": "Gratuito"
+ },
+ "x1xwdqkb": {
+  "message": "Plano Pro"
+ },
+ "xrzoxv2": {
+  "message": "Plano gratuito"
+ },
+ "x1v9djig": {
+  "message": "Fazer login no NotebookTools"
+ },
+ "x15nzl87": {
+  "message": "Faça login para manter seu plano em todos os dispositivos."
+ },
+ "x12niv00": {
+  "message": "Sair"
+ },
+ "xqxbps8": {
+  "message": "NotebookTools Pro · vitalício. Obrigado!"
+ },
+ "xiu8b2": {
+  "message": "Fazer upgrade para o Pro — {price}"
+ },
+ "xihdljx": {
+  "message": "Verificar meu plano de novo"
+ },
+ "x28r6qc": {
+  "message": "Atualizar"
+ },
+ "x4zfbbf": {
+  "message": "Pagamento recebido. Agora você tem o Pro."
+ },
+ "x1o1vo5p": {
+  "message": "Ainda aguardando o pagamento. Clique em Atualizar quando concluir o pagamento."
+ },
+ "xzuywu": {
+  "message": "Digite seu e-mail."
+ },
+ "x1s7onpk": {
+  "message": "Use uma senha com pelo menos 6 caracteres."
+ },
+ "x1qt3whi": {
+  "message": "Verifique sua caixa de entrada e abra o link de confirmação. Depois, faça login aqui."
+ },
+ "xk33whd": {
+  "message": "Se houver uma conta com esse e-mail, um link de redefinição está a caminho."
+ },
+ "x1h17g40": {
+  "message": "Algo deu errado."
+ },
+ "x1wutoh2": {
+  "message": "O login com o Google não foi concluído."
+ },
+ "xuwp5al": {
+  "message": "O pagamento do Pro será liberado em breve. Enquanto isso, tudo funciona no plano gratuito."
+ },
+ "x1yf8dp0": {
+  "message": "Conclua o pagamento na nova guia. Seu plano muda para Pro automaticamente."
+ },
+ "xoyp43g": {
+  "message": "Conta"
+ },
+ "xvqmn1t": {
+  "message": "Web"
+ },
+ "xh8361q": {
+  "message": "Texto"
+ },
+ "x1ms6v2q": {
+  "message": "Adicione guias abertas ou cole links para montar sua fila."
+ },
+ "x1vp2qog": {
+  "message": "O NotebookLM aceita cerca de {n} fontes por notebook."
+ },
+ "xo600dk": {
+  "message": "Importar 1 fonte"
+ },
+ "x1t6t4ke": {
+  "message": "Importar {n} fontes"
+ },
+ "x1h1gpqr": {
+  "message": "Fila de importação"
+ },
+ "xf7b9x5": {
+  "message": "Adicionados: {n}"
+ },
+ "x1gb2swb": {
+  "message": "Duplicatas ignoradas: {n}"
+ },
+ "x8b77xq": {
+  "message": "Não há guias importáveis nesta janela."
+ },
+ "xt4lhsa": {
+  "message": "Cole um URL por linha."
+ },
+ "x1krkuhr": {
+  "message": "Linhas inválidas ignoradas: {n}"
+ },
+ "x1re6dpk": {
+  "message": "A extração de links não está disponível aqui."
+ },
+ "x7go4gm": {
+  "message": "Extraindo links da página…"
+ },
+ "x28zkcj": {
+  "message": "Nenhuma guia ativa encontrada."
+ },
+ "x1cv0l5z": {
+  "message": "Não foi possível extrair os links."
+ },
+ "x1nnzfm3": {
+  "message": "Nenhum link encontrado nesta página."
+ },
+ "xhizoj": {
+  "message": "Links encontrados no conteúdo principal: {n} ({ok} podem ser importados). Revise abaixo e clique em Adicionar."
+ },
+ "x22b7em": {
+  "message": "Links extraídos de {page}: {n} ({ok} podem ser importados)."
+ },
+ "x1e1z2mg": {
+  "message": "esta página"
+ },
+ "x1m6ghrk": {
+  "message": "Selecione pelo menos um vídeo para importar."
+ },
+ "x17xjfyb": {
+  "message": "Abra uma playlist do YouTube ou a página /videos de um canal primeiro."
+ },
+ "xzdpr0x": {
+  "message": "Nenhum vídeo encontrado. Tente abrir a página completa da playlist ou role o painel da playlist."
+ },
+ "x13qln8r": {
+  "message": "Nenhum vídeo encontrado. Abra uma playlist ou a página /videos de um canal primeiro."
+ },
+ "xb20un4": {
+  "message": "Importar {n} selecionados para um novo notebook"
+ },
+ "x1vgg2sw": {
+  "message": "Importar seleção para um novo notebook"
+ },
+ "x1msn8d": {
+  "message": "Carregando vídeos da playlist…"
+ },
+ "x558x0c": {
+  "message": "Vídeos carregados: {n}. Desmarque os que não quiser."
+ },
+ "x1m7wu3r": {
+  "message": "Não foi possível carregar a página do YouTube."
+ },
+ "xpkltyg": {
+  "message": "Lendo vídeos do YouTube…"
+ },
+ "xw96xhz": {
+  "message": "Vídeos adicionados: {n}"
+ },
+ "xbluppt": {
+  "message": "Será dividido em {n} notebooks"
+ },
+ "xi7ap03": {
+  "message": "Não foi possível ler a página do YouTube."
+ },
+ "x1j4s1b8": {
+  "message": "Parte {i}/{n}"
+ },
+ "x1yceb52": {
+  "message": "Importando {i} de {n}…"
+ },
+ "x1caiuaw": {
+  "message": "Limite de fontes do notebook atingido. Os itens restantes foram ignorados."
+ },
+ "x13an2xl": {
+  "message": "Criando \"{name}\"…"
+ },
+ "x7ejafy": {
+  "message": "Importando 1 vídeo…"
+ },
+ "xs1c1im": {
+  "message": "Importando {n} vídeos…"
+ },
+ "x1yz4q51": {
+  "message": "Importando {name}…"
+ },
+ "xlcpjnx": {
+  "message": "Não foi possível criar um notebook para esta importação."
+ },
+ "x1l97tb9": {
+  "message": "Notebooks: {n}"
+ },
+ "xt8vofh": {
+  "message": "Notebook: \"{name}\""
+ },
+ "xqm3lmi": {
+  "message": "Com falha: {n}"
+ },
+ "x1a3t1vg": {
+  "message": "Cancelado"
+ },
+ "x1p35j0j": {
+  "message": "Importação da playlist concluída."
+ },
+ "x1b4rbo9": {
+  "message": "Falha na importação da playlist."
+ },
+ "x1ahh4el": {
+  "message": "Abra uma playlist ou a página /videos de um canal e importe com um clique."
+ },
+ "x18hr7wf": {
+  "message": "Playlist detectada. Os vídeos são carregados abaixo para revisão."
+ },
+ "x1ehmkz4": {
+  "message": "Canal detectado. Os vídeos são carregados abaixo para revisão."
+ },
+ "x1nw1uw9": {
+  "message": "Adicione fontes à fila primeiro."
+ },
+ "xu98h94": {
+  "message": "Preparando importação em massa…"
+ },
+ "x121s4y1": {
+  "message": "{i} de {n} processados"
+ },
+ "xsd7krn": {
+  "message": "Ignorados: {n}"
+ },
+ "x14mmqkl": {
+  "message": "Importação em massa concluída."
+ },
+ "x1hp13l3": {
+  "message": "Falha na importação em massa."
+ },
+ "xwqtcgz": {
+  "message": "Nenhum link encontrado nesse arquivo."
+ },
+ "xjae5ug": {
+  "message": "Clique em Arquivo CSV para escolher seu arquivo."
+ },
+ "x1p6wb16": {
+  "message": "Os itens com falha voltaram para a fila."
+ },
+ "xlolh1n": {
+  "message": "Cancelando após o item atual…"
+ },
+ "x14ei6rd": {
+  "message": "Playlist / canal"
+ },
+ "x1x3f3yk": {
+  "message": "Carregar da guia"
+ },
+ "xwnjk2s": {
+  "message": "Tudo"
+ },
+ "xdeku7v": {
+  "message": "Nenhum"
+ },
+ "x1lgsthi": {
+  "message": "Adicionar à fila"
+ },
+ "x1uca219": {
+  "message": "Adicionar links"
+ },
+ "x1ee0e9g": {
+  "message": "Da página"
+ },
+ "x13trunn": {
+  "message": "Guias abertas"
+ },
+ "x13y023v": {
+  "message": "Arquivo CSV"
+ },
+ "x17rv3f8": {
+  "message": "Adicionar"
+ },
+ "x16wbfbs": {
+  "message": "Fila"
+ },
+ "x1dmiqpj": {
+  "message": "0 itens"
+ },
+ "x9c35st": {
+  "message": "Remover"
+ },
+ "xzkouah": {
+  "message": "Tentar novamente"
+ },
+ "x1aeugy": {
+  "message": "Limpar"
+ },
+ "x17rbhhc": {
+  "message": "Notebook"
+ },
+ "xo1xbiv": {
+  "message": "Todos os links da página atual"
+ },
+ "x1rsodah": {
+  "message": "Todas as guias de sites desta janela"
+ },
+ "xq8m3ar": {
+  "message": "Importar todos os links de um arquivo CSV ou de texto"
+ },
+ "xkdl869": {
+  "message": "Colar links"
+ },
+ "xol9ej1": {
+  "message": "Ou cole links, um por linha"
+ },
+ "x8alu0v": {
+  "message": "Pesquisar notebooks"
+ },
+ "x1jf20v5": {
+  "message": "Nome do novo notebook"
+ },
+ "xyrodo3": {
+  "message": "Ou criar novo notebook"
+ },
+ "x9fzdrb": {
+  "message": "Inglês {n}"
+ },
+ "xs3q14d": {
+  "message": "Carregando notebooks…"
+ },
+ "x46mhkz": {
+  "message": "Não foi possível carregar os notebooks."
+ },
+ "xpmuhi7": {
+  "message": "Criando notebook…"
+ },
+ "x1bvwpqp": {
+  "message": "Escolha um notebook ou digite um novo nome."
+ },
+ "xqke2lr": {
+  "message": "Mover este notebook para uma pasta"
+ },
+ "x8enmia": {
+  "message": "Pasta: {name}. Mover este notebook para uma pasta"
+ },
+ "x1c6lasb": {
+  "message": "nenhum"
+ },
+ "x1q0oot": {
+  "message": "Pasta"
+ },
+ "x1133536": {
+  "message": "Adicionar etiqueta a este notebook"
+ },
+ "xxenutn": {
+  "message": "Etiquetas: {names}. Adicionar etiqueta a este notebook"
+ },
+ "xwy2g8w": {
+  "message": "Etiquetas"
+ },
+ "x1hwar2e": {
+  "message": "Remover dos favoritos"
+ },
+ "x2pfr4k": {
+  "message": "Adicionar aos favoritos"
+ },
+ "xyithwt": {
+  "message": "Favorito"
+ },
+ "xahajrc": {
+  "message": "Sem pasta"
+ },
+ "x4e3gu3": {
+  "message": "Mover para pasta"
+ },
+ "x16jal5f": {
+  "message": "Nova pasta…"
+ },
+ "x1blejln": {
+  "message": "Movido para {folder}"
+ },
+ "x15h6poa": {
+  "message": "Movido para Sem pasta"
+ },
+ "xqbr0wl": {
+  "message": "Ainda não há etiquetas"
+ },
+ "x1xrjlvp": {
+  "message": "Nova etiqueta…"
+ },
+ "xdgt6sw": {
+  "message": "Ainda não há resposta. Faça uma pergunta no chat primeiro."
+ },
+ "x1vxljso": {
+  "message": "Ainda não há chat. Faça uma pergunta no chat primeiro."
+ },
+ "xaq6zxh": {
+  "message": "PDF (pronto para impressão)"
+ },
+ "xajc7lu": {
+  "message": "Copiar com citações"
+ },
+ "xpt5923": {
+  "message": "Copiar chat como Markdown"
+ },
+ "x1rrj1ur": {
+  "message": "Fontes e notas (ZIP)"
+ },
+ "x1tbywvh": {
+  "message": "Última resposta"
+ },
+ "x1ctadt6": {
+  "message": "Chat inteiro"
+ },
+ "x8da259": {
+  "message": "Notebook inteiro"
+ },
+ "x11ogvyk": {
+  "message": "A exportação ainda está carregando. Tente novamente em instantes."
+ },
+ "x560vuh": {
+  "message": "Visualização em PDF aberta. Escolha Salvar como PDF."
+ },
+ "x23ljng": {
+  "message": "{file} exportado"
+ },
+ "x1914xwr": {
+  "message": "chat"
+ },
+ "x1rlkk9e": {
+  "message": "Falha na exportação."
+ },
+ "x1rey89a": {
+  "message": "Este notebook"
+ },
+ "x1ddm4xm": {
+  "message": "Todos os notebooks"
+ },
+ "x1knvpku": {
+  "message": "Pastas, etiquetas e pesquisa em uma tabela"
+ },
+ "x1efch1v": {
+  "message": "Gerenciar meus prompts"
+ },
+ "xktdb8o": {
+  "message": "Configurações"
+ },
+ "xbe836q": {
+  "message": "Conta · Pro"
+ },
+ "xooktq9": {
+  "message": "Conta · Gratuita"
+ },
+ "xyybnu1": {
+  "message": "O Pro está ativo neste navegador"
+ },
+ "x1ts2mo4": {
+  "message": "Faça login ou faça upgrade para o Pro"
+ },
+ "x1x5os1s": {
+  "message": "Mostrar nomes dos botões"
+ },
+ "x1sqt1kf": {
+  "message": "Ocultar nomes dos botões"
+ },
+ "xdum0fr": {
+  "message": "Atalhos de teclado"
+ },
+ "x1i1j87f": {
+  "message": "Ver o tour novamente"
+ },
+ "xcs25iw": {
+  "message": "Ajuda e suporte"
+ },
+ "xy5il7r": {
+  "message": "Informar um problema"
+ },
+ "x1y17nv5": {
+  "message": "Envia um e-mail para nós com sua versão e esta página"
+ },
+ "x1sh99lf": {
+  "message": "Exportar"
+ },
+ "xbhe7gs": {
+  "message": "Fila de prompts"
+ },
+ "xoa7l0v": {
+  "message": "Inserir um prompt"
+ },
+ "xd8ye49": {
+  "message": "/ na caixa de chat"
+ },
+ "x1b2xlaz": {
+  "message": "Fechar qualquer menu ou painel"
+ },
+ "x1sl0lnz": {
+  "message": "Seus prompts foram abertos em uma nova guia."
+ },
+ "xn6koya": {
+  "message": "Todos os notebooks foram abertos em uma nova guia."
+ },
+ "x1mvmoyt": {
+  "message": "Post de blog"
+ },
+ "x10t68p2": {
+  "message": "com imagens dos slides"
+ },
+ "x1nnm0r7": {
+  "message": "Carrossel"
+ },
+ "x19twxp8": {
+  "message": "de uma apresentação de slides"
+ },
+ "xz5d7y2": {
+  "message": "Capturas"
+ },
+ "x1scnl4s": {
+  "message": "capturar, revisar, escrever"
+ },
+ "xfaevc": {
+  "message": "Editar uma apresentação de slides"
+ },
+ "x1m6hkql": {
+  "message": "texto editável, PowerPoint"
+ },
+ "xmw5pv4": {
+  "message": "Editar um infográfico"
+ },
+ "x1gg9aen": {
+  "message": "texto editável, PNG"
+ },
+ "xuugo93": {
+  "message": "Exportar cartões didáticos e testes"
+ },
+ "x1qcm2zx": {
+  "message": "Anki, Quizlet, Kahoot, impressão"
+ },
+ "xf5lbq2": {
+  "message": "Criar a partir deste notebook"
+ },
+ "x7670du": {
+  "message": "Ainda não há mensagens de chat para copiar."
+ },
+ "x1cuml3c": {
+  "message": "1 mensagem copiada como Markdown"
+ },
+ "xv766l2": {
+  "message": "{n} mensagens copiadas como Markdown"
+ },
+ "x1bana5z": {
+  "message": "Não foi possível copiar o chat."
+ },
+ "xcfzmk8": {
+  "message": "Prompts"
+ },
+ "x1bsmd03": {
+  "message": "Digite / na caixa de chat"
+ },
+ "x12s6vt": {
+  "message": "Salvar o texto da caixa de chat como prompt"
+ },
+ "x1s3oo5u": {
+  "message": "Escreva um prompt na caixa de chat primeiro"
+ },
+ "xgnh74r": {
+  "message": "Execute vários prompts em sequência"
+ },
+ "x1d8l53b": {
+  "message": "Abre em uma nova guia"
+ },
+ "x1yeev2w": {
+  "message": "A exportação de cartões ainda está carregando. Tente novamente em instantes."
+ },
+ "x1mxtogd": {
+  "message": "Não foi possível abrir a exportação de cartões."
+ },
+ "xu5jgbx": {
+  "message": "A fila de prompts ainda está carregando. Tente novamente em instantes."
+ },
+ "xxv1qcj": {
+  "message": "Caixa de chat não encontrada."
+ },
+ "x1a1vlid": {
+  "message": "Limpe a caixa de chat para escolher um prompt ou salve este texto como prompt."
+ },
+ "xpxw2vi": {
+  "message": "Escreva ou cole um prompt na caixa de chat primeiro."
+ },
+ "x1a349u4": {
+  "message": "Dê um nome a este prompt"
+ },
+ "x1r33sgu": {
+  "message": "Prompt sem título"
+ },
+ "xarohi9": {
+  "message": "\"{name}\" salvo. Digite / para usá-lo em qualquer notebook."
+ },
+ "x14tsh17": {
+  "message": "Não foi possível salvar o prompt."
+ },
+ "xwvh4xh": {
+  "message": "{name} ainda está carregando. Tente novamente em instantes."
+ },
+ "x1nufuae": {
+  "message": "Gerenciar"
+ },
+ "x1s4j38w": {
+  "message": "Arquivos"
+ },
+ "x5gvay": {
+  "message": "Ferramentas de fontes"
+ },
+ "x1iis6i6": {
+  "message": "Gerencie fontes: pesquise, filtre, encontre duplicatas, ressincronize e exclua"
+ },
+ "x9s8uji": {
+  "message": "Ferramentas de notebook e chat"
+ },
+ "x192z1ng": {
+  "message": "Inserir ou salvar um prompt, ou executar uma fila de prompts (digite / na caixa de chat)"
+ },
+ "x6xpn2n": {
+  "message": "Exporte a última resposta, o chat inteiro ou o notebook"
+ },
+ "xzyj6cv": {
+  "message": "NotebookTools: todos os notebooks, meus prompts, configurações, atalhos e ajuda"
+ },
+ "x1jewgue": {
+  "message": "Menu do NotebookTools"
+ },
+ "x1ajhrns": {
+  "message": "Ferramentas do Estúdio"
+ },
+ "x196u3hy": {
+  "message": "Arquivos do Estúdio: pesquise, abra, baixe e exclua"
+ },
+ "x16gte2l": {
+  "message": "Criar"
+ },
+ "x1t12f9c": {
+  "message": "Post de blog, carrossel, capturas, edição de slides ou infográficos, exportação de cartões"
+ },
+ "xuhbht8": {
+  "message": "Organizar"
+ },
+ "x1ur1sqf": {
+  "message": "Marque este notebook com estrela, coloque-o em uma pasta e adicione etiquetas. Veja tudo na tabela de notebooks."
+ },
+ "xh9g7dz": {
+  "message": "Insira um prompt salvo (ou digite / no chat), salve os seus e execute vários em sequência com a fila de prompts."
+ },
+ "xhptrtn": {
+  "message": "Salve uma resposta ou o chat inteiro como PDF, Word ou Markdown, ou baixe as fontes do notebook."
+ },
+ "x1hp05oj": {
+  "message": "Crie um post de blog ou carrossel, edite apresentações e infográficos e exporte cartões para o Anki ou Quizlet."
+ },
+ "x4pgzos": {
+  "message": "Dica do NotebookTools: {title}"
+ },
+ "x1omqhoh": {
+  "message": "{i} de {n}"
+ },
+ "x1hpqu3m": {
+  "message": "Pular"
+ },
+ "x13cn9g1": {
+  "message": "Concluído"
+ },
+ "x1padbm0": {
+  "message": "Próximo"
+ },
+ "xymrab2": {
+  "message": "Copiar texto para o NotebookLM"
+ },
+ "x18egysi": {
+  "message": "Enviar ao NotebookLM"
+ },
+ "x1oi2po1": {
+  "message": "Salvo como texto e não será sincronizado. Para uma fonte sincronizada, adicione-a pelo Google Drive no NotebookLM."
+ },
+ "x1yib8m": {
+  "message": "Ainda não há nada para importar nesta página."
+ },
+ "x1pmsozp": {
+  "message": "Enviar esta conversa a um notebook do NotebookLM como fonte"
+ },
+ "x1gfd4pt": {
+  "message": "Enviar esta página a um notebook do NotebookLM como fonte"
+ },
+ "xvi6fqt": {
+  "message": "Adicionar a"
+ },
+ "x1m9oq84": {
+  "message": "Atualizar lista"
+ },
+ "x1dzgc4i": {
+  "message": "Ou crie um novo notebook"
+ },
+ "x3nn2k5": {
+  "message": "Enviar ao notebook"
+ },
+ "xjwa7pw": {
+  "message": "Não foi possível ler este documento. Verifique se você fez login e tem permissão para baixá-lo."
+ },
+ "xuo2kx7": {
+  "message": "Este documento está vazio."
+ },
+ "xr8a3gw": {
+  "message": "Notebooks carregados: {n}"
+ },
+ "x1q0c7rm": {
+  "message": "Nada para importar. Feche este painel e tente novamente."
+ },
+ "x1wvusj8": {
+  "message": "Documento"
+ },
+ "xylgjju": {
+  "message": "Lendo documento…"
+ },
+ "x17o4v1i": {
+  "message": "Conversa"
+ },
+ "x1rpdhl7": {
+  "message": "Segmentos: {n}"
+ },
+ "x1erwiku": {
+  "message": "Preparando importação…"
+ },
+ "x1boqffu": {
+  "message": "Nada para importar."
+ },
+ "x8dosya": {
+  "message": "Enviando ao NotebookLM…"
+ },
+ "xpuorbl": {
+  "message": "Adicionado a \"{name}\""
+ },
+ "x7kxmp9": {
+  "message": "Falha na importação."
+ },
+ "xjmxnnq": {
+  "message": "Não foi possível carregar o conteúdo."
+ },
+ "x1jo9kng": {
+  "message": "Backup baixado. Prompts: {prompts}, pastas: {folders}."
+ },
+ "xxkb4kv": {
+  "message": "Este não é um arquivo de backup do NotebookTools."
+ },
+ "x1csfoi5": {
+  "message": "O arquivo de backup está vazio."
+ },
+ "x1hl2t16": {
+  "message": "Substituir seus prompts, pastas, etiquetas, favoritos e configurações atuais por este backup?"
+ },
+ "xsyofyj": {
+  "message": "Backup restaurado."
+ },
+ "xyjmlsq": {
+  "message": "Não foi possível restaurar o backup."
+ },
+ "xu7yhom": {
+  "message": "Branco"
+ },
+ "xj8m6w5": {
+  "message": "Escuro"
+ },
+ "xrx2n3b": {
+  "message": "Azul-meia-noite"
+ },
+ "xidrfht": {
+  "message": "Igual ao navegador"
+ },
+ "xmkrrwi": {
+  "message": "Faça backup dos seus dados"
+ },
+ "x1krsh6g": {
+  "message": "Seus prompts, filas de prompts, pastas, etiquetas, favoritos e configurações ficam apenas neste navegador. Baixe um arquivo de backup para mantê-los seguros ou transferi-los para outro computador."
+ },
+ "xqtrymx": {
+  "message": "Baixar backup"
+ },
+ "x16fq72b": {
+  "message": "Restaurar do backup…"
+ },
+ "x12ludo1": {
+  "message": "Novo"
+ },
+ "xr9pwx2": {
+  "message": "Fazer login no NotebookLM"
+ },
+ "x1vvro2c": {
+  "message": "Escolha um notebook"
+ },
+ "x1jb1ovs": {
+  "message": "Nenhum notebook corresponde."
+ },
+ "x1s2f33a": {
+  "message": "Carregando seus notebooks…"
+ },
+ "x16t2ogf": {
+  "message": "Faça login no NotebookLM neste navegador e atualize a página."
+ },
+ "x1nfdgj4": {
+  "message": "Ainda não há notebooks."
+ },
+ "x12qyi0q": {
+  "message": "Adicionar ao notebook"
+ },
+ "x1fn0bdg": {
+  "message": "Usar"
+ },
+ "x3g61ns": {
+  "message": "Novo notebook…"
+ },
+ "x1rvcufp": {
+  "message": "Abrir notebook após a importação"
+ },
+ "x19lhxu8": {
+  "message": "Conta do NotebookLM"
+ },
+ "xvyewnp": {
+  "message": "Verificando…"
+ },
+ "x7acg4s": {
+  "message": "Recarregar"
+ },
+ "x1bzasa9": {
+  "message": "Criar também no Estúdio"
+ },
+ "xyavjmk": {
+  "message": "Abrir notebook em nova guia"
+ },
+ "x1ryquy8": {
+  "message": "Guias abertas"
+ },
+ "x1l7tp65": {
+  "message": "Captura"
+ },
+ "xakterq": {
+  "message": "Abrir em uma janela própria"
+ },
+ "x1diyajm": {
+  "message": "Abrir o notebook após importar"
+ },
+ "xno0i60": {
+  "message": "Voltar à importação"
+ },
+ "xot8m2g": {
+  "message": "Notebook de destino"
+ },
+ "xvmkaj8": {
+  "message": "Tipo de importação"
+ },
+ "x1hzxlnc": {
+  "message": "Tipo de resultado do Estúdio"
+ },
+ "xnhld7e": {
+  "message": "Mais formas de adicionar"
+ },
+ "x1sz3q6n": {
+  "message": "Adicionar todas as guias de sites desta janela ao notebook"
+ },
+ "xb5klvv": {
+  "message": "Arraste na página para capturar uma área (Alt+Shift+S). Revise e envie as capturas em Capturas, na página do seu notebook."
+ },
+ "x1nzhcgh": {
+  "message": "Sem login no Google"
+ },
+ "x1uqcn5m": {
+  "message": "Conta do Google usada no NotebookLM: {name}"
+ },
+ "x4xhk9w": {
+  "message": "Conta do Google para o NotebookLM"
+ },
+ "x1cc3n98": {
+  "message": "A Conta do Google cujos notebooks você vê e usa. Separada do seu login no NotebookTools."
+ },
+ "xjtpxy5": {
+  "message": "Em uso"
+ },
+ "xmqiz5z": {
+  "message": "Procurando contas…"
+ },
+ "x1ase21s": {
+  "message": "Nenhuma Conta do Google conectada pode abrir o NotebookLM. Faça login primeiro."
+ },
+ "xh0mcml": {
+  "message": "Adicionar outra Conta do Google"
+ },
+ "x12hhle3": {
+  "message": "Verificando contas…"
+ },
+ "x83d00l": {
+  "message": "Atualizar lista de contas"
+ },
+ "x1w3cm3z": {
+  "message": "Mantenha isto aberto durante a importação ou {link}."
+ },
+ "xwo57ip": {
+  "message": "abra-o em uma janela própria"
+ },
+ "x1pmawfr": {
+  "message": "Primeiro, clique na página que você quer capturar."
+ },
+ "xo0k9tl": {
+  "message": "Não é possível capturar esta página. Abra primeiro uma guia de um site comum."
+ },
+ "x1ifpxkg": {
+  "message": "Não foi possível iniciar a captura."
+ },
+ "x5kanp": {
+  "message": "Arraste na página para capturar uma área."
+ },
+ "x77qk76": {
+  "message": "Não há guias de sites para adicionar nesta janela."
+ },
+ "xyyjmvy": {
+  "message": "Adicionando 1 guia…"
+ },
+ "xsjaxru": {
+  "message": "Adicionando {n} guias…"
+ },
+ "xwqrx57": {
+  "message": "Adicionando guia {i} de {n}… mantenha isto aberto até terminar."
+ },
+ "xf1a7gs": {
+  "message": "Não foi possível adicionar {n}."
+ },
+ "x1hhygpp": {
+  "message": "O notebook está cheio (limite de fontes)."
+ },
+ "xbcrlm2": {
+  "message": "{done} de {n} guias adicionadas."
+ },
+ "x1kh6wmh": {
+  "message": "Não foi possível adicionar suas guias."
+ },
+ "x11sq677": {
+  "message": "1 captura aguardando."
+ },
+ "xq45nn9": {
+  "message": "{n} capturas aguardando."
+ },
+ "x1t53f1h": {
+  "message": "Revise e envie as capturas em Capturas, na página do seu notebook."
+ },
+ "x1kb81ly": {
+  "message": "Recurso Pro"
+ },
+ "x1wk3gv1": {
+  "message": "Adicionar página ao notebook"
+ },
+ "x16ki8a5": {
+  "message": "Adicionar vídeo ao notebook"
+ },
+ "x1e1pfht": {
+  "message": "Adicionar texto ao notebook"
+ },
+ "xo7fto4": {
+  "message": "Importar"
+ },
+ "x10plsrb": {
+  "message": "Importar 1 vídeo selecionado"
+ },
+ "xisww6b": {
+  "message": "Importar {n} vídeos selecionados"
+ },
+ "x12log9p": {
+  "message": "Selecione os vídeos para importar"
+ },
+ "xc0hijm": {
+  "message": "Vídeos carregados: {n}. Desmarque os que você não quiser."
+ },
+ "xa58sun": {
+  "message": "Não foi possível carregar os vídeos da playlist."
+ },
+ "x1r1zwpv": {
+  "message": "Abrir {thing}"
+ },
+ "xgyqj1y": {
+  "message": "Abrir notebook"
+ },
+ "x1kpbtd9": {
+  "message": "Importe esta página e crie um resultado do Estúdio de uma só vez."
+ },
+ "x15zjx2z": {
+  "message": "Abra uma página de exibição do YouTube para usar o Estúdio."
+ },
+ "x12s791u": {
+  "message": "Abra um artigo, blog ou PDF para usar o Estúdio."
+ },
+ "x1dr0sba": {
+  "message": "Importação em massa"
+ },
+ "xdnr1ip": {
+  "message": "Vídeo do YouTube"
+ },
+ "xllkrgb": {
+  "message": "Texto selecionado"
+ },
+ "xy7fldf": {
+  "message": "Página da Web atual"
+ },
+ "x1oo8bhh": {
+  "message": "Fila de importação em massa"
+ },
+ "x1lsqa7q": {
+  "message": "Capture e envie capturas de tela"
+ },
+ "xow8cqe": {
+  "message": "Nenhum texto selecionado"
+ },
+ "x1tvcgfr": {
+  "message": "Destaque um texto na página e clique com o botão direito → Adicionar ao NotebookLM."
+ },
+ "x1iwlfbf": {
+  "message": "Abra um vídeo do YouTube para importá-lo."
+ },
+ "x1f7fi1j": {
+  "message": "Abra qualquer página da Web para importá-la como fonte do NotebookLM."
+ },
+ "xmh7rv8": {
+  "message": "Abra um vídeo do YouTube primeiro."
+ },
+ "xwh3anw": {
+  "message": "Esta página não pode ser importada como página da Web."
+ },
+ "xhp03xz": {
+  "message": "Criar {thing}"
+ },
+ "x7uzte9": {
+  "message": "Preparando {thing}…"
+ },
+ "xug60r": {
+  "message": "O Estúdio não está disponível para esta página."
+ },
+ "x1a22xvy": {
+  "message": "Esta página não pode ser importada."
+ },
+ "x1o8pb40": {
+  "message": "Pronto: {thing}"
+ },
+ "xr6r2e9": {
+  "message": "Falha na importação do Estúdio."
+ },
+ "xc04hhl": {
+  "message": "1 vídeo importado."
+ },
+ "x1cxclor": {
+  "message": "{n} vídeos importados."
+ },
+ "x18dtf3s": {
+  "message": "Nenhum texto selecionado encontrado."
+ },
+ "xswebqi": {
+  "message": "Mantenha os notebooks organizados: encontre fontes duplicadas e atualize arquivos do Drive (3 usos grátis por dia, ilimitados com o Pro)."
+ },
+ "xtq236z": {
+  "message": "Ver o Pro"
+ },
+ "xan1pf7": {
+  "message": "Dispensar"
+ },
+ "xumv1a0": {
+  "message": "Falha ao carregar o painel lateral."
+ },
+ "x12ge2y9": {
+  "message": "Vídeo adicionado. Aguardando o NotebookLM terminar o processamento…"
+ },
+ "xmat0v": {
+  "message": "Página adicionada. Aguardando o NotebookLM terminar o processamento…"
+ },
+ "xnf4nce": {
+  "message": "Criando {thing}…"
+ },
+ "x1rz2r7n": {
+  "message": "Adicionando vídeo…"
+ },
+ "xmv2kkz": {
+  "message": "Adicionando página…"
+ },
+ "x15ujca7": {
+  "message": "Iniciando {thing}…"
+ },
+ "xh5dfc1": {
+  "message": "Não foi possível iniciar: {thing}"
+ },
+ "x1h10063": {
+  "message": "Gerando {thing}…"
+ },
+ "xy99qns": {
+  "message": "Nenhum vídeo encontrado. Role o painel da playlist ou abra a página completa da playlist."
+ },
+ "x1c9kjwf": {
+  "message": "Nenhum vídeo encontrado nesta página do YouTube."
+ },
+ "xs4ids4": {
+  "message": "Canal"
+ },
+ "xasqu8b": {
+  "message": "Playlist"
+ },
+ "x1xgul7i": {
+  "message": "Carregue a playlist ou o canal primeiro."
+ },
+ "xq9f63u": {
+  "message": "Preparando notebook…"
+ },
+ "x19dkh7s": {
+  "message": "{thing} a partir do vídeo"
+ },
+ "x1ifchje": {
+  "message": "Nenhum URL de vídeo do YouTube encontrado."
+ },
+ "x7j7dcw": {
+  "message": "Criar a partir do vídeo"
+ },
+ "xddxal9": {
+  "message": "Importar para o NotebookLM"
+ },
+ "xoqs28r": {
+  "message": "Enviar para {app}"
+ },
+ "x1c4nphn": {
+  "message": "Enviar este vídeo a um notebook do NotebookLM como fonte"
+ },
+ "x27712b": {
+  "message": "Estúdio"
+ },
+ "x14hxv97": {
+  "message": "Importe o vídeo e crie slides, podcast, cartões didáticos e mais"
+ },
+ "xynu7lh": {
+  "message": "Painel de notebooks"
+ },
+ "x1ahx7pb": {
+  "message": "Pastas, etiquetas e favoritos"
+ },
+ "xua7o8n": {
+  "message": "Gerenciador de fontes"
+ },
+ "xcwpq3o": {
+  "message": "Arquivos do Estúdio"
+ },
+ "x137qkax": {
+  "message": "Criar resultados do Estúdio ao importar"
+ },
+ "xn1nk2h": {
+  "message": "Criador de blog"
+ },
+ "x13ynlmr": {
+  "message": "Criador de carrossel"
+ },
+ "xjpc25o": {
+  "message": "Biblioteca de prompts"
+ },
+ "x1vnyqai": {
+  "message": "Fila de prompts (executa prompts um após o outro)"
+ },
+ "x4f8xxj": {
+  "message": "Exportação de chat"
+ },
+ "x1ty7y4c": {
+  "message": "Exportar notebooks inteiros (ZIP)"
+ },
+ "x5uqc16": {
+  "message": "Compare, mescle e copie fontes entre notebooks"
+ },
+ "x89pbzv": {
+  "message": "Destaques e notas nas fontes"
+ },
+ "x1qp4lh0": {
+  "message": "Ações em massa no painel de notebooks"
+ },
+ "x1017idp": {
+  "message": "Kit de marca: suas fontes, cores e logotipo em todas as apresentações"
+ },
+ "x12b3e0c": {
+  "message": "Pastas, etiquetas e ações em massa ilimitadas"
+ },
+ "x1nkv2xu": {
+  "message": "Exportação de chats ilimitada (PDF, Word, Markdown, citações)"
+ },
+ "x1mi98qe": {
+  "message": "Prompts salvos ilimitados, filas de 25"
+ },
+ "xovuuek": {
+  "message": "Capturas, posts de blog e carrosséis ilimitados"
+ },
+ "x1gzz0kx": {
+  "message": "Gerenciador de fontes, exportação e mesclagem de notebooks"
+ },
+ "x1aa5cea": {
+  "message": "Todos os futuros recursos Pro"
+ },
+ "xcxjut8": {
+  "message": "exportações de chat"
+ },
+ "x8693oa": {
+  "message": "capturas"
+ },
+ "xtj7fl7": {
+  "message": "usos do gerenciador de fontes"
+ },
+ "x1o3go": {
+  "message": "posts de blog e carrosséis"
+ },
+ "xsitt89": {
+  "message": "exportações de notebooks inteiros"
+ },
+ "x1wm0ulm": {
+  "message": "pastas"
+ },
+ "x1vq54f4": {
+  "message": "etiquetas"
+ },
+ "x1rjysh7": {
+  "message": "prompts salvos"
+ },
+ "xi2ra1q": {
+  "message": "prompts em uma execução da fila"
+ },
+ "xpdotyv": {
+  "message": "Este recurso"
+ },
+ "x1txxh7f": {
+  "message": "Mapa mental"
+ },
+ "x17esnu7": {
+  "message": "Slides"
+ },
+ "x1ochtfn": {
+  "message": "Podcast"
+ },
+ "x1jj2vhk": {
+  "message": "Cartões didáticos"
+ },
+ "x9ynr4b": {
+  "message": "Infográfico"
+ },
+ "xxr8ow4": {
+  "message": "resultado"
+ },
+ "x1f1rqam": {
+  "message": "Texto simples"
+ }
+}
