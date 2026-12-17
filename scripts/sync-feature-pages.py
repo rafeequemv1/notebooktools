@@ -39,7 +39,7 @@ def icon_names() -> str:
 
 def head_links() -> list:
     return [
-        '<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&amp;family=Google+Sans+Text:wght@400;500;700&amp;display=swap" rel="stylesheet">',
+        '<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">',
         '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;icon_names='
         + icon_names() + '&amp;display=block" rel="stylesheet">',
         '<link rel="stylesheet" href="/features/nlm/nlm-ui.css">',
