@@ -7,7 +7,7 @@
 
 Short answer
 
-**Yes, NotebookLM (now Gemini Notebook) is worth using in 2026 if you work from documents, but it is not a ChatGPT replacement.** It answers only from the sources you add, with a citation for every claim, and the free plan gives 100 notebooks with 50 sources each plus Audio Overviews, slide decks, flashcards and quizzes. The downsides: it is only as good as what you upload, and since September 2026 chat and Studio use is capped by limits that refresh every few hours up to a weekly cap.
+**Yes, NotebookLM (now Gemini Notebook) is worth using in 2026 if you work from documents, but it is not a ChatGPT replacement.** It answers only from the sources you add, with a citation for every claim, and the free plan gives 100 notebooks with 50 sources each plus Audio Overviews, slide decks, flashcards and quizzes. The downsides: it is only as good as what you upload, and since September 2026 chat and Studio use is capped by limits that refresh every 5 hours up to a weekly cap.
 
 We use NotebookLM daily for research workflows and built [NotebookTools](https://www.notebooktools.com/blog/what-is-notebooktools) because importing sources was the main friction point. This review reflects that hands-on use in 2026, not a one-day demo. New here? Start with [what NotebookLM is](https://www.notebooktools.com/blog/what-is-notebooklm) before diving into pros and cons.
 
@@ -41,7 +41,7 @@ A single notebook can hold PDFs, Google Docs, Slides and Sheets, web pages, YouT
 
 ### 3. Audio Overviews are genuinely useful
 
-Google's podcast-style recap feature sounds gimmicky until you use it. Load a week's readings, generate an Audio Overview, and listen while commuting. It is not a substitute for reading, but it is a solid review layer. It is included on the free plan, within usage limits that refresh every few hours up to a weekly cap; paid plans get more.
+Google's podcast-style recap feature sounds gimmicky until you use it. Load a week's readings, generate an Audio Overview, and listen while commuting. It is not a substitute for reading, but it is a solid review layer. It is included on the free plan, within usage limits that refresh every 5 hours up to a weekly cap; paid plans get more.
 
 ### 4. Free for personal use
 
@@ -63,7 +63,7 @@ Copying URLs, switching tabs, and waiting for processing adds up when you are bu
 
 ### 3. Source limits are real
 
-The free plan allows 50 sources per notebook and 100 notebooks, and each source can be up to 500,000 words or 200 MB. For a single course or project that is usually fine; Google AI Pro raises the cap to 300 sources. Chat and Studio use is metered too: since September 2026, limits refresh every few hours up to a weekly cap. For massive literature reviews you may need multiple notebooks. Read [NotebookLM source limits explained](https://www.notebooktools.com/blog/notebooklm-source-limits) before you hit a wall mid-semester.
+The free plan allows 50 sources per notebook and 100 notebooks, and each source can be up to 500,000 words or 200 MB. For a single course or project that is usually fine; Google AI Pro raises the cap to 300 sources. Chat and Studio use is metered too: since September 2026, limits refresh every 5 hours up to a weekly cap. For massive literature reviews you may need multiple notebooks. Read [NotebookLM source limits explained](https://www.notebooktools.com/blog/notebooklm-source-limits) before you hit a wall mid-semester.
 
 ### 4. Not built for open-ended creativity
 

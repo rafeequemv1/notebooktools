@@ -52,7 +52,7 @@ No. pdf.js, Tesseract OCR, pdf-lib and PptxGenJS all run in your browser. The de
 
 ### How do I export NotebookLM slides to PPTX?
 
-NotebookLM only offers the deck as a PDF. Open that PDF here and click Download PowerPoint: you get a .pptx with editable text boxes, separate pictures, your speaker notes, transitions and animations.
+NotebookLM can download a deck as PDF or PowerPoint, but the slides inside are pictures, so the text can't be edited. Download the PDF, open it here and click Download PowerPoint: you get a .pptx with editable text boxes, separate pictures, your speaker notes, transitions and animations.
 
 ### How do I put NotebookLM slides into Google Slides?
 

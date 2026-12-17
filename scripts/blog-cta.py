@@ -77,6 +77,17 @@ SLIDES = (
     ("Open the free slide editor", "/tools/edit-notebooklm-slides"),
 )
 
+INFOGRAPHIC = (
+    "Fix the text on your infographic, free",
+    "Open a NotebookLM infographic in our free editor: fix any word, move cards and icons, then download PNG, PDF or PowerPoint. It runs in your browser and nothing is uploaded.",
+    ("Open the infographic editor", "/tools/edit-notebooklm-infographic"),
+)
+STUDIO = (
+    "Keep every Studio output in one place",
+    "NotebookTools lets you browse, play, rename and download every Audio Overview, slide deck and Studio file across all your notebooks, without opening each one. Free Chrome extension.",
+    ("See Studio & podcasts", "/features/studio-podcasts"),
+)
+
 TOPICS = {
     "20-notebooklm-prompts": PROMPTS,
     "best-notebooklm-prompts": PROMPTS,
@@ -109,6 +120,12 @@ TOPICS = {
     "notebooklm-vs-gemini": SLIDES,
     "best-notebooklm-alternatives": GENERAL,
     "notebooklm-updates": SLIDES,
+    "notebooklm-slide-deck-guide": SLIDES,
+    "notebooklm-infographic-guide": INFOGRAPHIC,
+    "notebooklm-audio-overview": STUDIO,
+    "notebooklm-api": GENERAL,
+    "notebooklm-plus-vs-pro": LIMITS,
+    "notebooklm-usage-limits": LIMITS,
     "what-is-notebooklm": SLIDES,
     "notebooklm-tutorial-beginners": SLIDES,
 }

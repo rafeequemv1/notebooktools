@@ -173,6 +173,61 @@ const SCENES = {
 };
 
 const POSTS = {
+  'notebooklm-slide-deck-guide': {
+    kicker: 'Studio guide', title: 'NotebookLM <em>slide decks</em>, start to finish', sub: 'Generate, style, edit and export to PowerPoint.',
+    scene: () => `<div class="stage">
+      <div class="card" style="left:600px;top:100px;width:420px;height:236px;background:#111;color:#fff;padding:26px;overflow:hidden"><div style="font:700 36px/1.05 var(--sans);letter-spacing:-0.03em">Quarterly<br>review</div><span class="bar" style="position:absolute;left:26px;bottom:30px;width:160px;background:#ffd400"></span></div>
+      <div class="card" style="left:760px;top:300px;width:420px;height:236px;padding:24px">
+        <div class="lbl" style="margin-bottom:14px">Editable text</div>
+        <div style="border:2px dashed #4c8df6;border-radius:8px;padding:10px 12px;font:700 26px/1.1 var(--sans)">Key findings</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">${bar('80%')}${bar('64%')}</div>
+      </div>
+      <span class="pill blue" style="position:absolute;left:600px;top:470px;font-size:18px;padding:13px 20px">⬇ Download PowerPoint</span></div>`,
+  },
+  'notebooklm-infographic-guide': {
+    kicker: 'Infographics', title: 'NotebookLM <em>infographics</em>', sub: 'Options, prompts to copy, and how to fix the text afterwards.',
+    scene: () => `
+      <div class="card" style="left:640px;top:70px;width:400px;height:560px;padding:26px;background:#f4efe6">
+        <div style="font:700 30px/1.05 var(--sans);letter-spacing:-0.02em;color:#3a2e1f;margin-bottom:20px">How photosynthesis works</div>
+        ${[['#ff5a1f', '01'], ['#0b57d0', '02'], ['#137333', '03']].map(([c, n]) => `<div class="row" style="gap:14px;margin-bottom:22px"><span style="width:54px;height:54px;border-radius:14px;background:${c};color:#fff;display:grid;place-items:center;font:700 20px var(--sans)">${n}</span><div style="flex:1;display:flex;flex-direction:column;gap:10px">${bar('90%', 1)}${bar('60%')}</div></div>`).join('')}
+        <div style="display:flex;gap:12px;margin-top:8px">${[60, 90, 45, 75].map((h) => `<div style="flex:1;height:${h}px;align-self:flex-end;border-radius:6px;background:#c9b48f"></div>`).join('')}</div>
+      </div>`,
+  },
+  'notebooklm-audio-overview': {
+    kicker: 'Studio guide', title: 'NotebookLM <em>Audio Overviews</em>', sub: 'Formats, lengths, languages and prompts for better episodes.',
+    scene: () => win('left:600px;top:110px;width:540px;height:420px', '', `
+      <div style="padding:28px">
+        <div class="row" style="gap:16px;margin-bottom:26px"><span class="ico" style="background:#e8f0fe;width:64px;height:64px;font-size:30px">🎧</span><div style="display:flex;flex-direction:column;gap:10px;flex:1">${bar('70%', 1)}${bar('45%')}</div></div>
+        <div style="display:flex;align-items:center;gap:5px;height:110px;margin-bottom:26px">${Array.from({ length: 36 }, (_, i) => `<span style="flex:1;border-radius:3px;background:${i < 18 ? '#0b57d0' : '#c9dcfb'};height:${20 + Math.round(70 * Math.abs(Math.sin(i * 0.7)))}px"></span>`).join('')}</div>
+        <div class="row" style="gap:12px">${['Deep Dive', 'Brief', 'Immersive'].map((t, i) => `<span class="pill${i === 0 ? ' dark' : ''}" style="font-size:16px;padding:10px 14px">${t}</span>`).join('')}</div>
+      </div>`),
+  },
+  'notebooklm-api': {
+    zoom: 1.16, kicker: 'Developers', title: 'Is there a <em>NotebookLM API?</em>', sub: 'Official, unofficial and no-code options compared.',
+    scene: () => `
+      <div class="card" style="left:620px;top:110px;width:500px;padding:26px;background:#1f1f1f;color:#e8eaed">
+        <div class="lbl" style="color:#9aa0a6;margin-bottom:16px">terminal</div>
+        <div style="font:500 19px/1.7 ui-monospace,monospace">$ notebooks list<br><span style="color:#8ab4f8">✓ 24 notebooks</span><br>$ sources add --url …<br><span style="color:#8ab4f8">✓ 12 sources added</span><br>$ ask "summary?"<br><span style="color:#81c995">✓ answer with citations</span></div>
+      </div>`,
+  },
+  'notebooklm-plus-vs-pro': {
+    kicker: 'Which plan?', title: 'NotebookLM <em>Plus vs Pro</em>', sub: 'What each plan raises, and who should pay for which.',
+    scene: () => `<div class="stage">${[['Plus', '100'], ['Pro', '300']].map(([n, v], i) => `
+      <div class="card" style="left:${610 + i * 280}px;top:${i ? 90 : 130}px;width:250px;padding:26px 22px;${i ? 'box-shadow:0 0 0 3px #4c8df6,0 30px 60px -16px rgba(0,0,0,.55)' : ''}">
+        <div class="lbl" style="margin-bottom:12px;${i ? 'color:#0b57d0' : ''}">${n}</div>
+        <div style="font:700 44px/1 var(--sans);margin-bottom:6px">${v}</div><div class="s" style="font-size:15px;margin-bottom:20px">sources per notebook</div>
+        ${[0, 1, 2].map((k) => `<div class="row" style="height:36px;gap:10px"><span class="check" style="width:22px;height:22px;font-size:12px">✓</span>${bar(['70%', '58%', '64%'][k])}</div>`).join('')}
+      </div>`).join('')}</div>`,
+  },
+  'notebooklm-usage-limits': {
+    zoom: 1.16, kicker: 'Limits explained', title: 'Every NotebookLM <em>usage limit</em>', sub: 'Chats, Audio and Video Overviews, decks and more, by plan.',
+    scene: () => `
+      <div class="card" style="left:620px;top:110px;width:500px;padding:28px">
+        ${[['Chats', '82%', '#0b57d0'], ['Audio Overviews', '100%', '#d93025'], ['Video Overviews', '40%', '#0b57d0'], ['Slide decks', '65%', '#0b57d0']].map(([n, w, c]) => `<div style="margin-bottom:22px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="t b" style="font-size:19px">${n}</span><span class="lbl" style="color:${c}">${w === '100%' ? 'Limit reached' : ''}</span></div><div class="meter" style="width:100%;height:12px;border-radius:6px"><i style="width:${w};background:${c}"></i></div></div>`).join('')}
+        <span class="pill blue" style="font-size:17px;padding:12px 18px">↻ Resets in a few hours</span>
+      </div>`,
+  },
+
   'youtube-to-notebooklm': {
     kicker: 'YouTube guide', title: 'YouTube to <em>NotebookLM</em>', sub: 'Add one video, or a whole playlist, in a single click.',
     scene: () => `

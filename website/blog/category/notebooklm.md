@@ -7,6 +7,12 @@ Categories
 
 Questions? See [support](https://www.notebooktools.com/support) or our [privacy policy](https://www.notebooktools.com/privacy).
 
+[NotebookLM tips NotebookLM usage limits explained (2026) Every NotebookLM limit beyond sources: the 5-hour and weekly usage limits, Audio and Video Overview caps, sharing and file size limits, and what… December 17, 2026 · 9 min](https://www.notebooktools.com/blog/notebooklm-usage-limits)
+
+[NotebookLM tips NotebookLM Plus vs Pro: which plan should you get? (2026) NotebookLM Plus, NotebookLM Pro, Google AI Plus, Pro or Ultra? The naming untangled, what each plan raises for heavy users, and how to tell… December 17, 2026 · 10 min](https://www.notebooktools.com/blog/notebooklm-plus-vs-pro)
+
+[NotebookLM tips NotebookLM Audio Overviews: the heavy-user podcast guide (2026) Everything heavy users need to know about NotebookLM's podcast generator: Deep Dive, Brief and the new Immersive beta, length, 80+ languages,… December 17, 2026 · 10 min](https://www.notebooktools.com/blog/notebooklm-audio-overview)
+
 [NotebookLM tips NotebookLM not working? 9 common errors and how to fix them NotebookLM not working? Check the Google Workspace Status Dashboard for outages, then fix source imports, source limits, usage limits and account… November 19, 2026 · 5 min](https://www.notebooktools.com/blog/notebooklm-not-working)
 
 [NotebookLM tips What is Gemini Notebook? NotebookLM’s new name, explained Gemini Notebook is the new 2026 name for NotebookLM: the same product, notebooks carried over, free with 100 notebooks and 50 sources each.… November 19, 2026 · 4 min](https://www.notebooktools.com/blog/what-is-gemini-notebook)

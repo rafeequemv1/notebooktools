@@ -13,6 +13,18 @@ Prompt cluster
 - [Slide deck style prompts](https://www.notebooktools.com/blog/notebooklm-slide-prompts)
 - [All prompt guides](https://www.notebooktools.com/blog/category/prompts)
 
+[NotebookLM tips NotebookLM usage limits explained (2026) Every NotebookLM limit beyond sources: the 5-hour and weekly usage limits, Audio and Video Overview caps, sharing and file size limits, and what… December 17, 2026 · 9 min read](https://www.notebooktools.com/blog/notebooklm-usage-limits)
+
+[Tutorials The complete guide to NotebookLM slide decks (2026) Every slide deck option in NotebookLM Studio, how to write a prompt that sets the style, and how to turn the image-only slides into an editable… December 17, 2026 · 10 min read](https://www.notebooktools.com/blog/notebooklm-slide-deck-guide)
+
+[NotebookLM tips NotebookLM Plus vs Pro: which plan should you get? (2026) NotebookLM Plus, NotebookLM Pro, Google AI Plus, Pro or Ultra? The naming untangled, what each plan raises for heavy users, and how to tell… December 17, 2026 · 10 min read](https://www.notebooktools.com/blog/notebooklm-plus-vs-pro)
+
+[Tutorials NotebookLM infographics: how to make, prompt and edit one (2026) Make a NotebookLM infographic step by step: every option in Studio, six prompts to copy, and how to fix typos in the finished image for free. December 17, 2026 · 11 min read](https://www.notebooktools.com/blog/notebooklm-infographic-guide)
+
+[NotebookLM tips NotebookLM Audio Overviews: the heavy-user podcast guide (2026) Everything heavy users need to know about NotebookLM's podcast generator: Deep Dive, Brief and the new Immersive beta, length, 80+ languages,… December 17, 2026 · 10 min read](https://www.notebooktools.com/blog/notebooklm-audio-overview)
+
+[Tutorials Is there a NotebookLM API? Official options, notebooklm-py and CLI tools Google now has an official Gemini Notebook API in preview, but it only adds notebooks and sources. Here is how it compares with the Enterprise… December 17, 2026 · 10 min read](https://www.notebooktools.com/blog/notebooklm-api)
+
 [YouTube guides YouTube to NotebookLM: how to add videos and playlists (2026) To add a YouTube video to NotebookLM, paste its link as a source. It must be public with captions. How to add playlists, summarize videos and fix… November 19, 2026 · 6 min read](https://www.notebooktools.com/blog/youtube-to-notebooklm)
 
 [Prompts 30 NotebookLM prompts for studying (copy and paste) The best NotebookLM prompts for studying: 30 copy-paste prompts for study guides, exam prep, nursing, medicine, law, engineering, languages and… November 19, 2026 · 8 min read](https://www.notebooktools.com/blog/notebooklm-prompts-for-studying)
@@ -25,7 +37,7 @@ Prompt cluster
 
 [Tutorials NotebookLM Video Overviews: how to make and customize one (2026) NotebookLM Video Overviews turn your sources into narrated videos. Make one in the Studio panel, then pick a format, visual style, language and… November 19, 2026 · 4 min read](https://www.notebooktools.com/blog/notebooklm-video-overview)
 
-[Tutorials NotebookLM MCP server and API: what works in 2026 There is no official consumer NotebookLM API or MCP server. Google offers an API only for NotebookLM Enterprise; community MCP servers are… November 19, 2026 · 4 min read](https://www.notebooktools.com/blog/notebooklm-mcp)
+[Tutorials NotebookLM MCP server and API: what works in 2026 Google now has an official Gemini Notebook API and MCP server in Public Preview for personal accounts. What they can do, and the risks of community… November 19, 2026 · 4 min read](https://www.notebooktools.com/blog/notebooklm-mcp)
 
 [NotebookLM tips NotebookLM not working? 9 common errors and how to fix them NotebookLM not working? Check the Google Workspace Status Dashboard for outages, then fix source imports, source limits, usage limits and account… November 19, 2026 · 5 min read](https://www.notebooktools.com/blog/notebooklm-not-working)
 

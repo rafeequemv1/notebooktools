@@ -80,7 +80,7 @@ The notebook holds the maximum number of sources for your plan: **50 on Free**, 
 
 ## 7. Usage limit reached
 
-Since September 2026, chat and Studio use (Audio Overviews, Video Overviews, slide decks and other outputs) is measured with limits that **refresh every few hours, up to a weekly cap**. Paid Google AI plans get more. If you hit the limit:
+Since September 2026, chat and Studio use (Audio Overviews, Video Overviews, slide decks and other outputs) is measured with limits that **refresh every 5 hours, up to a weekly cap**. Paid Google AI plans get more. If you hit the limit:
 
 - Wait a few hours for the rolling limit to refresh.
 - If you have reached the weekly cap, it resets later in the week.
@@ -125,7 +125,7 @@ Delete or merge sources, move some into a new notebook, or upgrade. The limit is
 
 ### How long until the NotebookLM usage limit resets?
 
-Since September 2026, chat and Studio limits refresh every few hours, up to a weekly cap. If you hit the weekly cap, you wait until it resets later in the week. Paid plans get more use.
+Since September 2026, chat and Studio limits refresh every 5 hours, up to a weekly cap. If you hit the weekly cap, you wait until it resets later in the week. Paid plans get more use.
 
 ### Why can't I use NotebookLM with my school account?
 

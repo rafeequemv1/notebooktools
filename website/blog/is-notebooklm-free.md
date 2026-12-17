@@ -24,12 +24,12 @@ NotebookTools imports links, open tabs and YouTube playlists in one run and show
 |  | Free | Google AI Plus | Google AI Pro | Google AI Ultra |
 |---|---|---|---|---|
 | Price | **$0** | Entry paid tier, price varies by country | $19.99 / month (US) | Top tier, see Google's plan page |
-| Notebooks | 100 | More than Free | 500 | Highest |
+| Notebooks | 100 | 200 | 500 | 500 |
 | Sources per notebook | 50 | 100 | 300 | 500+ |
 | Size of each source | Up to 500,000 words or 200 MB on every plan |  |  |  |
 | Chat and Studio (Audio Overviews, slides, quizzes…) | Included, with usage limits | Higher limits | Higher limits | Highest limits |
 
-Since September 2026, Google measures chat and Studio use with limits that refresh every few hours, up to a weekly cap, instead of a fixed number per day. Paid plans get more. Google changes these numbers and prices often, so check the plan page inside Gemini Notebook before you pay.
+Since September 2026, Google measures chat and Studio use with limits that refresh every 5 hours, up to a weekly cap, instead of a fixed number per day. Paid plans get more. Google changes these numbers and prices often, so check the plan page inside Gemini Notebook before you pay.
 
 ## What the free plan includes
 

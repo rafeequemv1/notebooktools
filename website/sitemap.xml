@@ -550,7 +550,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/blog/notebooklm-mind-map</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-mind-map"/>
@@ -558,7 +558,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/blog/notebooklm-video-overview</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-video-overview"/>
@@ -566,7 +566,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/blog/notebooklm-mcp</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-mcp"/>
@@ -590,7 +590,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/blog/notebooklm-updates</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-updates"/>
@@ -4697,5 +4697,69 @@
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-api</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-api"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-audio-overview</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-audio-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-audio-overview"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-infographic-guide</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-infographic-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-infographic-guide"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-plus-vs-pro</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-plus-vs-pro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-plus-vs-pro"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-slide-deck-guide</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-slide-deck-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-slide-deck-guide"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-usage-limits</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-usage-limits"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-usage-limits"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/lawyers</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/lawyers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/lawyers"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/consultants</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/consultants"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/consultants"/>
   </url>
 </urlset>

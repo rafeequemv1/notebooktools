@@ -40,7 +40,7 @@ NotebookLM (now Gemini Notebook) answers from the sources you give it, which mak
 | Write better answers | #13 Grade my answer, #30 Essay argument | Report |
 | Plan revision | #15 Revision plan, #5 What matters most | Study guide |
 
-Studio outputs and chat use count toward usage limits that refresh every few hours, up to a weekly cap. Paid Google AI plans get more.
+Studio outputs and chat use count toward usage limits that refresh every 5 hours, up to a weekly cap. Paid Google AI plans get more.
 
 ## General study prompts (1–10)
 

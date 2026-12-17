@@ -24,9 +24,9 @@ NotebookTools imports links, open tabs and YouTube playlists in one run and show
 |  | Free | Google AI Plus | Google AI Pro | Google AI Ultra |
 |---|---|---|---|---|
 | Sources per notebook | **50** | 100 | 300 | 500+ |
-| Notebooks | 100 | More than Free | 500 | Highest |
+| Notebooks | 100 | 200 | 500 | 500 |
 | Size of each source | Up to 500,000 words or 200 MB on every plan |  |  |  |
-| Chat and Studio use | Usage limits that refresh every few hours, up to a weekly cap | Higher | Higher | Highest |
+| Chat and Studio use | Usage limits that refresh every 5 hours, up to a weekly cap | Higher | Higher | Highest |
 
 Google changes these numbers from time to time. Check the plan page inside Gemini Notebook for the current figures. Prices are in our [NotebookLM pricing guide](https://www.notebooktools.com/blog/notebooklm-pricing-plans).
 
