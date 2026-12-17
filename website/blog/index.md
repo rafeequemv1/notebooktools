@@ -7,11 +7,31 @@ Categories
 
 Prompt cluster
 
-[Main guide **12 Best NotebookLM Prompts for Research & Study** Start with the core library, then open a focused list. More prompt posts will join this cluster.](https://www.notebooktools.com/blog/best-notebooklm-prompts)
+[NotebookLM tips **12 Best NotebookLM Prompts for Research & Study** Start with the core library, then open a focused list. More prompt posts will join this cluster.](https://www.notebooktools.com/blog/best-notebooklm-prompts)
 
 - [20 prompts to learn faster](https://www.notebooktools.com/blog/20-notebooklm-prompts)
 - [Slide deck style prompts](https://www.notebooktools.com/blog/notebooklm-slide-prompts)
 - [All prompt guides](https://www.notebooktools.com/blog/category/prompts)
+
+[NotebookLM tips NotebookLM supported file types and sources: the full list (2026) Every file type and source NotebookLM can read in one table, from PDFs and Google Sheets to YouTube, audio, images, free textbooks and Play Books… December 17, 2026 · 16 min read](https://www.notebooktools.com/blog/notebooklm-source-types)
+
+[Tutorials How to share a NotebookLM notebook: roles, public links and limits (2026) Every part of the NotebookLM Share dialog, explained with illustrations: Viewer vs Editor, chat view, public links, sharing one Audio Overview,… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-sharing)
+
+[Tutorials NotebookLM Reports: Briefing Docs, Study Guides, Blog Posts and custom reports (2026) Every NotebookLM report format explained, from Briefing Docs and Study Guides to Create Your Own, with eight prompts to copy and how to export,… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-reports)
+
+[Tutorials NotebookLM notes: save answers, convert to sources and export (2026) Save chat answers to notes, write your own, convert old Studio notes to sources and export notes to Docs, PDF or Word, with eight prompts to copy. December 17, 2026 · 14 min read](https://www.notebooktools.com/blog/notebooklm-notes)
+
+[NotebookLM tips The NotebookLM mobile app: what it does on Android and iOS (2026) What the NotebookLM (Gemini Notebook) app can and can't do on Android and iOS: share-sheet sources, offline Audio Overviews, lecture recording,… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-mobile-app)
+
+[Tutorials NotebookLM interactive sites: how to make, share and prompt one (2026) Type "make me a site" in Gemini Notebook chat and your sources become a clickable explainer, dashboard or tracker. How it works, how sharing… December 17, 2026 · 16 min read](https://www.notebooktools.com/blog/notebooklm-interactive-sites)
+
+[Tutorials NotebookLM in Gemini: how to use your notebooks in the Gemini app and Google Docs Your notebooks now live inside Gemini too. How to attach a notebook to a Gemini chat or Gem, manage notebooks with @Gemini Notebook, use study… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-gemini-app)
+
+[Tutorials NotebookLM flashcards and quizzes: how to make, study and export them (2026) Where the Flashcards and Quiz tiles are, what Fewer/Standard/More and Easy/Medium/Hard do, how Explain, Got it/Missed it and the new stopwatch… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-flashcards-quizzes)
+
+[Tutorials NotebookLM Deep Research and Discover sources: how web search works (2026) How NotebookLM's web search works: Fast Research vs Deep Research, what the report and source list contain, limits, quality checks, and when to… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-deep-research)
+
+[Tutorials NotebookLM comics: how to make a comic in Gemini Notebook (2026) Gemini Notebook can now turn your sources into a multi-panel comic. Where the Comic button is, the four options, who has access, prompts to copy,… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-comic)
 
 [NotebookLM tips NotebookLM usage limits explained (2026) Every NotebookLM limit beyond sources: the 5-hour and weekly usage limits, Audio and Video Overview caps, sharing and file size limits, and what… December 17, 2026 · 9 min read](https://www.notebooktools.com/blog/notebooklm-usage-limits)
 

@@ -4762,4 +4762,84 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/consultants"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/consultants"/>
   </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-comic</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-comic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-comic"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-deep-research</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-deep-research"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-deep-research"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-flashcards-quizzes</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-flashcards-quizzes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-flashcards-quizzes"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-gemini-app</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-gemini-app"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-gemini-app"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-interactive-sites</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-interactive-sites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-interactive-sites"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-mobile-app</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-mobile-app"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-mobile-app"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-notes</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-notes"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-reports</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-reports"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-reports"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-sharing</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-sharing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-sharing"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/blog/notebooklm-source-types</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-source-types"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-source-types"/>
+  </url>
 </urlset>

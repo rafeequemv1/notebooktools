@@ -148,7 +148,7 @@ For slide decks, the [NotebookLM slide editor](https://www.notebooktools.com/too
 | You want to | How |
 |---|---|
 | Save the image | Three-dot menu on the infographic in Studio, then Download. You get a PNG. |
-| Share a link | Share the notebook with the person (or make it public on a personal account), then copy the infographic's link. Public sharing isn't available on Workspace Enterprise or Education accounts. |
+| Share a link | Share the notebook with the person (or make it public on a personal account), then copy the infographic's link. On Workspace accounts, your admin decides whether external or public sharing is allowed (see [how sharing works](https://www.notebooktools.com/blog/notebooklm-sharing)). |
 | Share the whole notebook | Share the notebook; the infographic shows in the recipient's Studio panel. |
 | Get a PDF or PowerPoint | Download the PNG, open it in the [infographic editor](https://www.notebooktools.com/tools/edit-notebooklm-infographic) and export PDF or PowerPoint. |
 | Put it in a slide or doc | Insert the PNG as an image, or use the editable PowerPoint export if you need to change text later. |

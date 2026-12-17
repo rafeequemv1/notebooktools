@@ -52,7 +52,7 @@ Each of these is **one source**:
 - One block of pasted text
 - One audio file
 
-A 300-page PDF uploaded as one file counts as *one* source, as long as it stays under 500,000 words and 200 MB. Ten short article URLs count as ten sources. Your chat messages, saved notes and Studio outputs (Audio Overviews, reports, slide decks) do not count toward the limit; only items in the Sources panel do.
+A 300-page PDF uploaded as one file counts as *one* source, as long as it stays under 500,000 words and 200 MB. Ten short article URLs count as ten sources. Your chat messages and Studio outputs (Audio Overviews, reports, slide decks) do not count toward the limit; items in the Sources panel do. New notes now sit in the Sources panel, so if you are close to the limit, treat them as using slots (Google doesn't say either way).
 
 ## How many files can you upload at once?
 

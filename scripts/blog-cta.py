@@ -126,6 +126,32 @@ TOPICS = {
     "notebooklm-api": GENERAL,
     "notebooklm-plus-vs-pro": LIMITS,
     "notebooklm-usage-limits": LIMITS,
+    "notebooklm-flashcards-quizzes": (
+        "Take your flashcards out of NotebookLM",
+        "NotebookTools sends NotebookLM flashcards and quizzes to Anki, Quizlet, Kahoot or Moodle, or saves them as CSV or a printable worksheet. Free Chrome extension.",
+        ("See flashcards export", "/features/flashcards-export"),
+    ),
+    "notebooklm-reports": STUDIO,
+    "notebooklm-deep-research": (
+        "Import a whole reading list at once",
+        "NotebookTools adds links, open tabs and YouTube playlists to a notebook in one run, and shows a source meter so you know when a notebook is full. Free Chrome extension.",
+        ("See bulk import", "/features/bulk-import"),
+    ),
+    "notebooklm-sharing": GENERAL,
+    "notebooklm-comic": STUDIO,
+    "notebooklm-interactive-sites": GENERAL,
+    "notebooklm-notes": (
+        "Save answers as clean PDF or Word files",
+        "NotebookTools saves NotebookLM answers as clean PDF or Word files, or exports the whole chat as Markdown, HTML, CSV or PDF. Free Chrome extension.",
+        ("See chat export", "/features/chat-export"),
+    ),
+    "notebooklm-mobile-app": STUDIO,
+    "notebooklm-gemini-app": GENERAL,
+    "notebooklm-source-types": (
+        "Add any source in one click",
+        "NotebookTools adds one-click import for YouTube, webpages, X threads, highlights and AI chats, plus bulk import for lists of links and open tabs.",
+        ("See bulk import", "/features/bulk-import"),
+    ),
     "what-is-notebooklm": SLIDES,
     "notebooklm-tutorial-beginners": SLIDES,
 }
