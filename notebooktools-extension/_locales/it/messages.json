@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools – Importa in NotebookLM"
+  "message": "NotebookTools — Importa, organizza ed esporta per NotebookLM"
  },
  "extDescription": {
   "message": "Importa ChatGPT, Claude, YouTube, X, Reddit, pagine web e altro in NotebookLM e organizza i notebook in una tabella."
  },
  "extActionTitle": {
-  "message": "NotebookTools – Importa in NotebookLM"
+  "message": "NotebookTools — Importa, organizza ed esporta per NotebookLM"
  },
  "cmdCaptureSnapshot": {
   "message": "Acquisisci area snapshot (trascina per selezionare, poi annota)"

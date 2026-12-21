@@ -254,7 +254,6 @@
  "NotebookTools Pro · lifetime. Thank you!": "NotebookTools Pro · ömür boyu. Teşekkürler!",
  "NotebookTools menu": "NotebookTools menüsü",
  "NotebookTools tip: {title}": "NotebookTools ipucu: {title}",
- "NotebookTools — Import to NotebookLM": "NotebookTools — NotebookLM'e aktar",
  "NotebookTools: all notebooks, my prompts, settings, shortcuts and help": "NotebookTools: tüm not defterleri, istemlerim, ayarlar, kısayollar ve yardım",
  "Notebooks dashboard": "Not defteri kontrol paneli",
  "Notebooks: {n}": "Not defterleri: {n}",
@@ -458,5 +457,6 @@
  "Couldn't start: {thing}": "Başlatılamadı: {thing}",
  "Notebooks loaded: {n}": "Yüklenen not defterleri: {n}",
  "Segments: {n}": "Bölümler: {n}",
- "{thing} from video": "Videodan {thing}"
+ "{thing} from video": "Videodan {thing}",
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM için içe aktar, düzenle ve dışa aktar"
 }

@@ -254,7 +254,6 @@
  "NotebookTools Pro · lifetime. Thank you!": "NotebookTools Pro · trọn đời. Cảm ơn bạn!",
  "NotebookTools menu": "Trình đơn NotebookTools",
  "NotebookTools tip: {title}": "Mẹo NotebookTools: {title}",
- "NotebookTools — Import to NotebookLM": "NotebookTools — Nhập vào NotebookLM",
  "NotebookTools: all notebooks, my prompts, settings, shortcuts and help": "NotebookTools: tất cả sổ ghi chú, câu lệnh của tôi, cài đặt, phím tắt và trợ giúp",
  "Notebooks dashboard": "Trang tổng quan sổ ghi chú",
  "Notebooks: {n}": "Sổ ghi chú: {n}",
@@ -458,5 +457,6 @@
  "Couldn't start: {thing}": "Không thể bắt đầu: {thing}",
  "Notebooks loaded: {n}": "Đã tải sổ ghi chú: {n}",
  "Segments: {n}": "Phân đoạn: {n}",
- "{thing} from video": "{thing} từ video"
+ "{thing} from video": "{thing} từ video",
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Nhập, sắp xếp và xuất cho NotebookLM"
 }

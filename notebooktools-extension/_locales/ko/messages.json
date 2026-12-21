@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — NotebookLM으로 가져오기"
+  "message": "NotebookTools — NotebookLM 가져오기, 정리, 내보내기"
  },
  "extDescription": {
   "message": "ChatGPT, Claude, YouTube, X, Reddit, 웹페이지 등을 NotebookLM으로 가져오고 모든 노트북을 하나의 표로 정리하세요."
  },
  "extActionTitle": {
-  "message": "NotebookTools — NotebookLM으로 가져오기"
+  "message": "NotebookTools — NotebookLM 가져오기, 정리, 내보내기"
  },
  "cmdCaptureSnapshot": {
   "message": "스냅샷 영역 캡처(드래그하여 선택한 후 주석 추가)"

@@ -254,7 +254,6 @@
  "NotebookTools Pro · lifetime. Thank you!": "NotebookTools Pro · 終身版。感謝你！",
  "NotebookTools menu": "NotebookTools 選單",
  "NotebookTools tip: {title}": "NotebookTools 提示：{title}",
- "NotebookTools — Import to NotebookLM": "NotebookTools — 匯入 NotebookLM",
  "NotebookTools: all notebooks, my prompts, settings, shortcuts and help": "NotebookTools：所有筆記本、我的提示詞、設定、快速鍵和說明",
  "Notebooks dashboard": "筆記本資訊主頁",
  "Notebooks: {n}": "筆記本：{n}",
@@ -458,5 +457,6 @@
  "Couldn't start: {thing}": "無法啟動：{thing}",
  "Notebooks loaded: {n}": "已載入筆記本：{n}",
  "Segments: {n}": "片段：{n}",
- "{thing} from video": "根據影片產生的{thing}"
+ "{thing} from video": "根據影片產生的{thing}",
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM 匯入、整理與匯出"
 }

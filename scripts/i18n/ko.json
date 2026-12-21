@@ -254,7 +254,6 @@
  "NotebookTools Pro · lifetime. Thank you!": "NotebookTools Pro · 평생 이용. 감사합니다!",
  "NotebookTools menu": "NotebookTools 메뉴",
  "NotebookTools tip: {title}": "NotebookTools 팁: {title}",
- "NotebookTools — Import to NotebookLM": "NotebookTools — NotebookLM으로 가져오기",
  "NotebookTools: all notebooks, my prompts, settings, shortcuts and help": "NotebookTools: 모든 노트북, 내 프롬프트, 설정, 단축키, 도움말",
  "Notebooks dashboard": "노트북 대시보드",
  "Notebooks: {n}": "노트북: {n}",
@@ -458,5 +457,6 @@
  "Couldn't start: {thing}": "시작할 수 없음: {thing}",
  "Notebooks loaded: {n}": "불러온 노트북: {n}",
  "Segments: {n}": "세그먼트: {n}",
- "{thing} from video": "동영상으로 만든 {thing}"
+ "{thing} from video": "동영상으로 만든 {thing}",
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM 가져오기, 정리, 내보내기"
 }

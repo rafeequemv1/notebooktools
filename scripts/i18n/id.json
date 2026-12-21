@@ -254,7 +254,6 @@
  "NotebookTools Pro · lifetime. Thank you!": "NotebookTools Pro · seumur hidup. Terima kasih!",
  "NotebookTools menu": "Menu NotebookTools",
  "NotebookTools tip: {title}": "Tips NotebookTools: {title}",
- "NotebookTools — Import to NotebookLM": "NotebookTools — Impor ke NotebookLM",
  "NotebookTools: all notebooks, my prompts, settings, shortcuts and help": "NotebookTools: semua notebook, prompt saya, setelan, pintasan, dan bantuan",
  "Notebooks dashboard": "Dasbor notebook",
  "Notebooks: {n}": "Notebook: {n}",
@@ -458,5 +457,6 @@
  "Couldn't start: {thing}": "Tidak dapat memulai: {thing}",
  "Notebooks loaded: {n}": "Notebook dimuat: {n}",
  "Segments: {n}": "Segmen: {n}",
- "{thing} from video": "{thing} dari video"
+ "{thing} from video": "{thing} dari video",
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Impor, Atur & Ekspor untuk NotebookLM"
 }

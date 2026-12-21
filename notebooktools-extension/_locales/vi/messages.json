@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — Nhập vào NotebookLM"
+  "message": "NotebookTools — Nhập, sắp xếp và xuất cho NotebookLM"
  },
  "extDescription": {
   "message": "Nhập ChatGPT, Claude, YouTube, X, Reddit, trang web và hơn thế vào NotebookLM, sắp xếp mọi sổ ghi chú trong một bảng."
  },
  "extActionTitle": {
-  "message": "NotebookTools — Nhập vào NotebookLM"
+  "message": "NotebookTools — Nhập, sắp xếp và xuất cho NotebookLM"
  },
  "cmdCaptureSnapshot": {
   "message": "Chụp vùng ảnh (kéo để chọn, sau đó chú thích)"

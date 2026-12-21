@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — NotebookLM にインポート"
+  "message": "NotebookTools — NotebookLM のインポート・整理・エクスポート"
  },
  "extDescription": {
   "message": "ChatGPT、Claude、YouTube、X、Reddit、ウェブページなどを NotebookLM にインポートし、すべてのノートブックを 1 つの表で整理。"
  },
  "extActionTitle": {
-  "message": "NotebookTools — NotebookLM にインポート"
+  "message": "NotebookTools — NotebookLM のインポート・整理・エクスポート"
  },
  "cmdCaptureSnapshot": {
   "message": "スナップショット範囲を撮影（ドラッグで選択して注釈を追加）"

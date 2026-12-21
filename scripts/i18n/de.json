@@ -254,7 +254,6 @@
  "NotebookTools Pro · lifetime. Thank you!": "NotebookTools Pro · lebenslang. Vielen Dank!",
  "NotebookTools menu": "NotebookTools-Menü",
  "NotebookTools tip: {title}": "NotebookTools-Tipp: {title}",
- "NotebookTools — Import to NotebookLM": "NotebookTools – In NotebookLM importieren",
  "NotebookTools: all notebooks, my prompts, settings, shortcuts and help": "NotebookTools: alle Notebooks, meine Prompts, Einstellungen, Tastenkombinationen und Hilfe",
  "Notebooks dashboard": "Notebook-Dashboard",
  "Notebooks: {n}": "Notebooks: {n}",
@@ -458,5 +457,6 @@
  "Couldn't start: {thing}": "Konnte nicht gestartet werden: {thing}",
  "Notebooks loaded: {n}": "Geladene Notebooks: {n}",
  "Segments: {n}": "Abschnitte: {n}",
- "{thing} from video": "{thing} aus Video"
+ "{thing} from video": "{thing} aus Video",
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Importieren, Organisieren & Exportieren für NotebookLM"
 }

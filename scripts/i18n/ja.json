@@ -254,7 +254,6 @@
  "NotebookTools Pro · lifetime. Thank you!": "NotebookTools Pro · 買い切り。ありがとうございます。",
  "NotebookTools menu": "NotebookTools メニュー",
  "NotebookTools tip: {title}": "NotebookTools のヒント: {title}",
- "NotebookTools — Import to NotebookLM": "NotebookTools — NotebookLM にインポート",
  "NotebookTools: all notebooks, my prompts, settings, shortcuts and help": "NotebookTools: すべてのノートブック、マイ プロンプト、設定、ショートカット、ヘルプ",
  "Notebooks dashboard": "ノートブック ダッシュボード",
  "Notebooks: {n}": "ノートブック: {n}",
@@ -458,5 +457,6 @@
  "Couldn't start: {thing}": "開始できませんでした: {thing}",
  "Notebooks loaded: {n}": "読み込んだノートブック: {n}",
  "Segments: {n}": "セグメント: {n}",
- "{thing} from video": "動画から{thing}"
+ "{thing} from video": "動画から{thing}",
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM のインポート・整理・エクスポート"
 }
