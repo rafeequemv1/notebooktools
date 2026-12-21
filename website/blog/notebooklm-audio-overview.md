@@ -130,7 +130,7 @@ For problems that are not specific to audio, such as notebooks that will not loa
 
 ## Keeping track of dozens of episodes
 
-Heavy users end up with episodes spread across many notebooks, and NotebookLM keeps each one inside its own notebook. The [NotebookTools Podcast view](https://www.notebooktools.com/features/studio-podcasts) scans every notebook for Audio Overviews and plays them in one player that remembers where you stopped, so last week's lecture recap is one click away. It is part of NotebookTools Pro ($49 once). The free extension handles importing: send YouTube videos, web pages and playlists into a notebook with [bulk import](https://www.notebooktools.com/features/bulk-import), then turn them into an episode.
+Heavy users end up with episodes spread across many notebooks, and NotebookLM keeps each one inside its own notebook. The [NotebookTools Podcast view](https://www.notebooktools.com/features/studio-podcasts) scans every notebook for Audio Overviews and plays them in one player that remembers where you stopped, so last week's lecture recap is one click away. It is free, and so is importing: send YouTube videos, web pages and playlists into a notebook with [bulk import](https://www.notebooktools.com/features/bulk-import), then turn them into an episode.
 
 If a topic needs pictures, try a [Video Overview](https://www.notebooktools.com/blog/notebooklm-video-overview) from the same sources. Students can find a full revision workflow, with audio, flashcards and quizzes, in [how to use NotebookLM to study](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study).
 

@@ -375,7 +375,7 @@ Use after New notebook > Study and learn.
 
 - **Mind the privacy settings.** Gemini chats with a notebook follow your Gemini history settings; turning history off doesn't delete notebook data. See our [NotebookLM privacy guide](https://www.notebooktools.com/blog/notebooklm-privacy).
 - **Bring in chats from other AI tools too.** Google's integration saves Gemini chats. If your research also lives in ChatGPT, Claude or Perplexity, the free NotebookTools extension can [send those chats to a notebook](https://www.notebooktools.com/features/ai-chats) as text sources.
-- **Keep many notebooks findable.** Once notebooks come from both Gemini and Gemini Notebook, the list grows fast. The NotebookTools [notebooks hub](https://www.notebooktools.com/features/notebooks-hub) (Pro, $49 once) adds folders, tags and search across all of them.
+- **Keep many notebooks findable.** Once notebooks come from both Gemini and Gemini Notebook, the list grows fast. The NotebookTools [notebooks hub](https://www.notebooktools.com/features/notebooks-hub) adds folders, tags and search across all of them. 3 folders and 5 tags are free, and Pro ($49 once) makes both unlimited.
 
 ## FAQ
 

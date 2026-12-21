@@ -90,7 +90,7 @@ TOOLS = [
             ("What makes a good NotebookLM prompt?", "Name the output, the audience, the length and the focus, and tell NotebookLM to stay within your sources. Specific formats (a table, 10 questions, 8 slides) work better than open questions."),
             ("Where do I paste a prompt in NotebookLM?", "Chat prompts go in the chat box at the bottom of the notebook. Studio prompts go in the Customise box of that output: click the pencil on Audio Overview, Video Overview, Slide deck, Flashcards, Quiz or Infographic, or choose Reports, then Create your own."),
             ("Do these prompts work in Gemini Notebook?", "Yes. Gemini Notebook is the new name for NotebookLM; the chat and Studio work the same way."),
-            ("Can I use these prompts inside NotebookLM without copying?", "Yes, with the free NotebookTools Chrome extension: type / in the NotebookLM chat for your prompts, and slide styles appear as cards in the slide deck dialog (Pro)."),
+            ("Can I use these prompts inside NotebookLM without copying?", "Yes, with the free NotebookTools Chrome extension: type / in the NotebookLM chat for your prompts, and slide styles appear as cards in the slide deck dialog."),
         ],
         "links": [("/blog/notebooklm-prompts-for-studying", "30 NotebookLM prompts for studying"), ("/blog/notebooklm-slide-prompts", "NotebookLM slide prompts"), ("/notebooklm-slide-styles", "Slide deck style gallery"), ("/blog/best-notebooklm-prompts", "Best NotebookLM prompts for research")],
         "cta": "<strong>Use them inside NotebookLM.</strong> With NotebookTools, prompts are one / away in the chat and slide styles appear as cards in the slide deck dialog.",
@@ -220,7 +220,7 @@ TOOLS = [
             ("Is the answer uploaded?", "No. Everything runs in your browser."),
         ],
         "links": [("/blog/export-notebooklm-to-pdf", "Export NotebookLM to PDF, Word or Markdown"), ("/features/chat-export", "Chat export for NotebookLM"), ("/blog/what-is-notebooklm", "What is NotebookLM?"), ("/blog/notebooklm-privacy", "NotebookLM privacy")],
-        "cta": "<strong>Export answers already clean.</strong> NotebookTools saves the last answer or the whole chat as PDF, Word or Markdown in one click (Pro).",
+        "cta": "<strong>Export answers already clean.</strong> NotebookTools saves the last answer or the whole chat as PDF, Word or Markdown in one click.",
     },
     # ---------------- Slide editor ----------------
     {
@@ -586,7 +586,7 @@ TOOLS = [
             ("Are my images uploaded?", "No. OCR runs in your browser with Tesseract.js; images never leave your device."),
         ],
         "links": [("/tools/pdf-to-text", "PDF to text with OCR"), ("/features/snapshots", "Snapshots to NotebookLM"), ("/blog/how-to-use-notebooklm-to-study", "How to study with NotebookLM"), ("/tools/text-splitter", "Text splitter")],
-        "cta": "<strong>Capture screens straight into a notebook.</strong> NotebookTools Snapshots grabs any part of a page and sends it to NotebookLM, or writes a step-by-step guide from your screenshots (Pro).",
+        "cta": "<strong>Capture screens straight into a notebook.</strong> NotebookTools Snapshots grabs any part of a page and sends it to NotebookLM, or writes a step-by-step guide from your screenshots.",
     },
     {
         "slug": "pdf-to-images",
@@ -629,7 +629,7 @@ TOOLS = [
             ("Is my deck uploaded?", "No. Pages are rendered in your browser with pdf.js."),
         ],
         "links": [("/notebooklm-slide-styles", "NotebookLM slide deck styles"), ("/blog/notebooklm-slide-prompts", "NotebookLM slide prompts"), ("/tools/notebooklm-prompts", "NotebookLM prompt library"), ("/tools/merge-pdf", "Merge PDFs")],
-        "cta": "<strong>Make a LinkedIn or Instagram carousel from a deck.</strong> NotebookTools turns any NotebookLM slide deck into a carousel with your handle, page numbers and a swipe hint, right inside NotebookLM (Pro).",
+        "cta": "<strong>Make a LinkedIn or Instagram carousel from a deck.</strong> NotebookTools turns any NotebookLM slide deck into a carousel with your handle, page numbers and a swipe hint, right inside NotebookLM.",
     },
 ]
 
@@ -902,7 +902,7 @@ def hub_page() -> str:
         ("Are these NotebookLM tools free?", "Yes. All nineteen are free with no sign-up, and they run in your browser, so nothing you paste or open is uploaded."),
         ("Are my PDFs uploaded to a server?", "No. The PDF tools use pdf-lib, pdf.js and Tesseract.js running in your browser tab. Files never leave your device, which also makes them fast for large files."),
         ("Are these tools made by Google?", "No. NotebookTools is independent and not affiliated with Google. The tools work with NotebookLM (now Gemini Notebook) as it is today."),
-        ("What is the NotebookTools extension?", "A Chrome extension for NotebookLM: one-click imports from YouTube, web pages, X and AI chats are free; Pro ($49 once) adds a notebooks dashboard, source manager, slide style cards, chat export and more."),
+        ("What is the NotebookTools extension?", "A Chrome extension for NotebookLM: one-click imports from YouTube, web pages, X and AI chats are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them."),
     ]
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": HUB["h1"], "url": f"{BASE}{path}", "description": HUB["description"], "dateModified": UPDATED},

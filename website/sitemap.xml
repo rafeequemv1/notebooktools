@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/blog/category/students</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/category/students"/>
@@ -131,12 +131,19 @@
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
@@ -426,23 +433,30 @@
   <!-- Audience pages -->
   <url>
     <loc>https://www.notebooktools.com/students</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <!-- Localized: Is NotebookLM free? -->
   <url>
     <loc>https://www.notebooktools.com/de/ist-notebooklm-kostenlos</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
@@ -451,68 +465,103 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/pt/notebooklm-gratis</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/it/notebooklm-gratis</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/fr/notebooklm-gratuit</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/nl/notebooklm-gratis</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <!-- Added 2026-11-19 -->
@@ -1028,7 +1077,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/es/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1058,7 +1107,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/pt/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1088,7 +1137,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/zh/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1124,7 +1173,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/zh-tw/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1154,7 +1203,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/vi/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1184,7 +1233,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/id/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1214,7 +1263,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/de/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1244,7 +1293,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/fr/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1274,7 +1323,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/ja/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1310,7 +1359,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/it/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1346,7 +1395,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/tr/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1382,7 +1431,7 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/ko/students</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1406,12 +1455,6 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/es/blog/best-notebooklm-prompts</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.notebooktools.com/es/blog/is-notebooklm-free</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1472,12 +1515,6 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/pt/blog/best-notebooklm-prompts</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.notebooktools.com/pt/blog/is-notebooklm-free</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1568,9 +1605,24 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/zh/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/zh/blog/notebooklm-pricing-plans</loc>
@@ -1640,9 +1692,24 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/zh-tw/blog/notebooklm-privacy</loc>
@@ -1694,9 +1761,24 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/vi/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/vi/blog/notebooklm-pricing-plans</loc>
@@ -1754,9 +1836,24 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/id/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/id/blog/notebooklm-privacy</loc>
@@ -1891,12 +1988,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.notebooktools.com/it/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.notebooktools.com/it/edit-notebooklm-slides</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -1928,9 +2019,24 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/tr/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/tr/blog/notebooklm-pricing-plans</loc>
@@ -1994,9 +2100,24 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/ko/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/ko/edit-notebooklm-slides</loc>
@@ -2299,12 +2420,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.notebooktools.com/de/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.notebooktools.com/de/blog/notebooklm-pricing-plans</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2395,12 +2510,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.notebooktools.com/fr/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.notebooktools.com/fr/blog/notebooklm-pricing-plans</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2468,9 +2577,24 @@
   </url>
   <url>
     <loc>https://www.notebooktools.com/ja/blog/is-notebooklm-free</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/es-notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.notebooktools.com/de/ist-notebooklm-kostenlos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.notebooktools.com/fr/notebooklm-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.notebooktools.com/it/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.notebooktools.com/nl/notebooklm-gratis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.notebooktools.com/vi/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.notebooktools.com/id/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.notebooktools.com/ja/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.notebooktools.com/tr/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.notebooktools.com/ko/blog/is-notebooklm-free"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/is-notebooklm-free"/>
   </url>
   <url>
     <loc>https://www.notebooktools.com/ja/blog/notebooklm-slide-prompts</loc>

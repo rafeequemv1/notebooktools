@@ -13,7 +13,7 @@ post-cta
 
 Export a NotebookLM chat in one click
 
-Imports are free. Pro ($49 one-time, lifetime) adds chat export to PDF, Word and Markdown, plus the notebooks dashboard, source manager (duplicate scan, Drive refresh), Studio files, blog and carousel makers, snapshots and a prompt library with / commands.
+Imports are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [See chat export →](https://www.notebooktools.com/features/chat-export)
 
@@ -28,7 +28,7 @@ NotebookLM (now Gemini Notebook) is good at answering questions from your source
 | Copy a response | One answer, pasted where you want it | Whatever app you paste into | Low per answer, high for a long chat |
 | Save to note, then export to Docs | One answer per note, with formatting | Google Doc, then PDF or.docx from Docs | Medium |
 | Browser print to PDF | Whatever is visible on the page | PDF | Low, but messy output |
-| NotebookTools chat export (Pro) | The whole chat, or just the last answer | Chat: Markdown, plain text, JSON, CSV, HTML, PDF. Last answer: PDF, Word, Markdown | One click |
+| NotebookTools chat export (5 a day free) | The whole chat, or just the last answer | Chat: Markdown, plain text, JSON, CSV, HTML, PDF. Last answer: PDF, Word, Markdown | One click |
 
 ## What NotebookLM lets you do natively
 
@@ -119,7 +119,7 @@ Notes can be exported to Google Docs from the note menu. From Google Docs you ca
 
 ### Is there a NotebookLM to PDF Chrome extension?
 
-Yes. NotebookTools is an independent Chrome extension that adds Export chat and last-answer export to NotebookLM. Imports are free; chat export is part of the $49 one-time Pro plan.
+Yes. NotebookTools is an independent Chrome extension that adds Export chat and last-answer export to NotebookLM. Imports are free; you also get 5 chat exports a day free, and the $49 one-time Pro plan removes that limit.
 
 ### Does exporting keep NotebookLM citations?
 

@@ -189,7 +189,7 @@ Reviewing material at growing intervals leads to better long-term recall than on
 
 Illustration: a Google Slides source opened from the Sources panel, zoomed in.
 
-If you keep many Drive sources across notebooks, NotebookTools Pro ($49 once) adds a [Drive refresh](https://www.notebooktools.com/features/drive-refresh) view that marks Docs, Slides, Sheets and Drive PDFs whose file changed with **Update available** and re-syncs all of them with one click, so you are not opening sources one by one to check.
+If you keep many Drive sources across notebooks, NotebookTools has a [Drive refresh](https://www.notebooktools.com/features/drive-refresh) view that marks Docs, Slides, Sheets and Drive PDFs whose file changed with **Update available**, so you are not opening sources one by one to check. 3 refreshes a day are free, and Pro ($49 once) re-syncs all of them with one click.
 
 ![NotebookTools source list showing a Google Doc and a Slides deck marked Update available](https://www.notebooktools.com/assets/app/drive-updates.webp) Screenshot: the NotebookTools source manager marking two Drive sources as out of date.
 

@@ -41,6 +41,6 @@ No. OCR runs in your browser with Tesseract.js; images never leave your device.
 
 ## Do it inside NotebookLM
 
-**Capture screens straight into a notebook.** NotebookTools Snapshots grabs any part of a page and sends it to NotebookLM, or writes a step-by-step guide from your screenshots (Pro). Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
+**Capture screens straight into a notebook.** NotebookTools Snapshots grabs any part of a page and sends it to NotebookLM, or writes a step-by-step guide from your screenshots. Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
 
 NotebookTools is independent and not affiliated with Google.

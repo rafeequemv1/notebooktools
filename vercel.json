@@ -140,6 +140,31 @@
       "source": "/blog/summarize-youtube-videos-notebooklm",
       "destination": "/blog/youtube-to-notebooklm",
       "permanent": true
+    },
+    {
+      "source": "/es/blog/is-notebooklm-free",
+      "destination": "/es/es-notebooklm-gratis",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/is-notebooklm-free",
+      "destination": "/de/ist-notebooklm-kostenlos",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/is-notebooklm-free",
+      "destination": "/fr/notebooklm-gratuit",
+      "permanent": true
+    },
+    {
+      "source": "/it/blog/is-notebooklm-free",
+      "destination": "/it/notebooklm-gratis",
+      "permanent": true
+    },
+    {
+      "source": "/pt/blog/is-notebooklm-free",
+      "destination": "/pt/notebooklm-gratis",
+      "permanent": true
     }
   ],
   "headers": [

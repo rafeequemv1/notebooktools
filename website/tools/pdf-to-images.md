@@ -41,6 +41,6 @@ No. Pages are rendered in your browser with pdf.js.
 
 ## Do it inside NotebookLM
 
-**Make a LinkedIn or Instagram carousel from a deck.** NotebookTools turns any NotebookLM slide deck into a carousel with your handle, page numbers and a swipe hint, right inside NotebookLM (Pro). Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
+**Make a LinkedIn or Instagram carousel from a deck.** NotebookTools turns any NotebookLM slide deck into a carousel with your handle, page numbers and a swipe hint, right inside NotebookLM. Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
 
 NotebookTools is independent and not affiliated with Google.

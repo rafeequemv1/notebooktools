@@ -330,7 +330,7 @@ All three are grounded in your sources. The difference is how they are made and 
 | Get it out | Export to Docs or Sheets | Copy, or Save to note, then export | Export to Docs |
 | Best for | A finished deliverable | Questions, follow-ups, exploring | Your own thoughts and saved answers |
 
-A practical workflow: explore in chat, save the best answers as notes, then ask for a report once you know what you want. If you need the chat itself as a file, see [how to export NotebookLM to PDF](https://www.notebooktools.com/blog/export-notebooklm-to-pdf); NotebookTools Pro adds one-click [chat export](https://www.notebooktools.com/features/chat-export) to PDF, Word and Markdown.
+A practical workflow: explore in chat, save the best answers as notes, then ask for a report once you know what you want. If you need the chat itself as a file, see [how to export NotebookLM to PDF](https://www.notebooktools.com/blog/export-notebooklm-to-pdf); NotebookTools adds one-click [chat export](https://www.notebooktools.com/features/chat-export) to PDF, Word and Markdown, with 5 exports a day free.
 
 ## Interactive reports (Learning Overview)
 
@@ -365,7 +365,7 @@ Interactive reports work in the browser only, some content needs an account hold
 - **Save your best briefs.** Check **View custom prompt** on a report that worked and keep the text for next time.
 - **Pair outputs.** A report reads well next to an Audio Overview or an infographic of the same notebook.
 
-![NotebookTools Studio files view listing Audio Overviews and quizzes from several NotebookLM notebooks](https://www.notebooktools.com/assets/app/studio-files.webp) Screenshot: the NotebookTools Studio files view (Pro) scans every notebook and lists its Studio outputs (audio, quizzes, reports and more) in one place.
+![NotebookTools Studio files view listing Audio Overviews and quizzes from several NotebookLM notebooks](https://www.notebooktools.com/assets/app/studio-files.webp) Screenshot: the NotebookTools Studio files view scans every notebook and lists its Studio outputs (audio, quizzes, reports and more) in one place.
 
 ## FAQ
 

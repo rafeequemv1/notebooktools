@@ -13,7 +13,7 @@ post-cta
 
 Llena tus 50 fuentes sin ir una a una
 
-NotebookTools importa listas de reproducción de YouTube, páginas web y pestañas abiertas a NotebookLM con un clic y se detiene al llegar al límite del cuaderno. Importar es gratis; Pro ($49, pago único) añade el gestor de fuentes con búsqueda de duplicados.
+NotebookTools importa listas de reproducción de YouTube, páginas web y pestañas abiertas a NotebookLM con un clic y se detiene al llegar al límite del cuaderno. Importar es gratis. El panel de cuadernos también es gratis. Las carpetas, la exportación del chat, los prompts guardados, las instantáneas y los creadores de blogs y carruseles tienen límites gratuitos, y Pro ($49, pago único, de por vida) los elimina.
 
 [Añadir a Chrome, gratis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Gestiona fuentes en bloque →](https://www.notebooktools.com/features/manage-sources)
 
@@ -43,7 +43,7 @@ Cuando un cuaderno ya tiene el máximo de fuentes de tu plan (50 en el gratuito)
 3. **Divide el proyecto.** Pasa parte del material a un segundo cuaderno con un tema más concreto. En el plan gratuito tienes 100 cuadernos.
 4. **Mejora el plan.** Google AI Plus sube el tope a 100 fuentes por cuaderno y Google AI Pro, a 300.
 
-La extensión gratuita NotebookTools muestra un medidor de fuentes en cada cuaderno para que veas venir el límite. Con Pro, el [gestor de fuentes de NotebookTools](https://www.notebooktools.com/features/manage-sources) encuentra las fuentes repetidas con un clic.
+La extensión gratuita NotebookTools muestra un medidor de fuentes en cada cuaderno para que veas venir el límite. Su [gestor de fuentes](https://www.notebooktools.com/features/manage-sources) también encuentra gratis las fuentes repetidas.
 
 ## Qué cuenta como fuente (y qué no)
 
@@ -80,7 +80,7 @@ El tiempo de procesamiento crece con el tamaño de la fuente. Una clase de YouTu
 - **Añade primero las fuentes primarias.** Artículos científicos, transcripciones y obras de referencia antes que resúmenes de material que ya tienes.
 - **Haz limpieza cada mes.** Borra las fuentes antiguas sobre las que ya no preguntas.
 - **Junta, no multipliques.** Combina notas cortas relacionadas en un solo documento.
-- **Importa de forma eficiente.** Con [NotebookTools](https://www.notebooktools.com/) añades videos de YouTube y páginas web con un clic. Lee también [las mejores formas de importar contenido](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm) (en inglés).
+- **Importa de forma eficiente.** Con [NotebookTools](https://www.notebooktools.com/es/) añades videos de YouTube y páginas web con un clic. Lee también [las mejores formas de importar contenido](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm) (en inglés).
 
 ## Cuándo usar varios cuadernos
 

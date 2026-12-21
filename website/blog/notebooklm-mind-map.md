@@ -13,7 +13,7 @@ post-cta
 
 Keep every Studio output organized
 
-Imports are free. Pro ($49 one-time, lifetime) unlocks Studio files, the notebooks dashboard, source manager (duplicate scan, Drive refresh), blog and carousel makers, snapshots, a prompt library with / commands, and chat export to PDF/Word.
+Imports are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [See Studio tools →](https://www.notebooktools.com/features/studio-podcasts)
 
@@ -107,7 +107,7 @@ A map shows the structure; notes hold the detail. To get from one to the other:
 3. **Combine the notes.** Select your saved notes and generate a study guide or report from them, or convert the notes into a source so later Studio outputs focus on them.
 4. **Test yourself.** Generate flashcards or a quiz on the same sources, and focus on the branches you got wrong.
 
-With the [NotebookTools chat export](https://www.notebooktools.com/features/chat-export) (Pro) you can save those answers as Markdown, Word or PDF in one click, and the [prompt queue](https://www.notebooktools.com/features/prompt-queue) can send one study-notes prompt per branch while you do something else. Ready-made prompts are in the [free NotebookLM prompt library](https://www.notebooktools.com/tools/notebooklm-prompts) and our [prompts for studying](https://www.notebooktools.com/blog/notebooklm-prompts-for-studying).
+With the [NotebookTools chat export](https://www.notebooktools.com/features/chat-export) (5 a day free) you can save those answers as Markdown, Word or PDF in one click, and the [prompt queue](https://www.notebooktools.com/features/prompt-queue) can send one study-notes prompt per branch while you do something else. Ready-made prompts are in the [free NotebookLM prompt library](https://www.notebooktools.com/tools/notebooklm-prompts) and our [prompts for studying](https://www.notebooktools.com/blog/notebooklm-prompts-for-studying).
 
 ## Limits to know about
 

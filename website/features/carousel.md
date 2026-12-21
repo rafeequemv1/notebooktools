@@ -66,4 +66,4 @@ Yes. Edit the deck in the slide editor, then make the carousel from it.
 
 ### Is the carousel maker free?
 
-No, it is part of Pro, a one-time $49 for life.
+Yes, for 3 carousels or blog posts a month. Pro, a one-time $49 for life, removes the limit and the watermark.

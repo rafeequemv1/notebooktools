@@ -27,7 +27,7 @@ post-cta
 
 Make the free plan go further
 
-NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. Pro ($49 once) finds duplicate sources and cleans up notebooks in bulk.
+NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. It also finds duplicate sources. Pro ($49 once) cleans up notebooks in bulk.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Manage sources in bulk →](https://www.notebooktools.com/features/manage-sources)
 
@@ -113,9 +113,9 @@ A lot of limit pain is self-inflicted: duplicate sources, one notebook doing fiv
 
 1. **Check your usage page.** Open Settings > Usage in Gemini Notebook to see whether you are hitting the five-hour refresh or the weekly limit. If it is only the five-hour one, timing your heavy work may be enough.
 2. **Defer big outputs.** When you hit the limit, Gemini Notebook can queue Video Overviews and slide decks to generate later, with a notification when they are ready.
-3. **Remove duplicates.** The same PDF or URL added twice uses two slots. The free [NotebookTools extension](https://www.notebooktools.com/features/manage-sources) shows a source meter on each notebook; Pro finds duplicates and deletes sources in bulk.
+3. **Remove duplicates.** The same PDF or URL added twice uses two slots. The free [NotebookTools extension](https://www.notebooktools.com/features/manage-sources) shows a source meter on each notebook and finds duplicates; Pro deletes sources in bulk.
 4. **Merge small sources.** Ten short articles in one Google Doc count as one source. PDFs can be merged too, as long as the result stays under 200 MB and 500,000 words.
-5. **Split by topic.** One notebook per course, client or chapter keeps each under 50 sources and gives sharper answers. The [notebooks table](https://www.notebooktools.com/features/notebooks-hub) (Pro) keeps 100 notebooks in folders and tags so splitting does not turn into chaos.
+5. **Split by topic.** One notebook per course, client or chapter keeps each under 50 sources and gives sharper answers. The [notebooks table](https://www.notebooktools.com/features/notebooks-hub) keeps 100 notebooks in folders and tags so splitting does not turn into chaos.
 6. **Prompt once, not three times.** Long, vague chats burn usage. Start from a tested prompt in our free [NotebookLM prompt library](https://www.notebooktools.com/tools/notebooklm-prompts) so the first answer is the one you need.
 7. **Edit outputs instead of regenerating.** A slide deck with one typo does not need a fresh generation. Our free [slide editor](https://www.notebooktools.com/tools/edit-notebooklm-slides) turns the deck's PDF into editable PowerPoint in your browser, so you fix the text without spending usage.
 8. **Import in bulk.** [Bulk import](https://www.notebooktools.com/features/bulk-import) adds open tabs, link lists and YouTube playlists in one run and stops at the notebook's source limit, so you see exactly when a notebook is full.

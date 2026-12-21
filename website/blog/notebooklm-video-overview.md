@@ -13,7 +13,7 @@ post-cta
 
 Find every Video Overview in one place
 
-Imports are free. Pro ($49 one-time, lifetime) unlocks Studio files, the notebooks dashboard, source manager (duplicate scan, Drive refresh), blog and carousel makers, snapshots, a prompt library with / commands, and chat export to PDF/Word.
+Imports are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [See Studio tools →](https://www.notebooktools.com/features/studio-podcasts)
 

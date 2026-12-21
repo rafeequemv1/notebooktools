@@ -49,7 +49,7 @@ Re-generating a whole deck to fix one word rarely gives you the same slides back
 
 Everything runs in your browser: the slides are never uploaded. A benchmark of test slides with known answers checks every change to the text reading and picture separation.
 
-**Free.** Editing decks with the **Edit** button and the online editor is free. The ribbon's **Create → Edit a slide deck** shortcut is part of Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free.** Editing decks with the **Edit** button and the online editor is free. The ribbon's **Create → Edit a slide deck** shortcut is free too. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 

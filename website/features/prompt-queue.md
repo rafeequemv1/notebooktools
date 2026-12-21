@@ -59,7 +59,7 @@ Getting the most from a notebook usually takes several questions: a summary, the
 
 You start every run and can see it the whole time. It runs only in the open notebook tab and never by itself after a reload, holds up to 25 prompts, pauses between them like a person would, never overwrites text you are typing in the chat box, and stops if NotebookLM says a usage limit has been reached. It sends the same prompts you would type yourself, within NotebookLM's own limits.
 
-**Pro.** The prompt queue is part of NotebookTools Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** A queue of 3 prompts is free. NotebookTools Pro ($49 one-time, lifetime) runs up to 25. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related
 

@@ -13,7 +13,7 @@ post-cta
 
 Make the free plan go further
 
-NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. Pro ($49 once) finds duplicate sources and cleans up notebooks in bulk.
+NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. It also finds duplicate sources. Pro ($49 once) cleans up notebooks in bulk.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Manage sources in bulk →](https://www.notebooktools.com/features/manage-sources)
 

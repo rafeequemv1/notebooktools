@@ -243,7 +243,7 @@ Audio Overview · 12 min · Play only
 
 Illustration: sharing one Audio Overview from the player, and what someone who opens that link gets.
 
-If you delete an output, its share link stops working. The same goes for every link to a notebook you delete or set back to Restricted. Download anything you want to keep first: audio as a file, slide decks as PDF, infographics as PNG. NotebookTools Pro ($49 once) puts the [Studio files from all your notebooks in one list](https://www.notebooktools.com/features/studio-podcasts), so you can play, rename and download them before you clean up.
+If you delete an output, its share link stops working. The same goes for every link to a notebook you delete or set back to Restricted. Download anything you want to keep first: audio as a file, slide decks as PDF, infographics as PNG. The free NotebookTools extension puts the [Studio files from all your notebooks in one list](https://www.notebooktools.com/features/studio-podcasts), so you can play, rename and download them before you clean up.
 
 ![NotebookTools Studio files view listing Audio Overviews, slide decks and other outputs from several notebooks](https://www.notebooktools.com/assets/app/studio-files.webp) Screenshot: the NotebookTools Studio files view, with outputs from every notebook in one place.
 

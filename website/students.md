@@ -22,7 +22,7 @@ Works with your AI chats
 
 Is NotebookLM free for students?
 
-**Yes.** Gemini Notebook (NotebookLM) is free with any personal Google account: up to **100 notebooks with 50 sources each**, plus study guides, flashcards, quizzes and Audio Overviews made from your own lectures and readings. No student plan or school email needed. Google has also run free Google AI Pro offers for students in some countries (300 sources per notebook). [Free vs paid limits](https://www.notebooktools.com/blog/is-notebooklm-free) · [How to study with NotebookLM](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study)
+**Yes.** Gemini Notebook (NotebookLM) is free with any personal Google account: up to **100 notebooks with 50 sources each**, plus study guides, flashcards, quizzes and Audio Overviews made from your own lectures and readings. No student plan or school email needed. In many countries Google also gives eligible college students aged 18 or over one year of a paid plan free: Google AI Pro in the US (300 sources per notebook), and Google AI Plus in India, the UK, Canada and elsewhere (100 sources). Claim it by December 31, 2026. It asks for a payment method and renews at the normal price unless you cancel. [Free vs paid limits](https://www.notebooktools.com/blog/is-notebooklm-free) · [How to study with NotebookLM](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study)
 
 Step by step
 
@@ -188,6 +188,26 @@ The workflow
 3. 3 **Practise** Flashcards, quizzes and practice papers from your own material.
 4. 4 **Revise** One-page sheets as PDF and Audio Overviews on the go.
 
+Until December 31, 2026
+
+## Google's free year for students
+
+The free plan is enough for most courses. If you need more sources in one notebook, Google also gives eligible college students **one year of a paid plan at no cost**:
+
+| Country | Free for a year | Sources per notebook | Price after that |
+|---|---|---|---|
+| [United States](https://gemini.google/us/students/) | Google AI Pro | 300 | $19.99 a month |
+| [India](https://gemini.google/in/students/) | Google AI Plus | 100 | ₹399 a month |
+| [United Kingdom](https://gemini.google/gb/students/) | Google AI Plus | 100 | £4.49 a month |
+| [Canada](https://gemini.google/ca/students/) | Google AI Plus | 100 | CA$6.99 a month |
+| [Philippines](https://gemini.google/ph/students/) | Google AI Plus | 100 | ₱285 a month |
+
+- You must be 18 or older and prove that you are a student.
+- Other countries have offers too. [Google's student page](https://gemini.google/students/) shows yours.
+- **It asks for a payment method.** When the free year ends you are charged the monthly price unless you cancel first, so set a reminder.
+
+Prices checked on Google's pages on December 21, 2026. See [what the free plan includes](https://www.notebooktools.com/blog/is-notebooklm-free).
+
 ## Questions
 
 ### Is NotebookLM good for studying?
@@ -196,7 +216,7 @@ Yes. It answers only from the material you add, such as your lecture slides and 
 
 ### Is NotebookLM free for students?
 
-Yes. Gemini Notebook (NotebookLM) is free for students with any personal Google account: up to 100 notebooks of 50 sources each, plus flashcards, quizzes, study guides and Audio Overviews within usage limits. No student plan or school email is needed. Google has also run free Google AI Pro offers for students in some countries, which raise the limit to 300 sources per notebook; check Google's student page for current eligibility. NotebookTools is free for every import option; Pro ($49 once) adds the notebooks dashboard, prompt library and study tools.
+Yes. Gemini Notebook (NotebookLM) is free for students with any personal Google account: up to 100 notebooks of 50 sources each, plus flashcards, quizzes, study guides and Audio Overviews within usage limits. No student plan or school email is needed. In many countries Google also gives eligible college students aged 18 or over one year of a paid plan free: Google AI Pro in the US (300 sources per notebook), and Google AI Plus in India, the UK, Canada and elsewhere (100 sources). Claim it by December 31, 2026. It asks for a payment method and renews at the normal price unless you cancel. Every import in NotebookTools is free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 ### Is using it cheating?
 
@@ -220,4 +240,4 @@ Free Chrome extension for Gemini Notebook. Free imports, Pro $49 lifetime.
 
 [Add to Chrome — free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj)
 
-[For teachers Exam papers and worksheets from your own material. →](https://www.notebooktools.com/teachers)[For researchers Do a week of reading in an afternoon. →](https://www.notebooktools.com/researchers)[For content creators Research once, publish everywhere. →](https://www.notebooktools.com/creators)
+[For teachers Exam papers and worksheets from your own material. →](https://www.notebooktools.com/teachers)[For researchers Do a week of reading in an afternoon. →](https://www.notebooktools.com/researchers)[For content creators Research once, publish everywhere. →](https://www.notebooktools.com/creators)[For lawyers Case files, contracts and research, with citations. →](https://www.notebooktools.com/lawyers)[For consultants From client research to the final deck. →](https://www.notebooktools.com/consultants)

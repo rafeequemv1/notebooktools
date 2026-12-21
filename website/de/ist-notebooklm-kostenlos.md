@@ -13,7 +13,7 @@ post-cta
 
 Holen Sie mehr aus dem Gratisplan
 
-NotebookTools importiert Links, offene Tabs und YouTube-Playlists in einem Durchgang und zeigt in jedem Notebook einen Quellenzähler, kostenlos. Pro ($49 einmalig) findet doppelte Quellen und räumt Notebooks gesammelt auf.
+NotebookTools importiert Links, offene Tabs und YouTube-Playlists in einem Durchgang und zeigt in jedem Notebook einen Quellenzähler, kostenlos. Doppelte Quellen findet es ebenfalls gratis. Pro ($49 einmalig) räumt Notebooks gesammelt auf.
 
 [Zu Chrome hinzufügen, kostenlos](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Quellen gesammelt verwalten →](https://www.notebooktools.com/features/manage-sources)
 
@@ -75,11 +75,11 @@ Studierende, Lehrkräfte und die meisten Einzelforschenden kommen mit dem Gratis
 3. **Kleine Quellen zusammenfassen.** Zehn kurze Artikel, in ein Google-Dokument kopiert, zählen als eine Quelle.
 4. **Gesammelt importieren statt einzeln.** Das spart Zeit, wenn auch keine Plätze.
 
-Die kostenlose [NotebookTools-Erweiterung](https://www.notebooktools.com/features) hilft bei all dem. Sie zeigt in jedem Notebook einen Quellenzähler, findet doppelte Quellen (Pro) und importiert Links, offene Tabs und YouTube-Playlists in einem Durchgang. Ihre [Notebook-Tabelle](https://www.notebooktools.com/features/notebooks-hub) hält außerdem 100 Notebooks mit Ordnern und Tags in Ordnung.
+Die kostenlose [NotebookTools-Erweiterung](https://www.notebooktools.com/de/features) hilft bei all dem. Sie zeigt in jedem Notebook einen Quellenzähler, findet doppelte Quellen und importiert Links, offene Tabs und YouTube-Playlists in einem Durchgang. Ihre [Notebook-Tabelle](https://www.notebooktools.com/features/notebooks-hub) hält außerdem 100 Notebooks mit Ordnern und Tags in Ordnung.
 
 ## Vergleich mit kostenpflichtigen KI-Tools
 
-ChatGPT Plus, Claude Pro und Perplexity Pro kosten jeweils rund $20 im Monat und sind allgemeine Assistenten. NotebookLM ist anders: Es antwortet nur auf Basis des Materials, das Sie hochladen, mit einer Quellenangabe für jede Aussage – und der Kern davon ist kostenlos. Viele zahlen für einen allgemeinen Assistenten und nutzen NotebookLM gratis daneben. Siehe [NotebookLM vs. ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) und [NotebookLM vs. Gemini](https://www.notebooktools.com/blog/notebooklm-vs-gemini) (Englisch).
+ChatGPT Plus, Claude Pro und Perplexity Pro kosten jeweils rund $20 im Monat und sind allgemeine Assistenten. NotebookLM ist anders: Es antwortet nur auf Basis des Materials, das Sie hochladen, mit einer Quellenangabe für jede Aussage – und der Kern davon ist kostenlos. Viele zahlen für einen allgemeinen Assistenten und nutzen NotebookLM gratis daneben. Siehe [NotebookLM vs. ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) und [NotebookLM vs. Gemini](https://www.notebooktools.com/de/blog/notebooklm-vs-gemini) (Englisch).
 
 ## Kostenlos loslegen
 
@@ -87,7 +87,7 @@ ChatGPT Plus, Claude Pro und Perplexity Pro kosten jeweils rund $20 im Monat und
 2. Erstellen Sie ein Notebook und fügen Sie ein PDF, einen Link oder ein YouTube-Video hinzu.
 3. Stellen Sie eine Frage oder öffnen Sie Studio und erstellen Sie eine Audio-Zusammenfassung.
 
-Neu dabei? Unser [Einsteiger-Tutorial](https://www.notebooktools.com/blog/notebooklm-tutorial-beginners) (Englisch) führt Schritt für Schritt durch das erste Notebook.
+Neu dabei? Unser [Einsteiger-Tutorial](https://www.notebooktools.com/de/blog/notebooklm-tutorial-beginners) (Englisch) führt Schritt für Schritt durch das erste Notebook.
 
 ## Häufige Fragen
 
@@ -101,7 +101,7 @@ Ja. Sie brauchen nur ein privates Google-Konto, zum Beispiel Ihre Gmail-Adresse.
 
 ### Ist NotebookLM für Studenten kostenlos?
 
-Ja. Der Gratisplan funktioniert mit jedem Google-Konto, auch für Studierende. Zusätzlich hat Google in einigen Ländern kostenlose Google AI Pro-Angebote für Studierende angeboten. Ob Sie aktuell berechtigt sind, sehen Sie auf Googles Seite für Studierende.
+Ja. Der Gratisplan funktioniert mit jedem Google-Konto, auch für Studierende. In Deutschland gibt Google berechtigten Studierenden und Azubis ab 18 Jahren derzeit [ein Jahr Google AI Plus kostenlos](https://gemini.google/de/students/) (100 Quellen pro Notebook), einlösbar bis zum 31. Dezember 2026. Eine Zahlungsmethode ist nötig, und ohne Kündigung wird das Abo später kostenpflichtig.
 
 ### Wie viele Quellen kann ich im Gratisplan hinzufügen?
 
@@ -121,7 +121,7 @@ Ja. Google hat NotebookLM 2026 in Gemini Notebook umbenannt. Es ist dasselbe Pro
 
 ### Ist NotebookTools kostenlos?
 
-Ja, für alle Importe. NotebookTools ist kostenlos für jede Import-Option (YouTube, Webseiten, X, Markierungen, Link-Listen). Pro ist ein einmaliges Lifetime-Upgrade für $49 und schaltet Notebook-Dashboard, Quellen-Tools, Blog- und Karussell-Ersteller sowie die Prompt-Bibliothek frei.
+Ja, für alle Importe. NotebookTools ist kostenlos für jede Import-Option (YouTube, Webseiten, X, Markierungen, Link-Listen). Auch das Notebook-Dashboard ist kostenlos. Für Ordner, Chat-Export, gespeicherte Prompts, Snapshots sowie Blog- und Karussell-Ersteller gelten Gratis-Limits, die Pro ($49 einmalig, lebenslang) aufhebt.
 
 [Diesen Artikel auf Englisch lesen](https://www.notebooktools.com/blog/is-notebooklm-free)
 

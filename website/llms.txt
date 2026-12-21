@@ -40,7 +40,7 @@ NotebookTools is a free Chrome extension for Google NotebookLM: bulk import (You
 
 ## Key facts
 
-- **Price:** Free for every import option; Pro $49 one-time lifetime (notebooks dashboard, source manager, blog/carousel makers, snapshots, prompt library, prompt queue, chat export)
+- **Price:** Free with no limits: every import, slide editor, flashcard export, notebooks dashboard. Free with limits: 3 folders, 5 tags, 5 chat exports a day, 10 saved prompts, prompt queue of 3, 5 snapshots a day, 3 blog posts or carousels a month, 1 whole-notebook ZIP a month. Pro ($49 one-time, lifetime) removes the limits and adds bulk actions, notebook merge and Studio outputs on import
 - **Platform:** Google Chrome (Manifest V3)
 - **Auth:** Your signed-in NotebookLM / Google session
 - **Affiliation:** Independent. Not affiliated with Google or NotebookLM.

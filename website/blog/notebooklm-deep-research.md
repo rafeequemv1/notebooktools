@@ -335,7 +335,7 @@ In practice the two work well together: Deep Research to map the topic, then you
 
 ![NotebookTools Sources tab listing a notebook's PDFs, web pages and YouTube video with filters, search and a Manage button](https://www.notebooktools.com/assets/app/sources.webp) Screenshot: the NotebookTools Sources tab for one notebook. Filter by type, then use Manage to remove weak or duplicate results after a Deep Research import.
 
-After a few Deep Research runs, notebooks fill up with near-duplicates. NotebookTools Pro ($49 once) adds a [source manager](https://www.notebooktools.com/features/manage-sources) that selects and deletes sources in bulk and scans for duplicates by URL, title or content, which frees slots under the source limit.
+After a few Deep Research runs, notebooks fill up with near-duplicates. The NotebookTools [source manager](https://www.notebooktools.com/features/manage-sources) scans for duplicates by URL, title or content for free, and with Pro ($49 once) it deletes sources in bulk, which frees slots under the source limit.
 
 ## Common problems and fixes
 
@@ -464,7 +464,7 @@ For slide decks, the [NotebookLM slide editor](https://www.notebooktools.com/too
 | Put it in a slide or doc | Insert the PNG as an image, or use the editable PowerPoint export if you need to change text later. |
 | See the prompt you used | Three-dot menu, then **View custom prompt**. Handy for making a variation. |
 
-One warning: if you delete an infographic, any share link to it stops working. Download a copy before you clean up Studio. If you keep a lot of Studio outputs across notebooks, NotebookTools Pro ($49 once) lists your [Studio files from every notebook in one place](https://www.notebooktools.com/features/studio-podcasts).
+One warning: if you delete an infographic, any share link to it stops working. Download a copy before you clean up Studio. If you keep a lot of Studio outputs across notebooks, NotebookTools lists your [Studio files from every notebook in one place](https://www.notebooktools.com/features/studio-podcasts), free.
 
 | Problem | Likely cause | Fix |
 |---|---|---|

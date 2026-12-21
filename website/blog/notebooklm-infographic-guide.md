@@ -154,7 +154,7 @@ For slide decks, the [NotebookLM slide editor](https://www.notebooktools.com/too
 | Put it in a slide or doc | Insert the PNG as an image, or use the editable PowerPoint export if you need to change text later. |
 | See the prompt you used | Three-dot menu, then **View custom prompt**. Handy for making a variation. |
 
-One warning: if you delete an infographic, any share link to it stops working. Download a copy before you clean up Studio. If you keep a lot of Studio outputs across notebooks, NotebookTools Pro ($49 once) lists your [Studio files from every notebook in one place](https://www.notebooktools.com/features/studio-podcasts).
+One warning: if you delete an infographic, any share link to it stops working. Download a copy before you clean up Studio. If you keep a lot of Studio outputs across notebooks, NotebookTools lists your [Studio files from every notebook in one place](https://www.notebooktools.com/features/studio-podcasts), free.
 
 ## Common problems and fixes
 

@@ -13,7 +13,7 @@ post-cta
 
 Saca más partido al plan gratuito
 
-NotebookTools importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez y muestra un medidor de fuentes en cada cuaderno, gratis. Pro (pago único de $49) detecta fuentes duplicadas y ordena cuadernos en bloque.
+NotebookTools importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez y muestra un medidor de fuentes en cada cuaderno, gratis. También encuentra fuentes duplicadas. Pro ($49, pago único) limpia cuadernos en bloque.
 
 [Añadir a Chrome, gratis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Gestiona fuentes en bloque →](https://www.notebooktools.com/features/manage-sources)
 
@@ -116,7 +116,7 @@ Estudiantes, docentes y la mayoría de los investigadores que trabajan solos est
 3. **Junta fuentes pequeñas.** Diez artículos cortos pegados en un solo Documento de Google cuentan como una fuente.
 4. **Importa en bloque, no una a una.** Ahorras tiempo, aunque no espacios.
 
-La [extensión gratuita NotebookTools](https://www.notebooktools.com/es/features) te ayuda con cada uno de estos puntos. Muestra un medidor de fuentes en cada cuaderno, detecta fuentes duplicadas (Pro) e importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez. Su [tabla de cuadernos](https://www.notebooktools.com/features/notebooks-hub) también mantiene ordenados tus 100 cuadernos con carpetas y etiquetas.
+La [extensión gratuita NotebookTools](https://www.notebooktools.com/es/features) te ayuda con cada uno de estos puntos. Muestra un medidor de fuentes en cada cuaderno, detecta fuentes duplicadas e importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez. Su [tabla de cuadernos](https://www.notebooktools.com/features/notebooks-hub) también mantiene ordenados tus 100 cuadernos con carpetas y etiquetas.
 
 ## Cómo se compara con las herramientas de IA de pago
 

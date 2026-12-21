@@ -66,4 +66,4 @@ Open the playlist page and click the NotebookTools icon in the toolbar. The popu
 
 ### Is the YouTube to NotebookLM import free?
 
-Yes. Single videos, playlists and channels all import on the free plan. Pro ($49 once) is only needed for tools such as the notebooks dashboard, Studio files and chat export.
+Yes. Single videos, playlists and channels all import on the free plan. Pro ($49 once) is only needed to create Studio outputs as you import and to remove the limits on tools such as folders and chat export.

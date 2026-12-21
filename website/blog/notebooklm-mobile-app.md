@@ -250,7 +250,7 @@ Illustration: the Audio Overview player in the app. Icons and layout are simplif
 - **Interactive mode.** Tap **Join**, ask a question out loud, and the hosts answer from your sources before carrying on. It is in beta, English only, and works on Deep Dive episodes.
 - **Immersive Audio Overviews.** Google's new beta format with music, sound effects and several voices (announced December 16, 2026) is rolling out on web and mobile for users 18 and over.
 
-If you collect a lot of episodes across notebooks, NotebookTools Pro ($49 once) has a [player for every Audio Overview and Studio file](https://www.notebooktools.com/features/studio-podcasts) in one list on your computer, with downloads and renaming.
+If you collect a lot of episodes across notebooks, the free NotebookTools extension has a [player for every Audio Overview and Studio file](https://www.notebooktools.com/features/studio-podcasts) in one list on your computer, with downloads and renaming.
 
 ## Recording lectures and talking to your notebook
 

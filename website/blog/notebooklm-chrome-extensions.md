@@ -13,7 +13,7 @@ post-cta
 
 Try NotebookTools (we make it)
 
-Every import in NotebookTools is free: YouTube videos, playlists and channels, web pages, open tabs, pasted links, X posts and highlights. Pro ($49 one-time, lifetime) adds the notebooks dashboard, source manager (duplicate scan, Drive refresh), Studio files, blog and carousel makers, snapshots, a prompt library with / commands, and chat export to PDF or Word.
+Every import in NotebookTools is free: YouTube videos, playlists and channels, web pages, open tabs, pasted links, X posts and highlights. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [See all features →](https://www.notebooktools.com/features)
 
@@ -46,7 +46,7 @@ If you add a few PDFs a week, built-in import is enough. If you research from th
 
 NotebookTools is a free Chrome extension for importing into NotebookLM and managing notebooks. It adds a NotebookLM button to YouTube watch, playlist and channel pages; imports web pages, X posts and right-clicked highlights; and has a [bulk import queue](https://www.notebooktools.com/features/bulk-import) for open tabs, pasted links and playlists that tracks the notebook's source limit. All imports are free.
 
-A one-time Pro upgrade ($49, lifetime) adds tools on top of import: a dashboard of all your notebooks, a source manager with duplicate scan and Drive refresh, Studio files, blog and carousel makers, snapshots, a prompt library you open by typing / in the chat, and chat export to PDF or Word. The full list is on our [features page](https://www.notebooktools.com/features).
+It has more tools on top of import: a dashboard of all your notebooks, a source manager with duplicate scan and Drive refresh, Studio files, blog and carousel makers, snapshots, a prompt library you open by typing / in the chat, and chat export to PDF or Word. You can use all of them free, some with limits that a one-time Pro upgrade ($49, lifetime) removes. The full list is on our [features page](https://www.notebooktools.com/features).
 
 - **Best for:** students and researchers who import from YouTube and the web every day, and people who want notebook management too.
 - **Limits:** Built for Chrome. It works through your signed-in NotebookLM session, so you must be signed in to NotebookLM in the same browser profile.
@@ -73,7 +73,7 @@ Several small extensions focus on one job: sending a YouTube video or playlist t
 | Open tabs / pasted link list | Yes | Yes (per listing) | No | No |
 | RSS feeds | No | Yes (per listing) | No | No |
 | Highlights and X posts | Yes | Check listing | No | Paste text |
-| Notebook dashboard, duplicate scan, prompt library, chat export | Pro ($49 once) | Not listed | No | No |
+| Notebook dashboard, duplicate scan, prompt library, chat export | Free with limits; Pro ($49 once) removes them | Not listed | No | No |
 | Browsers | Chrome | Chrome, Firefox | Mostly Chrome | Any |
 
 “Per listing” means we took the feature from the extension's public store description and did not test it ourselves. Extensions change often; check the current listing before you decide.

@@ -41,6 +41,6 @@ No. Everything runs in your browser.
 
 ## Do it inside NotebookLM
 
-**Export answers already clean.** NotebookTools saves the last answer or the whole chat as PDF, Word or Markdown in one click (Pro). Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
+**Export answers already clean.** NotebookTools saves the last answer or the whole chat as PDF, Word or Markdown in one click. Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
 
 NotebookTools is independent and not affiliated with Google.

@@ -108,6 +108,14 @@ EDIT_GROUP = {"": "tools/edit-notebooklm-slides.html"}
 for _loc in EDITOR_LOCALES:
     _rel = _loc["path"].lstrip("/") + ".html"
     EDIT_GROUP[_rel.split("/")[0]] = _rel
+# "Is NotebookLM free?": in these languages the older dedicated page is the one that ranks,
+# so the translated blog copy was merged into it (redirects in vercel.json).
+FREE_GROUP = {d: (f"{d}/" if d else "") + "blog/is-notebooklm-free.html" for d, _c, _n in LANGS}
+FREE_GROUP.update({
+    "es": "es/es-notebooklm-gratis.html", "de": "de/ist-notebooklm-kostenlos.html", "fr": "fr/notebooklm-gratuit.html",
+    "it": "it/notebooklm-gratis.html", "pt": "pt/notebooklm-gratis.html",
+})
+FREE_NL = "nl/notebooklm-gratis.html"  # Dutch has no other pages, so it is not in LANGS
 BASE = "https://www.notebooktools.com"
 # Translated pages still being reviewed: they keep the site chrome, but no other page
 # links to them (no hreflang, language menu or localized links) until they are
@@ -148,6 +156,8 @@ def equivalents(rel: str) -> dict[str, str]:
     """The same page in every language that has it: {dir: rel}."""
     if rel in EDIT_GROUP.values():
         group = dict(EDIT_GROUP)
+    elif rel in FREE_GROUP.values() or rel == FREE_NL:
+        group = dict(FREE_GROUP)
     elif has_twin(rel):
         base = split_lang(rel)[1]
         group = {d: (f"{d}/" if d else "") + base for d, _c, _n in LANGS}
@@ -170,6 +180,8 @@ def url_map(lang: str) -> dict[str, str]:
                     m[url_of(split_lang(rel)[1])] = url_of(rel)
         if lang in EDIT_GROUP and (SITE / EDIT_GROUP[lang]).exists():
             m[url_of(EDIT_GROUP[""])] = url_of(EDIT_GROUP[lang])
+        if lang in FREE_GROUP and (SITE / FREE_GROUP[lang]).exists():
+            m[url_of(FREE_GROUP[""])] = url_of(FREE_GROUP[lang])
         _URLMAP[lang] = m
     return _URLMAP[lang]
 
@@ -206,7 +218,8 @@ HREFLANG_LINE_RE = re.compile(r'[ \t]*<link rel="alternate" hreflang="[^"]*" hre
 def set_hreflang(html: str, rel: str) -> str:
     """Translated pages list every language version (and English as x-default)."""
     eq = equivalents(rel)
-    if not has_twin(rel) or not eq:
+    in_free = rel in FREE_GROUP.values() or rel == FREE_NL
+    if not eq or not (has_twin(rel) or in_free):
         return html
     lines = [f'    <link rel="alternate" hreflang="{c}" href="{BASE}{url_of(eq[d])}">' for d, c, _n in LANGS if d in eq]
     lines.append(f'    <link rel="alternate" hreflang="x-default" href="{BASE}{url_of(eq[""])}">' if "" in eq else "")
@@ -435,7 +448,7 @@ def sync(path: Path) -> bool:
     if is_legacy(rel):
         changed = add_lang_menu(path, rel)
         src = path.read_text(encoding="utf-8")
-        out = ui_scripts(localize_links(src, lang), lang)
+        out = ui_scripts(localize_links(set_hreflang(src, rel), lang), lang)
         if out != src:
             path.write_text(out, encoding="utf-8")
             return True
