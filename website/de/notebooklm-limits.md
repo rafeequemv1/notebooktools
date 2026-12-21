@@ -26,7 +26,7 @@ NotebookTools importiert YouTube-Playlists, Webseiten und offene Tabs mit einem 
 | Quellen pro Notebook | **50** | 100 | 300 | 500+ |
 | Notebooks | 100 | Mehr als im Gratisplan | 500 | Am meisten |
 | Größe pro Quelle | Bis zu 500.000 Wörter oder 200 MB in jedem Plan |  |  |  |
-| Chat- und Studio-Nutzung | Limits, die sich alle paar Stunden erneuern, bis zu einer wöchentlichen Obergrenze | Höher | Höher | Am höchsten |
+| Chat- und Studio-Nutzung | Limits, die sich alle 5 Stunden erneuern, bis zu einer wöchentlichen Obergrenze | Höher | Höher | Am höchsten |
 
 Google ändert diese Werte von Zeit zu Zeit. Die aktuellen Zahlen finden Sie auf der Planseite in Gemini Notebook. Was die einzelnen Pläne kosten, steht in unserem Überblick [NotebookLM Preise und Kosten](https://www.notebooktools.com/de/notebooklm-preise).
 
@@ -60,7 +60,7 @@ Ein 300-seitiges PDF, als eine Datei hochgeladen, zählt als *eine* Quelle, sola
 
 ## Limits für Chat und Studio
 
-Neben der Zahl der Quellen gibt es Nutzungslimits. Seit September 2026 misst Google Chat-Anfragen und Studio-Ausgaben wie Audio-Zusammenfassungen, Video-Zusammenfassungen, Präsentationen, Mindmaps, Berichte, Lernleitfäden, Karteikarten und Quizze mit Limits, die sich alle paar Stunden erneuern, bis zu einer wöchentlichen Obergrenze. Eine feste Tageszahl gibt es nicht mehr.
+Neben der Zahl der Quellen gibt es Nutzungslimits. Seit September 2026 misst Google Chat-Anfragen und Studio-Ausgaben wie Audio-Zusammenfassungen, Video-Zusammenfassungen, Präsentationen, Mindmaps, Berichte, Lernleitfäden, Karteikarten und Quizze mit Limits, die sich alle 5 Stunden erneuern, bis zu einer wöchentlichen Obergrenze. Eine feste Tageszahl gibt es nicht mehr.
 
 Stoßen Sie an dieses Limit, warten Sie, bis es sich erneuert, oder verteilen Sie große Aufgaben über die Woche. Google AI Plus, Pro und Ultra bieten jeweils mehr Spielraum. Die Quellenlimits bleiben davon unberührt: Ein volles Notebook bleibt voll, auch wenn sich Ihr Nutzungslimit erneuert hat.
 

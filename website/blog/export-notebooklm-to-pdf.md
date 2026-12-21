@@ -60,7 +60,7 @@ It works in a pinch, but the result is rarely usable as a handout. NotebookLM is
 
 ## One click: NotebookTools chat export
 
-NotebookTools is an independent Chrome extension for NotebookLM. Its Pro plan adds two export tools inside the NotebookLM page. The [export NotebookLM chat to PDF](https://www.notebooktools.com/features/chat-export) feature page shows both in action.
+NotebookTools is an independent Chrome extension for NotebookLM. It adds two export tools inside the NotebookLM page. The [export NotebookLM chat to PDF](https://www.notebooktools.com/features/chat-export) feature page shows both in action.
 
 ### Export the whole chat
 

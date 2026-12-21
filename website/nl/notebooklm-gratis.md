@@ -49,7 +49,7 @@ Importeert YouTube-playlists, webpagina's en tabbladen met één klik in Noteboo
 | Grootte per bron | Tot 500.000 woorden of 200 MB bij elk abonnement |  |  |  |
 | Chat en Studio (audio-overzichten, presentaties, quizzen…) | Inbegrepen, met gebruikslimieten | Hogere limieten | Hogere limieten | Hoogste limieten |
 
-Sinds september 2026 meet Google het chat- en Studio-gebruik met limieten die om de paar uur worden aangevuld, tot een wekelijks maximum, in plaats van een vast aantal per dag. Betaalde abonnementen krijgen meer. Google past deze aantallen en prijzen vaak aan, dus controleer de abonnementspagina in Gemini Notebook voordat je betaalt.
+Sinds september 2026 meet Google het chat- en Studio-gebruik met limieten die om de 5 uur worden aangevuld, tot een wekelijks maximum, in plaats van een vast aantal per dag. Betaalde abonnementen krijgen meer. Google past deze aantallen en prijzen vaak aan, dus controleer de abonnementspagina in Gemini Notebook voordat je betaalt.
 
 ## Wat het gratis abonnement omvat
 

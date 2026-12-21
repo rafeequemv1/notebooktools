@@ -32,7 +32,7 @@ Google cambia a menudo los paquetes y los precios, así que toma las cifras en d
 | Chat y Studio (Resúmenes de audio, presentaciones, cuestionarios…) | Incluidos, con límites de uso | Límites más altos | Límites más altos | Los límites más altos |
 | Ideal para | Estudiantes, investigadores independientes y redactores | Quien a veces se queda corto con 50 fuentes | Revisiones bibliográficas grandes y uso intensivo de Studio | Proyectos enormes de una sola persona |
 
-Desde septiembre de 2026, Google mide el uso del chat y de Studio con límites que se renuevan cada pocas horas, hasta un tope semanal, en lugar de un número fijo al día. Los planes de pago tienen más margen. Las cuentas de empresa y de centros educativos acceden a NotebookLM a través de Google Workspace (lo vemos más abajo).
+Desde septiembre de 2026, Google mide el uso del chat y de Studio con límites que se renuevan cada 5 horas, hasta un tope semanal, en lugar de un número fijo al día. Los planes de pago tienen más margen. Las cuentas de empresa y de centros educativos acceden a NotebookLM a través de Google Workspace (lo vemos más abajo).
 
 ## Plan gratuito: el que usa la mayoría
 

@@ -32,7 +32,7 @@ Google ändert Pakete und Preise häufig. Verstehen Sie die Dollarbeträge desha
 | Chat und Studio (Audio-Zusammenfassungen, Präsentationen, Quizze …) | Enthalten, mit Nutzungslimits | Höhere Limits | Höhere Limits | Höchste Limits |
 | Geeignet für | Studierende, Einzelforschende, Autorinnen und Autoren | Alle, die gelegentlich mehr als 50 Quellen brauchen | Große Literaturrecherchen, intensive Studio-Nutzung | Einzelpersonen mit sehr großen Projekten |
 
-Seit September 2026 misst Google die Chat- und Studio-Nutzung mit Limits, die sich alle paar Stunden erneuern, bis zu einer wöchentlichen Obergrenze – statt mit einer festen Anzahl pro Tag. Bezahlpläne erhalten mehr. Unternehmen und Schulen bekommen NotebookLM stattdessen über Google Workspace (siehe unten).
+Seit September 2026 misst Google die Chat- und Studio-Nutzung mit Limits, die sich alle 5 Stunden erneuern, bis zu einer wöchentlichen Obergrenze – statt mit einer festen Anzahl pro Tag. Bezahlpläne erhalten mehr. Unternehmen und Schulen bekommen NotebookLM stattdessen über Google Workspace (siehe unten).
 
 ## Was kostet NotebookLM? Der Gratisplan
 

@@ -48,7 +48,7 @@ Importa playlist di YouTube, pagine web e schede in NotebookLM con un clic. Grat
 | Dimensione di ogni fonte | Fino a 500.000 parole o 200 MB con qualsiasi piano |  |  |  |
 | Chat e Studio (Audio Overview, presentazioni, quiz…) | Inclusi, con limiti di utilizzo | Limiti più alti | Limiti più alti | Limiti massimi |
 
-Da settembre 2026 Google misura l'uso di chat e Studio con limiti che si ricaricano ogni poche ore, fino a un tetto settimanale, invece di un numero fisso al giorno. I piani a pagamento ne hanno di più. Google cambia spesso questi numeri e i prezzi, che variano anche da paese a paese: controlla la pagina dei piani all'interno di Gemini Notebook prima di pagare.
+Da settembre 2026 Google misura l'uso di chat e Studio con limiti che si ricaricano ogni 5 ore, fino a un tetto settimanale, invece di un numero fisso al giorno. I piani a pagamento ne hanno di più. Google cambia spesso questi numeri e i prezzi, che variano anche da paese a paese: controlla la pagina dei piani all'interno di Gemini Notebook prima di pagare.
 
 ## Cosa include la versione gratuita
 

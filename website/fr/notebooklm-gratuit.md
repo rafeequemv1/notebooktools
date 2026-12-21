@@ -48,7 +48,7 @@ Importe playlists YouTube, pages web et onglets dans NotebookLM en un clic. Grat
 | Taille de chaque source | Jusqu'à 500 000 mots ou 200 Mo, quelle que soit l'offre |  |  |  |
 | Chat et Studio (Audio Overviews, présentations, quiz…) | Inclus, avec quota d'utilisation | Limites plus élevées | Limites plus élevées | Limites maximales |
 
-Depuis septembre 2026, Google mesure l'utilisation du chat et de Studio avec des quotas qui se renouvellent toutes les quelques heures, jusqu'à un plafond hebdomadaire, au lieu d'un nombre fixe par jour. Les offres payantes en ont davantage. Google modifie souvent ces chiffres et ces prix, qui varient aussi selon le pays: vérifiez la page des offres dans Gemini Notebook avant de payer.
+Depuis septembre 2026, Google mesure l'utilisation du chat et de Studio avec des quotas qui se renouvellent toutes les 5 heures, jusqu'à un plafond hebdomadaire, au lieu d'un nombre fixe par jour. Les offres payantes en ont davantage. Google modifie souvent ces chiffres et ces prix, qui varient aussi selon le pays: vérifiez la page des offres dans Gemini Notebook avant de payer.
 
 ## Ce que comprend l'offre gratuite
 

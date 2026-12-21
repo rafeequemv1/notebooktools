@@ -26,7 +26,7 @@ NotebookTools importa listas de reproducción de YouTube, páginas web y pestañ
 | Fuentes por cuaderno | **50** | 100 | 300 | 500+ |
 | Cuadernos | 100 | Más que el gratuito | 500 | El máximo |
 | Tamaño de cada fuente | Hasta 500 000 palabras o 200 MB en todos los planes |  |  |  |
-| Uso del chat y de Studio | Límites que se renuevan cada pocas horas, hasta un tope semanal | Más altos | Más altos | Los más altos |
+| Uso del chat y de Studio | Límites que se renuevan cada 5 horas, hasta un tope semanal | Más altos | Más altos | Los más altos |
 
 Google cambia estas cifras de vez en cuando. Revisa la página de planes dentro de Gemini Notebook para ver los datos actuales. Los precios de cada plan están en nuestra guía [¿Cuánto cuesta NotebookLM?](https://www.notebooktools.com/es/precio-notebooklm)
 
@@ -60,7 +60,7 @@ Un PDF de 300 páginas subido como un solo archivo cuenta como *una* fuente, sie
 
 ## Límites de uso del chat y de Studio
 
-Además del número de fuentes, hay límites de uso. Desde septiembre de 2026, Google mide las preguntas del chat y los resultados de Studio (Resúmenes de audio, Resúmenes de video, presentaciones, mapas mentales, informes, guías de estudio, tarjetas de estudio y cuestionarios) con límites que se renuevan cada pocas horas, hasta un tope semanal. Ya no hay un número fijo al día.
+Además del número de fuentes, hay límites de uso. Desde septiembre de 2026, Google mide las preguntas del chat y los resultados de Studio (Resúmenes de audio, Resúmenes de video, presentaciones, mapas mentales, informes, guías de estudio, tarjetas de estudio y cuestionarios) con límites que se renuevan cada 5 horas, hasta un tope semanal. Ya no hay un número fijo al día.
 
 Si llegas al límite, espera a que se renueve o reparte las tareas grandes a lo largo de la semana. Google AI Plus, Pro y Ultra dan más margen. Estos límites no cambian el de fuentes: un cuaderno lleno sigue lleno aunque se haya renovado tu límite de uso.
 

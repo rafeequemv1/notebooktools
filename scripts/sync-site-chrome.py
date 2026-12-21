@@ -100,7 +100,8 @@ LANGS = [
 LANG_DIRS = [d for d, _c, _n in LANGS if d]
 SHORT = {"zh-tw": "TW"}
 # Pages translated under the same path in each language folder (es/students.html ...)
-MIRRORED = ["index.html", "features/index.html", "students.html", "teachers.html", "researchers.html", "creators.html"]
+MIRRORED = ["index.html", "features/index.html", "students.html", "teachers.html", "researchers.html", "creators.html",
+            "privacy.html", "support.html", "account.html", "notebooklm-slide-styles.html"]
 # The slide editor has its own translated slugs (scripts/editor_locales.py, built by build-tools-pages.py)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from editor_locales import EDITOR_LOCALES  # noqa: E402
