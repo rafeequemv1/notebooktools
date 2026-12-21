@@ -165,7 +165,6 @@
  "Import": "가져오기",
  "Import 1 selected video": "선택한 동영상 1개 가져오기",
  "Import 1 source": "소스 1개 가져오기",
- "Import ChatGPT, Claude, YouTube, X, Reddit, webpages and more into NotebookLM, and organize every notebook in one table.": "ChatGPT, Claude, YouTube, X, Reddit, 웹페이지 등을 NotebookLM으로 가져오고 모든 노트북을 하나의 표로 정리하세요.",
  "Import buttons on websites": "웹사이트의 가져오기 버튼",
  "Import every link in a CSV or text file": "CSV 또는 텍스트 파일의 모든 링크 가져오기",
  "Import failed.": "가져오기에 실패했습니다.",
@@ -458,5 +457,6 @@
  "Notebooks loaded: {n}": "불러온 노트북: {n}",
  "Segments: {n}": "세그먼트: {n}",
  "{thing} from video": "동영상으로 만든 {thing}",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM 가져오기, 정리, 내보내기"
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM 가져오기, 정리, 내보내기",
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "ChatGPT, Claude, YouTube, X, Reddit, 웹페이지를 NotebookLM(Gemini Notebook)으로 가져오고 모든 노트북을 하나의 표로 정리하세요."
 }

@@ -26,8 +26,10 @@ NotebookTools — Import, Organize & Export for NotebookLM
 ## Short description (132 chars max)
 
 ```
-Bulk import YouTube, webpages, AI chats into NotebookLM. Organize notebooks, edit slides as PowerPoint, export flashcards to Anki.
+Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.
 ```
+
+This comes from the package (`_locales/<lang>/messages.json`, `extDescription`), translated into all 13 languages. To change it, edit the package, not the dashboard.
 
 ## Detailed description
 

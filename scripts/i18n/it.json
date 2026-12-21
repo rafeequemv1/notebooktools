@@ -165,7 +165,6 @@
  "Import": "Importa",
  "Import 1 selected video": "Importa 1 video selezionato",
  "Import 1 source": "Importa 1 fonte",
- "Import ChatGPT, Claude, YouTube, X, Reddit, webpages and more into NotebookLM, and organize every notebook in one table.": "Importa ChatGPT, Claude, YouTube, X, Reddit, pagine web e altro in NotebookLM e organizza i notebook in una tabella.",
  "Import buttons on websites": "Pulsanti di importazione sui siti",
  "Import every link in a CSV or text file": "Importa tutti i link di un file CSV o di testo",
  "Import failed.": "Importazione non riuscita.",
@@ -458,5 +457,6 @@
  "Notebooks loaded: {n}": "Notebook caricati: {n}",
  "Segments: {n}": "Segmenti: {n}",
  "{thing} from video": "{thing} dal video",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Importa, organizza ed esporta per NotebookLM"
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Importa, organizza ed esporta per NotebookLM",
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "Importa ChatGPT, Claude, YouTube, X, Reddit e pagine web in NotebookLM (Gemini Notebook) e organizza i notebook in una tabella."
 }

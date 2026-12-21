@@ -3,7 +3,7 @@
   "message": "NotebookTools — NotebookLM 가져오기, 정리, 내보내기"
  },
  "extDescription": {
-  "message": "ChatGPT, Claude, YouTube, X, Reddit, 웹페이지 등을 NotebookLM으로 가져오고 모든 노트북을 하나의 표로 정리하세요."
+  "message": "ChatGPT, Claude, YouTube, X, Reddit, 웹페이지를 NotebookLM(Gemini Notebook)으로 가져오고 모든 노트북을 하나의 표로 정리하세요."
  },
  "extActionTitle": {
   "message": "NotebookTools — NotebookLM 가져오기, 정리, 내보내기"

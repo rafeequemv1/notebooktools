@@ -165,7 +165,6 @@
  "Import": "İçe aktar",
  "Import 1 selected video": "Seçili 1 videoyu içe aktar",
  "Import 1 source": "1 kaynağı içe aktar",
- "Import ChatGPT, Claude, YouTube, X, Reddit, webpages and more into NotebookLM, and organize every notebook in one table.": "ChatGPT, Claude, YouTube, X, Reddit, web sayfaları ve daha fazlasını NotebookLM'e aktarın, not defterlerini tek tabloda düzenleyin.",
  "Import buttons on websites": "Web sitelerindeki içe aktarma düğmeleri",
  "Import every link in a CSV or text file": "CSV veya metin dosyasındaki tüm bağlantıları içe aktar",
  "Import failed.": "İçe aktarma başarısız oldu.",
@@ -458,5 +457,6 @@
  "Notebooks loaded: {n}": "Yüklenen not defterleri: {n}",
  "Segments: {n}": "Bölümler: {n}",
  "{thing} from video": "Videodan {thing}",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM için içe aktar, düzenle ve dışa aktar"
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM için içe aktar, düzenle ve dışa aktar",
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "ChatGPT, Claude, YouTube, X, Reddit ve web sayfalarını NotebookLM'e (Gemini Notebook) aktarın, not defterlerini tabloda düzenleyin."
 }

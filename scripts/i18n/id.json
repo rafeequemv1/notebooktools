@@ -165,7 +165,6 @@
  "Import": "Impor",
  "Import 1 selected video": "Impor 1 video yang dipilih",
  "Import 1 source": "Impor 1 sumber",
- "Import ChatGPT, Claude, YouTube, X, Reddit, webpages and more into NotebookLM, and organize every notebook in one table.": "Impor ChatGPT, Claude, YouTube, X, Reddit, halaman web, dll. ke NotebookLM, lalu atur semua notebook dalam satu tabel.",
  "Import buttons on websites": "Tombol impor di situs",
  "Import every link in a CSV or text file": "Impor semua link dalam file CSV atau teks",
  "Import failed.": "Impor gagal.",
@@ -458,5 +457,6 @@
  "Notebooks loaded: {n}": "Notebook dimuat: {n}",
  "Segments: {n}": "Segmen: {n}",
  "{thing} from video": "{thing} dari video",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Impor, Atur & Ekspor untuk NotebookLM"
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Impor, Atur & Ekspor untuk NotebookLM",
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "Impor ChatGPT, Claude, YouTube, X, Reddit, dan web ke NotebookLM (Gemini Notebook), lalu atur semua notebook dalam satu tabel."
 }

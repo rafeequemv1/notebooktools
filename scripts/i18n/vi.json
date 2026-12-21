@@ -165,7 +165,6 @@
  "Import": "Nhập",
  "Import 1 selected video": "Nhập 1 video đã chọn",
  "Import 1 source": "Nhập 1 nguồn",
- "Import ChatGPT, Claude, YouTube, X, Reddit, webpages and more into NotebookLM, and organize every notebook in one table.": "Nhập ChatGPT, Claude, YouTube, X, Reddit, trang web và hơn thế vào NotebookLM, sắp xếp mọi sổ ghi chú trong một bảng.",
  "Import buttons on websites": "Nút nhập trên trang web",
  "Import every link in a CSV or text file": "Nhập mọi đường liên kết trong tệp CSV hoặc tệp văn bản",
  "Import failed.": "Nhập không thành công.",
@@ -458,5 +457,6 @@
  "Notebooks loaded: {n}": "Đã tải sổ ghi chú: {n}",
  "Segments: {n}": "Phân đoạn: {n}",
  "{thing} from video": "{thing} từ video",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Nhập, sắp xếp và xuất cho NotebookLM"
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Nhập, sắp xếp và xuất cho NotebookLM",
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "Nhập ChatGPT, Claude, YouTube, X, Reddit và trang web vào NotebookLM (Gemini Notebook), rồi sắp xếp mọi sổ ghi chú trong một bảng."
 }

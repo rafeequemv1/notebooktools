@@ -165,7 +165,6 @@
  "Import": "导入",
  "Import 1 selected video": "导入 1 个所选视频",
  "Import 1 source": "导入 1 个来源",
- "Import ChatGPT, Claude, YouTube, X, Reddit, webpages and more into NotebookLM, and organize every notebook in one table.": "将 ChatGPT、Claude、YouTube、X、Reddit、网页等导入 NotebookLM，并在一个表格中整理所有笔记本。",
  "Import buttons on websites": "网站上的导入按钮",
  "Import every link in a CSV or text file": "导入 CSV 或文本文件中的所有链接",
  "Import failed.": "导入失败。",
@@ -458,5 +457,6 @@
  "Notebooks loaded: {n}": "已加载笔记本：{n}",
  "Segments: {n}": "片段：{n}",
  "{thing} from video": "根据视频生成的{thing}",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM 导入、整理与导出"
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM 导入、整理与导出",
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "将 ChatGPT、Claude、YouTube、X、Reddit 和网页导入 NotebookLM（Gemini Notebook），并在一个表格中整理所有笔记本。"
 }

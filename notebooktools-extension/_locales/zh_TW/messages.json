@@ -3,7 +3,7 @@
   "message": "NotebookTools — NotebookLM 匯入、整理與匯出"
  },
  "extDescription": {
-  "message": "將 ChatGPT、Claude、YouTube、X、Reddit、網頁等匯入 NotebookLM，並在單一表格中整理所有筆記本。"
+  "message": "將 ChatGPT、Claude、YouTube、X、Reddit 和網頁匯入 NotebookLM（Gemini Notebook），並在一個表格中整理所有筆記本。"
  },
  "extActionTitle": {
   "message": "NotebookTools — NotebookLM 匯入、整理與匯出"

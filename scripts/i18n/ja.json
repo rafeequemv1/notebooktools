@@ -165,7 +165,6 @@
  "Import": "インポート",
  "Import 1 selected video": "選択した 1 本の動画をインポート",
  "Import 1 source": "1 件のソースをインポート",
- "Import ChatGPT, Claude, YouTube, X, Reddit, webpages and more into NotebookLM, and organize every notebook in one table.": "ChatGPT、Claude、YouTube、X、Reddit、ウェブページなどを NotebookLM にインポートし、すべてのノートブックを 1 つの表で整理。",
  "Import buttons on websites": "ウェブサイト上のインポートボタン",
  "Import every link in a CSV or text file": "CSV またはテキスト ファイル内のすべてのリンクをインポート",
  "Import failed.": "インポートに失敗しました。",
@@ -458,5 +457,6 @@
  "Notebooks loaded: {n}": "読み込んだノートブック: {n}",
  "Segments: {n}": "セグメント: {n}",
  "{thing} from video": "動画から{thing}",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM のインポート・整理・エクスポート"
+ "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM のインポート・整理・エクスポート",
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "ChatGPT、Claude、YouTube、X、Reddit、ウェブページを NotebookLM（Gemini Notebook）にインポートし、すべてのノートブックを 1 つの表で整理。"
 }
