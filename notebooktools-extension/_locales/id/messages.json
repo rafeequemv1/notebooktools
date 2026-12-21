@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — Impor, Atur & Ekspor untuk NotebookLM"
+  "message": "NotebookTools — Impor, Atur & Ekspor untuk NotebookLM & Gemini Notebook"
  },
  "extDescription": {
   "message": "Impor ChatGPT, Claude, YouTube, X, Reddit, dan web ke NotebookLM (Gemini Notebook), lalu atur semua notebook dalam satu tabel."
  },
  "extActionTitle": {
-  "message": "NotebookTools — Impor, Atur & Ekspor untuk NotebookLM"
+  "message": "NotebookTools — Impor, Atur & Ekspor untuk NotebookLM & Gemini Notebook"
  },
  "cmdCaptureSnapshot": {
   "message": "Ambil area tangkapan (tarik untuk memilih, lalu beri anotasi)"

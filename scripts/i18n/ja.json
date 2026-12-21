@@ -457,6 +457,6 @@
  "Notebooks loaded: {n}": "読み込んだノートブック: {n}",
  "Segments: {n}": "セグメント: {n}",
  "{thing} from video": "動画から{thing}",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — NotebookLM のインポート・整理・エクスポート",
- "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "ChatGPT、Claude、YouTube、X、Reddit、ウェブページを NotebookLM（Gemini Notebook）にインポートし、すべてのノートブックを 1 つの表で整理。"
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "ChatGPT、Claude、YouTube、X、Reddit、ウェブページを NotebookLM（Gemini Notebook）にインポートし、すべてのノートブックを 1 つの表で整理。",
+ "NotebookTools — Import, Organize & Export for NotebookLM & Gemini Notebook": "NotebookTools — NotebookLM・Gemini Notebook のインポート・整理・エクスポート"
 }

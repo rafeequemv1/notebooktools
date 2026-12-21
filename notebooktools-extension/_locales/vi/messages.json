@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — Nhập, sắp xếp và xuất cho NotebookLM"
+  "message": "NotebookTools — Nhập, sắp xếp, xuất cho NotebookLM & Gemini Notebook"
  },
  "extDescription": {
   "message": "Nhập ChatGPT, Claude, YouTube, X, Reddit và trang web vào NotebookLM (Gemini Notebook), rồi sắp xếp mọi sổ ghi chú trong một bảng."
  },
  "extActionTitle": {
-  "message": "NotebookTools — Nhập, sắp xếp và xuất cho NotebookLM"
+  "message": "NotebookTools — Nhập, sắp xếp, xuất cho NotebookLM & Gemini Notebook"
  },
  "cmdCaptureSnapshot": {
   "message": "Chụp vùng ảnh (kéo để chọn, sau đó chú thích)"

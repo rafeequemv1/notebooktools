@@ -20,7 +20,7 @@ screenshots 1–5 in order, `promo-small-440x280.png` as the small promo tile an
 ## Extension name (75 chars max)
 
 ```
-NotebookTools — Import, Organize & Export for NotebookLM
+NotebookTools — Import, Organize & Export for NotebookLM & Gemini Notebook
 ```
 
 ## Short description (132 chars max)

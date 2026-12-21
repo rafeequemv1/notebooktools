@@ -457,6 +457,6 @@
  "Notebooks loaded: {n}": "Cuadernos cargados: {n}",
  "Segments: {n}": "Segmentos: {n}",
  "{thing} from video": "{thing} a partir del video",
- "NotebookTools — Import, Organize & Export for NotebookLM": "NotebookTools — Importa, organiza y exporta para NotebookLM",
- "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "Importa ChatGPT, Claude, YouTube, X, Reddit y webs a NotebookLM (Gemini Notebook) y organiza todos tus cuadernos en una tabla."
+ "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "Importa ChatGPT, Claude, YouTube, X, Reddit y webs a NotebookLM (Gemini Notebook) y organiza todos tus cuadernos en una tabla.",
+ "NotebookTools — Import, Organize & Export for NotebookLM & Gemini Notebook": "NotebookTools — Importa, organiza y exporta en NotebookLM y Gemini Notebook"
 }

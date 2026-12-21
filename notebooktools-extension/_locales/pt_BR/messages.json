@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — Importe, organize e exporte para o NotebookLM"
+  "message": "NotebookTools — Importe, organize e exporte: NotebookLM e Gemini Notebook"
  },
  "extDescription": {
   "message": "Importe ChatGPT, Claude, YouTube, X, Reddit e sites para o NotebookLM (Gemini Notebook) e organize os notebooks em uma tabela."
  },
  "extActionTitle": {
-  "message": "NotebookTools — Importe, organize e exporte para o NotebookLM"
+  "message": "NotebookTools — Importe, organize e exporte: NotebookLM e Gemini Notebook"
  },
  "cmdCaptureSnapshot": {
   "message": "Capturar área (arraste para selecionar e depois faça anotações)"

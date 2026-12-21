@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — NotebookLM 匯入、整理與匯出"
+  "message": "NotebookTools — NotebookLM 與 Gemini Notebook 匯入、整理與匯出"
  },
  "extDescription": {
   "message": "將 ChatGPT、Claude、YouTube、X、Reddit 和網頁匯入 NotebookLM（Gemini Notebook），並在一個表格中整理所有筆記本。"
  },
  "extActionTitle": {
-  "message": "NotebookTools — NotebookLM 匯入、整理與匯出"
+  "message": "NotebookTools — NotebookLM 與 Gemini Notebook 匯入、整理與匯出"
  },
  "cmdCaptureSnapshot": {
   "message": "擷取快照區域（拖曳選取，然後加上註解）"
