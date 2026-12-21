@@ -77,6 +77,8 @@ Teachers making an exam paper or worksheet usually want one answer, laid out as 
 - **Word**: a.doc file that Word (and Google Docs) opens and edits.
 - **Markdown**: for Obsidian, Notion, GitHub or any notes app.
 
+Only need one answer in Word? Paste it into [NotebookLM to Word](https://www.notebooktools.com/tools/notebooklm-to-word) and download a.docx with its headings, lists and tables.
+
 ## Which format should you pick?
 
 | You want to… | Best format |

@@ -66,7 +66,7 @@ EN = {
     "what_is": "What is NotebookLM?", "prompts": "NotebookLM prompts", "styles": "Slide deck styles",
     "tutorial": "Beginner tutorial", "t_edit": "Edit NotebookLM slides (PPTX)", "t_split": "Split PDF for NotebookLM",
     "t_merge": "Merge PDFs", "t_pdftext": "PDF to text", "t_ocr": "Image to text (OCR)",
-    "t_prompts": "NotebookLM prompt library", "t_all": "All 13 free tools →", "company": "Company",
+    "t_prompts": "NotebookLM prompt library", "t_all": "All 19 free tools →", "company": "Company",
     "privacy": "Privacy policy", "terms": "Terms of service", "refunds": "Refund policy", "independent": "An independent tool for NotebookLM. Not affiliated with Google.",
 }
 _I18N_FILE = Path(__file__).resolve().parent / "i18n-chrome.json"

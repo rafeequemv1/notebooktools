@@ -68,7 +68,7 @@ Several small extensions focus on one job: sending a YouTube video or playlist t
 |---|---|---|---|---|
 | One-click web page import | Yes | Yes (per listing) | No | Paste link |
 | YouTube video button | Yes | Yes (per listing) | Yes | Paste link |
-| Playlist import | Yes, free | Check listing | Varies | No |
+| Playlist import | Yes, free | Premium | Varies | No |
 | Channel import | Yes, free | Check listing | Varies | No |
 | Open tabs / pasted link list | Yes | Yes (per listing) | No | No |
 | RSS feeds | No | Yes (per listing) | No | No |
@@ -100,6 +100,8 @@ Several small extensions focus on one job: sending a YouTube video or playlist t
 ## Which one should you use?
 
 If you only add a few files, use NotebookLM as it is. If you mainly want to save pages and feeds from both Chrome and Firefox, NotebookLM Web Importer is worth a look. If you import YouTube playlists, channels and web research every day and want tools to manage the notebooks afterwards, try NotebookTools; the import features are free, so you can judge it without paying.
+
+For feature and price tables, see [NotebookTools vs Kortex](https://www.notebooktools.com/compare/notebooktools-vs-kortex), [vs ExtendLM](https://www.notebooktools.com/compare/notebooktools-vs-extendlm) and [vs NotebookLM Web Importer](https://www.notebooktools.com/compare/notebooktools-vs-notebooklm-web-importer).
 
 ## FAQ
 

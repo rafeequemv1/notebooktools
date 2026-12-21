@@ -340,6 +340,8 @@ For chat prompts that make practice exams, summaries and study plans, see [Noteb
 | Download missing or blocked | Quizzes have no download; Play Books sources can block downloads | Use the [NotebookTools export](https://www.notebooktools.com/features/flashcards-export) for quizzes; make the set in a notebook without ebook sources. |
 | Stuck on generating | Temporary error | Wait a minute, refresh the page and try again. |
 
+Already downloaded the CSV? Convert it in the browser with [NotebookLM to Anki](https://www.notebooktools.com/tools/notebooklm-to-anki) or [NotebookLM to Quizlet](https://www.notebooktools.com/tools/notebooklm-to-quizlet). No extension needed.
+
 ## Tips for better decks and quizzes
 
 - **Feed it a focused notebook.** One unit per notebook gives sharper cards. NotebookTools can [import many links or videos at once](https://www.notebooktools.com/features/bulk-import) to build a unit notebook quickly.

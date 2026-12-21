@@ -45,10 +45,11 @@ The **Export** button in the NotebookTools ribbon saves your NotebookLM work thr
 
 A good NotebookLM session is a research trail: the questions you asked and the cited answers you got. Exporting keeps a copy you can share, file with a project or paste into a report. Markdown suits note apps, CSV and JSON suit spreadsheets and scripts, and PDF suits handouts and records. The single-answer export keeps headings, lists, tables and bold text, which helps when the answer is a worksheet, exam paper or lesson plan you want to print. Citation chips and buttons are left out, so the file reads like a normal document.
 
-**Pro.** Chat, answer and whole-notebook export are part of NotebookTools Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** 5 chat exports a day and 1 whole-notebook export a month are free. NotebookTools Pro ($49 one-time, lifetime) removes both limits. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 
+- [Turn a copied answer into a Word file](https://www.notebooktools.com/tools/notebooklm-to-word)
 - [Using NotebookLM chat to study](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study)
 - [NotebookLM vs ChatGPT for research](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt)
 - [NotebookLM privacy and your data](https://www.notebooktools.com/blog/notebooklm-privacy)
@@ -69,4 +70,4 @@ Yes. The answer export saves the last answer with headings, lists, tables and bo
 
 ### Is NotebookLM chat export free?
 
-No. It is part of NotebookTools Pro, a one-time $49 payment. Every import option stays free.
+Yes, for 5 chat exports a day. NotebookTools Pro, a one-time $49 payment, removes the limit. Every import option stays free.

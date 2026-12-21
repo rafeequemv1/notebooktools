@@ -46,7 +46,7 @@ Snapshots captures any area of your screen with **Alt+Shift+S**, lets you annota
 
 Writing documentation usually means taking screenshots, cropping them and then describing each step by hand. Snapshots keeps the image, your annotation and the action you recorded together, so NotebookLM has what it needs to describe each step. The result is a how-to guide or blog post with every screenshot in the right place, ready to edit. It suits support articles, onboarding docs and internal how-tos where the screenshots carry most of the meaning.
 
-**Pro.** Snapshots are part of NotebookTools Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** 5 snapshots a day are free. NotebookTools Pro ($49 one-time, lifetime) removes the limit. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 
@@ -65,4 +65,4 @@ Choose Create blog with images or Create web app tutorial. For a tutorial, add a
 
 ### Is Snapshots free?
 
-No. Snapshots is part of NotebookTools Pro, a one-time $49 payment for lifetime access.
+Yes, for 5 snapshots a day. NotebookTools Pro, a one-time $49 payment for lifetime access, removes the limit.

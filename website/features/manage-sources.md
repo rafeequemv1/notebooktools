@@ -45,7 +45,7 @@ Open any notebook in the NotebookTools hub and the **Sources** tab lists every s
 
 Duplicates creep in when you import the same article twice or re-add a video from a playlist. Each copy uses one of your 50 source slots on a free Google account. Deleting sources one by one in NotebookLM means a menu per source; bulk selection clears dozens in a few clicks. Folders also work for Studio files, so a notebook with 100 or more items stays easy to read.
 
-**Pro.** The source manager, duplicate scan and Drive refresh are part of NotebookTools Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** The duplicate scan and 3 refreshes a day are free. NotebookTools Pro ($49 one-time, lifetime) adds bulk delete and bulk refresh. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 

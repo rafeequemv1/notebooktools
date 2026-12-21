@@ -108,9 +108,11 @@ Use Revise for structural changes (a different layout, a new slide idea). Use th
 | Keynote | Open the editable.pptx in Keynote | Yes. |
 | Images | Export PNGs from the slide editor, or use [PDF to images](https://www.notebooktools.com/tools/pdf-to-images) | No, they are pictures. |
 
-NotebookLM has no direct “send to Google Slides” button at the time of writing. Importing a.pptx is the route that works today.
+NotebookLM has no direct “send to Google Slides” button at the time of writing. Importing a.pptx is the route that works today. Follow the steps in [NotebookLM to Google Slides](https://www.notebooktools.com/tools/notebooklm-to-google-slides).
 
 A deck does not have to stay a deck. With NotebookTools Pro ($49 once), [Slides to blog](https://www.notebooktools.com/features/slides-to-blog) turns it into a written article with every slide embedded as an image, and the [carousel maker](https://www.notebooktools.com/features/carousel) turns it into a LinkedIn PDF carousel or Instagram images with your handle on every page.
+
+Need only the file? Use the [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint), or see [how the converters compare](https://www.notebooktools.com/compare/notebooklm-powerpoint-converters). Still choosing a deck maker? Read [NotebookLM slides vs Gamma](https://www.notebooktools.com/compare/notebooklm-vs-gamma).
 
 ## Slide deck limits
 

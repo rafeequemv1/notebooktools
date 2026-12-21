@@ -135,7 +135,12 @@ NotebookTools is a free Chrome extension for Google NotebookLM: bulk import (You
 - What is NotebookTools: https://www.notebooktools.com/blog/what-is-notebooktools
 
 ### Free tools (run in the browser, nothing uploaded)
-- Free NotebookLM tools hub (13 tools, all run in the browser, nothing uploaded): https://www.notebooktools.com/tools (Markdown: https://www.notebooktools.com/tools/index.md)
+- Free NotebookLM tools hub (19 tools, all run in the browser, nothing uploaded): https://www.notebooktools.com/tools (Markdown: https://www.notebooktools.com/tools/index.md)
+- NotebookLM to PowerPoint (deck PDF or PPTX to a PowerPoint with editable text): https://www.notebooktools.com/tools/notebooklm-to-powerpoint (Markdown: https://www.notebooktools.com/tools/notebooklm-to-powerpoint.md)
+- NotebookLM to Google Slides (editable text): https://www.notebooktools.com/tools/notebooklm-to-google-slides (Markdown: https://www.notebooktools.com/tools/notebooklm-to-google-slides.md)
+- NotebookLM to Anki (flashcards CSV to an Anki import file): https://www.notebooktools.com/tools/notebooklm-to-anki (Markdown: https://www.notebooktools.com/tools/notebooklm-to-anki.md)
+- NotebookLM to Quizlet (flashcards CSV to Quizlet import text): https://www.notebooktools.com/tools/notebooklm-to-quizlet (Markdown: https://www.notebooktools.com/tools/notebooklm-to-quizlet.md)
+- NotebookLM to Word (pasted answer to .docx with headings, lists and tables): https://www.notebooktools.com/tools/notebooklm-to-word (Markdown: https://www.notebooktools.com/tools/notebooklm-to-word.md)
 - NotebookLM Prompt Library (27 fill-in-the-blank prompts for chat, Audio/Video Overview, slide decks, reports, flashcards, quizzes, infographics): https://www.notebooktools.com/tools/notebooklm-prompts (Markdown with every prompt: https://www.notebooktools.com/tools/notebooklm-prompts.md)
 - Link List Cleaner (extract and de-duplicate URLs, count against the 50-source limit): https://www.notebooktools.com/tools/link-list-cleaner (Markdown: https://www.notebooktools.com/tools/link-list-cleaner.md)
 - Text Splitter for NotebookLM (500,000-word source limit): https://www.notebooktools.com/tools/text-splitter (Markdown: https://www.notebooktools.com/tools/text-splitter.md)
@@ -152,6 +157,15 @@ NotebookTools is a free Chrome extension for Google NotebookLM: bulk import (You
 - Extract or Remove PDF Pages (thumbnails or ranges): https://www.notebooktools.com/tools/extract-pdf-pages (Markdown: https://www.notebooktools.com/tools/extract-pdf-pages.md)
 - Image to Text (OCR, Tesseract in the browser): https://www.notebooktools.com/tools/image-to-text-ocr (Markdown: https://www.notebooktools.com/tools/image-to-text-ocr.md)
 - PDF Slides to Images (NotebookLM slide deck to PNG/JPG for LinkedIn/Instagram): https://www.notebooktools.com/tools/pdf-to-images (Markdown: https://www.notebooktools.com/tools/pdf-to-images.md)
+
+### Comparisons and buying guides
+- All comparisons: https://www.notebooktools.com/compare (Markdown: https://www.notebooktools.com/compare/index.md)
+- NotebookLM slides vs Gamma: https://www.notebooktools.com/compare/notebooklm-vs-gamma (Markdown: https://www.notebooktools.com/compare/notebooklm-vs-gamma.md)
+- NotebookLM to PowerPoint converters compared: https://www.notebooktools.com/compare/notebooklm-powerpoint-converters (Markdown: https://www.notebooktools.com/compare/notebooklm-powerpoint-converters.md)
+- NotebookTools vs Kortex: https://www.notebooktools.com/compare/notebooktools-vs-kortex (Markdown: https://www.notebooktools.com/compare/notebooktools-vs-kortex.md)
+- NotebookTools vs ExtendLM: https://www.notebooktools.com/compare/notebooktools-vs-extendlm (Markdown: https://www.notebooktools.com/compare/notebooktools-vs-extendlm.md)
+- NotebookTools vs NotebookLM Web Importer: https://www.notebooktools.com/compare/notebooktools-vs-notebooklm-web-importer (Markdown: https://www.notebooktools.com/compare/notebooktools-vs-notebooklm-web-importer.md)
+- How to organize NotebookLM notebooks: https://www.notebooktools.com/organize-notebooklm-notebooks (Markdown: https://www.notebooktools.com/organize-notebooklm-notebooks.md)
 
 ### Other languages
 - Deutsch (NotebookLM kostenlos): https://www.notebooktools.com/de/ist-notebooklm-kostenlos

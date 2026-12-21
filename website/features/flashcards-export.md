@@ -21,6 +21,8 @@ Make flashcards and a quiz for chapter 3 Start typing...
 
 **Studio**
 
+1 Make flashcards and a quiz in NotebookLM's Studio
+
 How it works
 
 ## From install to done
@@ -40,7 +42,7 @@ How it works
 
 ## Export NotebookLM flashcards and quizzes
 
-NotebookLM makes good flashcards and quizzes from your sources, but keeps them inside NotebookLM. NotebookTools sends them where you study and teach: flashcards to **Anki** or **Quizlet**, quizzes to **Kahoot**, **Wayground (Quizizz)** or **Moodle**, any set to CSV or Markdown, and printable fold-over cards or a quiz worksheet with an answer key. It reads the cards and questions exactly as NotebookLM made them, including each answer's explanation, and runs in your browser.
+NotebookLM makes good flashcards and quizzes from your sources, but it only downloads flashcards as a CSV file and has no download for quizzes. (Already have that CSV? [Convert it for Anki](https://www.notebooktools.com/tools/notebooklm-to-anki) or [Quizlet](https://www.notebooktools.com/tools/notebooklm-to-quizlet) in your browser.) NotebookTools sends them where you study and teach: flashcards to **Anki** or **Quizlet**, quizzes to **Kahoot**, **Wayground (Quizizz)** or **Moodle**, any set to CSV or Markdown, and printable fold-over cards or a quiz worksheet with an answer key. It reads the cards and questions exactly as NotebookLM made them, including each answer's explanation, and runs in your browser.
 
 ### How to use it
 
