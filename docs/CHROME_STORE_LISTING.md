@@ -34,43 +34,184 @@ This comes from the package (`_locales/<lang>/messages.json`, `extDescription`),
 ## Detailed description
 
 ```
-NotebookTools is the toolkit Google NotebookLM (now Gemini Notebook) is missing. Bring in sources from anywhere, keep every notebook organized, and take what NotebookLM makes into PowerPoint, Anki, Kahoot, PDF and Word. Free to start; Pro is a one-time $49.
+THE PROBLEM
 
-FREE
-• YouTube: a "Send to NotebookLM" button on every video; whole playlists and channels in bulk
-• Webpages and open tabs: one page or every tab at once, or every link on a page
-• AI chats: ChatGPT, Claude, Gemini, Perplexity, Grok and Kimi conversations as clean sources
-• X threads, Reddit, LinkedIn and Google Docs as clean text
-• Highlights: right-click selected text → Add to NotebookLM
-• Bulk import queue and a source-limit meter on every notebook
-• Slide editor: open a NotebookLM slide deck, fix any word, move pictures, translate it into 36 languages, and download an editable PowerPoint or PDF
-• Restyle a deck in one click: themes, fonts, colours, your logo on every slide, find and replace (Pro: save your brand kit and reuse it on any deck)
-• Infographic editor: an "Edit infographic" button on NotebookLM infographics: fix any word, move cards and icons, download PNG
+You found a great YouTube lecture, a useful article, a ChatGPT answer worth keeping, or a quote on a webpage. Getting it into NotebookLM means copying links, switching tabs and losing your flow. Then, once your notebooks fill up, they're hard to keep organized, and what NotebookLM makes for you is hard to get back out.
+
+THE OUTCOME
+
+NotebookTools fixes all three. It's a Chrome extension for Google NotebookLM (now also called Gemini Notebook) that:
+→ adds sources from almost any site in one click,
+→ keeps every notebook organized in one place, and
+→ exports what NotebookLM makes to PowerPoint, PDF, Word, Anki and more.
+
+Free to start, with no NotebookTools account needed: it uses your existing Google sign-in. Pro is a one-time $49 that removes every limit. No subscription.
+
+WHAT YOU GET
+
+→ YouTube videos, playlists and channels, sent to NotebookLM in one click
+→ Webpages: the current tab, every open tab, or every link on a page
+→ AI chats: ChatGPT, Claude, Gemini, Perplexity, Grok and Kimi conversations as clean sources
+→ X posts, threads and articles, Reddit threads, LinkedIn posts and Google Docs as clean text
+→ Highlighted text: right-click any selection → Add to NotebookLM
+→ A toolbar inside every notebook: folders, tags, saved prompts, export and Studio tools
+→ A notebooks dashboard: every notebook in one table with search, folders and tags
+→ Exports: slide decks to editable PowerPoint, flashcards to Anki and Quizlet, chats to PDF and Word
+
+Result: one place for your videos, pages, chats and quotes, ready to summarize, compare and ask follow-up questions, with the results ready to share.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+YOUTUBE → NOTEBOOKLM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pain: You want to summarize a lecture or tutorial, but adding the YouTube link to NotebookLM by hand breaks your focus.
+
+Solution: Open any YouTube video and click the NotebookLM button next to Like and Share. Pick a notebook and you're done: the video is a source you can ask questions about right away. To add a whole playlist or channel at once, use the bulk import in the side panel.
+
+Great for:
+• Summarizing long lectures and podcasts
+• Turning tutorials into study notes
+• Research notebooks built from video sources
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WEBPAGES AND OPEN TABS → NOTEBOOKLM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pain: You're reading an article or report and want it in NotebookLM, but copying links into a doc is tedious, and you have 15 tabs open.
+
+Solution: Click the NotebookTools icon in Chrome, choose a notebook, and add the current page. You can also add every open tab, or every link on a page, at once. A source counter shows how close each notebook is to its limit.
+
+Great for:
+• News articles, blog posts and reports
+• Documentation and product pages
+• Clearing out a browser full of research tabs
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AI CHATS → NOTEBOOKLM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pain: Your best thinking happens in ChatGPT or Claude, and then it's stuck there.
+
+Solution: A "Send to NotebookLM" button sits in the header of ChatGPT, Claude, Gemini, Perplexity, Grok and Kimi. One click sends the whole conversation to a notebook as a clean, readable source.
+
+Great for:
+• Keeping research chats next to the papers they came from
+• Comparing answers from different AI tools in one notebook
+• Building a library of your own prompts and results
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+X, REDDIT, LINKEDIN AND GOOGLE DOCS → NOTEBOOKLM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pain: Valuable threads and posts get lost in your timeline or bookmarks.
+
+Solution: NotebookTools adds an import button to X posts and articles, Reddit threads, LinkedIn posts and Google Docs. Click it to send the text to NotebookLM, cleaned up and ready to read.
+
+Great for:
+• Saving expert threads to work through later
+• Collecting community discussions for research
+• Turning your own documents into sources
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HIGHLIGHTS → NOTEBOOKLM (RIGHT-CLICK)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pain: You highlight a great quote but have no fast way to save it.
+
+Solution: Select any text → right-click → Add to NotebookLM. Choose a notebook, and the quote becomes a source straight away.
+
+Great for:
+• Academic reading and literature notes
+• Saving statistics, definitions and key sentences
+• Quote libraries and competitive research
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ORGANIZE EVERY NOTEBOOK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pain: After a few months you have dozens of notebooks and can't find anything.
+
+Solution: The NotebookTools toolbar appears above every notebook, with folders, tags, favorites and saved prompts. The notebooks dashboard shows every notebook in one table that you can search, sort and filter. With Pro you can move, tag or delete notebooks in bulk, find duplicate sources, refresh Google Drive sources, and merge notebooks.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TAKE YOUR WORK OUT OF NOTEBOOKLM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pain: NotebookLM makes great slides, flashcards and answers, but they're hard to use anywhere else.
+
+Solution:
+• Slide editor: fix any word in a NotebookLM slide deck, move pictures, change the theme, translate it into 36 languages, and download an editable PowerPoint or PDF
+• Infographic editor: fix text and move cards, then download a PNG
 • Flashcards and quizzes: export to Anki, Quizlet, Kahoot, Wayground (Quizizz), Moodle, CSV or a printable sheet
-• Notebooks dashboard: every notebook in one place with search, pins and favorites
-• Try the rest free, with limits: 3 folders and 5 tags, 5 chat exports a day, 10 saved prompts and a prompt queue of 3, 5 snapshots a day, 3 blog posts or carousels a month
+• Chat export: save answers as PDF, Word or Markdown, with citations
 
-PRO: $49 ONCE, LIFETIME
-• No limits: unlimited folders and tags with bulk move, tag and delete
-• Unlimited chat export: answers to PDF, Word or Markdown with citations, whole chats in six formats
-• Unlimited saved prompts and a prompt queue of 25
-• Source manager: duplicate scan, Google Drive refresh and bulk delete
-• Unlimited snapshots, blog posts and carousels, no watermark
-• Export whole notebooks, compare and merge notebooks
-• Studio outputs created as you import
-• Every future Pro feature, no subscription
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FREE AND PRO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-HOW IT WORKS
-1. Sign in to NotebookLM (notebook.google.com; the older notebooklm.google.com also works)
-2. Install NotebookTools and pin it
-3. Import from any page, the toolbar button or right-click; the NotebookTools toolbar appears inside every notebook
-Imports use your existing NotebookLM sign-in. A NotebookTools account (Google or email) is only needed for Pro.
+Free, with no limits: every import, the slide editor, flashcard export and the notebooks dashboard.
 
+Free, with daily limits: 3 folders and 5 tags, 5 chat exports a day, 10 saved prompts, 5 snapshots a day, and 3 blog posts or carousels a month.
+
+Pro, $49 once, for life:
+• No limits on anything
+• Bulk actions, notebook merge and the source manager
+• Every future Pro feature
+You get a full refund within 14 days, no questions asked.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HOW TO START (2 MINUTES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Sign in to NotebookLM at notebook.google.com (notebooklm.google.com also works)
+2. Install NotebookTools and pin it in Chrome
+3. Import your first source:
+   • YouTube: on a video, click NotebookLM
+   • Web: NotebookTools icon → Add page to notebook
+   • AI chats, X, Reddit, LinkedIn: click Send to NotebookLM
+   • Text: highlight → right-click → Add to NotebookLM
+4. Open your notebook and ask questions across all your sources
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHY NOTEBOOKTOOLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Made for NotebookLM users, not a generic web clipper
+✓ Fast: one click from the page you're on
+✓ Private: imports go straight from your browser to NotebookLM, never through our servers
+✓ Uses your Google session, so there's no new login for imports
+✓ Fair pricing: free to start, then a one-time $49 instead of a subscription
+✓ In your language: English, Deutsch, Español, Français, Bahasa Indonesia, Italiano, 日本語, 한국어, Português, Türkçe, Tiếng Việt, 简体中文 and 繁體中文
+✓ You choose where it appears: turn off the import button on any site in Settings
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHO THIS IS FOR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Students building study notebooks, flashcards and revision podcasts
+• Teachers turning sources into lessons, quizzes and slides
+• Researchers collecting sources for reviews and reports
+• Writers, journalists and creators archiving references and drafting posts
+• Professionals turning web content into meeting-ready notes
+• Anyone who uses NotebookLM or Gemini Notebook and wants less copy-pasting
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PRIVACY
-Imports go from your browser straight to NotebookLM. Slide decks are edited and translated on your device. We do not sell data. The optional account stores only your email, plan and purchase record. Policy: https://www.notebooktools.com/privacy
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-NOT AFFILIATED WITH GOOGLE
-NotebookTools is independent and is not affiliated with, endorsed by, or sponsored by Google.
+NotebookTools doesn't sell your data. Imports use your signed-in NotebookLM session, directly from your browser. Slide decks are edited on your device. An account is optional and only needed for Pro; it stores just your email, plan and purchase record.
+
+Privacy: https://www.notebooktools.com/privacy
+Terms: https://www.notebooktools.com/terms
+Refunds: https://www.notebooktools.com/refunds
+Support: https://www.notebooktools.com/support
+Website: https://www.notebooktools.com/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DISCLAIMER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NotebookTools is independent and is not affiliated with, endorsed by or sponsored by Google, YouTube, X, OpenAI, Anthropic or NotebookLM. NotebookLM, Gemini and YouTube are trademarks of Google LLC.
 ```
 
 ## Category, language, URLs
