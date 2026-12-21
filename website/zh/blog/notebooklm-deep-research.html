@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM Deep Research 与“发现来源”：工作原理（2026）</title>
+    <meta name="description" content="NotebookLM 如何为你查找来源：Fast Research（原“发现来源”）与 Deep Research 对比、研究报告、导入结果、各套餐限额、质量检查，以及 8 条可复制的研究提示词。">
+    <meta name="keywords" content="notebooklm deep research, notebooklm 发现来源, notebooklm 网络搜索, notebooklm fast research, gemini notebook deep research, notebooklm 深度研究">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-deep-research">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-deep-research.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="NotebookLM Deep Research 与“发现来源”：工作原理（2026）">
+    <meta property="og:description" content="NotebookLM 如何为你查找来源：Fast Research（原“发现来源”）与 Deep Research 对比、研究报告、导入结果、各套餐限额、质量检查，以及 8 条可复制的研究提示词。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/notebooklm-deep-research">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-deep-research.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM Deep Research 与“发现来源”：工作原理（2026）">
+    <meta name="twitter:description" content="NotebookLM 如何为你查找来源：Fast Research（原“发现来源”）与 Deep Research 对比、研究报告、导入结果、各套餐限额、质量检查，以及 8 条可复制的研究提示词。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-deep-research.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM Deep Research 与“发现来源”：网络搜索如何运作（2026）",
+          "description": "NotebookLM 如何为你查找来源：Fast Research（原“发现来源”）与 Deep Research 对比、研究报告、导入结果、各套餐限额、质量检查，以及 8 条可复制的研究提示词。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-deep-research.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/notebooklm-deep-research",
+          "inLanguage": "zh-Hans"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教程",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM Deep Research 指南",
+              "item": "https://www.notebooktools.com/zh/blog/notebooklm-deep-research"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "NotebookLM 中的 Deep Research 是什么？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Deep Research 是“来源”面板中的一种研究方式。你输入问题，选择“网络”和 Deep Research，NotebookLM 就会制定研究计划，在后台浏览多达数百个网站，并返回一份书面报告，以及一份可导入笔记本的已引用和未引用来源列表。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Fast Research 和 Deep Research 有什么区别？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Fast Research 是一次快速扫描，几秒内返回相关来源列表，可以搜索网络或你的 Google 云端硬盘。Deep Research 需要几分钟，对网络的搜索更彻底，并附上一份多页报告。Google 称 Fast Research 最适合快速搜索，Deep Research 最适合完整简报。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 中的“发现来源”在哪里？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "“发现来源”已于 2025 年 11 月更名为 Fast Research。现在没有“发现”按钮，请使用“来源”面板中“添加来源”下方的搜索框，选择“网络”或“云端硬盘”，研究方式保持 Fast Research。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM Deep Research 免费吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "免费。18 岁以上的用户可以在免费版中使用 Deep Research，受使用限额约束。付费的 Google AI 套餐提供更多额度。Google 不再为个人账号公布每个套餐的固定次数。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Deep Research 能添加多少个来源？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "笔记本还能容纳多少就能添加多少。每个导入的网页和报告都计入来源上限：免费版每个笔记本 50 个，Google AI Plus 100 个，Pro 300 个，Ultra 500 或 600 个。如果一次运行会超过上限，结果可能只会部分导入。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM Deep Research 能搜索 Google 云端硬盘吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "云端硬盘搜索属于 Fast Research：把“网络”改为“云端硬盘”，即可查找你有权访问的文档、幻灯片、表格和 PDF。Deep Research 搜索的是网络。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 能导入它找到的付费墙页面吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不能。对于网络结果，NotebookLM 只导入网页的文本；不包含图片、嵌入视频和付费墙内容。如果你能访问全文，请自行上传 PDF。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM Deep Research 和 Gemini Deep Research 一样吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "两者的工作方式相似，但结果的用法不同。Gemini Deep Research 在 Gemini 应用中给你一份报告。NotebookLM Deep Research 则在笔记本中给你一份报告和背后的来源，你可以对它们提问并获得引用，还可以用它们制作 Studio 输出。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/zh/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">编辑器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>幻灯片编辑器</strong><small>将 PDF 幻灯片转为可编辑的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>信息图编辑器</strong><small>修改文字、移动卡片和图标、下载 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">适用人群<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学习指南、抽认卡和复习播客</small></span></a>
+              <a class="nav-menu-item" href="/zh/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教师</strong><small>教案、测验和课堂材料</small></span></a>
+              <a class="nav-menu-item" href="/zh/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人员</strong><small>文献综述与井然有序的来源管理</small></span></a>
+              <a class="nav-menu-item" href="/zh/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>内容创作者</strong><small>调研、脚本、帖子和轮播图</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律师</strong><small>案卷、合同与法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>咨询顾问</strong><small>客户调研、访谈与演示文稿</small></span></a>
+            </div>
+          </div>
+          <a href="/zh/#pricing">价格</a>
+          <a href="/zh/blog" aria-current="page">博客</a>
+          <a href="/zh/tools">免费工具</a>
+          <a href="/zh/support">支持</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ZH</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-deep-research" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-deep-research" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-deep-research" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-deep-research" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-deep-research" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>添加到 Chrome — 免费</a>
+            <a class="button button-ghost" href="/zh/#pricing">获取 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="面包屑导航" class="blog-breadcrumb">
+<a href="/zh/blog">博客</a>
+<span aria-hidden="true">/</span>
+<a href="/zh/blog/category/tutorials">教程</a>
+<span aria-hidden="true">/</span>
+<span>NotebookLM Deep Research 指南</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">教程</span>
+<h1>NotebookLM Deep Research 与“发现来源”：网络搜索如何运作（2026）</h1>
+<div class="blog-article-byline">
+<span>更新于 <time datetime="2026-12-17">2026 年 12 月 17 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>阅读约 11 分钟</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="NotebookLM Deep Research 与“发现来源”：网络搜索如何运作" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-deep-research.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">简短回答</p>
+<p><strong>NotebookLM 可以替你查找来源：在“来源”面板的搜索框中输入研究问题，选择“网络”（或“云端硬盘”），然后选择 Fast Research 或 Deep Research。</strong>Fast Research 是旧版“发现来源”按钮的新名称，几秒内就会返回一份简短的相关网页列表。Deep Research 会在后台用几分钟浏览多达数百个网站，然后给你一份书面报告，以及一份包含已引用和未引用来源的列表。在你点击“导入”之前，不会添加任何内容；每个导入的网页都会计入笔记本的来源上限。</p>
+</div>
+<h2 id="what-is">什么是 Deep Research 和“发现来源”</h2>
+<p>
+            NotebookLM（现在也叫 Gemini Notebook）可以自己查找资料，而不只是等你上传。Google 于 2025 年 4 月首次以<strong>“发现来源”</strong>（Discover sources）的形式加入这项功能：你描述一个主题，它推荐最多 10 个网页，每个都附有简短说明，解释为何相关。
+          </p>
+<p>
+            2025 年 11 月 13 日，Google 用一个带有两种研究方式的搜索框取代了那个按钮。<strong>Fast Research</strong> 就是改名后的“发现来源”功能，Google 称它“最适合快速搜索”。<strong>Deep Research</strong> 则“最适合完整简报”：智能体会制定研究计划，浏览许多网站，边查边优化搜索，并撰写一份以来源为依据的报告。由你选择把哪些结果加入笔记本，之后它们在对话和 Studio 中的表现与其他来源无异。
+          </p>
+<p>
+            在 Gemini 应用的 Deep Research 中，报告就是最终成果；NotebookLM 则不同，它还会给你报告背后的网页，你可以随时提问、引用，并把它们变成音频概览或闪卡。请看 <a href="/zh/blog/notebooklm-vs-gemini">NotebookLM 与 Gemini 对比</a>。
+          </p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">一次导入整份阅读清单</p>
+<p>NotebookTools 可一次性把链接、打开的标签页和 YouTube 播放列表添加到笔记本，并显示来源计量条，让你知道笔记本何时已满。免费 Chrome 扩展。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免费添加到 Chrome</a>
+<a class="post-cta-link" href="/zh/features/bulk-import">查看批量导入 →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="key-facts">要点</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>位置</th><td>“来源”面板中与“添加来源”相配的研究搜索框（网页版；移动应用可能有限制）</td></tr>
+<tr><th>研究方式</th><td>Fast Research（原“发现来源”）和 Deep Research</td></tr>
+<tr><th>搜索范围</th><td>Fast Research：网络或你的 Google 云端硬盘。Deep Research：网络</td></tr>
+<tr><th>所需时间</th><td>Fast Research：几秒。Deep Research：几分钟，在后台运行</td></tr>
+<tr><th>输出内容</th><td>Fast Research：网页列表，含标题、简短说明和链接。Deep Research：一份多页报告，以及已引用和未引用的来源</td></tr>
+<tr><th>谁可以使用 Deep Research</th><td>18 岁以上的用户，免费版和付费套餐均可，受使用限额约束</td></tr>
+<tr><th>导入的内容</th><td>每个网页的文本（不含图片、嵌入视频或付费墙页面），也可以选择导入报告本身</td></tr>
+<tr><th>来源上限</th><td>导入内容计入笔记本的上限：免费版 50 个来源，Google AI Plus 100 个，Pro 300 个，Ultra 500 或 600 个</td></tr>
+<tr><th>推出时间</th><td>“发现来源”：2025 年 4 月 2 日。Fast Research 和 Deep Research：2025 年 11 月 13 日</td></tr>
+</tbody>
+</table>
+</div>
+<p>下面展示这项功能在笔记本中的位置。本指南全程使用的例子是一个关于饮用水中微塑料的研究项目，这类主题需要迅速汇集官方报告、综述和新闻报道。</p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-app" style="zoom:.64">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">饮用水中的微塑料</span><span class="nlm-spacer"></span><span class="nlm-btn">分享</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols" style="grid-template-columns:300px 1fr 250px">
+<div class="nlm-panel">
+<div class="nlm-panel-head">来源</div>
+<div class="nlm-panel-body">
+<span class="nlm-btn block">+ 添加来源</span>
+<div style="border:1px solid #c4c7c5;border-radius:16px;padding:10px 12px;background:#fff">
+<div style="font-size:13.5px;color:#5f6368;min-height:20px">在网络上搜索新来源</div>
+<div style="display:flex;align-items:center;gap:6px;margin-top:10px"><span class="nlm-chip" style="height:28px;padding:0 8px">网络 ▾</span><span class="nlm-chip" style="height:28px;padding:0 8px">Fast Research ▾</span><span style="flex:1"></span><span class="nlm-round" style="width:28px;height:28px;background:#e8eaed;border-color:#e8eaed;color:#5f6368;font-size:14px">→</span></div>
+</div>
+<div class="nlm-source"><span class="nlm-sname">选择所有来源</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt">R</span><span class="nlm-sname">Deep Research 报告：水处理与微塑料</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">WHO – 饮用水中的微塑料</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">水处理过程中微塑料的去除 – 综述</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">瓶装水与自来水：研究发现了什么</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">水处理厂如何过滤水</span><span class="nlm-check off"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">对话</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">哪些处理步骤去除的微塑料最多？</div>
+<div class="nlm-msg ai"><p>来源指出，混凝和沉淀是第一个重要步骤 <span class="nlm-cite">2</span>，砂滤则能截留更多较小的颗粒 <span class="nlm-cite hl">3</span>。WHO 报告指出，不同研究的测量方法仍有差异 <span class="nlm-cite">1</span>。</p></div>
+<div class="nlm-suggest"><span>这些研究在哪些方面意见不一？</span><span>列出所用的方法</span></div>
+<div class="nlm-input">开始输入…<span style="flex:1"></span><span class="nlm-count">4 个来源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>音频概览</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>视频概览</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>思维导图</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>报告</div>
+<div class="nlm-tile slides"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="4"></rect><path d="M12 17v3M8 20h8"></path></svg></span>演示文稿</div>
+<div class="nlm-tile table"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M3 10h18M3 15h18M10 4v16"></path></svg></span>数据表</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">简报：处理方法</div><div class="nlm-ometa">报告 · 1 小时前</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>示意图：研究搜索框位于“来源”面板顶部。导入的结果（包括 Deep Research 报告）与其他来源一样显示在来源列表中。</figcaption>
+</figure>
+<h2 id="fast-vs-deep">Fast Research 与 Deep Research 对比</h2>
+<p>两种方式都从同一个搜索框开始。区别在于 NotebookLM 在向你展示结果之前做了多少工作。</p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th></th><th>Fast Research</th><th>Deep Research</th></tr>
+</thead>
+<tbody>
+<tr><th>Google 的描述</th><td>“最适合快速搜索”</td><td>“最适合完整简报”</td></tr>
+<tr><th>搜索范围</th><td>网络或云端硬盘</td><td>网络</td></tr>
+<tr><th>时间</th><td>几秒</td><td>几分钟，在后台运行</td></tr>
+<tr><th>使用方法</th><td>快速扫描并返回相关结果</td><td>制定研究计划，浏览多达数百个网站，并根据所得信息不断优化搜索</td></tr>
+<tr><th>输出内容</th><td>结果列表：标题、与查询的关联说明、链接</td><td>一份多页报告，以及已引用和未引用的来源</td></tr>
+<tr><th>最适合</th><td>为笔记本补充内容、查找缺少的某类来源、搜索自己的云端硬盘</td><td>从零开始研究新主题、背景简报、文献范围摸底</td></tr>
+<tr><th>用量</th><td>较少</td><td>较多；计入你的使用限额</td></tr>
+</tbody>
+</table>
+</div>
+<p>经验法则：只需再补几个网页时用 Fast Research，需要先摸清整个主题时用 Deep Research。</p>
+<h2 id="how-to">如何在 NotebookLM 中使用 Deep Research：分步说明</h2>
+<ol>
+<li><strong>打开或创建一个笔记本。</strong>Deep Research 既可用于新的空笔记本，也可用于已有来源的笔记本。</li>
+<li><strong>找到搜索框。</strong>它在“来源”面板中：根据界面布局，可能位于面板顶部的<strong>添加来源</strong>下方，也可能在“添加来源”对话框内。Google 帮助页面的说法是选择“添加来源”，然后在搜索框中输入。</li>
+<li><strong>输入研究问题，而不是关键词。</strong>“饮用水处理厂去除微塑料的效果如何，又是如何测量的？”会比“微塑料 水”得到更好的研究计划。</li>
+<li><strong>选择“网络”，再选择 Deep Research。</strong>使用输入框下方的两个菜单。如果只想快速补充，保持 Fast Research 即可。</li>
+<li><strong>开始搜索，继续工作。</strong>Deep Research 需要几分钟。在此期间，你可以对话、阅读或添加自己的来源。</li>
+<li><strong>查看结果。</strong>点击<strong>查看</strong>打开报告和来源列表，逐个勾选或取消勾选。</li>
+<li><strong>导入。</strong>可以导入全部内容，也可以只导入选中的结果。关闭面板后，未导入的结果会被丢弃。</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom-lg">
+<div class="nlm-panel solo" style="width:330px">
+<div class="nlm-panel-head">来源</div>
+<div class="nlm-panel-body">
+<span class="nlm-btn block">+ 添加来源</span>
+<div style="border:1px solid #0b57d0;border-radius:16px;padding:10px 12px;background:#fff">
+<div style="font-size:13.5px;line-height:1.45;color:#1f1f1f;min-height:40px">水处理厂去除微塑料的效果如何？</div>
+<div style="display:flex;align-items:center;gap:6px;margin-top:10px"><span class="nlm-chip" style="height:28px;padding:0 8px">网络 ▾</span><span class="nlm-chip on" style="height:28px;padding:0 8px">Deep Research ▾</span><span style="flex:1"></span><span class="nlm-round" style="width:28px;height:28px;background:#0b57d0;border-color:#0b57d0;color:#fff;font-size:14px">→</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-pin" style="left:317px;top:67px">1</span>
+<span class="nlm-pin" style="left:317px;top:118px">2</span>
+<span class="nlm-pin" style="left:43px;top:203px">3</span>
+<span class="nlm-pin" style="left:135px;top:203px">4</span>
+<span class="nlm-pin" style="left:305px;top:170px">5</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b><span><strong>添加来源</strong>仍然保留，用于上传文件、添加链接和粘贴文本。</span></li>
+<li><b>2</b><span>搜索框。写一个完整的研究问题。</span></li>
+<li><b>3</b><span>搜索范围：<strong>网络</strong>或<strong>云端硬盘</strong>（仅限 Fast Research）。</span></li>
+<li><b>4</b><span>研究方式：<strong>Fast Research</strong> 或 <strong>Deep Research</strong>。</span></li>
+<li><b>5</b><span>开始搜索。</span></li>
+</ol>
+<figcaption>示意图：放大的研究搜索框，已设置为运行 Deep Research。</figcaption>
+</figure>
+<h3>两个菜单</h3>
+<p>
+            第一个菜单设置 NotebookLM 的搜索范围：<strong>网络</strong>指公开网页，<strong>云端硬盘</strong>指你可以查看的 Google 云端硬盘文件（Google 的示例查询：“关于第四季度规划的文档”）。第二个菜单设置研究方式。Deep Research 只能搜索网络。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-panel solo" style="width:250px">
+<div class="nlm-panel-head">搜索范围</div>
+<div class="nlm-panel-body" style="gap:4px">
+<div class="nlm-output" style="background:#d3e3fd;padding:8px 10px"><span class="nlm-ticon" style="background:#fff;color:#0b57d0"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg></span><div><div class="nlm-otitle">网络</div><div class="nlm-ometa">公开网页</div></div></div>
+<div class="nlm-output" style="padding:8px 10px"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><div><div class="nlm-otitle">云端硬盘</div><div class="nlm-ometa">你有权访问的文件</div></div></div>
+</div>
+</div>
+<div class="nlm-panel solo" style="width:300px">
+<div class="nlm-panel-head">研究方式</div>
+<div class="nlm-panel-body" style="gap:4px">
+<div class="nlm-output" style="padding:8px 10px"><span class="nlm-ticon">⚡</span><div><div class="nlm-otitle">Fast Research</div><div class="nlm-ometa">最适合快速搜索</div></div></div>
+<div class="nlm-output" style="background:#d3e3fd;padding:8px 10px"><span class="nlm-ticon" style="background:#fff">🔭</span><div><div class="nlm-otitle">Deep Research</div><div class="nlm-ometa">最适合完整简报</div></div></div>
+</div>
+</div>
+</div>
+<figcaption>示意图：两个菜单中的选项。说明文字依照 Google 的措辞；应用中的实际布局和图标可能有所不同。</figcaption>
+</figure>
+<h2 id="results">Deep Research 会给你什么</h2>
+<p>
+            Deep Research 完成后，你可以直接导入，也可以先<strong>查看</strong>结果。请务必先查看：这是把质量差的网页挡在笔记本之外的唯一机会。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:340px">
+<div class="nlm-panel-head">来源</div>
+<div class="nlm-panel-body">
+<div style="border-radius:14px;background:#f3f6fc;padding:12px 14px">
+<div style="font:500 14px 'Google Sans',sans-serif;color:#1f1f1f">Deep Research 已完成</div>
+<div style="font-size:12.5px;color:#5f6368;margin:4px 0 10px">找到报告和 12 个来源</div>
+<div style="display:flex;gap:40px"><span class="nlm-btn">查看</span><span class="nlm-btn tonal">导入</span></div>
+</div>
+<div class="nlm-source nlm-dim"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">WHO – 饮用水中的微塑料</span><span class="nlm-check"></span></div>
+<div class="nlm-source nlm-dim"><span class="nlm-sicon doc">D</span><span class="nlm-sname">项目简介 – 实验室会议</span><span class="nlm-check"></span></div>
+</div>
+</div>
+<span class="nlm-ring" style="left:10px;top:56px;width:320px;height:125px"></span>
+<span class="nlm-pin" style="left:306px;top:44px">1</span>
+<span class="nlm-pin" style="left:99px;top:132px">2</span>
+<span class="nlm-pin" style="left:219px;top:132px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b><span>状态卡片：Deep Research 在你继续工作时在后台运行。</span></li>
+<li><b>2</b><span><strong>查看</strong>会打开报告和完整的来源列表，供你选择。</span></li>
+<li><b>3</b><span><strong>导入</strong>会一次添加全部内容。只有在你信任整个列表时才使用。</span></li>
+</ol>
+<figcaption>示意图：放大显示“来源”面板中一次已完成的 Deep Research。你自己的来源仍在它下方。</figcaption>
+</figure>
+<p>
+            结果视图分为两部分。顶部是<strong>报告</strong>：一份结构清晰的多页简报，带引用地回答你的问题。下方是<strong>来源列表</strong>，分为报告引用的网页，以及找到了但未引用的相关网页。你也可以把报告作为来源导入，用作主题地图很有帮助，但请把它当作 AI 撰写的摘要，而不是证据。背后的网页才是证据。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel">
+<div class="nlm-viewer" style="width:560px">
+<div class="nlm-viewer-head">Deep Research 结果<span class="nlm-spacer"></span><span class="nlm-chip">已选 12 个</span></div>
+<div class="nlm-viewer-body" style="padding:18px 22px">
+<div class="nlm-output" style="background:#fdf4e6;padding:10px 12px"><span class="nlm-ticon" style="background:#ffdfa6">📄</span><div><div class="nlm-otitle">微塑料与饮用水处理：简报</div><div class="nlm-ometa">报告 · 引用 9 个来源</div></div><span class="nlm-check" style="margin-left:auto"></span></div>
+<div class="nlm-label" style="margin:14px 0 4px">已引用的来源</div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">饮用水中的微塑料 – WHO</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">水处理厂的微塑料去除 – 综述</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">采样与识别方法比较</span><span class="nlm-check"></span></div>
+<div class="nlm-label" style="margin:14px 0 4px">其他相关来源</div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">水务新闻：宣布新的过滤试点项目</span><span class="nlm-check off"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">讲解：什么是纳米塑料？</span><span class="nlm-check"></span></div>
+<div class="nlm-dialog-actions" style="margin-top:14px"><span class="nlm-btn">取消</span><span class="nlm-btn primary">导入</span></div>
+</div>
+</div>
+<span class="nlm-pin" style="left:-13px;top:86px">1</span>
+<span class="nlm-pin" style="left:-13px;top:138px">2</span>
+<span class="nlm-pin" style="left:-13px;top:282px">3</span>
+<span class="nlm-pin" style="left:486px;top:312px">4</span>
+<span class="nlm-pin" style="left:541px;top:398px">5</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b><span>报告。如果想在笔记本中保留概览，可将其作为来源导入。</span></li>
+<li><b>2</b><span>报告引用的来源。请先核查这些：报告的论断以它们为依据。</span></li>
+<li><b>3</b><span>报告找到但未引用的相关来源。</span></li>
+<li><b>4</b><span>取消勾选质量差的内容，例如只是转述其他报道的新闻。</span></li>
+<li><b>5</b><span><strong>导入</strong>会添加已勾选的项目。未勾选的内容会被丢弃。</span></li>
+</ol>
+<figcaption>示意图：导入前查看 Deep Research 结果。标题为示例；实际运行往往会返回更多来源。</figcaption>
+</figure>
+<h2 id="file-types">它能找到并导入哪些类型的来源</h2>
+<p>
+            网络结果会作为网页来源导入。Google 帮助页面对此有明确说明：只导入 HTML 网页的文本。图片、嵌入视频和链接下的嵌套页面都不包含在内，也不支持付费墙页面。这会带来几点实际影响：
+          </p>
+<ul>
+<li><strong>以图片形式呈现的图表会丢失。</strong>请自行添加对应的 PDF 或数据。</li>
+<li><strong>付费期刊无法导入。</strong>你得到的往往是摘要页或公开的概述，而不是论文本身。请通过图书馆权限下载 PDF 再上传。</li>
+<li><strong>视频页面只会得到页面文字，而不是视频。</strong>请直接添加 YouTube 链接来获取字幕文本（<a href="/zh/blog/youtube-to-notebooklm">方法</a>）。</li>
+<li><strong>云端硬盘搜索返回的是你自己的文件。</strong>把 Fast Research 设为“云端硬盘”后，结果是你能打开的 Google 文档、幻灯片、表格和 PDF。云端硬盘来源会持续同步，之后的编辑也会出现在笔记本中。</li>
+</ul>
+<h2 id="limits">各套餐的限额</h2>
+<p>
+            这里有两种不同的限制。第一种是<a href="/zh/blog/notebooklm-source-limits">来源上限</a>：你导入的所有内容，包括报告，都会占用一个来源名额。Google 帮助页面提醒，如果一次运行会使你超过上限，结果可能只会部分导入。
+          </p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th></th><th>免费版</th><th>Google AI Plus</th><th>Google AI Pro</th><th>Google AI Ultra</th></tr>
+</thead>
+<tbody>
+<tr><th>每个笔记本的来源数</th><td>50</td><td>100</td><td>300</td><td>500 或 600</td></tr>
+<tr><th>单个来源大小</th><td colspan="4">最多 500,000 个单词或 200 MB</td></tr>
+<tr><th>Deep Research 次数（2026 年 9 月之前的旧每日上限）</th><td>未公布</td><td>每天 3 次</td><td>每天 20 次</td><td>每天 75 或 200 次</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+            第二种是使用额度。自 2026 年 9 月 2 日起，个人账号获得一份按计算量衡量的额度，每 5 小时刷新一次，并设有每周上限，Google 不再公布每个套餐固定的 Deep Research 次数。Deep Research 属于消耗较大的操作，因此它用掉的额度会比一次对话提问更多。工作和学校账号仍可能有每日配额。完整说明请看 <a href="/zh/blog/notebooklm-usage-limits">NotebookLM 使用限额</a>。
+          </p>
+<p class="post-note">Deep Research 仅向 18 岁以上的用户开放，Google 还指出移动应用可能有限制。如果你看不到它，请用个人成人账号试试网页版。</p>
+<h2 id="quality">如何检查所找内容的质量</h2>
+<p>
+            Deep Research 擅长快速铺开广度，但它不是审稿人。质量差的来源会变成附有引用的质量差的回答。请做以下检查：
+          </p>
+<ol>
+<li><strong>先看来源列表，再看报告。</strong>每个网页是谁发布的？优先保留政府机构、大学、期刊和公认的组织；剔除内容农场和 SEO 页面。</li>
+<li><strong>查找重复内容。</strong>新闻网站经常改写同一篇新闻稿。保留原始来源。</li>
+<li><strong>检查日期。</strong>在对话中提问：“列出每个来源及其发布日期和发布者。”删除早于你截止日期的内容。</li>
+<li><strong>抽查报告的引用。</strong>点击三四个引用编号，确认来源的内容与报告的说法一致。</li>
+<li><strong>自己填补空白。</strong>付费论文、PDF、数据集和访谈很少能通过网络搜索获得。请手动添加。</li>
+</ol>
+<p>
+            如果你以研究为业，我们的<a href="/zh/researchers">研究人员指南</a>介绍了如何跨笔记本管理大量标注清晰的来源。
+          </p>
+<h2 id="use-cases">使用场景</h2>
+<ul>
+<li><strong>开始写论文的学生。</strong>用论文题目运行 Deep Research，了解主要观点和被引用最多的来源，然后只保留课程认可的那些。</li>
+<li><strong>为文献综述摸底的研究人员。</strong>先摸清一个陌生领域的全貌，再用真正的论文替换网络摘要。</li>
+<li><strong>准备单元教学的老师。</strong>让 Fast Research 查找该主题通俗易懂的讲解和官方指导，然后在 Studio 中把笔记本变成测验和学习指南。</li>
+<li><strong>咨询顾问和分析师。</strong>用一个下午了解新客户所在的市场：用 Deep Research 获取概览，用 Fast Research 搜索云端硬盘，调出你已有的内部演示文稿。</li>
+<li><strong>律师和政策团队。</strong>收集监管机构针对某项规则变化的指导和评论，然后核实每个网页是否为最新。</li>
+</ul>
+<h2 id="prompts">可直接复制的研究问题示例</h2>
+<p>
+            计划的好坏取决于问题。请写明范围、时间段和想要的来源类型。请替换方括号中的文字。
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">研究</span>
+<h3 class="blog-prompt-card-title">证据概览</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">目前关于[主题]的研究有哪些结论？重点关注[年份]以来发表的同行评审综述，以及政府和国际机构的报告。指出研究结果在哪些方面存在分歧以及原因。</p>
+<p class="blog-prompt-note">搭配使用：网络、Deep Research。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">学习</span>
+<h3 class="blog-prompt-card-title">论文题目地图</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">[论文题目]。找出正反双方的主要论点、与每种观点相关的学者或组织，以及双方使用的最有力证据。优先使用大学、期刊和百科全书来源。</p>
+<p class="blog-prompt-note">搭配使用：网络、Deep Research。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">商务</span>
+<h3 class="blog-prompt-card-title">市场简报</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">请提供一份关于[地区][行业]市场的简报：主要公司、近期监管动态，以及过去[12]个月报道的趋势。使用官方统计数据、公司申报文件和行业机构资料；避免赞助内容。</p>
+<p class="blog-prompt-note">搭配使用：网络、Deep Research。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">补缺</span>
+<h3 class="blog-prompt-card-title">补上缺失的一个角度</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">解释[具体子主题]（例如[示例]）的来源，面向[初学者 / 专业人士]。</p>
+<p class="blog-prompt-note">搭配使用：网络、Fast Research。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">云端硬盘</span>
+<h3 class="blog-prompt-card-title">查找自己的文件</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">[月份/季度]关于[项目名称]的文档和幻灯片，包括会议记录和最终演示文稿。</p>
+<p class="blog-prompt-note">搭配使用：云端硬盘、Fast Research。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">检查</span>
+<h3 class="blog-prompt-card-title">审核导入的来源（对话）</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">列出这个笔记本中的每个来源，注明发布者、发布日期和类型（研究、综述、官方报告、新闻、博客）。标出与其他来源重复或没有明确作者的来源。</p>
+<p class="blog-prompt-note">使用位置：对话，导入之后。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">检查</span>
+<h3 class="blog-prompt-card-title">检验报告（对话）</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">只使用 Deep Research 报告以外的来源，核查报告的五个主要论断。对每个论断，说明来源是支持、反驳还是没有涉及，并附上引用。</p>
+<p class="blog-prompt-note">使用位置：对话，且已导入报告。</p>
+</article>
+</div>
+<p>
+            更多用于对话和 Studio 的现成提示词，请看我们免费的 <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>。
+          </p>
+<h2 id="bulk-import">什么时候应该自己导入</h2>
+<p>
+            Deep Research 适合你还不知道有哪些来源的时候。如果已经知道，搜索反而是绕远路，还可能漏掉你想要的那些网页。常见情况：
+          </p>
+<ul>
+<li><strong>你已经有阅读清单。</strong>一份教学大纲、一个参考文献页面或 30 个打开的标签页。这时<a href="/zh/features/bulk-import">批量导入</a>更快也更准确：免费的 NotebookTools 扩展可以一键添加所有打开的标签页，或把页面上的每个链接提取到队列中，供你勾选并导入。</li>
+<li><strong>你边读边收集。</strong>阅读时一键发送每个有用的网页，比事后搜索更精确。请看<a href="/zh/features/add-webpage">将任意网页添加到 NotebookLM</a>；你也可以只添加高亮的文字。</li>
+<li><strong>你需要一个 YouTube 播放列表或频道。</strong>Deep Research 不会导入整个播放列表的字幕文本；批量导入会列出视频供你勾选。</li>
+</ul>
+<p>
+            实际使用中，两者配合得很好：先用 Deep Research 摸清主题，再自己导入信任的来源。想看所有导入方式的并列对比，请看<a href="/zh/blog/best-ways-import-content-notebooklm">把内容导入 NotebookLM 的最佳方式</a>。
+          </p>
+<figure class="nlm-fig">
+<img alt="NotebookTools“来源”标签页，列出笔记本中的 PDF、网页和 YouTube 视频，并带有筛选、搜索和“管理”按钮" decoding="async" height="1032" loading="lazy" src="/assets/app/sources.webp" style="width:100%;height:auto;border-radius:16px;border:1px solid #e3e8f0" width="1600"/>
+<figcaption>截图：NotebookTools 中某个笔记本的“来源”标签页。先按类型筛选，再用“管理”删除 Deep Research 导入后质量差或重复的结果。</figcaption>
+</figure>
+<p>
+            运行几次 Deep Research 后，笔记本里会堆满近似重复的内容。NotebookTools 的<a href="/zh/features/manage-sources">来源管理器</a>可以免费按网址、标题或内容扫描重复项；使用 Pro（一次性 $49）还能批量删除来源，从而腾出来源名额。
+          </p>
+<h2 id="fixes">常见问题与解决办法</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>问题</th><th>可能原因</th><th>解决方法</th></tr>
+</thead>
+<tbody>
+<tr><td>没有 Deep Research 选项</td><td>账号未满 18 岁、使用移动应用，或工作或学校账号的设置所致</td><td>用个人成人账号打开网页版，或询问管理员。</td></tr>
+<tr><td>找不到“发现”按钮</td><td>它已于 2025 年 11 月更名为 Fast Research</td><td>使用“来源”面板中的搜索框，选择 Fast Research。</td></tr>
+<tr><td>只导入了部分结果</td><td>导入会超过笔记本的来源上限，或使用限额已用完</td><td>删除不需要的来源，或导入到新笔记本。请看<a href="/zh/blog/notebooklm-source-limits">来源上限</a>。</td></tr>
+<tr><td>结果跑题或质量低</td><td>查询内容是关键词，而不是问题</td><td>加上范围、时间段和来源类型（“同行评审”“官方”），然后取消勾选其余结果。</td></tr>
+<tr><td>某个来源几乎没有文字</td><td>付费墙、登录页面，或内容以图片形式显示</td><td>删除它，改为上传 PDF 或粘贴文本。</td></tr>
+<tr><td>结果消失了</td><td>未导入就关闭了面板</td><td>未导入的结果会被丢弃。请重新搜索。</td></tr>
+<tr><td>搜索卡住或失败</td><td>服务器繁忙或达到使用限额</td><td>等待后重试。请看 <a href="/zh/blog/notebooklm-not-working">NotebookLM 无法使用</a>。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="chat-search">相关功能：在对话中查找来源</h2>
+<p>
+            自 2026 年 6 月起，你还可以在对话中用一个粗略的问题启动项目，让 NotebookLM 通过 Google 搜索推荐来源。它最先向 Google AI Ultra 和拥有 AI Expanded Access 的 Workspace 客户推出。我们的 <a href="/zh/blog/notebooklm-updates">NotebookLM 更新</a>页面会记录它何时覆盖其他套餐。
+          </p>
+<h2 id="faq">常见问题</h2>
+<h3>NotebookLM 中的 Deep Research 是什么？</h3>
+<p>Deep Research 是“来源”面板中的一种研究方式。你输入问题，选择“网络”和 Deep Research，NotebookLM 就会制定研究计划，在后台浏览多达数百个网站，并返回一份书面报告，以及一份可导入笔记本的已引用和未引用来源列表。</p>
+<h3>Fast Research 和 Deep Research 有什么区别？</h3>
+<p>Fast Research 是一次快速扫描，几秒内返回相关来源列表，可以搜索网络或你的 Google 云端硬盘。Deep Research 需要几分钟，对网络的搜索更彻底，并附上一份多页报告。Google 称 Fast Research 最适合快速搜索，Deep Research 最适合完整简报。</p>
+<h3>NotebookLM 中的“发现来源”在哪里？</h3>
+<p>“发现来源”已于 2025 年 11 月更名为 Fast Research。现在没有“发现”按钮，请使用“来源”面板中“添加来源”下方的搜索框，选择“网络”或“云端硬盘”，研究方式保持 Fast Research。</p>
+<h3>NotebookLM Deep Research 免费吗？</h3>
+<p>免费。18 岁以上的用户可以在免费版中使用 Deep Research，受使用限额约束。付费的 Google AI 套餐提供更多额度。Google 不再为个人账号公布每个套餐的固定次数。</p>
+<h3>Deep Research 能添加多少个来源？</h3>
+<p>笔记本还能容纳多少就能添加多少。每个导入的网页和报告都计入来源上限：免费版每个笔记本 50 个，Google AI Plus 100 个，Pro 300 个，Ultra 500 或 600 个。如果一次运行会超过上限，结果可能只会部分导入。</p>
+<h3>NotebookLM Deep Research 能搜索 Google 云端硬盘吗？</h3>
+<p>云端硬盘搜索属于 Fast Research：把“网络”改为“云端硬盘”，即可查找你有权访问的文档、幻灯片、表格和 PDF。Deep Research 搜索的是网络。</p>
+<h3>NotebookLM 能导入它找到的付费墙页面吗？</h3>
+<p>不能。对于网络结果，NotebookLM 只导入网页的文本；不包含图片、嵌入视频和付费墙内容。如果你能访问全文，请自行上传 PDF。</p>
+<h3>NotebookLM Deep Research 和 Gemini Deep Research 一样吗？</h3>
+<p>两者的工作方式相似，但结果的用法不同。Gemini Deep Research 在 Gemini 应用中给你一份报告。NotebookLM Deep Research 则在笔记本中给你一份报告和背后的来源，你可以对它们提问并获得引用，还可以用它们制作 Studio 输出。</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            相关内容：<a href="/zh/blog/best-ways-import-content-notebooklm">把内容导入 NotebookLM 的最佳方式</a> · <a href="/zh/blog/notebooklm-source-limits">NotebookLM 来源上限</a> · <a href="/zh/blog/notebooklm-usage-limits">NotebookLM 使用限额</a> · <a href="/zh/blog/youtube-to-notebooklm">YouTube 导入 NotebookLM</a> · <a href="/zh/blog/category/tutorials">教程</a> · <a href="/zh/blog">全部博客文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安装 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一键导入 NotebookLM</h2>
+<p>免费 Chrome 扩展。把 YouTube、网页、X 帖子和划线摘录导入你的笔记本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 观看页按钮</li>
+<li>右键点击任意划线内容</li>
+<li>使用你的 Google 登录</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免费 · 无需额外账号</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>专为 NotebookLM 打造的 Chrome 扩展程序。更快导入，整理每个笔记本，让你的研究事半功倍。免费开始，Pro 终身可用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>产品</h2>
+            <a href="/zh/features">功能</a>
+            <a href="/zh/students">学生版</a>
+            <a href="/zh/teachers">教师版</a>
+            <a href="/zh/researchers">研究人员版</a>
+            <a href="/zh/creators">内容创作者版</a>
+            <a href="/zh/#how-it-works">使用方法</a>
+            <a href="/zh/#pricing">价格</a>
+            <a href="/zh/#install">安装</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>资源</h2>
+            <a href="/zh/blog">博客</a>
+            <a href="/zh/blog/what-is-notebooklm">什么是 NotebookLM？</a>
+            <a href="/zh/blog/best-notebooklm-prompts">NotebookLM 提示词</a>
+            <a href="/zh/notebooklm-slide-styles">幻灯片风格</a>
+            <a href="/zh/blog/notebooklm-tutorial-beginners">新手教程</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免费工具</h2>
+            <a href="/zh/edit-notebooklm-slides">编辑 NotebookLM 幻灯片 (PPTX)</a>
+            <a href="/zh/tools/split-pdf-for-notebooklm">为 NotebookLM 拆分 PDF</a>
+            <a href="/zh/tools/merge-pdf">合并 PDF</a>
+            <a href="/zh/tools/pdf-to-text">PDF 转文本</a>
+            <a href="/zh/tools/image-to-text-ocr">图片转文字 (OCR)</a>
+            <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>
+            <a href="/zh/tools">全部 13 款免费工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh/support">支持</a>
+            <a href="/zh/privacy">隐私政策</a>
+            <a href="/terms">服务条款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的独立工具，与 Google 无关联。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

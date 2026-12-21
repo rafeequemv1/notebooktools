@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 互動網站：製作、分享與提示詞指南（2026）</title>
+    <meta name="description" content="如何在 NotebookLM (Gemini Notebook) 中製作互動網站：「幫我做個網站」提示詞、網站出現的位置、分享和下載規則、限制、使用場景，以及 8 條可直接複製的提示詞。">
+    <meta name="keywords" content="notebooklm 互動網站, notebooklm 製作網站, gemini notebook 網站, notebooklm 幫我做個網站, notebooklm 網站, gemini notebook 互動網站">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-interactive-sites">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-interactive-sites.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="NotebookLM 互動網站：製作、分享與提示詞指南（2026）">
+    <meta property="og:description" content="如何在 NotebookLM (Gemini Notebook) 中製作互動網站：「幫我做個網站」提示詞、網站出現的位置、分享和下載規則、限制、使用場景，以及 8 條可直接複製的提示詞。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh-tw/blog/notebooklm-interactive-sites">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 互動網站：製作、分享與提示詞指南（2026）">
+    <meta name="twitter:description" content="如何在 NotebookLM (Gemini Notebook) 中製作互動網站：「幫我做個網站」提示詞、網站出現的位置、分享和下載規則、限制、使用場景，以及 8 條可直接複製的提示詞。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM 互動網站：如何製作、分享和寫提示詞（2026）",
+          "description": "如何在 NotebookLM (Gemini Notebook) 中製作互動網站：「幫我做個網站」提示詞、網站出現的位置、分享和下載規則、限制、使用場景，以及 8 條可直接複製的提示詞。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh-tw/blog/notebooklm-interactive-sites",
+          "inLanguage": "zh-Hant"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "部落格",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教學",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM 互動網站",
+              "item": "https://www.notebooktools.com/zh-tw/blog/notebooklm-interactive-sites"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "如何在 NotebookLM 中製作互動網站？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在網頁版中開啟一個含有來源的筆記本，在對話中輸入「幫我做個網站」，並描述你想要的內容，例如時間軸、儀表板或學習解說頁。Gemini Notebook 會根據選取的來源產生網站，並儲存在 Studio 面板中，你可以在那裡用新分頁開啟它。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "誰可以使用 NotebookLM 互動網站？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "18 歲以上的 Gemini Notebook 使用者，包括 Google Workspace 訂閱者，需使用網頁版。Google 於 2026 年 11 月 16 日推出該功能，並表示稍後會在行動應用程式推出。你需要擁有筆記本的編輯權限才能產生網站。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以編輯 Gemini Notebook 製作的網站嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "網站本身沒有編輯器。要修改它，請在同一個對話中描述要改的地方，Gemini Notebook 會重新產生網站。在 Studio 中檢查新版本，並刪除不需要的舊版本。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何分享 NotebookLM 網站？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在 Studio 面板中，開啟網站的「更多」選單並選擇「分享」。確認筆記本已分享給對方，或設為「知道連結的任何人」，然後選擇「複製內容連結」並儲存。公開連結需要個人 Google 帳戶，以及擁有者或編輯者權限。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "分享網站時，別人能看到我的來源嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "能。檢視者需要擁有整個筆記本的存取權限才能開啟分享的網站，所以能看到其中的來源。如果筆記本中有私密材料，請從「更多」選單下載網站，改為傳送檔案。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "別人能看到我在共享網站中輸入的內容嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不能。網站會分別儲存每個人的選擇和輸入，例如核取方塊、筆記和文字框；包括筆記本擁有者在內的其他使用者都看不到。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 網站免費嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "免費。網站是 Gemini Notebook 的一部分，會計入用量上限，限額每 5 小時重設一次，並設有每週上限。付費的 Google AI 方案額度更大。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以在手機上製作 NotebookLM 網站嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "暫時不行。網站功能目前可在網頁版使用。Google 已表示該功能將在行動應用程式推出。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主選單">
+          <a href="/zh-tw/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">編輯器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>簡報編輯器</strong><small>將 PDF 簡報轉為可編輯的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>資訊圖表編輯器</strong><small>修改文字、移動卡片和圖示、下載 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">適用對象<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>學生</strong><small>學習指南、字卡和複習 Podcast</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教師</strong><small>教案、測驗和課堂教材</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人員</strong><small>文獻回顧與井然有序的資料來源</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>內容創作者</strong><small>研究、腳本、貼文和輪播圖</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律師</strong><small>案卷、合約與法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>顧問</strong><small>客戶研究、訪談與簡報</small></span></a>
+            </div>
+          </div>
+          <a href="/zh-tw/#pricing">價格</a>
+          <a href="/zh-tw/blog" aria-current="page">部落格</a>
+          <a href="/zh-tw/tools">免費工具</a>
+          <a href="/zh-tw/support">支援</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="語言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>TW</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-interactive-sites" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-interactive-sites" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-interactive-sites" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-interactive-sites" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-interactive-sites" hreflang="zh-Hant" lang="zh-Hant" aria-current="true"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>加到 Chrome — 免費</a>
+            <a class="button button-ghost" href="/zh-tw/#pricing">取得 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="導覽路徑" class="blog-breadcrumb">
+<a href="/zh-tw/blog">部落格</a>
+<span aria-hidden="true">/</span>
+<a href="/zh-tw/blog/category/tutorials">教學</a>
+<span aria-hidden="true">/</span>
+<span>NotebookLM 互動網站</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">教學</span>
+<h1>NotebookLM 互動網站：如何製作、分享和寫提示詞（2026）</h1>
+<div class="blog-article-byline">
+<span>更新於 <time datetime="2026-12-17">2026 年 12 月 17 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>閱讀約 12 分鐘</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="NotebookLM 互動網站：如何製作、分享和寫提示詞" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-interactive-sites.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">簡短回答</p>
+<p><strong>要在 NotebookLM（現稱 Gemini Notebook）中製作互動網站，請開啟一個含有來源的筆記本，在對話中輸入「幫我做個網站」（make me a site），再說明網站要做什麼。</strong>Gemini Notebook 會根據你的來源產生一個可點選的網頁，例如時間軸、儀表板、追蹤表，或帶有閃卡和測驗的學習解說頁，並儲存在 Studio 面板中。你可以在那裡用新分頁開啟它、分享連結、下載或刪除。該功能於 2026 年 11 月 16 日在網頁版推出，開放給 18 歲以上使用者，包括 Google Workspace 帳戶；行動應用程式稍後才會支援。</p>
+</div>
+<h2 id="what-is">什麼是 NotebookLM 互動網站</h2>
+<p>
+            互動網站是 Gemini Notebook 根據筆記本中的來源為你編寫的小型網頁。<a href="/zh-tw/blog/notebooklm-infographic-guide">資訊圖表</a>和<a href="/zh-tw/blog/notebooklm-slide-deck-guide">簡報</a>都是圖片，而網站裡有可以點選的東西：分頁、篩選器、可展開的卡片、核取方塊、測驗和圖表。Google 在公告中給出了三類例子：用於備考的視覺化解說（互動元素週期表或歷史時間軸）、用於探索資料的儀表板（每季銷售業績），以及用於管理任務和截止日期的專案追蹤表。
+          </p>
+<p>
+            網站並不是透過 Studio 中帶固定選項的按鈕來選擇的。你要在對話中提出要求，由你的描述決定版面和功能，所以提示詞在這裡比在任何其他產出中都更重要。完成的網站與筆記本的其他 Studio 內容存放在一起，和語音摘要、報告、閃卡、測驗並列。
+          </p>
+<p>
+            網站功能於 2026 年 11 月推出；完整時間軸見我們的 <a href="/zh-tw/blog/notebooklm-updates">NotebookLM 更新</a>日誌。
+          </p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">讓 NotebookLM 發揮更大作用</p>
+<p>NotebookTools 是一款適用於 NotebookLM（Gemini Notebook）的免費 Chrome 擴充功能。一鍵匯入 YouTube、網頁和 AI 對話，在一張表格中管理所有筆記本，並把回答儲存為整潔的 PDF 或 Word 檔案。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免費加到 Chrome</a>
+<a class="post-cta-link" href="/zh-tw/features">查看全部功能 →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="key-facts">要點</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>簡介</th><td>根據筆記本來源產生的互動網頁（解說頁、儀表板、追蹤表、學習工具）</td></tr>
+<tr><th>如何開始</th><td>在筆記本對話中輸入「幫我做個網站」並加上描述</td></tr>
+<tr><th>出現位置</th><td>Studio 面板，與筆記本的其他產生內容在一起</td></tr>
+<tr><th>推出時間</th><td>2026 年 11 月 16 日，正在全球逐步推出</td></tr>
+<tr><th>誰可以使用</th><td>18 歲以上使用者，包括 Google Workspace 訂閱者；你需要擁有筆記本的編輯權限</td></tr>
+<tr><th>平台</th><td>網頁版 (notebook.google.com)。Google 表示行動應用程式「即將推出」</td></tr>
+<tr><th>操作</th><td>在新分頁中開啟、分享、下載、刪除（在 Studio 的「更多」選單中）</td></tr>
+<tr><th>分享</th><td>檢視者需要擁有整個筆記本的存取權限；公開連結需要普通（個人）Google 帳戶</td></tr>
+<tr><th>你輸入的內容</th><td>網站會按人分別儲存選擇、核取方塊、筆記和文字框內容；包括擁有者在內的其他使用者都看不到你的內容</td></tr>
+<tr><th>費用</th><td>包含在 Gemini Notebook 中，受用量上限約束，限額每 5 小時重設一次，並設有每週上限；付費的 Google AI 方案額度更多</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="where">網站在筆記本中的位置</h2>
+<p>
+            一切都在常規的三欄筆記本中完成。你在中間的<strong>對話</strong>面板寫下要求，完成的網站出現在右側的 <strong>Studio</strong> 面板。左側的<strong>來源</strong>面板決定網站依據什麼產生：只有勾選的來源才算數，所以提出要求之前，先取消勾選不相關的內容。
+          </p>
+<p>
+            本指南通篇使用的例子是一個關於第一次世界大戰起因的歷史筆記本，裡面有一章教科書、一段講座影片、一篇百科文章和學生自己的筆記。目標是做一個複習網站：一條從 1871 年到 1914 年的可點選時間軸，配上閃卡和一個小測驗。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-rel" style="display:inline-block;zoom:.74">
+<div class="nlm-app" style="min-width:0;width:750px">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">歷史 201：一戰的起因</span><span class="nlm-spacer"></span><span class="nlm-btn"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>分享</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols" style="grid-template-columns:190px minmax(0,1fr) 270px">
+<div class="nlm-panel" id="f1-sources">
+<div class="nlm-panel-head">來源</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ 新增</span><span class="nlm-btn">發現</span></div>
+<div class="nlm-source"><span class="nlm-sname">選擇所有來源</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">第 12 章閱讀材料.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">第 9 講影片</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">七月危機文章</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">MAIN 起因筆記</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">論文要求.pdf</span><span class="nlm-check off"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">對話</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user" id="f1-prompt">幫我做個網站：一條關於一戰起因的互動時間軸，1871–1914 年，配上閃卡和一個 10 題測驗。</div>
+<div class="nlm-msg ai"><p>好的。我正在根據你選取的 4 個來源製作複習網站：一條按四大 MAIN 起因分組的可點選時間軸、一組閃卡和一個測驗<span class="nlm-cite">1</span> <span class="nlm-cite">2</span>。製作期間你可以繼續工作，完成後它會出現在 Studio 中。</p></div>
+<div class="nlm-input">開始輸入…<span style="flex:1"></span><span class="nlm-count">4 個來源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>語音摘要</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>影片摘要</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>心智圖</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>報告</div>
+<div class="nlm-tile flash"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="12" rx="2" width="14" x="3" y="7"></rect><path d="M7 7V5h12a2 2 0 0 1 2 2v10h-4"></path></svg></span>字卡</div>
+<div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"></path></svg></span>測驗</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output busy" id="f1-site"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg></span><div><div class="nlm-otitle">通往戰爭之路，1871–1914</div><div class="nlm-ometa">網站 · 4 個來源</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">學習指南：一戰的起因</div><div class="nlm-ometa">報告 · 1 天前</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+<span class="nlm-pin" id="f1-p1" style="left:90px;top:67px">1</span>
+<span class="nlm-pin" id="f1-p2" style="left:235px;top:105px">2</span>
+<span class="nlm-pin" id="f1-p3" style="left:471px;top:310px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>來源：只使用勾選的來源。論文要求未勾選，因此不會出現在網站中。</li>
+<li><b>2</b>對話：「幫我做個網站」的要求，並描述要做什麼。</li>
+<li><b>3</b>Studio：網站在產生時會顯示在這裡，完成後可從清單中開啟。</li>
+</ol>
+<figcaption>示意圖：一個 Gemini Notebook 筆記本，包含來源、對話中的網站要求，以及 Studio 中正在產生的網站。圖為簡化繪製，並非截圖。</figcaption>
+</figure>
+<h2 id="how-to">如何在 NotebookLM 中製作互動網站：逐步說明</h2>
+<ol>
+<li>在電腦上前往 notebook.google.com，<strong>開啟或建立一個筆記本</strong>。你需要擁有筆記本的編輯權限；檢視者無法產生網站。</li>
+<li><strong>新增並選擇來源。</strong>上傳 PDF、貼上連結，或新增 YouTube 影片、文件和筆記。取消勾選網站不該使用的內容。如果你要從許多網頁收集來源，免費的 <a href="/zh-tw/features/bulk-import">NotebookTools 批次匯入</a>可以一次新增所有開啟的分頁或一個播放清單。</li>
+<li><strong>在對話中輸入要求。</strong>以「幫我做個網站」開頭，說明給誰用、需要哪些部分、哪些內容要能點選。<a href="#prompts">下面的提示詞</a>展示了寫到什麼程度才有效。</li>
+<li><strong>等待產生。</strong>產生可能需要一段時間；期間你可以繼續在筆記本中工作。</li>
+<li><strong>從 Studio 開啟。</strong>點選 Studio 面板中的網站即可查看，或在<strong>更多</strong>選單中選擇<strong>在新分頁中開啟</strong>，全螢幕查看。</li>
+<li><strong>對照來源檢查。</strong>分享之前，點開每個部分，做一遍測驗，並把事實和數據與原文核對。</li>
+<li><strong>分享、下載或要求新版本。</strong>用「更多」選單分享連結或下載網站，或在對話中描述要改的地方，產生更新後的網站。</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:420px">
+<div class="nlm-panel-head">對話</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user" id="f2-prompt"><b>幫我做個網站</b>，針對正在複習一戰起因的歷史系一年級學生。時間軸覆蓋 1871–1914 年，按起因用顏色區分。點選事件可以查看發生了什麼、為什麼重要。</div>
+<div class="nlm-input" id="f2-input">隨便問…<span style="flex:1"></span><span class="nlm-count" id="f2-count">4 個來源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-ring" id="f2-r1" style="left:57px;top:66px;width:122px;height:30px"></span>
+<span class="nlm-pin" id="f2-p1" style="left:30px;top:68px">1</span>
+<span class="nlm-pin" id="f2-p2" style="left:391px;top:110px">2</span>
+<span class="nlm-pin" id="f2-p3" style="left:254px;top:200px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>觸發語。「幫我做個網站」會告訴 Gemini Notebook 你要的是網站，而不是對話回答。</li>
+<li><b>2</b>描述：受眾、結構，以及點選後會發生什麼。這決定了版面。</li>
+<li><b>3</b>網站將依據的已選來源數量。</li>
+</ol>
+<figcaption>示意圖：帶有網站要求的對話框（放大顯示）。</figcaption>
+</figure>
+<h3>要求裡該寫什麼</h3>
+<p>
+            「幫我做個關於這份 PDF 的網站」這類模糊的要求，往往只會得到一個好看但沒什麼可點的摘要頁。寫明需要哪些部分，得到的才是工具。請覆蓋以下五點：
+          </p>
+<ul>
+<li><strong>受眾。</strong>「針對一年級學生」「針對只有五分鐘的客戶」「針對新員工」。</li>
+<li><strong>網站類型。</strong>時間軸、儀表板、追蹤表、解說頁、比較工具、課程頁面、常見問題。</li>
+<li><strong>各個部分。</strong>按順序列出，這樣結構才會符合你的預期。</li>
+<li><strong>互動。</strong>篩選器、分頁、點選展開的卡片、清單、附回饋的測驗、搜尋框。</li>
+<li><strong>來源規則。</strong>「只使用我的來源中的事實」和「註明每個事實來自哪個來源」。</li>
+</ul>
+<p>
+            如果你在多個筆記本中重複使用同樣的結構（每週一個課程頁面、每個專案一份客戶單頁），可以把要求儲存為範本。<a href="/zh-tw/features/prompts">NotebookTools 提示詞庫</a>讓你在對話框中輸入 <strong>/</strong> 就能插入儲存的提示詞，我們免費的 <a href="/zh-tw/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>裡還有更多可以改用的 Studio 提示詞。
+          </p>
+<h2 id="manage">開啟、分享、下載和刪除網站</h2>
+<p>
+            每個網站在 Studio 面板的條目上都有一個<strong>更多</strong>選單（三個點）。根據 Google 說明頁面，其中有四個操作：
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:340px">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-output" style="background:#f3f6fc"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg></span><div><div class="nlm-otitle">通往戰爭之路，1871–1914</div><div class="nlm-ometa">網站 · 4 個來源 · 2 分鐘前</div></div><span class="nlm-more" id="f3-more">⋮</span></div>
+<div class="nlm-panel solo" style="min-width:0;width:210px;margin-left:auto;padding:6px 0;border-radius:10px">
+<div class="nlm-source" id="f3-open" style="padding:0 16px">在新分頁中開啟</div>
+<div class="nlm-source" id="f3-share" style="padding:0 16px">分享</div>
+<div class="nlm-source" id="f3-download" style="padding:0 16px">下載</div>
+<div class="nlm-source" id="f3-delete" style="padding:0 16px">刪除</div>
+</div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">學習指南：一戰的起因</div><div class="nlm-ometa">報告 · 1 天前</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+<span class="nlm-pin" id="f3-p1" style="left:316px;top:64px">1</span>
+<span class="nlm-pin" id="f3-p2" style="left:82px;top:138px">2</span>
+<span class="nlm-pin" id="f3-p3" style="left:82px;top:174px">3</span>
+<span class="nlm-pin" id="f3-p4" style="left:82px;top:210px">4</span>
+<span class="nlm-pin" id="f3-p5" style="left:82px;top:246px">5</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Studio 中網站條目上的「更多」選單。</li>
+<li><b>2</b>在新分頁中開啟：全螢幕查看和使用網站。</li>
+<li><b>3</b>分享：為有權存取該筆記本的人取得連結。</li>
+<li><b>4</b>下載：把網站儲存為檔案，方便轉發。</li>
+<li><b>5</b>刪除：移除網站。已有的分享連結會失效。</li>
+</ol>
+<figcaption>示意圖：Studio 面板中網站的「更多」選單（放大顯示）。</figcaption>
+</figure>
+<h3>分享連結</h3>
+<p>
+            網站連結並不是一個獨立的網頁。<strong>任何開啟連結的人都需要擁有整個筆記本的存取權限</strong>，也就是說他們還能看到其中的來源。Google 說明頁面給出的步驟：
+          </p>
+<ol>
+<li>在 Studio 中，開啟網站的<strong>更多</strong>選單，選擇<strong>分享</strong>。</li>
+<li>確認筆記本本身已分享給分享對象，或設為<strong>知道連結的任何人</strong>。</li>
+<li>選擇<strong>複製內容連結</strong>（Copy link to artifact），再點選<strong>儲存</strong>，然後傳送連結。</li>
+</ol>
+<p>
+            「知道連結的任何人」這種公開分享需要普通（個人）Google 帳戶，而且你必須是筆記本的擁有者或編輯者。刪除網站或關閉其分享後，之前發出的所有連結都會失效。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-dialog" style="width:430px">
+<h5>分享「通往戰爭之路，1871–1914」</h5>
+<p class="nlm-sub">檢視者需要擁有筆記本「歷史 201：一戰的起因」的存取權限</p>
+<div class="nlm-person"><span class="nlm-avatar">M</span>你<span class="nlm-role">擁有者</span></div>
+<div class="nlm-person"><span class="nlm-avatar" style="background:#0b8043">S</span>study-group@gmail.com<span class="nlm-role">檢視者 ▾</span></div>
+<div class="nlm-field" id="f4-access" style="margin-top:12px"><span class="nlm-label">筆記本存取權限</span><div class="nlm-select">知道連結的任何人 <span>▾</span></div></div>
+<div class="nlm-dialog-actions"><span class="nlm-btn" id="f4-copy">複製內容連結</span><span class="nlm-btn primary" id="f4-save">儲存</span></div>
+</div>
+<span class="nlm-pin" id="f4-p1" style="left:-8px;top:52px">1</span>
+<span class="nlm-pin" id="f4-p2" style="left:-8px;top:255px">2</span>
+<span class="nlm-pin" id="f4-p3" style="left:158px;top:300px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>連結會在筆記本中開啟網站，因此檢視者也能看到來源。</li>
+<li><b>2</b>授予對方筆記本的存取權限，或設為「知道連結的任何人」（僅限個人帳戶）。</li>
+<li><b>3</b>複製內容連結，然後儲存。</li>
+</ol>
+<figcaption>示意圖：分享網站。標籤名稱依據 Google 說明頁面；實際對話框的版面配置可能不同。</figcaption>
+</figure>
+<h3>用下載代替分享</h3>
+<p>
+            如果筆記本中有任何私密內容（客戶檔案、訪談筆記、未發表的資料），請改為下載網站：點選<strong>更多</strong>，再點選<strong>下載</strong>，然後傳送檔案。對方能拿到網站，但進不了你的筆記本。在分享含有個人或客戶資料的筆記本之前，請先閱讀 <a href="/zh-tw/blog/notebooklm-privacy">NotebookLM 隱私</a>。
+          </p>
+<h3>修改網站</h3>
+<p>
+            Google 說明頁面沒有提到網站編輯器。要修改網站，就在同一個對話中提出，例如「更新網站：為每個國家加一個篩選器，並把測驗移到最後。」Gemini Notebook 會根據你的要求重新產生網站。請在 Studio 中刪除舊版本，以免分享錯。
+          </p>
+<h2 id="result">完成後的網站是什麼樣子</h2>
+<p>
+            每個網站都有自己的設計，是根據你的要求編寫的，而不是套用範本。範例筆記本的複習網站可能是這樣：時間軸、閃卡和測驗各佔一個分頁，四大起因有篩選標籤，點選可開啟事件卡片，還有核取方塊用來標記已複習的內容。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel">
+<div class="nlm-viewer" style="width:556px;min-width:0">
+<div class="nlm-viewer-head"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>通往戰爭之路，1871–1914<span class="nlm-spacer"></span><div class="nlm-chips"><span class="nlm-chip on">時間軸</span><span class="nlm-chip">字卡</span><span class="nlm-chip">測驗</span></div></div>
+<div class="nlm-viewer-body">
+<div class="nlm-chips" id="f5-filters" style="margin-bottom:16px"><span class="nlm-chip on">軍國主義</span><span class="nlm-chip on">同盟體系</span><span class="nlm-chip">帝國主義</span><span class="nlm-chip">民族主義</span></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:14px">
+<div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1882</span><div><div class="nlm-otitle">三國同盟</div><div class="nlm-ometa">同盟體系</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#ffdad6;font:500 11px 'Google Sans',sans-serif">1906</span><div><div class="nlm-otitle">無畏艦</div><div class="nlm-ometa">軍國主義</div></div></div>
+<div class="nlm-output" style="background:#e9eef6"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1907</span><div><div class="nlm-otitle">三國協約</div><div class="nlm-ometa">同盟體系</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#ffdad6;font:500 11px 'Google Sans',sans-serif">1912</span><div><div class="nlm-otitle">海軍軍備競賽</div><div class="nlm-ometa">軍國主義</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1914</span><div><div class="nlm-otitle">七月危機</div><div class="nlm-ometa">同盟體系</div></div></div>
+</div>
+<div>
+<div class="nlm-doc" id="f5-card" style="padding:18px 20px;border:1px solid #e8eaed;border-radius:14px">
+<h6 style="font-size:19px">1907 年：三國協約</h6>
+<div class="nlm-docmeta">同盟體系 · 第 12 章、第 9 講</div>
+<p>英國、法國和俄國化解分歧，聯合起來對抗三國同盟。歐洲從此分裂為兩大武裝集團。</p>
+<span class="nlm-h">為什麼重要</span>
+<p>一場區域性危機如今可能透過條約義務把所有大國都捲進來。</p>
+</div>
+<div class="nlm-source" id="f5-check" style="margin-top:12px"><span class="nlm-check"></span><span class="nlm-sname">我已複習這個事件</span></div>
+<div class="nlm-explain" style="margin-top:8px">你的進度：18 個事件中已複習 7 個</div>
+</div>
+</div>
+</div>
+</div>
+<span class="nlm-pin" id="f5-p1" style="left:530px;top:-8px">1</span>
+<span class="nlm-pin" id="f5-p2" style="left:-8px;top:79px">2</span>
+<span class="nlm-pin" id="f5-p3" style="left:518px;top:112px">3</span>
+<span class="nlm-pin" id="f5-p4" style="left:392px;top:426px">4</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>要求中指定的分頁：時間軸、閃卡和測驗集中在一個網站裡。</li>
+<li><b>2</b>按起因篩選，學生可以一次只學一個主題。</li>
+<li><b>3</b>點選開啟的事件卡片，註明內容出自哪些來源。</li>
+<li><b>4</b>核取方塊等輸入內容按人分別儲存；包括擁有者在內，其他有權存取的人都看不到。</li>
+</ol>
+<figcaption>示意圖：在新分頁中開啟的複習網站範例。實際產生的網站設計各不相同。</figcaption>
+</figure>
+<p>
+            同一網站的測驗分頁與 Studio 面板中的測驗用法相同，每答一題都會判斷對錯：
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-viewer" style="width:540px;min-width:0">
+<div class="nlm-viewer-head">通往戰爭之路，1871–1914<span class="nlm-spacer"></span><span class="nlm-chip">測驗 · 3 / 10</span></div>
+<div class="nlm-viewer-body">
+<div class="nlm-progress"><i style="width:30%"></i></div>
+<div class="nlm-quiz">
+<p class="nlm-q">1914 年 6 月的哪個事件引發了七月危機？</p>
+<div class="nlm-opt"><b>A</b>第一次摩洛哥危機</div>
+<div class="nlm-opt right"><b>B</b>法蘭茲·斐迪南大公在塞拉耶佛遇刺</div>
+<div class="nlm-opt wrong"><b>C</b>無畏艦下水</div>
+<div class="nlm-opt"><b>D</b>三國協約形成</div>
+<div class="nlm-explain"><b>正確答案：B。</b>1914 年 6 月 28 日的刺殺事件之後，奧匈帝國向塞爾維亞發出最後通牒（第 12 章）。</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>示意圖：範例網站的測驗部分，已回答一道題。</figcaption>
+</figure>
+<h2 id="use-cases">使用場景</h2>
+<ul>
+<li><strong>學習解說頁（學生）。</strong>把課堂筆記和閱讀材料變成複習網站，包含時間軸、術語表、閃卡和自測測驗。勾選已完成的主題，進度就會儲存在網站裡。更多學習流程見<a href="/zh-tw/students">學生頁面</a>。</li>
+<li><strong>課程和單元頁面（教師）。</strong>根據教學大綱、閱讀材料和投影片，為每個單元做一個頁面：學習目標、關鍵術語、例題解說和練習測驗。可以把筆記本分享給全班，也可以下載網站後發布檔案。更多思路見<a href="/zh-tw/teachers">教師頁面</a>。</li>
+<li><strong>客戶單頁（顧問）。</strong>把訪談筆記和研究資料變成一份互動摘要，包含發現、比較表和後續步驟。請下載它，而不要分享筆記本，這樣客戶就不會看到原始筆記。參見 <a href="/consultants">NotebookTools 顧問頁面</a>。</li>
+<li><strong>資料儀表板（分析師和管理者）。</strong>這是 Google 自己給出的例子：把每季銷售檔案變成可以探索業績的儀表板。可以要求按地區或季度篩選。</li>
+<li><strong>專案追蹤表（團隊）。</strong>根據專案簡介和會議記錄，產生一個包含任務、負責人、截止日期和核取方塊的追蹤表。每個人的勾選只為自己儲存，所以它更像個人清單，而不是共享的任務看板。</li>
+<li><strong>文獻地圖（研究人員）。</strong>做一個按方法或發現對論文分組的網站，每篇論文一張卡片，並可按年份篩選。</li>
+</ul>
+<h2 id="prompts">NotebookLM 網站範例提示詞</h2>
+<p>
+            把下面任意一條貼上到筆記本的對話框中，替換方括號裡的文字，然後傳送。
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">讀書</span>
+<h3 class="blog-prompt-card-title">複習時間軸</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">幫我做個網站，針對正在複習[主題]的學生。用互動時間軸按日期順序展示我的來源中的關鍵事件，按主題用顏色區分，並為每個主題提供篩選按鈕。點選事件會開啟一張卡片，說明發生了什麼、為什麼重要、出自哪個來源。每張卡片加一個核取方塊，用來標記已複習，並在頂部顯示進度計數。只使用我的來源中的資訊。</p>
+<p class="blog-prompt-note">適合：歷史、政治、文學，以及任何涉及日期的課程。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">讀書</span>
+<h3 class="blog-prompt-card-title">帶閃卡和測驗的解說頁</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">幫我做個網站，向初學者解說[主題]。使用三個分頁：學習（若干精簡部分，每部分配一個圖示或例子）、閃卡（20 張，正面是術語，背面是定義）和測驗（10 道選擇題，每次作答後顯示正確答案和一行解釋）。語言要簡單，並且只依據我的來源。</p>
+<p class="blog-prompt-note">適合：備考、自學、輔導。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">教學</span>
+<h3 class="blog-prompt-card-title">課程單元頁面</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">幫我做個網站，用於我的[學科]課程第[數字]週，針對[程度]學生。包含以下部分：學習目標、點選顯示定義的關鍵術語、兩道步驟逐一展開的例題、常見錯誤，以及一個 5 題練習測驗。最後加一份閱讀材料清單。只使用我的來源中的材料。</p>
+<p class="blog-prompt-note">適合：教師、培訓師、課程製作者。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">工作</span>
+<h3 class="blog-prompt-card-title">客戶單頁</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">幫我做個網站，為只有五分鐘時間的[客戶]總結這個專案。開頭用一句話標題說明主要發現。然後用卡片展示 4 個關鍵發現，每個都配上支撐數字，再給出一張我們考察過的方案比較表，以及 3 個建議的後續步驟。不要包含內部筆記、受訪者姓名或機密資料。每個數字都必須來自我的來源。</p>
+<p class="blog-prompt-note">適合：顧問、代理公司、自由工作者。請下載，不要分享筆記本。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">數據</span>
+<h3 class="blog-prompt-card-title">銷售或指標儀表板</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">幫我做個網站，作為[報告或時間段]的儀表板。用大方塊顯示總體數字，每個主要指標配一張圖表，並提供按[地區 / 產品 / 季度]的篩選器。在每張圖表下加一段精簡的「變化說明」。只使用我的來源中出現的資料，不要四捨五入或估算，缺少資料的地方寫「來源中沒有」。</p>
+<p class="blog-prompt-note">適合：每季回顧、董事會彙報、市場報告。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">專案</span>
+<h3 class="blog-prompt-card-title">專案追蹤表</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">幫我做個網站，追蹤這個專案的任務。列出我的來源中提到的每項任務、負責人和截止日期，按階段分組，每項任務配一個核取方塊，並提供按負責人篩選的功能。突出顯示未來兩週內到期的任務，並把會議記錄中的未決問題單獨列為一個部分。</p>
+<p class="blog-prompt-note">適合：專案簡介、會議記錄、計畫。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">研究</span>
+<h3 class="blog-prompt-card-title">文獻地圖</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">幫我做個網站，梳理這個筆記本中的論文。每篇論文一張卡片，包含作者、年份、方法、樣本和主要發現，並讓我可以按方法篩選、按年份排序。加一個部分，列出論文之間哪些觀點一致、哪些有分歧，每一點都註明論文名稱。不要新增我的來源中沒有的論文。</p>
+<p class="blog-prompt-note">適合：文獻回顧、論文章節、研究小組會議。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">編輯</span>
+<h3 class="blog-prompt-card-title">要求修改版本</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">更新你剛才做的網站。保留版面和顏色，但[加一個搜尋框 / 把測驗移到最後 / 把時間軸分成兩個時期 / 使用更大的文字]。修正這個錯誤：[哪裡錯了，來源是怎麼說的]。其他內容不要改動。</p>
+<p class="blog-prompt-note">在同一個對話中使用，檢查完第一版後立即傳送。</p>
+</article>
+</div>
+<h2 id="limits">開始前要了解的限制</h2>
+<ul>
+<li><strong>年齡和平台。</strong>網站功能開放給 18 歲以上使用者，僅限網頁版。Google 表示行動應用程式稍後會支援。</li>
+<li><strong>編輯權限。</strong>你需要能編輯筆記本，才能產生或刪除網站。</li>
+<li><strong>分享會暴露筆記本。</strong>分享的連結會給予筆記本的存取權限，包括其中的來源。如果這會造成問題，請下載網站。</li>
+<li><strong>用量上限。</strong>網站與對話和其他 Studio 內容共用同一份額度，每 5 小時重設一次，並設有每週上限。Google AI Plus、Pro 和 Ultra 額度更多。詳情見 <a href="/zh-tw/blog/notebooklm-usage-limits">NotebookLM 用量上限</a>和<a href="/zh-tw/blog/notebooklm-pricing-plans">方案價格</a>。</li>
+<li><strong>會有錯誤。</strong>網站可能會寫錯內容。分享之前，請對照來源核對姓名、日期和數據。</li>
+<li><strong>它只了解你的來源。</strong>網站根據選取的來源產生。如果筆記本是空的，Gemini Notebook 可能會提出先搜尋網頁；如果內容重要，請自己加入來源，這樣你才清楚它用了什麼。</li>
+</ul>
+<h2 id="fixes">常見問題與解決辦法</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>問題</th><th>可能原因</th><th>解決方法</th></tr>
+</thead>
+<tbody>
+<tr><td>對話用文字回答，沒有製作網站</td><td>要求中沒有明確說要網站，或該功能尚未向你的帳戶推出</td><td>以「幫我做個網站」作為訊息開頭。確認你使用的是網頁版和成人帳戶。</td></tr>
+<tr><td>應用程式中不可用</td><td>網站功能目前僅限網頁版</td><td>在電腦瀏覽器中使用 notebook.google.com。</td></tr>
+<tr><td>網站好看，但沒什麼可點的</td><td>要求太模糊</td><td>寫明你想要的部分、篩選器、分頁和測驗，參考上面的提示詞。</td></tr>
+<tr><td>事實錯誤或憑空編造</td><td>AI 出錯，或選取了不相關的來源</td><td>取消勾選無關來源，加上「只使用我的來源」，並要求修改版本來修正具體錯誤。</td></tr>
+<tr><td>對方打不開連結</td><td>筆記本沒有分享給對方</td><td>把筆記本分享給對方，或設為「知道連結的任何人」，然後重新複製連結。</td></tr>
+<tr><td>舊連結失效</td><td>網站已被刪除，或其分享已關閉</td><td>重新分享目前版本，並傳送新連結。</td></tr>
+<tr><td>無法公開分享</td><td>使用的是工作或學校帳戶，或者你只是檢視者</td><td>使用個人帳戶，並且是筆記本的擁有者或編輯者；或下載網站後傳送檔案。</td></tr>
+<tr><td>限額提示</td><td>使用額度已用完</td><td>等待重設；寫好一條詳細的要求，而不要反覆重試。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="faq">常見問題</h2>
+<h3>如何在 NotebookLM 中製作互動網站？</h3>
+<p>在網頁版中開啟一個含有來源的筆記本，在對話中輸入「幫我做個網站」，並描述你想要的內容，例如時間軸、儀表板或學習解說頁。Gemini Notebook 會根據選取的來源產生網站，並儲存在 Studio 面板中，你可以在那裡用新分頁開啟它。</p>
+<h3>誰可以使用 NotebookLM 互動網站？</h3>
+<p>18 歲以上的 Gemini Notebook 使用者，包括 Google Workspace 訂閱者，需使用網頁版。Google 於 2026 年 11 月 16 日推出該功能，並表示稍後會在行動應用程式推出。你需要擁有筆記本的編輯權限才能產生網站。</p>
+<h3>可以編輯 Gemini Notebook 製作的網站嗎？</h3>
+<p>網站本身沒有編輯器。要修改它，請在同一個對話中描述要改的地方，Gemini Notebook 會重新產生網站。在 Studio 中檢查新版本，並刪除不需要的舊版本。</p>
+<h3>如何分享 NotebookLM 網站？</h3>
+<p>在 Studio 面板中，開啟網站的「更多」選單並選擇「分享」。確認筆記本已分享給對方，或設為「知道連結的任何人」，然後選擇「複製內容連結」並儲存。公開連結需要個人 Google 帳戶，以及擁有者或編輯者權限。</p>
+<h3>分享網站時，別人能看到我的來源嗎？</h3>
+<p>能。檢視者需要擁有整個筆記本的存取權限才能開啟分享的網站，所以能看到其中的來源。如果筆記本中有私密材料，請從「更多」選單下載網站，改為傳送檔案。</p>
+<h3>別人能看到我在共享網站中輸入的內容嗎？</h3>
+<p>不能。網站會分別儲存每個人的選擇和輸入，例如核取方塊、筆記和文字框；包括筆記本擁有者在內的其他使用者都看不到。</p>
+<h3>NotebookLM 網站免費嗎？</h3>
+<p>免費。網站是 Gemini Notebook 的一部分，會計入用量上限，限額每 5 小時重設一次，並設有每週上限。付費的 Google AI 方案額度更大。</p>
+<h3>可以在手機上製作 NotebookLM 網站嗎？</h3>
+<p>暫時不行。網站功能目前可在網頁版使用。Google 已表示該功能將在行動應用程式推出。</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="可在 Chrome Web Store 取得" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            更多：<a href="/zh-tw/blog/notebooklm-slide-deck-guide">簡報指南</a> · <a href="/zh-tw/blog/notebooklm-infographic-guide">資訊圖表指南</a> · <a href="/zh-tw/blog/notebooklm-updates">NotebookLM 更新</a> · <a href="/zh-tw/blog/notebooklm-usage-limits">用量上限</a> · <a href="/zh-tw/blog/category/tutorials">教學</a> · <a href="/zh-tw/blog">全部部落格文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安裝 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一鍵匯入 NotebookLM</h2>
+<p>免費的 Chrome 擴充功能。把 YouTube、網頁、X 貼文和畫線重點匯入你的筆記本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 觀看頁按鈕</li>
+<li>右鍵點選任何畫線重點</li>
+<li>使用你的 Google 登入</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="可在 Chrome Web Store 取得" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免費 · 不需額外帳號</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>專為 NotebookLM 打造的 Chrome 擴充功能。更快匯入、整理每本筆記本，讓你的研究事半功倍。免費開始，Pro 終身使用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>產品</h2>
+            <a href="/zh-tw/features">功能</a>
+            <a href="/zh-tw/students">給學生</a>
+            <a href="/zh-tw/teachers">給教師</a>
+            <a href="/zh-tw/researchers">給研究人員</a>
+            <a href="/zh-tw/creators">給內容創作者</a>
+            <a href="/zh-tw/#how-it-works">運作方式</a>
+            <a href="/zh-tw/#pricing">價格</a>
+            <a href="/zh-tw/#install">安裝</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>資源</h2>
+            <a href="/zh-tw/blog">部落格</a>
+            <a href="/zh-tw/blog/what-is-notebooklm">什麼是 NotebookLM？</a>
+            <a href="/zh-tw/blog/best-notebooklm-prompts">NotebookLM 提示詞</a>
+            <a href="/zh-tw/notebooklm-slide-styles">簡報風格</a>
+            <a href="/zh-tw/blog/notebooklm-tutorial-beginners">新手教學</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免費工具</h2>
+            <a href="/zh-tw/edit-notebooklm-slides">編輯 NotebookLM 簡報 (PPTX)</a>
+            <a href="/zh-tw/tools/split-pdf-for-notebooklm">為 NotebookLM 分割 PDF</a>
+            <a href="/zh-tw/tools/merge-pdf">合併 PDF</a>
+            <a href="/zh-tw/tools/pdf-to-text">PDF 轉文字</a>
+            <a href="/zh-tw/tools/image-to-text-ocr">圖片轉文字 (OCR)</a>
+            <a href="/zh-tw/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>
+            <a href="/zh-tw/tools">全部 13 款免費工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh-tw/support">支援</a>
+            <a href="/zh-tw/privacy">隱私權政策</a>
+            <a href="/terms">服務條款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的獨立工具，與 Google 無任何關聯。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh-tw.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

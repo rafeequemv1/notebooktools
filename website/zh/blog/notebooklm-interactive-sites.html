@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 互动网站：制作、分享与提示词指南（2026）</title>
+    <meta name="description" content="如何在 NotebookLM (Gemini Notebook) 中制作互动网站：“给我做个网站”提示词、网站出现的位置、分享和下载规则、限制、使用场景，以及 8 条可直接复制的提示词。">
+    <meta name="keywords" content="notebooklm 互动网站, notebooklm 制作网站, gemini notebook 网站, notebooklm 给我做个网站, notebooklm 网站, gemini notebook 互动网站">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-interactive-sites">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-interactive-sites.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="NotebookLM 互动网站：制作、分享与提示词指南（2026）">
+    <meta property="og:description" content="如何在 NotebookLM (Gemini Notebook) 中制作互动网站：“给我做个网站”提示词、网站出现的位置、分享和下载规则、限制、使用场景，以及 8 条可直接复制的提示词。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/notebooklm-interactive-sites">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 互动网站：制作、分享与提示词指南（2026）">
+    <meta name="twitter:description" content="如何在 NotebookLM (Gemini Notebook) 中制作互动网站：“给我做个网站”提示词、网站出现的位置、分享和下载规则、限制、使用场景，以及 8 条可直接复制的提示词。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM 互动网站：如何制作、分享和写提示词（2026）",
+          "description": "如何在 NotebookLM (Gemini Notebook) 中制作互动网站：“给我做个网站”提示词、网站出现的位置、分享和下载规则、限制、使用场景，以及 8 条可直接复制的提示词。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/notebooklm-interactive-sites",
+          "inLanguage": "zh-Hans"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教程",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM 互动网站",
+              "item": "https://www.notebooktools.com/zh/blog/notebooklm-interactive-sites"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "如何在 NotebookLM 中制作互动网站？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在网页版中打开一个含有来源的笔记本，在对话中输入“给我做个网站”，并描述你想要的内容，例如时间线、仪表盘或学习讲解页。Gemini Notebook 会根据选中的来源生成网站，并保存在 Studio 面板中，你可以在那里用新标签页打开它。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "谁可以使用 NotebookLM 互动网站？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "18 岁及以上的 Gemini Notebook 用户，包括 Google Workspace 订阅者，需使用网页版。Google 于 2026 年 11 月 16 日推出该功能，并表示稍后会登陆移动应用。你需要拥有笔记本的编辑权限才能生成网站。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以编辑 Gemini Notebook 制作的网站吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "网站本身没有编辑器。要修改它，请在同一个对话中描述要改的地方，Gemini Notebook 会重新生成网站。在 Studio 中检查新版本，并删除不需要的旧版本。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何分享 NotebookLM 网站？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在 Studio 面板中，打开网站的“更多”菜单并选择“分享”。确认笔记本已分享给对方，或设为“知道链接的任何人”，然后选择“复制内容链接”并保存。公开链接需要个人 Google 账号，以及所有者或编辑者权限。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "分享网站时，别人能看到我的来源吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "能。查看者需要拥有整个笔记本的访问权限才能打开分享的网站，所以能看到其中的来源。如果笔记本中有私密材料，请从“更多”菜单下载网站，改为发送文件。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "别人能看到我在共享网站中输入的内容吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不能。网站会分别保存每个人的选择和输入，例如复选框、笔记和文本框；包括笔记本所有者在内的其他用户都看不到。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 网站免费吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "免费。网站是 Gemini Notebook 的一部分，会计入使用限额，限额每 5 小时刷新一次，并设有每周上限。付费的 Google AI 套餐额度更大。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以在手机上制作 NotebookLM 网站吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "暂时不行。网站功能目前可在网页版使用。Google 已表示该功能将登陆移动应用。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/zh/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">编辑器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>幻灯片编辑器</strong><small>将 PDF 幻灯片转为可编辑的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>信息图编辑器</strong><small>修改文字、移动卡片和图标、下载 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">适用人群<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学习指南、抽认卡和复习播客</small></span></a>
+              <a class="nav-menu-item" href="/zh/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教师</strong><small>教案、测验和课堂材料</small></span></a>
+              <a class="nav-menu-item" href="/zh/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人员</strong><small>文献综述与井然有序的来源管理</small></span></a>
+              <a class="nav-menu-item" href="/zh/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>内容创作者</strong><small>调研、脚本、帖子和轮播图</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律师</strong><small>案卷、合同与法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>咨询顾问</strong><small>客户调研、访谈与演示文稿</small></span></a>
+            </div>
+          </div>
+          <a href="/zh/#pricing">价格</a>
+          <a href="/zh/blog" aria-current="page">博客</a>
+          <a href="/zh/tools">免费工具</a>
+          <a href="/zh/support">支持</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ZH</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-interactive-sites" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-interactive-sites" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-interactive-sites" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-interactive-sites" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-interactive-sites" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>添加到 Chrome — 免费</a>
+            <a class="button button-ghost" href="/zh/#pricing">获取 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="面包屑导航" class="blog-breadcrumb">
+<a href="/zh/blog">博客</a>
+<span aria-hidden="true">/</span>
+<a href="/zh/blog/category/tutorials">教程</a>
+<span aria-hidden="true">/</span>
+<span>NotebookLM 互动网站</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">教程</span>
+<h1>NotebookLM 互动网站：如何制作、分享和写提示词（2026）</h1>
+<div class="blog-article-byline">
+<span>更新于 <time datetime="2026-12-17">2026 年 12 月 17 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>阅读约 12 分钟</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="NotebookLM 互动网站：如何制作、分享和写提示词" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-interactive-sites.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">简短回答</p>
+<p><strong>要在 NotebookLM（现称 Gemini Notebook）中制作互动网站，请打开一个含有来源的笔记本，在对话中输入“给我做个网站”（make me a site），再说明网站要做什么。</strong>Gemini Notebook 会根据你的来源生成一个可点击的网页，例如时间线、仪表盘、跟踪表，或带有闪卡和测验的学习讲解页，并保存在 Studio 面板中。你可以在那里用新标签页打开它、分享链接、下载或删除。该功能于 2026 年 11 月 16 日在网页版推出，面向 18 岁及以上用户，包括 Google Workspace 账号；移动应用稍后才会支持。</p>
+</div>
+<h2 id="what-is">什么是 NotebookLM 互动网站</h2>
+<p>
+            互动网站是 Gemini Notebook 根据笔记本中的来源为你编写的小型网页。<a href="/zh/blog/notebooklm-infographic-guide">信息图</a>和<a href="/zh/blog/notebooklm-slide-deck-guide">演示文稿</a>都是图片，而网站里有可以点击的东西：标签页、筛选器、可展开的卡片、复选框、测验和图表。Google 在公告中给出了三类例子：用于备考的可视化讲解（互动元素周期表或历史时间线）、用于探索数据的仪表盘（季度销售业绩），以及用于管理任务和截止日期的项目跟踪表。
+          </p>
+<p>
+            网站并不是通过 Studio 中带固定选项的按钮来选择的。你要在对话中提出要求，由你的描述决定版式和功能，所以提示词在这里比在任何其他输出中都更重要。完成的网站与笔记本的其他 Studio 内容存放在一起，和音频概览、报告、闪卡、测验并列。
+          </p>
+<p>
+            网站功能于 2026 年 11 月推出；完整时间线见我们的 <a href="/zh/blog/notebooklm-updates">NotebookLM 更新</a>日志。
+          </p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">让 NotebookLM 发挥更大作用</p>
+<p>NotebookTools 是一款适用于 NotebookLM（Gemini Notebook）的免费 Chrome 扩展。一键导入 YouTube、网页和 AI 对话，在一张表格中管理所有笔记本，并把回答保存为整洁的 PDF 或 Word 文件。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免费添加到 Chrome</a>
+<a class="post-cta-link" href="/zh/features">查看全部功能 →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="key-facts">要点</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>简介</th><td>根据笔记本来源生成的互动网页（讲解页、仪表盘、跟踪表、学习工具）</td></tr>
+<tr><th>如何开始</th><td>在笔记本对话中输入“给我做个网站”并加上描述</td></tr>
+<tr><th>出现位置</th><td>Studio 面板，与笔记本的其他生成内容在一起</td></tr>
+<tr><th>推出时间</th><td>2026 年 11 月 16 日，正在全球逐步推出</td></tr>
+<tr><th>谁可以使用</th><td>18 岁及以上用户，包括 Google Workspace 订阅者；你需要拥有笔记本的编辑权限</td></tr>
+<tr><th>平台</th><td>网页版 (notebook.google.com)。Google 表示移动应用“即将推出”</td></tr>
+<tr><th>操作</th><td>在新标签页中打开、分享、下载、删除（在 Studio 的“更多”菜单中）</td></tr>
+<tr><th>分享</th><td>查看者需要拥有整个笔记本的访问权限；公开链接需要普通（个人）Google 账号</td></tr>
+<tr><th>你输入的内容</th><td>网站会按人分别保存选择、复选框、笔记和文本框内容；包括所有者在内的其他用户都看不到你的内容</td></tr>
+<tr><th>费用</th><td>包含在 Gemini Notebook 中，受使用限额约束，限额每 5 小时刷新一次，并设有每周上限；付费的 Google AI 套餐额度更多</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="where">网站在笔记本中的位置</h2>
+<p>
+            一切都在常规的三栏笔记本中完成。你在中间的<strong>对话</strong>面板写下要求，完成的网站出现在右侧的 <strong>Studio</strong> 面板。左侧的<strong>来源</strong>面板决定网站依据什么生成：只有勾选的来源才算数，所以提出要求之前，先取消勾选不相关的内容。
+          </p>
+<p>
+            本指南通篇使用的例子是一个关于第一次世界大战起因的历史笔记本，里面有一章教科书、一段讲座视频、一篇百科文章和学生自己的笔记。目标是做一个复习网站：一条从 1871 年到 1914 年的可点击时间线，配上闪卡和一个小测验。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-rel" style="display:inline-block;zoom:.74">
+<div class="nlm-app" style="min-width:0;width:750px">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">历史 201：一战的起因</span><span class="nlm-spacer"></span><span class="nlm-btn"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>分享</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols" style="grid-template-columns:190px minmax(0,1fr) 270px">
+<div class="nlm-panel" id="f1-sources">
+<div class="nlm-panel-head">来源</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ 添加</span><span class="nlm-btn">发现</span></div>
+<div class="nlm-source"><span class="nlm-sname">选择所有来源</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">第 12 章阅读材料.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">第 9 讲视频</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">七月危机文章</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">MAIN 起因笔记</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">论文要求.pdf</span><span class="nlm-check off"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">对话</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user" id="f1-prompt">给我做个网站：一条关于一战起因的互动时间线，1871–1914 年，配上闪卡和一个 10 题测验。</div>
+<div class="nlm-msg ai"><p>好的。我正在根据你选中的 4 个来源制作复习网站：一条按四大 MAIN 起因分组的可点击时间线、一组闪卡和一个测验<span class="nlm-cite">1</span> <span class="nlm-cite">2</span>。制作期间你可以继续工作，完成后它会出现在 Studio 中。</p></div>
+<div class="nlm-input">开始输入…<span style="flex:1"></span><span class="nlm-count">4 个来源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>音频概览</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>视频概览</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>思维导图</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>报告</div>
+<div class="nlm-tile flash"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="12" rx="2" width="14" x="3" y="7"></rect><path d="M7 7V5h12a2 2 0 0 1 2 2v10h-4"></path></svg></span>抽认卡</div>
+<div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"></path></svg></span>测验</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output busy" id="f1-site"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg></span><div><div class="nlm-otitle">通往战争之路，1871–1914</div><div class="nlm-ometa">网站 · 4 个来源</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">学习指南：一战的起因</div><div class="nlm-ometa">报告 · 1 天前</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+<span class="nlm-pin" id="f1-p1" style="left:90px;top:67px">1</span>
+<span class="nlm-pin" id="f1-p2" style="left:235px;top:105px">2</span>
+<span class="nlm-pin" id="f1-p3" style="left:471px;top:310px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>来源：只使用勾选的来源。论文要求未勾选，因此不会出现在网站中。</li>
+<li><b>2</b>对话：“给我做个网站”的要求，并描述要做什么。</li>
+<li><b>3</b>Studio：网站在生成时会显示在这里，完成后可从列表中打开。</li>
+</ol>
+<figcaption>示意图：一个 Gemini Notebook 笔记本，包含来源、对话中的网站要求，以及 Studio 中正在生成的网站。图为简化绘制，并非截图。</figcaption>
+</figure>
+<h2 id="how-to">如何在 NotebookLM 中制作互动网站：分步说明</h2>
+<ol>
+<li>在电脑上访问 notebook.google.com，<strong>打开或新建一个笔记本</strong>。你需要拥有笔记本的编辑权限；查看者无法生成网站。</li>
+<li><strong>添加并选择来源。</strong>上传 PDF、粘贴链接，或添加 YouTube 视频、文档和笔记。取消勾选网站不该使用的内容。如果你要从许多网页收集来源，免费的 <a href="/zh/features/bulk-import">NotebookTools 批量导入</a>可以一次添加所有打开的标签页或一个播放列表。</li>
+<li><strong>在对话中输入要求。</strong>以“给我做个网站”开头，说明给谁用、需要哪些部分、哪些内容要能点击。<a href="#prompts">下面的提示词</a>展示了写到什么程度才有效。</li>
+<li><strong>等待生成。</strong>生成可能需要一段时间；期间你可以继续在笔记本中工作。</li>
+<li><strong>从 Studio 打开。</strong>点击 Studio 面板中的网站即可查看，或在<strong>更多</strong>菜单中选择<strong>在新标签页中打开</strong>，全屏查看。</li>
+<li><strong>对照来源检查。</strong>分享之前，点开每个部分，做一遍测验，并把事实和数据与原文核对。</li>
+<li><strong>分享、下载或要求新版本。</strong>用“更多”菜单分享链接或下载网站，或在对话中描述要改的地方，生成更新后的网站。</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:420px">
+<div class="nlm-panel-head">对话</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user" id="f2-prompt"><b>给我做个网站</b>，面向正在复习一战起因的历史专业一年级学生。时间线覆盖 1871–1914 年，按起因用颜色区分。点击事件可以查看发生了什么、为什么重要。</div>
+<div class="nlm-input" id="f2-input">随便问…<span style="flex:1"></span><span class="nlm-count" id="f2-count">4 个来源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-ring" id="f2-r1" style="left:57px;top:66px;width:122px;height:30px"></span>
+<span class="nlm-pin" id="f2-p1" style="left:30px;top:68px">1</span>
+<span class="nlm-pin" id="f2-p2" style="left:391px;top:110px">2</span>
+<span class="nlm-pin" id="f2-p3" style="left:254px;top:200px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>触发语。“给我做个网站”会告诉 Gemini Notebook 你要的是网站，而不是对话回答。</li>
+<li><b>2</b>描述：受众、结构，以及点击后会发生什么。这决定了版式。</li>
+<li><b>3</b>网站将依据的已选来源数量。</li>
+</ol>
+<figcaption>示意图：带有网站要求的对话框（放大显示）。</figcaption>
+</figure>
+<h3>要求里该写什么</h3>
+<p>
+            “给我做个关于这份 PDF 的网站”这类模糊的要求，往往只会得到一个好看但没什么可点的摘要页。写明需要哪些部分，得到的才是工具。请覆盖以下五点：
+          </p>
+<ul>
+<li><strong>受众。</strong>“面向一年级学生”“面向只有五分钟的客户”“面向新员工”。</li>
+<li><strong>网站类型。</strong>时间线、仪表盘、跟踪表、讲解页、对比工具、课程页面、常见问题。</li>
+<li><strong>各个部分。</strong>按顺序列出，这样结构才会符合你的预期。</li>
+<li><strong>互动。</strong>筛选器、标签页、点击展开的卡片、清单、带反馈的测验、搜索框。</li>
+<li><strong>来源规则。</strong>“只使用我的来源中的事实”和“注明每个事实来自哪个来源”。</li>
+</ul>
+<p>
+            如果你在多个笔记本中重复使用同样的结构（每周一个课程页面、每个项目一份客户单页），可以把要求保存为模板。<a href="/zh/features/prompts">NotebookTools 提示词库</a>让你在对话框中输入 <strong>/</strong> 就能插入保存的提示词，我们免费的 <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>里还有更多可以改用的 Studio 提示词。
+          </p>
+<h2 id="manage">打开、分享、下载和删除网站</h2>
+<p>
+            每个网站在 Studio 面板的条目上都有一个<strong>更多</strong>菜单（三个点）。根据 Google 帮助页面，其中有四个操作：
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:340px">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-output" style="background:#f3f6fc"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg></span><div><div class="nlm-otitle">通往战争之路，1871–1914</div><div class="nlm-ometa">网站 · 4 个来源 · 2 分钟前</div></div><span class="nlm-more" id="f3-more">⋮</span></div>
+<div class="nlm-panel solo" style="min-width:0;width:210px;margin-left:auto;padding:6px 0;border-radius:10px">
+<div class="nlm-source" id="f3-open" style="padding:0 16px">在新标签页中打开</div>
+<div class="nlm-source" id="f3-share" style="padding:0 16px">分享</div>
+<div class="nlm-source" id="f3-download" style="padding:0 16px">下载</div>
+<div class="nlm-source" id="f3-delete" style="padding:0 16px">删除</div>
+</div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">学习指南：一战的起因</div><div class="nlm-ometa">报告 · 1 天前</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+<span class="nlm-pin" id="f3-p1" style="left:316px;top:64px">1</span>
+<span class="nlm-pin" id="f3-p2" style="left:82px;top:138px">2</span>
+<span class="nlm-pin" id="f3-p3" style="left:82px;top:174px">3</span>
+<span class="nlm-pin" id="f3-p4" style="left:82px;top:210px">4</span>
+<span class="nlm-pin" id="f3-p5" style="left:82px;top:246px">5</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Studio 中网站条目上的“更多”菜单。</li>
+<li><b>2</b>在新标签页中打开：全屏查看和使用网站。</li>
+<li><b>3</b>分享：为有权访问该笔记本的人获取链接。</li>
+<li><b>4</b>下载：把网站保存为文件，方便转发。</li>
+<li><b>5</b>删除：移除网站。已有的分享链接会失效。</li>
+</ol>
+<figcaption>示意图：Studio 面板中网站的“更多”菜单（放大显示）。</figcaption>
+</figure>
+<h3>分享链接</h3>
+<p>
+            网站链接并不是一个独立的网页。<strong>任何打开链接的人都需要拥有整个笔记本的访问权限</strong>，也就是说他们还能看到其中的来源。Google 帮助页面给出的步骤：
+          </p>
+<ol>
+<li>在 Studio 中，打开网站的<strong>更多</strong>菜单，选择<strong>分享</strong>。</li>
+<li>确认笔记本本身已分享给目标对象，或设为<strong>知道链接的任何人</strong>。</li>
+<li>选择<strong>复制内容链接</strong>（Copy link to artifact），再点击<strong>保存</strong>，然后发送链接。</li>
+</ol>
+<p>
+            “知道链接的任何人”这种公开分享需要普通（个人）Google 账号，而且你必须是笔记本的所有者或编辑者。删除网站或关闭其分享后，之前发出的所有链接都会失效。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-dialog" style="width:430px">
+<h5>分享“通往战争之路，1871–1914”</h5>
+<p class="nlm-sub">查看者需要拥有笔记本“历史 201：一战的起因”的访问权限</p>
+<div class="nlm-person"><span class="nlm-avatar">M</span>你<span class="nlm-role">所有者</span></div>
+<div class="nlm-person"><span class="nlm-avatar" style="background:#0b8043">S</span>study-group@gmail.com<span class="nlm-role">查看者 ▾</span></div>
+<div class="nlm-field" id="f4-access" style="margin-top:12px"><span class="nlm-label">笔记本访问权限</span><div class="nlm-select">知道链接的任何人 <span>▾</span></div></div>
+<div class="nlm-dialog-actions"><span class="nlm-btn" id="f4-copy">复制内容链接</span><span class="nlm-btn primary" id="f4-save">保存</span></div>
+</div>
+<span class="nlm-pin" id="f4-p1" style="left:-8px;top:52px">1</span>
+<span class="nlm-pin" id="f4-p2" style="left:-8px;top:255px">2</span>
+<span class="nlm-pin" id="f4-p3" style="left:158px;top:300px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>链接会在笔记本中打开网站，因此查看者也能看到来源。</li>
+<li><b>2</b>授予对方笔记本的访问权限，或设为“知道链接的任何人”（仅限个人账号）。</li>
+<li><b>3</b>复制内容链接，然后保存。</li>
+</ol>
+<figcaption>示意图：分享网站。标签名称依据 Google 帮助页面；实际对话框的布局可能不同。</figcaption>
+</figure>
+<h3>用下载代替分享</h3>
+<p>
+            如果笔记本中有任何私密内容（客户文件、访谈笔记、未发表的数据），请改为下载网站：点击<strong>更多</strong>，再点击<strong>下载</strong>，然后发送文件。对方能拿到网站，但进不了你的笔记本。在分享含有个人或客户数据的笔记本之前，请先阅读 <a href="/zh/blog/notebooklm-privacy">NotebookLM 隐私</a>。
+          </p>
+<h3>修改网站</h3>
+<p>
+            Google 帮助页面没有提到网站编辑器。要修改网站，就在同一个对话中提出，例如“更新网站：为每个国家加一个筛选器，并把测验移到最后。”Gemini Notebook 会根据你的要求重新生成网站。请在 Studio 中删除旧版本，以免分享错。
+          </p>
+<h2 id="result">完成后的网站是什么样子</h2>
+<p>
+            每个网站都有自己的设计，是根据你的要求编写的，而不是套用模板。示例笔记本的复习网站可能是这样：时间线、闪卡和测验各占一个标签页，四大起因有筛选标签，点击可打开事件卡片，还有复选框用来标记已复习的内容。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel">
+<div class="nlm-viewer" style="width:556px;min-width:0">
+<div class="nlm-viewer-head"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>通往战争之路，1871–1914<span class="nlm-spacer"></span><div class="nlm-chips"><span class="nlm-chip on">时间线</span><span class="nlm-chip">抽认卡</span><span class="nlm-chip">测验</span></div></div>
+<div class="nlm-viewer-body">
+<div class="nlm-chips" id="f5-filters" style="margin-bottom:16px"><span class="nlm-chip on">军国主义</span><span class="nlm-chip on">同盟体系</span><span class="nlm-chip">帝国主义</span><span class="nlm-chip">民族主义</span></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:14px">
+<div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1882</span><div><div class="nlm-otitle">三国同盟</div><div class="nlm-ometa">同盟体系</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#ffdad6;font:500 11px 'Google Sans',sans-serif">1906</span><div><div class="nlm-otitle">无畏舰</div><div class="nlm-ometa">军国主义</div></div></div>
+<div class="nlm-output" style="background:#e9eef6"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1907</span><div><div class="nlm-otitle">三国协约</div><div class="nlm-ometa">同盟体系</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#ffdad6;font:500 11px 'Google Sans',sans-serif">1912</span><div><div class="nlm-otitle">海军军备竞赛</div><div class="nlm-ometa">军国主义</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1914</span><div><div class="nlm-otitle">七月危机</div><div class="nlm-ometa">同盟体系</div></div></div>
+</div>
+<div>
+<div class="nlm-doc" id="f5-card" style="padding:18px 20px;border:1px solid #e8eaed;border-radius:14px">
+<h6 style="font-size:19px">1907 年：三国协约</h6>
+<div class="nlm-docmeta">同盟体系 · 第 12 章、第 9 讲</div>
+<p>英国、法国和俄国化解分歧，联合起来对抗三国同盟。欧洲从此分裂为两大武装集团。</p>
+<span class="nlm-h">为什么重要</span>
+<p>一场局部危机如今可能通过条约义务把所有大国都卷进来。</p>
+</div>
+<div class="nlm-source" id="f5-check" style="margin-top:12px"><span class="nlm-check"></span><span class="nlm-sname">我已复习这个事件</span></div>
+<div class="nlm-explain" style="margin-top:8px">你的进度：18 个事件中已复习 7 个</div>
+</div>
+</div>
+</div>
+</div>
+<span class="nlm-pin" id="f5-p1" style="left:530px;top:-8px">1</span>
+<span class="nlm-pin" id="f5-p2" style="left:-8px;top:79px">2</span>
+<span class="nlm-pin" id="f5-p3" style="left:518px;top:112px">3</span>
+<span class="nlm-pin" id="f5-p4" style="left:392px;top:426px">4</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>要求中指定的标签页：时间线、闪卡和测验集中在一个网站里。</li>
+<li><b>2</b>按起因筛选，学生可以一次只学一个主题。</li>
+<li><b>3</b>点击打开的事件卡片，注明内容出自哪些来源。</li>
+<li><b>4</b>复选框等输入内容按人分别保存；包括所有者在内，其他有权访问的人都看不到。</li>
+</ol>
+<figcaption>示意图：在新标签页中打开的复习网站示例。实际生成的网站设计各不相同。</figcaption>
+</figure>
+<p>
+            同一网站的测验标签页与 Studio 面板中的测验用法相同，每答一题都会判断对错：
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-viewer" style="width:540px;min-width:0">
+<div class="nlm-viewer-head">通往战争之路，1871–1914<span class="nlm-spacer"></span><span class="nlm-chip">测验 · 3 / 10</span></div>
+<div class="nlm-viewer-body">
+<div class="nlm-progress"><i style="width:30%"></i></div>
+<div class="nlm-quiz">
+<p class="nlm-q">1914 年 6 月的哪个事件引发了七月危机？</p>
+<div class="nlm-opt"><b>A</b>第一次摩洛哥危机</div>
+<div class="nlm-opt right"><b>B</b>弗朗茨·斐迪南大公在萨拉热窝遇刺</div>
+<div class="nlm-opt wrong"><b>C</b>无畏舰下水</div>
+<div class="nlm-opt"><b>D</b>三国协约形成</div>
+<div class="nlm-explain"><b>正确答案：B。</b>1914 年 6 月 28 日的刺杀事件之后，奥匈帝国向塞尔维亚发出最后通牒（第 12 章）。</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>示意图：示例网站的测验部分，已回答一道题。</figcaption>
+</figure>
+<h2 id="use-cases">使用场景</h2>
+<ul>
+<li><strong>学习讲解页（学生）。</strong>把课堂笔记和阅读材料变成复习网站，包含时间线、术语表、闪卡和自测测验。勾选已完成的主题，进度就会保存在网站里。更多学习流程见<a href="/zh/students">学生页面</a>。</li>
+<li><strong>课程和单元页面（教师）。</strong>根据教学大纲、阅读材料和幻灯片，为每个单元做一个页面：学习目标、关键术语、例题讲解和练习测验。可以把笔记本分享给全班，也可以下载网站后发布文件。更多思路见<a href="/zh/teachers">教师页面</a>。</li>
+<li><strong>客户单页（顾问）。</strong>把访谈笔记和研究资料变成一份互动摘要，包含发现、对比表和后续步骤。请下载它，而不要分享笔记本，这样客户就不会看到原始笔记。参见 <a href="/consultants">NotebookTools 顾问页面</a>。</li>
+<li><strong>数据仪表盘（分析师和管理者）。</strong>这是 Google 自己给出的例子：把季度销售文件变成可以探索业绩的仪表盘。可以要求按地区或季度筛选。</li>
+<li><strong>项目跟踪表（团队）。</strong>根据项目简介和会议记录，生成一个包含任务、负责人、截止日期和复选框的跟踪表。每个人的勾选只为自己保存，所以它更像个人清单，而不是共享的任务看板。</li>
+<li><strong>文献地图（研究人员）。</strong>做一个按方法或发现对论文分组的网站，每篇论文一张卡片，并可按年份筛选。</li>
+</ul>
+<h2 id="prompts">NotebookLM 网站示例提示词</h2>
+<p>
+            把下面任意一条粘贴到笔记本的对话框中，替换方括号里的文字，然后发送。
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">学习</span>
+<h3 class="blog-prompt-card-title">复习时间线</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">给我做个网站，面向正在复习[主题]的学生。用互动时间线按日期顺序展示我的来源中的关键事件，按主题用颜色区分，并为每个主题提供筛选按钮。点击事件会打开一张卡片，说明发生了什么、为什么重要、出自哪个来源。每张卡片加一个复选框，用来标记已复习，并在顶部显示进度计数。只使用我的来源中的信息。</p>
+<p class="blog-prompt-note">适合：历史、政治、文学，以及任何涉及日期的课程。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">学习</span>
+<h3 class="blog-prompt-card-title">带闪卡和测验的讲解页</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">给我做个网站，向初学者讲解[主题]。使用三个标签页：学习（若干简短部分，每部分配一个图示或例子）、闪卡（20 张，正面是术语，背面是定义）和测验（10 道选择题，每次作答后显示正确答案和一行解释）。语言要简单，并且只依据我的来源。</p>
+<p class="blog-prompt-note">适合：备考、自学、辅导。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">教学</span>
+<h3 class="blog-prompt-card-title">课程单元页面</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">给我做个网站，用于我的[学科]课程第[数字]周，面向[水平]学生。包含以下部分：学习目标、点击显示定义的关键术语、两道步骤逐一展开的例题、常见错误，以及一个 5 题练习测验。最后加一份阅读材料清单。只使用我的来源中的材料。</p>
+<p class="blog-prompt-note">适合：教师、培训师、课程制作者。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">工作</span>
+<h3 class="blog-prompt-card-title">客户单页</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">给我做个网站，为只有五分钟时间的[客户]总结这个项目。开头用一句话标题说明主要发现。然后用卡片展示 4 个关键发现，每个都配上支撑数字，再给出一张我们考察过的方案对比表，以及 3 个建议的后续步骤。不要包含内部笔记、受访者姓名或机密数据。每个数字都必须来自我的来源。</p>
+<p class="blog-prompt-note">适合：顾问、代理公司、自由职业者。请下载，不要分享笔记本。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">数据</span>
+<h3 class="blog-prompt-card-title">销售或指标仪表盘</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">给我做个网站，作为[报告或时间段]的仪表盘。用大方块显示总体数字，每个主要指标配一张图表，并提供按[地区 / 产品 / 季度]的筛选器。在每张图表下加一段简短的“变化说明”。只使用我的来源中出现的数据，不要四舍五入或估算，缺少数据的地方写“来源中没有”。</p>
+<p class="blog-prompt-note">适合：季度回顾、董事会汇报、市场报告。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">项目</span>
+<h3 class="blog-prompt-card-title">项目跟踪表</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">给我做个网站，跟踪这个项目的任务。列出我的来源中提到的每项任务、负责人和截止日期，按阶段分组，每项任务配一个复选框，并提供按负责人筛选的功能。突出显示未来两周内到期的任务，并把会议记录中的未决问题单独列为一个部分。</p>
+<p class="blog-prompt-note">适合：项目简介、会议记录、计划。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">研究</span>
+<h3 class="blog-prompt-card-title">文献地图</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">给我做个网站，梳理这个笔记本中的论文。每篇论文一张卡片，包含作者、年份、方法、样本和主要发现，并让我可以按方法筛选、按年份排序。加一个部分，列出论文之间哪些观点一致、哪些有分歧，每一点都注明论文名称。不要添加我的来源中没有的论文。</p>
+<p class="blog-prompt-note">适合：文献综述、论文章节、组会。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">编辑</span>
+<h3 class="blog-prompt-card-title">要求修改版本</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">更新你刚才做的网站。保留版式和颜色，但[加一个搜索框 / 把测验移到最后 / 把时间线分成两个时期 / 使用更大的文字]。修正这个错误：[哪里错了，来源是怎么说的]。其他内容不要改动。</p>
+<p class="blog-prompt-note">在同一个对话中使用，检查完第一版后立即发送。</p>
+</article>
+</div>
+<h2 id="limits">开始前要了解的限制</h2>
+<ul>
+<li><strong>年龄和平台。</strong>网站功能面向 18 岁及以上用户，仅限网页版。Google 表示移动应用稍后会支持。</li>
+<li><strong>编辑权限。</strong>你需要能编辑笔记本，才能生成或删除网站。</li>
+<li><strong>分享会暴露笔记本。</strong>分享的链接会给予笔记本的访问权限，包括其中的来源。如果这会造成问题，请下载网站。</li>
+<li><strong>使用限额。</strong>网站与对话和其他 Studio 内容共用同一份额度，每 5 小时刷新一次，并设有每周上限。Google AI Plus、Pro 和 Ultra 额度更多。详情见 <a href="/zh/blog/notebooklm-usage-limits">NotebookLM 使用限额</a>和<a href="/zh/blog/notebooklm-pricing-plans">套餐价格</a>。</li>
+<li><strong>会有错误。</strong>网站可能会写错内容。分享之前，请对照来源核对姓名、日期和数据。</li>
+<li><strong>它只了解你的来源。</strong>网站根据选中的来源生成。如果笔记本是空的，Gemini Notebook 可能会提出先搜索网页；如果内容重要，请自己添加来源，这样你才清楚它用了什么。</li>
+</ul>
+<h2 id="fixes">常见问题与解决办法</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>问题</th><th>可能原因</th><th>解决方法</th></tr>
+</thead>
+<tbody>
+<tr><td>对话用文字回答，没有制作网站</td><td>要求中没有明确说要网站，或该功能尚未向你的账号推出</td><td>以“给我做个网站”作为消息开头。确认你使用的是网页版和成人账号。</td></tr>
+<tr><td>应用中不可用</td><td>网站功能目前仅限网页版</td><td>在电脑浏览器中使用 notebook.google.com。</td></tr>
+<tr><td>网站好看，但没什么可点的</td><td>要求太模糊</td><td>写明你想要的部分、筛选器、标签页和测验，参考上面的提示词。</td></tr>
+<tr><td>事实错误或凭空编造</td><td>AI 出错，或选中了不相关的来源</td><td>取消勾选无关来源，加上“只使用我的来源”，并要求修改版本来修正具体错误。</td></tr>
+<tr><td>对方打不开链接</td><td>笔记本没有分享给对方</td><td>把笔记本分享给对方，或设为“知道链接的任何人”，然后重新复制链接。</td></tr>
+<tr><td>旧链接失效</td><td>网站已被删除，或其分享已关闭</td><td>重新分享当前版本，并发送新链接。</td></tr>
+<tr><td>无法公开分享</td><td>使用的是工作或学校账号，或者你只是查看者</td><td>使用个人账号，并且是笔记本的所有者或编辑者；或下载网站后发送文件。</td></tr>
+<tr><td>限额提示</td><td>使用额度已用完</td><td>等待刷新；写好一条详细的要求，而不要反复重试。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="faq">常见问题</h2>
+<h3>如何在 NotebookLM 中制作互动网站？</h3>
+<p>在网页版中打开一个含有来源的笔记本，在对话中输入“给我做个网站”，并描述你想要的内容，例如时间线、仪表盘或学习讲解页。Gemini Notebook 会根据选中的来源生成网站，并保存在 Studio 面板中，你可以在那里用新标签页打开它。</p>
+<h3>谁可以使用 NotebookLM 互动网站？</h3>
+<p>18 岁及以上的 Gemini Notebook 用户，包括 Google Workspace 订阅者，需使用网页版。Google 于 2026 年 11 月 16 日推出该功能，并表示稍后会登陆移动应用。你需要拥有笔记本的编辑权限才能生成网站。</p>
+<h3>可以编辑 Gemini Notebook 制作的网站吗？</h3>
+<p>网站本身没有编辑器。要修改它，请在同一个对话中描述要改的地方，Gemini Notebook 会重新生成网站。在 Studio 中检查新版本，并删除不需要的旧版本。</p>
+<h3>如何分享 NotebookLM 网站？</h3>
+<p>在 Studio 面板中，打开网站的“更多”菜单并选择“分享”。确认笔记本已分享给对方，或设为“知道链接的任何人”，然后选择“复制内容链接”并保存。公开链接需要个人 Google 账号，以及所有者或编辑者权限。</p>
+<h3>分享网站时，别人能看到我的来源吗？</h3>
+<p>能。查看者需要拥有整个笔记本的访问权限才能打开分享的网站，所以能看到其中的来源。如果笔记本中有私密材料，请从“更多”菜单下载网站，改为发送文件。</p>
+<h3>别人能看到我在共享网站中输入的内容吗？</h3>
+<p>不能。网站会分别保存每个人的选择和输入，例如复选框、笔记和文本框；包括笔记本所有者在内的其他用户都看不到。</p>
+<h3>NotebookLM 网站免费吗？</h3>
+<p>免费。网站是 Gemini Notebook 的一部分，会计入使用限额，限额每 5 小时刷新一次，并设有每周上限。付费的 Google AI 套餐额度更大。</p>
+<h3>可以在手机上制作 NotebookLM 网站吗？</h3>
+<p>暂时不行。网站功能目前可在网页版使用。Google 已表示该功能将登陆移动应用。</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            更多：<a href="/zh/blog/notebooklm-slide-deck-guide">演示文稿指南</a> · <a href="/zh/blog/notebooklm-infographic-guide">信息图指南</a> · <a href="/zh/blog/notebooklm-updates">NotebookLM 更新</a> · <a href="/zh/blog/notebooklm-usage-limits">使用限额</a> · <a href="/zh/blog/category/tutorials">教程</a> · <a href="/zh/blog">全部博客文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安装 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一键导入 NotebookLM</h2>
+<p>免费 Chrome 扩展。把 YouTube、网页、X 帖子和划线摘录导入你的笔记本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 观看页按钮</li>
+<li>右键点击任意划线内容</li>
+<li>使用你的 Google 登录</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免费 · 无需额外账号</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>专为 NotebookLM 打造的 Chrome 扩展程序。更快导入，整理每个笔记本，让你的研究事半功倍。免费开始，Pro 终身可用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>产品</h2>
+            <a href="/zh/features">功能</a>
+            <a href="/zh/students">学生版</a>
+            <a href="/zh/teachers">教师版</a>
+            <a href="/zh/researchers">研究人员版</a>
+            <a href="/zh/creators">内容创作者版</a>
+            <a href="/zh/#how-it-works">使用方法</a>
+            <a href="/zh/#pricing">价格</a>
+            <a href="/zh/#install">安装</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>资源</h2>
+            <a href="/zh/blog">博客</a>
+            <a href="/zh/blog/what-is-notebooklm">什么是 NotebookLM？</a>
+            <a href="/zh/blog/best-notebooklm-prompts">NotebookLM 提示词</a>
+            <a href="/zh/notebooklm-slide-styles">幻灯片风格</a>
+            <a href="/zh/blog/notebooklm-tutorial-beginners">新手教程</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免费工具</h2>
+            <a href="/zh/edit-notebooklm-slides">编辑 NotebookLM 幻灯片 (PPTX)</a>
+            <a href="/zh/tools/split-pdf-for-notebooklm">为 NotebookLM 拆分 PDF</a>
+            <a href="/zh/tools/merge-pdf">合并 PDF</a>
+            <a href="/zh/tools/pdf-to-text">PDF 转文本</a>
+            <a href="/zh/tools/image-to-text-ocr">图片转文字 (OCR)</a>
+            <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>
+            <a href="/zh/tools">全部 13 款免费工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh/support">支持</a>
+            <a href="/zh/privacy">隐私政策</a>
+            <a href="/terms">服务条款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的独立工具，与 Google 无关联。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

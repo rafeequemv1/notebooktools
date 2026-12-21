@@ -1,0 +1,493 @@
+﻿<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 演示文稿指南：风格、编辑与 PowerPoint（2026）</title>
+    <meta name="description" content="如何用 NotebookLM 制作演示文稿：格式、长度、自定义提示词和风格，如何修改和编辑幻灯片，以及如何导出可编辑的 PowerPoint、Google 幻灯片或 PDF。">
+    <meta name="keywords" content="notebooklm 演示文稿, notebooklm 幻灯片, notebooklm 幻灯片风格, 编辑 notebooklm 幻灯片, notebooklm 幻灯片转 powerpoint, notebooklm ppt">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/notebooklm-slide-deck-guide">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-slide-deck-guide">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-slide-deck-guide">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-slide-deck-guide">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-slide-deck-guide">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-slide-deck-guide">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-slide-deck-guide">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-slide-deck-guide.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="NotebookLM 演示文稿指南：风格、编辑与 PowerPoint（2026）">
+    <meta property="og:description" content="如何用 NotebookLM 制作演示文稿：格式、长度、自定义提示词和风格，如何修改和编辑幻灯片，以及如何导出可编辑的 PowerPoint、Google 幻灯片或 PDF。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/notebooklm-slide-deck-guide">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-slide-deck-guide.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 演示文稿指南：风格、编辑与 PowerPoint（2026）">
+    <meta name="twitter:description" content="如何用 NotebookLM 制作演示文稿：格式、长度、自定义提示词和风格，如何修改和编辑幻灯片，以及如何导出可编辑的 PowerPoint、Google 幻灯片或 PDF。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-slide-deck-guide.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM 演示文稿完全指南（2026）",
+          "description": "如何用 NotebookLM 制作演示文稿：格式、长度、自定义提示词和风格，如何修改和编辑幻灯片，以及如何导出可编辑的 PowerPoint、Google 幻灯片或 PDF。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-21",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-slide-deck-guide.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/notebooklm-slide-deck-guide",
+          "inLanguage": "zh-Hans"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教程",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM 演示文稿指南",
+              "item": "https://www.notebooktools.com/zh/blog/notebooklm-slide-deck-guide"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "可以编辑 NotebookLM 幻灯片吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "部分可以。在 NotebookLM 内，你可以用文字说明修改幻灯片、删除幻灯片和调整顺序，但不能直接在幻灯片上打字，因为每张都是图片。要直接编辑文字，请在免费的 NotebookTools 幻灯片编辑器中打开演示文稿的 PDF，它会把文字变成真正的文本框。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何把 NotebookLM 幻灯片转换为 PowerPoint？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "NotebookLM 可以下载 .pptx，但里面的幻灯片仍是图片。想要可编辑的 PowerPoint，请把演示文稿下载为 PDF，在 notebooktools.com/tools/edit-notebooklm-slides 的免费幻灯片编辑器中打开，然后点击“下载 PowerPoint”。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 有演示文稿风格选项吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "没有菜单形式的选项。信息图有预设风格，而演示文稿的外观取决于你在自定义时写的描述。请写明一种风格、一种背景色、一种文字颜色和一种强调色。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "详细演示文稿和演讲者幻灯片有什么区别？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "详细演示文稿包含完整的文字和细节，可以单独阅读，例如通过邮件发送。演讲者幻灯片以视觉为主，只有几个关键要点，用来辅助你演讲。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 演示文稿可以有多长？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以选择“短”“默认”或“长”。“长”选项仅限 Google AI Ultra 订阅者。在提示词中要求具体张数只是请求，不是保证。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以把 NotebookLM 幻灯片导出到 Google 幻灯片吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不能直接导出。先用幻灯片编辑器制作可编辑的 .pptx，然后在 Google 幻灯片中依次选择“文件”“导入幻灯片”，或从 Google 云端硬盘打开 .pptx。文字仍可编辑。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 演示文稿免费吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "免费，免费版包含演示文稿，受使用限额约束。付费的 Google AI 套餐限额更高。NotebookTools 幻灯片编辑器也是免费的。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/zh/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">编辑器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>幻灯片编辑器</strong><small>将 PDF 幻灯片转为可编辑的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>信息图编辑器</strong><small>修改文字、移动卡片和图标、下载 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">适用人群<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学习指南、抽认卡和复习播客</small></span></a>
+              <a class="nav-menu-item" href="/zh/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教师</strong><small>教案、测验和课堂材料</small></span></a>
+              <a class="nav-menu-item" href="/zh/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人员</strong><small>文献综述与井然有序的来源管理</small></span></a>
+              <a class="nav-menu-item" href="/zh/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>内容创作者</strong><small>调研、脚本、帖子和轮播图</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律师</strong><small>案卷、合同与法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>咨询顾问</strong><small>客户调研、访谈与演示文稿</small></span></a>
+            </div>
+          </div>
+          <a href="/zh/#pricing">价格</a>
+          <a href="/zh/blog" aria-current="page">博客</a>
+          <a href="/zh/tools">免费工具</a>
+          <a href="/zh/support">支持</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ZH</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-slide-deck-guide" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-slide-deck-guide" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-slide-deck-guide" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-slide-deck-guide" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-slide-deck-guide" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>添加到 Chrome — 免费</a>
+            <a class="button button-ghost" href="/zh/#pricing">获取 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="面包屑导航" class="blog-breadcrumb">
+<a href="/zh/blog">博客</a>
+<span aria-hidden="true">/</span>
+<a href="/zh/blog/category/tutorials">教程</a>
+<span aria-hidden="true">/</span>
+<span>演示文稿指南</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">教程</span>
+<h1>NotebookLM 演示文稿完全指南（2026）</h1>
+<div class="blog-article-byline">
+<span>更新于 <time datetime="2026-12-21">2026 年 12 月 21 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>阅读约 11 分钟</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="NotebookLM 演示文稿完全指南（2026）" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-slide-deck-guide.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">简短回答</p>
+<p><strong>要在 NotebookLM（现在也叫 Gemini Notebook）中制作演示文稿，请打开 Studio 面板，点击“演示文稿”旁边的铅笔图标，选择格式（详细演示文稿或演讲者幻灯片）、长度和语言，描述你想要的内容，然后生成。</strong>演示文稿没有风格菜单，外观要在描述框里设定。之后你可以用文字说明修改单张幻灯片、删除幻灯片或调整顺序，并把演示文稿下载为 PDF 或 PowerPoint。不过，这些幻灯片都是图片，所以要改动实际文字，请在<a href="/zh/edit-notebooklm-slides">免费幻灯片编辑器</a>中打开 PDF，它会用真正的文本框重建每张幻灯片，并保存为可编辑的 .pptx。</p>
+</div>
+<h2 id="how-to-generate">如何在 NotebookLM 中生成演示文稿</h2>
+<p>演示文稿是 Studio 输出之一，与音频概览、视频概览、信息图、报告和测验并列。它根据笔记本中的来源生成，所以质量取决于你放进去的内容。Google 注明演示文稿面向 18 岁以上用户提供。</p>
+<ol>
+<li><strong>先准备好笔记本。</strong>添加演示文稿要涵盖的论文、文字稿、网页或笔记。三个扎实的来源，胜过四十个松散的来源。</li>
+<li><strong>打开 Studio。</strong>在右侧面板中找到<strong>演示文稿</strong>。直接点击磁贴会按默认设置生成。想自定义，就点击旁边的<strong>铅笔图标</strong>。</li>
+<li><strong>选择选项。</strong>格式、长度、输出语言，以及要使用的来源（见下表）。</li>
+<li><strong>描述演示文稿。</strong>写明给谁看、重点是什么、外观如何。Google 自己的例子是：“为初学者制作一份演示文稿，采用大胆活泼的风格，重点放在分步说明上。”</li>
+<li><strong>可选：审阅大纲。</strong>开启大纲审阅后，NotebookLM 会在绘制之前先给你看计划中的幻灯片。请把所有反馈一次写完，然后点击<strong>继续</strong>：大纲不能再改第二次。</li>
+<li><strong>生成。</strong>一份演示文稿需要几分钟。你可以离开页面再回来，完成后它会出现在 Studio 列表中。</li>
+</ol>
+<p>你也可以在对话中要求生成演示文稿，例如“根据这些来源中的三个主要原因，帮我做一份演示文稿”，并选择在渲染前审阅大纲。在长时间对话或 Deep Research 报告之后，这样做很方便，因为演示文稿会沿用你一直在讨论的角度。</p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">充分发挥 NotebookLM 的作用</p>
+<p>NotebookTools 是一款适用于 NotebookLM（Gemini Notebook）的免费 Chrome 扩展。一键导入 YouTube、网页和 AI 对话，把所有笔记本集中在一张表格里，并将回答保存为整洁的 PDF 或 Word 文件。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免费添加到 Chrome</a>
+<a class="post-cta-link" href="/zh/edit-notebooklm-slides">查看全部功能 →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="options">真实存在的演示文稿选项</h2>
+<p>不少旧指南提到了从未存在过的设置。以下才是目前自定义对话框中的选项：</p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>选项</th><th>可选项</th><th>适用场景</th></tr>
+</thead>
+<tbody>
+<tr><th>格式</th><td><strong>详细演示文稿</strong>（Detailed Deck）或<strong>演讲者幻灯片</strong>（Presenter Slides）</td><td>详细演示文稿会把完整句子放在幻灯片上，不用讲解也能看懂，适合发邮件、做讲义和复习。演讲者幻灯片以视觉为主，每张只有几个要点，适合你现场演讲时使用。</td></tr>
+<tr><th>时长</th><td>短、默认、长</td><td>“短”适合快速简报，“默认”适合大多数情况。“长”仅限 Google AI Ultra 订阅者。</td></tr>
+<tr><th>语言</th><td>输出语言列表</td><td>无论来源是什么语言，都可以直接用受众的语言生成演示文稿。</td></tr>
+<tr><th>来源</th><td>勾选要包含的来源</td><td>去掉背景资料，让演示文稿聚焦一个主题。</td></tr>
+<tr><th>描述</th><td>自由填写</td><td>受众、重点、结构和视觉风格。真正的控制权就在这里。</td></tr>
+<tr><th>大纲审阅</th><td>开或关</td><td>重要内容请开启。修改大纲比修改已完成的幻灯片更快。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="post-note">Google 会不时调整这些选项，移动应用也可能与网页版略有不同。信息图在 2026 年有了包含十种预设风格的菜单；演示文稿的风格仍然来自你的描述。</p>
+<h2 id="custom-prompt">如何写好自定义提示词</h2>
+<p>描述框决定了大部分效果。含糊的提示词（“做一份漂亮的演示文稿”）只会得到千篇一律的默认外观和密密麻麻的要点页。有用的提示词会回答五个问题：</p>
+<ul>
+<li><strong>给谁看？</strong>“护理专业一年级学生”“财务团队”“没读过报告的客户”。</li>
+<li><strong>唯一的核心信息是什么？</strong>写明演示文稿必须传达的观点，以及必须包含的章节。</li>
+<li><strong>内容多密？</strong>“每张幻灯片一个观点，文字最多 25 个词”比“保持简短”更有效。</li>
+<li><strong>外观如何？</strong>一种有名称的风格、一种背景色、一种文字颜色和一种强调色。</li>
+<li><strong>要避免什么？</strong>“仅使用纯文本，不要 Markdown 符号”可以避免幻灯片上出现多余的星号和井号。</li>
+</ul>
+<p>下面这条提示词涵盖了全部五点：</p>
+<blockquote><p>为没有读过这些来源的新任团队负责人制作一份 10 张幻灯片的演示文稿。核心信息：减少项目延误的三个习惯。每张幻灯片一个观点，每张最多 25 个词，每张都有简短标题。简洁极简风格：白色背景，近黑色文字，一种青绿色强调色，关键数据用大号数字。仅使用纯文本，不要 Markdown 符号。所有事实都取自我的来源。</p></blockquote>
+<p>幻灯片张数只是请求，不是保证：长度设置比提示词里的数字更管用。需要现成的措辞，可以从我们的 <a href="/zh/blog/notebooklm-slide-prompts">NotebookLM 幻灯片提示词</a>中复制，也可以把你最好用的提示词保存到 <a href="/zh/features/prompts">NotebookTools 提示词库</a>，输入 <code>/</code> 即可插入。</p>
+<h2 id="styles">选择视觉风格</h2>
+<p>演示文稿没有风格选择器，所以风格完全由你的描述决定。幻灯片由 Google 的图像模型绘制，因此很能理解描述性语言：先说出一种类型（“商业杂志”“黑板讲课”“漫画分格”），再用颜色和版式规则把它固定下来。几条建议：</p>
+<ul>
+<li><strong>一份演示文稿只用一种风格。</strong>混用“极简”和“拼贴”，幻灯片之间就会不协调。</li>
+<li><strong>用日常词语说颜色。</strong>“宝蓝色和暖红色”就够了，不需要色号。</li>
+<li><strong>与格式相配。</strong>文字多的详细演示文稿需要素净的背景。繁复的艺术风格适合文字少的演讲者幻灯片。</li>
+<li><strong>用来源体现品牌。</strong>把品牌指南或旧演示文稿添加为来源，并写明“遵循品牌指南的颜色和语气”。</li>
+</ul>
+<p>想在消耗一次生成之前先看看不同风格的效果，可以浏览 <a href="/zh/notebooklm-slide-styles">NotebookLM 演示文稿风格库</a>：14 个带预览图的风格提示词，从杂志风、极简风到漫画、水彩和霓虹科技风。每一个都可以直接粘贴到描述框中。</p>
+<h2 id="edit">如何编辑 NotebookLM 演示文稿</h2>
+<p>编辑分两种，解决的是不同的问题。</p>
+<h3>在 NotebookLM 内：修改、删除、调整顺序</h3>
+<p>打开演示文稿，点击<strong>修改</strong>（Revise）。为每张要改的幻灯片输入说明（“文字少一些”“改成时间线”“用照片代替图标”），在“待处理的更改”中检查，然后点击<strong>生成修改后的演示文稿</strong>。你还可以删除幻灯片（也能恢复），以及拖动缩略图调整顺序。</p>
+<p>在依赖它之前，先了解它的局限：</p>
+<ul>
+<li>每次修改都会生成一份<strong>新的演示文稿</strong>，AI 会重新绘制你要求修改的幻灯片。你原本满意的措辞和版式可能会变。</li>
+<li>Google 表示<strong>修改时不会使用来源</strong>。如果你要求加入新的事实，它不会对照你的笔记本进行核对。</li>
+<li>可修改的演示文稿数量有<strong>配额限制</strong>，这与每次修改可写的说明条数是两回事。</li>
+<li>你仍然不能直接点进幻灯片打字。改一个字母的拼写错误，也得提交一次修改请求。</li>
+</ul>
+<h3>在 NotebookLM 外：真正的文本框</h3>
+<p>NotebookLM 把每张幻灯片画成一整张图片。这就是为什么 PDF 中没有可选中的文字，也不能改日期、加徽标或换字体。免费的 <a href="/zh/edit-notebooklm-slides">NotebookLM 幻灯片编辑器</a>可以解决这个问题。把演示文稿的 PDF 拖进去，它会用 OCR 读取每张幻灯片，抹掉原来的文字，并在相同位置放上真正的文本框，字体和颜色与原来匹配。图片、图标和线条会变成独立的对象，可以移动、调整大小或删除。</p>
+<p>然后你就可以重新输入文字，更改字体和颜色，添加文字、形状、图片和演讲者备注，并下载可编辑的 PowerPoint、带真实文字的 PDF 或 PNG 图片。它在浏览器中运行：演示文稿不会上传，不需要注册，也没有水印。安装免费的 <a href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">NotebookTools Chrome 扩展</a>后，Studio 中的每份演示文稿都会多出一个<strong>编辑</strong>按钮，可以直接在编辑器中打开，省去下载步骤。更多细节见<a href="/zh/features/slide-editor">幻灯片编辑器功能页</a>。</p>
+<p>结构性的改动（换版式、换幻灯片思路）用“修改”。凡是你会手动改的内容都用编辑器：错别字、数字、姓名、日期、品牌元素和最后的润色。编辑现有的演示文稿也比重新生成更稳妥，因为重新生成很少会给你同样的幻灯片。</p>
+<h2 id="export">导出到 PowerPoint、Google 幻灯片和 PDF</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>你想要</th><th>操作方法</th><th>文字可以编辑吗？</th></tr>
+</thead>
+<tbody>
+<tr><th>PDF</th><td>演示文稿菜单（三个点）→ 下载 PDF</td><td>不能。每页都是一张图片。</td></tr>
+<tr><th>NotebookLM 导出的 PowerPoint</th><td>演示文稿菜单 → 下载 PowerPoint (.pptx)</td><td>基本不能。里面的幻灯片仍是图片。</td></tr>
+<tr><th>可编辑的 PowerPoint</th><td>下载 PDF，在<a href="/zh/edit-notebooklm-slides">免费幻灯片编辑器</a>中打开，点击“下载 PowerPoint”</td><td>可以。包含文本框、独立的图片和演讲者备注。</td></tr>
+<tr><th>Google 幻灯片</th><td>先制作可编辑的 .pptx，然后在 Google 幻灯片中选择“文件 → 导入幻灯片”，或从云端硬盘打开 .pptx</td><td>可以，文本框仍可编辑。</td></tr>
+<tr><th>Keynote</th><td>在 Keynote 中打开可编辑的 .pptx</td><td>可以。</td></tr>
+<tr><th>图片</th><td>从幻灯片编辑器导出 PNG，或使用 <a href="/zh/tools/pdf-to-images">PDF 转图片</a></td><td>不能，它们是图片。</td></tr>
+</tbody>
+</table>
+</div>
+<p>截至本文撰写时，NotebookLM 没有直接“发送到 Google 幻灯片”的按钮。目前可行的办法是导入 .pptx。请按照 <a href="/tools/notebooklm-to-google-slides">NotebookLM 转 Google 幻灯片</a>中的步骤操作。</p>
+<p>演示文稿不一定只能是演示文稿。使用 NotebookTools（每月免费 3 次，Pro 一次性付费 $49 后不限次数），<a href="/zh/features/slides-to-blog">幻灯片转博客</a>可以把它变成一篇文章，每张幻灯片都以图片形式嵌入；<a href="/zh/features/carousel">轮播图制作工具</a>则能把它变成 LinkedIn PDF 轮播或 Instagram 图片，每页都带有你的账号名。</p>
+<p>只需要文件？请使用 <a href="/tools/notebooklm-to-powerpoint">NotebookLM 转 PowerPoint 工具</a>，或看看<a href="/compare/notebooklm-powerpoint-converters">各种转换工具的对比</a>。还在挑选演示文稿制作工具？请看 <a href="/compare/notebooklm-vs-gamma">NotebookLM 幻灯片与 Gamma 对比</a>。</p>
+<h2 id="limits">演示文稿的限制</h2>
+<ul>
+<li><strong>使用限额。</strong>免费版包含演示文稿，受定期刷新的使用限额约束。付费的 Google AI 套餐会提高限额，Google AI Ultra 享有最高限额和“长”选项。Google 没有公布每个套餐每天固定能生成多少份演示文稿。套餐详情见我们的 <a href="/zh/blog/notebooklm-pricing-plans">NotebookLM 价格指南</a>。</li>
+<li><strong>修改配额。</strong>修改演示文稿会计入单独的可修改数量配额。</li>
+<li><strong>年龄。</strong>Google 注明演示文稿面向 18 岁以上用户提供。</li>
+<li><strong>来源。</strong>演示文稿只能使用笔记本中的来源：免费版每个笔记本最多 50 个。参见 <a href="/zh/blog/notebooklm-source-limits">NotebookLM 来源限制</a>。</li>
+<li><strong>分享。</strong>只有笔记本本身已分享，分享链接才有效。Workspace Enterprise 和 Education 账号不提供公开链接，删除演示文稿也会使其链接失效。</li>
+</ul>
+<h2 id="problems">常见问题与解决办法</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>问题</th><th>可能原因</th><th>解决方法</th></tr>
+</thead>
+<tbody>
+<tr><th>幻灯片全是大段文字</th><td>使用了详细演示文稿格式，或提示词中没有限制文字密度</td><td>改用演讲者幻灯片，并加上“每张幻灯片一个观点，最多 25 个词”。</td></tr>
+<tr><th>幻灯片上出现星号或 # 号</th><td>Markdown 符号混进了幻灯片文字</td><td>加上“仅使用纯文本，不要 Markdown 符号”，再在幻灯片编辑器中清理残留。</td></tr>
+<tr><th>演示文稿讲的内容不对</th><td>所有来源都被勾选了</td><td>在自定义对话框中取消勾选无关来源，并写明重点。</td></tr>
+<tr><th>某个数字或姓名有误</th><td>这是 AI 生成的内容，Google 提醒其可能不准确</td><td>对照来源核实，然后在幻灯片编辑器中重新输入，而不是用“修改”。</td></tr>
+<tr><th>修改改动了你满意的幻灯片</th><td>“修改”会生成一份新的演示文稿</td><td>保留之前的版本，小的文字修改改用编辑器完成。</td></tr>
+<tr><th>无法选中或复制文字</th><td>幻灯片是图片</td><td>在幻灯片编辑器中打开 PDF，它会加上真正的文字。</td></tr>
+<tr><th>风格被忽略或前后不一致</th><td>混用了两种风格，或描述太含糊</td><td>指定一种风格和三种颜色。可以从<a href="/zh/notebooklm-slide-styles">风格库</a>中测试过的提示词开始。</td></tr>
+<tr><th>无法继续生成</th><td>暂时达到使用限额</td><td>等待限额刷新，或使用付费的 Google AI 套餐。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="workflow">重度用户的工作流程</h2>
+<ol>
+<li>建立一个主题明确的笔记本，只放演示文稿需要的来源。</li>
+<li>从风格库中选一种风格，并按受众和核心信息调整提示词。</li>
+<li>开启大纲审阅，在渲染之前先把结构改好。</li>
+<li>用一次“修改”完成版式层面的更改。</li>
+<li>在幻灯片编辑器中打开演示文稿，对照来源检查每个数字，修改文字，并添加品牌元素和备注。</li>
+<li>下载可编辑的 PowerPoint；如果值得更广泛地分享，再把演示文稿改成博文或轮播图。</li>
+</ol>
+<h2 id="faq">常见问题</h2>
+<h3>可以编辑 NotebookLM 幻灯片吗？</h3>
+<p>部分可以。在 NotebookLM 内，你可以用文字说明修改幻灯片、删除幻灯片和调整顺序，但不能直接在幻灯片上打字，因为每张都是图片。要直接编辑文字，请在免费的 NotebookTools 幻灯片编辑器中打开演示文稿的 PDF，它会把文字变成真正的文本框。</p>
+<h3>如何把 NotebookLM 幻灯片转换为 PowerPoint？</h3>
+<p>NotebookLM 可以下载 .pptx，但里面的幻灯片仍是图片。想要可编辑的 PowerPoint，请把演示文稿下载为 PDF，在 notebooktools.com/tools/edit-notebooklm-slides 的免费幻灯片编辑器中打开，然后点击“下载 PowerPoint”。</p>
+<h3>NotebookLM 有演示文稿风格选项吗？</h3>
+<p>没有菜单形式的选项。信息图有预设风格，而演示文稿的外观取决于你在自定义时写的描述。请写明一种风格、一种背景色、一种文字颜色和一种强调色。</p>
+<h3>详细演示文稿和演讲者幻灯片有什么区别？</h3>
+<p>详细演示文稿包含完整的文字和细节，可以单独阅读，例如通过邮件发送。演讲者幻灯片以视觉为主，只有几个关键要点，用来辅助你演讲。</p>
+<h3>NotebookLM 演示文稿可以有多长？</h3>
+<p>可以选择“短”“默认”或“长”。“长”选项仅限 Google AI Ultra 订阅者。在提示词中要求具体张数只是请求，不是保证。</p>
+<h3>可以把 NotebookLM 幻灯片导出到 Google 幻灯片吗？</h3>
+<p>不能直接导出。先用幻灯片编辑器制作可编辑的 .pptx，然后在 Google 幻灯片中依次选择“文件”“导入幻灯片”，或从 Google 云端硬盘打开 .pptx。文字仍可编辑。</p>
+<h3>NotebookLM 演示文稿免费吗？</h3>
+<p>免费，免费版包含演示文稿，受使用限额约束。付费的 Google AI 套餐限额更高。NotebookTools 幻灯片编辑器也是免费的。</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            更多：<a href="/zh/blog/notebooklm-slide-prompts">NotebookLM 幻灯片提示词</a> · <a href="/zh/notebooklm-slide-styles">演示文稿风格</a> · <a href="/zh/blog/notebooklm-video-overview">视频概览指南</a> · <a href="/zh/blog/is-notebooklm-free">NotebookLM 免费吗？</a> · <a href="/zh/blog/category/tutorials">教程</a> · <a href="/zh/blog">全部博客文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安装 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一键导入 NotebookLM</h2>
+<p>免费 Chrome 扩展。把 YouTube、网页、X 帖子和划线摘录导入你的笔记本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 观看页按钮</li>
+<li>右键点击任意划线内容</li>
+<li>使用你的 Google 登录</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免费 · 无需额外账号</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>专为 NotebookLM 打造的 Chrome 扩展程序。更快导入，整理每个笔记本，让你的研究事半功倍。免费开始，Pro 终身可用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>产品</h2>
+            <a href="/zh/features">功能</a>
+            <a href="/zh/students">学生版</a>
+            <a href="/zh/teachers">教师版</a>
+            <a href="/zh/researchers">研究人员版</a>
+            <a href="/zh/creators">内容创作者版</a>
+            <a href="/zh/#how-it-works">使用方法</a>
+            <a href="/zh/#pricing">价格</a>
+            <a href="/zh/#install">安装</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>资源</h2>
+            <a href="/zh/blog">博客</a>
+            <a href="/zh/blog/what-is-notebooklm">什么是 NotebookLM？</a>
+            <a href="/zh/blog/best-notebooklm-prompts">NotebookLM 提示词</a>
+            <a href="/zh/notebooklm-slide-styles">幻灯片风格</a>
+            <a href="/zh/blog/notebooklm-tutorial-beginners">新手教程</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免费工具</h2>
+            <a href="/zh/edit-notebooklm-slides">编辑 NotebookLM 幻灯片 (PPTX)</a>
+            <a href="/zh/tools/split-pdf-for-notebooklm">为 NotebookLM 拆分 PDF</a>
+            <a href="/zh/tools/merge-pdf">合并 PDF</a>
+            <a href="/zh/tools/pdf-to-text">PDF 转文本</a>
+            <a href="/zh/tools/image-to-text-ocr">图片转文字 (OCR)</a>
+            <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>
+            <a href="/zh/tools">全部 13 款免费工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh/support">支持</a>
+            <a href="/zh/privacy">隐私政策</a>
+            <a href="/terms">服务条款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的独立工具，与 Google 无关联。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

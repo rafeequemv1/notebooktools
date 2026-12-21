@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notas en NotebookLM: guardar respuestas, convertirlas en fuente y exportar (2026)</title>
+    <meta name="description" content="Cómo funcionan las notas en NotebookLM (Gemini Notebook): Guardar en nota y las citas, Crear nota, dónde están ahora, Convertir en fuente, combinar notas, exportar a Docs y PDF, y prompts.">
+    <meta name="keywords" content="notas notebooklm, guardar en nota notebooklm, convertir nota en fuente notebooklm, exportar notas notebooklm, notas gemini notebook">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/es/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-notes">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-notes.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Notas en NotebookLM: guardar respuestas, convertirlas en fuente y exportar (2026)">
+    <meta property="og:description" content="Cómo funcionan las notas en NotebookLM (Gemini Notebook): Guardar en nota y las citas, Crear nota, dónde están ahora, Convertir en fuente, combinar notas, exportar a Docs y PDF, y prompts.">
+    <meta property="og:url" content="https://www.notebooktools.com/es/blog/notebooklm-notes">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-notes.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Notas en NotebookLM: guardar respuestas, convertirlas en fuente y exportar (2026)">
+    <meta name="twitter:description" content="Cómo funcionan las notas en NotebookLM (Gemini Notebook): Guardar en nota y las citas, Crear nota, dónde están ahora, Convertir en fuente, combinar notas, exportar a Docs y PDF, y prompts.">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-notes.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Notas en NotebookLM: guardar respuestas, convertirlas en fuentes y exportar (2026)",
+          "description": "Cómo funcionan las notas en NotebookLM (Gemini Notebook): Guardar en nota y las citas, Crear nota, dónde están ahora, Convertir en fuente, combinar notas, exportar a Docs y PDF, y prompts.",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-notes.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/es/blog/notebooklm-notes",
+          "inLanguage": "es"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Tutoriales",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Notas en NotebookLM",
+              "item": "https://www.notebooktools.com/es/blog/notebooklm-notes"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Cómo guardo una respuesta del chat de NotebookLM en una nota?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Espera a que la respuesta termine y haz clic en Guardar en nota debajo de ella. La respuesta se guarda como nota, con su formato y sus citas integradas en el texto, y aparece en el panel Fuentes con un icono de nota."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Dónde están ahora las notas en NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "En el diseño actual de Gemini Notebook, las notas aparecen en el panel Fuentes, junto a las demás fuentes, cada una con una casilla. Las notas creadas con el diseño anterior se quedan en el panel Studio hasta que las conviertes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo convierto una nota en fuente en NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Abre la nota antigua en el panel Studio y haz clic en Convertir. Para convertirlas todas a la vez, abre el menú Más de cualquier nota de Studio y elige Convertir todas las notas en fuente. Las notas convertidas aparecen en el panel Fuentes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Por qué no puedo editar una nota guardada en NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Una nota guardada desde una respuesta del chat conserva sus citas, y Google dice que solo se puede editar después de quitarlas. Las notas tampoco se pueden editar en la app móvil."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Usa NotebookLM mis notas al responder?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí, si la nota está en el panel Fuentes y marcada. Las notas sin marcar, y las notas antiguas del panel Studio que no se han convertido, no se usan para las respuestas del chat ni para los resultados de Studio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo exporto las notas de NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pasa el cursor sobre la nota, abre su menú Más y elige Exportar a Docs. Se abre como un documento nuevo de Google Docs, que puedes descargar como PDF o Word. Los cambios en el documento no se sincronizan con la nota."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Puedo combinar notas en NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No hay un botón para combinarlas, pero puedes marcar solo las notas que quieras, pedir al chat que las combine en un resumen y guardar esa respuesta como nota nueva. O copiar su texto en una sola nota con Crear nota."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Se copian las notas cuando duplico un cuaderno?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. La ayuda de Google dice que al duplicar un cuaderno se copian las fuentes y el contenido de Studio, pero no el historial de chat ni las notas. Exporta las notas que necesites antes de fiarte de una copia."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/es/" aria-label="Inicio de NotebookTools">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
+          <a href="/es/features">Funciones</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editores<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/es/editar-diapositivas-notebooklm"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Editor de diapositivas</strong><small>Presentaciones PDF a PowerPoint editable</small></span></a>
+              <a class="nav-menu-item" href="/es/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Editor de infografías</strong><small>Corrige textos, mueve tarjetas e iconos y descarga PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Para quién<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/es/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Estudiantes</strong><small>Guías de estudio, tarjetas de memoria y pódcasts de repaso</small></span></a>
+              <a class="nav-menu-item" href="/es/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Docentes</strong><small>Planes de clase, cuestionarios y materiales didácticos</small></span></a>
+              <a class="nav-menu-item" href="/es/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Investigadores</strong><small>Revisiones bibliográficas y fuentes bien organizadas</small></span></a>
+              <a class="nav-menu-item" href="/es/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Creadores de contenido</strong><small>Investigación, guiones, publicaciones y carruseles</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>Abogados</strong><small>Expedientes, contratos e investigación jurídica</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>Consultores</strong><small>Investigación de clientes, entrevistas y presentaciones</small></span></a>
+            </div>
+          </div>
+          <a href="/es/#pricing">Precios</a>
+          <a href="/es/blog" aria-current="page">Blog</a>
+          <a href="/es/tools">Herramientas</a>
+          <a href="/es/support">Soporte</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ES</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-notes" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-notes" hreflang="es" lang="es" aria-current="true"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-notes" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-notes" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-notes" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Añadir a Chrome — gratis</a>
+            <a class="button button-ghost" href="/es/#pricing">Obtener Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Añadir a Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="Ruta de navegación" class="blog-breadcrumb">
+<a href="/es/blog">Blog</a>
+<span aria-hidden="true">/</span>
+<a href="/es/blog/category/tutorials">Tutoriales</a>
+<span aria-hidden="true">/</span>
+<span>Notas en NotebookLM</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">Tutoriales</span>
+<h1>Notas en NotebookLM: guardar respuestas, convertirlas en fuentes y exportar (2026)</h1>
+<div class="blog-article-byline">
+<span>Actualizado el <time datetime="2026-12-17">17 de diciembre de 2026</time></span>
+<span class="blog-article-dot">·</span>
+<span>12 min de lectura</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="Notas en NotebookLM: guardar respuestas, convertirlas en fuentes y exportar" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-notes.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">Respuesta corta</p>
+<p><strong>Para conservar una respuesta de NotebookLM, haz clic en Guardar en nota debajo de ella; para escribir una nota propia, haz clic en Crear nota en el panel Fuentes.</strong> En el diseño actual de Gemini Notebook, las notas están en el panel Fuentes como “notas fuente” con una casilla, de modo que el chat y Studio pueden usarlas y citarlas. Las notas antiguas creadas en el panel Studio se quedan ahí hasta que hagas clic en <strong>Convertir</strong> (o en <strong>Convertir todas las notas en fuente</strong>). Para sacar una nota, usa <strong>Exportar a Docs</strong> en el menú de la nota y descárgala después desde Google Docs como PDF o Word.</p>
+</div>
+<h2 id="key-facts">Notas en NotebookLM: datos clave</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>Quién puede usar las notas</th><td>Cualquiera con una cuenta de NotebookLM (Gemini Notebook), incluido el plan gratuito. Los editores de un cuaderno compartido pueden añadir y quitar notas; los lectores solo pueden leerlas.</td></tr>
+<tr><th>Dónde están ahora las notas</th><td>En el panel <strong>Fuentes</strong>, con un icono de nota y una casilla. Las notas creadas con el diseño anterior aparecen en el panel <strong>Studio</strong> hasta que las conviertes.</td></tr>
+<tr><th>Formas de crear una</th><td><strong>Guardar en nota</strong> debajo de una respuesta del chat, <strong>Crear nota</strong> en el panel Fuentes, o <strong>Añadir fuentes → Texto copiado</strong>, que guarda el texto pegado como nota.</td></tr>
+<tr><th>Citas</th><td>Una respuesta guardada conserva su formato y sus citas integradas en el texto. Solo puedes editarla después de quitar las citas.</td></tr>
+<tr><th>Uso por parte del chat y Studio</th><td>Sí, las notas fuente marcadas. Las notas sin marcar quedan fuera de las respuestas y de los resultados de Studio.</td></tr>
+<tr><th>Exportar</th><td><strong>Exportar a Docs</strong>, en el menú de la nota, la abre como un documento nuevo de Google Docs. Desde Docs: PDF, Word (.docx) y otros formatos.</td></tr>
+<tr><th>App móvil</th><td>Ver las notas, seleccionarlas y usarlas en el chat. Editar notas no es posible en el móvil.</td></tr>
+<tr><th>Copias de un cuaderno</th><td>Cuando alguien duplica un cuaderno, Google dice que se copian las fuentes y el contenido de Studio, pero no el historial de chat ni las notas.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="post-note">Basado en la página de ayuda de Google “Create &amp; add notes” para Gemini Notebook, consultada en diciembre de 2026. Los nombres de los botones pueden variar un poco según la versión de la app.</p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">Guarda las respuestas como archivos PDF o Word limpios</p>
+<p>NotebookTools guarda las respuestas de NotebookLM como archivos PDF o Word limpios, o exporta el chat completo como Markdown, HTML, CSV o PDF. Extensión de Chrome gratuita.</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>Añadir a Chrome, gratis</a>
+<a class="post-cta-link" href="/es/features/chat-export">Ver la exportación del chat →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="what-are-notes">Qué son las notas en NotebookLM y dónde están ahora</h2>
+<p>
+            Una nota es un texto que guardas dentro de un cuaderno: una respuesta del chat que quieres conservar, un resumen tuyo, la redacción de una entrevista o una lista de preguntas abiertas. Las fuentes son lo que NotebookLM lee; las notas son lo que tú y NotebookLM van escribiendo por el camino.
+          </p>
+<p>
+            Las notas han cambiado de sitio. Antes estaban en una sección Notas del panel Studio, donde el chat no las usaba salvo que las convirtieras. En el diseño actual, una nota nueva aparece en el panel Fuentes, junto a tus PDF y enlaces, con su propia casilla, y NotebookLM la usa enseguida para las respuestas y los resultados de Studio.
+          </p>
+<p>
+            Este es el cambio clave que conviene entender: ahora una nota forma parte de lo que NotebookLM lee. Un borrador o una idea a medias guardados como nota influirán en las respuestas posteriores, a menos que los desmarques. Si empezaste a usar NotebookLM antes del cambio, tus notas antiguas siguen en Studio y hay que convertirlas para que el chat pueda usarlas (consulta <a href="#convert">convertir notas en fuentes</a>).
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-app" style="zoom:.64">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">Islas de calor urbanas — tesis</span><span class="nlm-spacer"></span><span class="nlm-btn">Compartir</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols">
+<div class="nlm-panel">
+<div class="nlm-panel-head">Fuentes</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ Añadir fuentes</span><span class="nlm-btn">Crear nota</span></div>
+<div class="nlm-source"><span class="nlm-sname">Seleccionar todas las fuentes</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">Compendio sobre islas de calor.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">Estudio de campo de cubiertas frías.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Informe sobre el arbolado urbano 2025</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">Clase: clima urbano</span><span class="nlm-check off"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">Entrevista – urbanista municipal</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">Comparación de medidas de enfriamiento</span><span class="nlm-check"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Chat</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">¿Qué medidas de enfriamiento tuvieron más efecto en las fuentes?</div>
+<div class="nlm-msg ai"><p>Los árboles en las calles produjeron el mayor descenso de la temperatura superficial <span class="nlm-cite">1</span> <span class="nlm-cite">3</span>. Las cubiertas frías redujeron mucho la temperatura de los tejados, pero tuvieron un efecto menor a pie de calle <span class="nlm-cite">2</span>. Según la persona responsable de urbanismo, es el presupuesto, y no la evidencia, lo que decide cuál se construye <span class="nlm-cite">5</span>.</p>
+<div class="nlm-msg-actions"><span class="nlm-chip"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4Z"></path></svg> Guardar en nota</span></div>
+</div>
+<div class="nlm-input">Empieza a escribir…<span style="flex:1"></span><span class="nlm-count">6 fuentes</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>Resumen en audio</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>Resumen en video</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>Mapa mental</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>Informes</div>
+<div class="nlm-tile flash"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="12" rx="2" width="14" x="3" y="7"></rect><path d="M7 7V5h12a2 2 0 0 1 2 2v10h-4"></path></svg></span>Tarjetas de estudio</div>
+<div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"></path></svg></span>Cuestionario</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">Documento informativo de la revisión bibliográfica</div><div class="nlm-ometa">Informe · 6 fuentes</div></div><span class="nlm-more">⋮</span></div>
+<div class="nlm-output"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><div><div class="nlm-otitle">Lista de lecturas</div><div class="nlm-ometa">Nota · antigua</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Ilustración: un cuaderno con dos notas fuente en el panel Fuentes, una respuesta del chat con Guardar en nota y una nota antigua que sigue en Studio. Es un dibujo simplificado, no una captura de pantalla.</figcaption>
+</figure>
+<h2 id="save-to-note">Cómo guardar una respuesta del chat en una nota</h2>
+<ol>
+<li><strong>Haz tu pregunta</strong> en el chat y espera a que la respuesta termine.</li>
+<li><strong>Haz clic en Guardar en nota</strong> debajo de la respuesta. Se guarda como una nota nueva, con su formato (títulos, listas, tablas) y sus citas integradas en el texto.</li>
+<li><strong>Busca la nota</strong> en el panel Fuentes. Haz clic en ella para leerla. Los números de las citas siguen enlazando con los fragmentos de tus fuentes.</li>
+<li><strong>Cámbiale el nombre o arréglala</strong> si hace falta. Una respuesta guardada solo se puede editar cuando se han quitado sus citas, así que decide antes si prefieres los enlaces o la libertad de reescribir.</li>
+<li><strong>Márcala o desmárcala.</strong> Deja la casilla activada si las respuestas posteriores deben apoyarse en ella; desmárcala si es solo un registro.</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center" style="justify-content:safe center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:440px">
+<div class="nlm-panel-body">
+<div class="nlm-msg ai" style="max-width:100%"><p>Los árboles en las calles produjeron el mayor descenso de la temperatura superficial <span class="nlm-cite">1</span> <span class="nlm-cite">3</span>. Las cubiertas frías redujeron mucho la temperatura de los tejados, pero tuvieron un efecto menor a pie de calle <span class="nlm-cite" data-t="f2cite">2</span>.</p>
+<div class="nlm-msg-actions"><span class="nlm-chip" data-t="f2save"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4Z"></path></svg> Guardar en nota</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-ring" style="left:11px;top:84px;width:132px;height:42px"></span>
+<span class="nlm-pin" style="left:132px;top:72px">1</span>
+<span class="nlm-ring" style="left:193px;top:56px;width:28px;height:28px;border-radius:14px"></span>
+<span class="nlm-pin" style="left:242px;top:57px">2</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Guardar en nota está debajo de cada respuesta terminada. Con un clic se guarda la respuesta completa como nota.</li>
+<li><b>2</b>Los números de las citas la acompañan y siguen apuntando a los fragmentos en los que se basaban.</li>
+</ol>
+<figcaption>Ilustración: una respuesta del chat y el botón Guardar en nota, ampliados.</figcaption>
+</figure>
+<h3>Qué pasa con las citas</h3>
+<p>
+            Una respuesta guardada es una instantánea de la contestación, con sus citas, así que sigue siendo comprobable: haz clic en un número para ver el fragmento del que procede. La contrapartida es que no puedes escribir en ella mientras las citas estén ahí. Cuando se quitan, la nota pasa a ser texto editable normal y los enlaces a los fragmentos desaparecen.
+          </p>
+<p>
+            Una regla práctica: conserva las citas en las notas con datos que quizá tengas que demostrar más adelante. Quítalas en las notas que pienses reescribir con tus propias palabras. Si quieres ambas cosas, guarda la respuesta dos veces, o exporta antes la versión con citas (consulta <a href="#export">exportar notas</a>).
+          </p>
+<h2 id="create-note">Cómo escribir tu propia nota</h2>
+<ol>
+<li>En el panel <strong>Fuentes</strong>, haz clic en <strong>Crear nota</strong>.</li>
+<li>Ponle un título y escribe o pega tu texto. Funcionan mejor las notas cortas y estructuradas: un título, viñetas y los nombres de las fuentes que comentas.</li>
+<li>Ciérrala. Aparece en el panel Fuentes con un icono de nota, marcada, y el chat ya puede usarla.</li>
+</ol>
+<p>
+            Hay una segunda vía para textos más largos: <strong>Añadir fuentes → Texto copiado</strong>. La página de ayuda de Google dice que el texto pegado de esta forma también se guarda como nota. Va bien para transcripciones de entrevistas, notas de reuniones o un hilo de correos que quieras que NotebookLM lea. Para incorporar un fragmento de una página web sin copiar y pegar, la función gratuita <a href="/es/features/highlights">destacados de NotebookTools</a> añade el texto seleccionado a un cuaderno desde el menú contextual, como fuente de texto titulada con el nombre de la página.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center" style="justify-content:safe center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:330px">
+<div class="nlm-panel-head">Fuentes</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ Añadir fuentes</span><span class="nlm-btn" data-t="f3create">Crear nota</span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">Estudio de campo de cubiertas frías.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">Entrevista – urbanista municipal</span><span data-t="f3more" style="color:#5f6368;font-size:18px;flex:none">⋮</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">Comparación de medidas de enfriamiento</span><span class="nlm-check off" data-t="f3check"></span></div>
+<div style="height:70px"></div>
+</div>
+</div>
+<div data-t="f3menu" style="position:absolute;left:118px;top:190px;width:172px;background:#fff;border-radius:10px;padding:6px 0;box-shadow:0 2px 10px rgba(30,40,70,.28);font-size:13.5px">
+<div style="padding:9px 14px;background:#eef3fd">Exportar a Docs</div>
+<div style="padding:9px 14px"><span class="nlm-line" style="width:70%;margin:3px 0"></span></div>
+</div>
+<span class="nlm-ring" style="left:145px;top:57px;width:120px;height:46px"></span>
+<span class="nlm-pin" style="left:254px;top:44px">1</span>
+<span class="nlm-ring" style="left:263px;top:155px;width:28px;height:34px;border-radius:10px"></span>
+<span class="nlm-pin" style="left:234px;top:160px">2</span>
+<span class="nlm-pin" style="left:258px;top:202px">3</span>
+<span class="nlm-ring" style="left:292px;top:205px;width:26px;height:26px;border-radius:6px"></span>
+<span class="nlm-pin" style="left:292px;top:236px">4</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Crear nota abre una nota en blanco en el panel Fuentes.</li>
+<li><b>2</b>Las notas tienen un icono de nota. Pasa el cursor por encima de una y abre su menú Más.</li>
+<li><b>3</b>Exportar a Docs abre la nota como un documento nuevo de Google Docs en otra pestaña.</li>
+<li><b>4</b>La casilla decide si el chat y Studio usan la nota. Las notas sin marcar se ignoran.</li>
+</ol>
+<figcaption>Ilustración: el panel Fuentes con notas y el menú Más de una nota, ampliado. Los demás elementos del menú se han dejado en blanco porque varían.</figcaption>
+</figure>
+<h2 id="convert">Convertir notas en fuentes</h2>
+<p>
+            Si tienes notas anteriores al cambio de diseño, aparecen en el panel Studio. En ese estado, NotebookLM no las usa para el chat, los resultados de Studio ni las citas. Al convertirlas pasan a ser notas fuente:
+          </p>
+<ol>
+<li><strong>Una nota:</strong> abre la nota en el panel Studio y haz clic en <strong>Convertir</strong>.</li>
+<li><strong>Todas las notas a la vez:</strong> en cualquier nota de Studio, abre el menú Más y elige <strong>Convertir todas las notas en fuente</strong>.</li>
+<li>Comprueba el panel Fuentes. Cada nota convertida tiene ahora un icono de nota y una casilla.</li>
+</ol>
+<p>
+            Antes de convertirlo todo, relee las notas antiguas. Lo que esté mal, desactualizado o sea especulativo influirá ahora en las respuestas. Elimina o desmarca primero esas notas. Si estás cerca del tope de fuentes de tu plan (50 por cuaderno en el plan gratuito; consulta <a href="/es/blog/notebooklm-source-limits">límites de fuentes de NotebookLM</a>), convertir no supone un problema: Google cuenta las notas aparte, hasta 500 por cuaderno en el plan gratuito, Plus y Pro.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center" style="justify-content:safe center">
+<div class="nlm-rel nlm-zoom">
+<div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<div class="nlm-panel solo" style="width:300px">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio nlm-dim">
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>Informes</div>
+<div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"></path></svg></span>Cuestionario</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><div><div class="nlm-otitle">Lista de lecturas</div><div class="nlm-ometa">Nota</div></div><span class="nlm-more">⋮</span></div>
+<div class="nlm-output"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><div><div class="nlm-otitle">Borrador del esquema del capítulo</div><div class="nlm-ometa">Nota</div></div><span class="nlm-more" data-t="f4more">⋮</span></div>
+<div style="height:40px"></div>
+</div>
+</div>
+<div class="nlm-viewer" style="min-width:0;width:330px">
+<div class="nlm-viewer-head">Lista de lecturas<span class="nlm-spacer"></span><span class="nlm-btn tonal" data-t="f4convert">Convertir</span></div>
+<div class="nlm-doc" style="padding:18px 22px">
+<span class="nlm-h" style="margin-top:0">Próximas lecturas</span>
+<ul><li>Ensayo de pavimentos fríos, capítulo 4</li><li>Cobertura arbórea y enfermedades relacionadas con el calor</li><li>Seguimiento de la entrevista de urbanismo</li></ul>
+<span class="nlm-line" style="width:80%"></span><span class="nlm-line" style="width:60%"></span>
+</div>
+</div>
+</div>
+<div data-t="f4menu" style="position:absolute;left:70px;top:256px;width:200px;background:#fff;border-radius:10px;padding:6px 0;box-shadow:0 2px 10px rgba(30,40,70,.28);font-size:13px">
+<div style="padding:9px 14px;background:#eef3fd">Convertir todas las notas en fuente</div>
+</div>
+<span class="nlm-ring" style="left:222px;top:351px;width:97px;height:46px"></span>
+<span class="nlm-pin" style="left:300px;top:336px">1</span>
+<span class="nlm-ring" style="left:257px;top:226px;width:28px;height:28px;border-radius:14px"></span>
+<span class="nlm-pin" style="left:286px;top:206px">2</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Abre una nota antigua desde Studio y haz clic en Convertir para convertir solo esa nota en fuente.</li>
+<li><b>2</b>O usa el menú Más de cualquier nota de Studio y elige Convertir todas las notas en fuente.</li>
+</ol>
+<figcaption>Ilustración: notas antiguas en el panel Studio y las dos formas de convertirlas, ampliadas.</figcaption>
+</figure>
+<h2 id="combine">Combinar notas</h2>
+<p>
+            Las páginas de ayuda actuales de NotebookLM no mencionan ningún botón para “combinar notas”, pero puedes hacerlo de dos formas fiables:
+          </p>
+<ul>
+<li><strong>Deja que el chat las combine.</strong> En el panel Fuentes, desmarca todo menos las notas que quieres combinar. Pide al chat que las combine (el prompt está más abajo), revisa el resultado y haz clic en <strong>Guardar en nota</strong>. Desmarca o elimina las notas antiguas para que no se repitan en respuestas posteriores.</li>
+<li><strong>Combínalas a mano.</strong> Copia el texto de cada nota en una sola nota nueva con <strong>Crear nota</strong>. Así se conserva tu redacción exacta, pero las citas no acompañan al texto copiado.</li>
+</ul>
+<p>
+            Diez notas que se solapan llevan las respuestas en direcciones distintas; una sola nota de resumen, limpia, da al chat una visión única de tus conclusiones.
+          </p>
+<h2 id="export">Exportar notas: Google Docs, PDF, Word o copiar</h2>
+<p>
+            NotebookLM ofrece una sola vía de exportación para las notas, además de copiar y pegar:
+          </p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>Lo que quieres</th><th>Cómo</th><th>Qué debes saber</th></tr>
+</thead>
+<tbody>
+<tr><td>Un documento de Google</td><td>Pasa el cursor sobre la nota en Fuentes, abre Más y elige <strong>Exportar a Docs</strong></td><td>Se abre como un documento nuevo en otra pestaña. Los cambios en el documento no se sincronizan de vuelta, y la configuración para compartir del cuaderno no se traslada.</td></tr>
+<tr><td>PDF o Word</td><td>Exportar a Docs y luego <em>Archivo → Descargar</em> en Google Docs</td><td>Elige Documento PDF o Microsoft Word (.docx).</td></tr>
+<tr><td>Texto sin formato en otra app</td><td>Copia el texto de la respuesta o de la nota y pégalo</td><td>Los números de las citas salen como cifras sueltas. El <a href="/tools/notebooklm-answer-cleaner">limpiador de respuestas de NotebookLM</a>, gratuito, los quita y conserva los títulos y las negritas.</td></tr>
+<tr><td>Muchas notas, o el chat completo</td><td><a href="/es/features/chat-export">Exportación del chat</a> de NotebookTools (5 al día gratis)</td><td>Ver más abajo.</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+            Si guardas notas sobre todo para exportarlas después, la vía de la extensión es más corta. NotebookTools añade un botón <strong>Exportar</strong> a la barra superior de un cuaderno con tres opciones: la <strong>última respuesta</strong> como PDF listo para imprimir, archivo de Word o Markdown (o <strong>Copiar con citas</strong>, que pega la respuesta con sus números de cita y una lista numerada de las fuentes a las que remiten); el <strong>chat completo</strong> como Markdown, texto sin formato, JSON, CSV, HTML o PDF; o el <strong>cuaderno completo</strong>, con el texto de todas las fuentes y todas las notas, como ZIP. Tienes gratis 5 exportaciones de chat al día y 1 ZIP de cuaderno completo al mes; NotebookTools Pro ($49, pago único) elimina ambos límites. Nuestra guía para <a href="/es/blog/export-notebooklm-to-pdf">exportar NotebookLM a PDF</a> compara todas las vías paso a paso.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center" style="justify-content:safe center">
+<div class="nlm-panel solo" style="width:380px">
+<div class="nlm-panel-head">Chat</div>
+<div class="nlm-panel-body">
+<div class="nlm-msg user">¿Qué dijo la persona de urbanismo sobre la financiación?</div>
+<div class="nlm-msg ai"><p>Los proyectos de enfriamiento compiten con la reparación de calles por el mismo presupuesto, así que se eligen primero las medidas baratas <span class="nlm-cite hl">5</span>.</p></div>
+<div class="nlm-source" style="border:1px solid #e8eaed;border-radius:10px;padding:6px 10px"><span class="nlm-cite hl">5</span><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">Entrevista – urbanista municipal</span></div>
+</div>
+</div>
+<div class="nlm-viewer" style="min-width:0;width:400px">
+<div class="nlm-viewer-head">Google Docs · pestaña nueva<span class="nlm-spacer"></span><span class="nlm-btn">Archivo</span></div>
+<div class="nlm-doc">
+<h6>Comparación de medidas de enfriamiento</h6>
+<div class="nlm-docmeta">Exportado desde una nota</div>
+<span class="nlm-h">Árboles en las calles</span>
+<p>El mayor descenso de la temperatura superficial; tardan en crecer.</p>
+<span class="nlm-h">Cubiertas frías</span>
+<p>Gran efecto en los tejados, efecto pequeño a pie de calle.</p>
+<span class="nlm-line" style="width:85%"></span><span class="nlm-line" style="width:55%"></span>
+</div>
+</div>
+</div>
+<figcaption>Ilustración: una respuesta que cita una nota fuente, y una nota exportada a Google Docs, lista para Archivo → Descargar como PDF o Word.</figcaption>
+</figure>
+<h2 id="limits">Límites y particularidades que conviene conocer</h2>
+<ul>
+<li><strong>Las respuestas con citas están bloqueadas.</strong> Solo puedes editar una respuesta guardada después de quitar sus citas.</li>
+<li><strong>No se pueden editar en el móvil.</strong> La app móvil te permite ver y seleccionar notas y usarlas en el chat, pero no editarlas.</li>
+<li><strong>Las exportaciones van en un solo sentido.</strong> Los cambios hechos en el documento de Google exportado no vuelven a la nota.</li>
+<li><strong>Las copias no incluyen las notas.</strong> Al duplicar un cuaderno se copian las fuentes y el contenido de Studio, pero no el historial de chat ni las notas. Exporta antes lo que necesites.</li>
+<li><strong>Uso.</strong> Guardar y escribir notas no genera nada, pero cada pregunta que haces al chat para crear o combinar una nota consume la cuota compartida de chat y Studio, que se renueva cada 5 horas, hasta un tope semanal. Consulta <a href="/es/blog/notebooklm-usage-limits">límites de uso de NotebookLM</a>.</li>
+</ul>
+<h2 id="workflow">Un método sencillo para tomar notas</h2>
+<p>Así llevaríamos un cuaderno de investigación como el de la tesis del ejemplo anterior:</p>
+<ol>
+<li><strong>Reúne las fuentes.</strong> Añade los artículos, informes y videos. Si hay muchos enlaces o una lista de reproducción de YouTube, la importación en bloque de NotebookTools ahorra tiempo.</li>
+<li><strong>Pregunta y guarda solo lo que valga la pena.</strong> No todas las respuestas merecen una nota. Guarda las que vayas a citar o a desarrollar, con sus citas.</li>
+<li><strong>Escribe una nota “de reflexión”.</strong> Tu propia opinión, las preguntas abiertas y qué leer después. Déjala sin marcar mientras sea un borrador.</li>
+<li><strong>Combina cada semana.</strong> Junta las respuestas guardadas de la semana en una sola nota de resumen y desmarca o elimina las partes sueltas.</li>
+<li><strong>Genera a partir de las buenas notas.</strong> Con la nota de resumen marcada, un informe, un <a href="/es/blog/notebooklm-mind-map">mapa mental</a> o un Resumen en audio refleja tus conclusiones actuales, no solo las fuentes en bruto.</li>
+<li><strong>Exporta en los momentos importantes.</strong> Envía el resumen a Docs (o exporta el cuaderno) antes de compartir, duplicar o hacer limpieza.</li>
+</ol>
+<h2 id="use-cases">Casos de uso</h2>
+<ul>
+<li><strong>Estudiantes que repasan.</strong> Guarda la explicación más clara de cada tema como nota con citas, combínalas en una hoja de repaso y genera tarjetas de estudio a partir de ella. Más información en <a href="/es/blog/how-to-use-notebooklm-to-study">cómo usar NotebookLM para estudiar</a> y en nuestra página para <a href="/es/students">estudiantes</a>.</li>
+<li><strong>Quienes escriben un trabajo final o una tesis.</strong> Mantén una nota con citas por cada pregunta de investigación, para que cada afirmación del borrador se pueda rastrear hasta una página.</li>
+<li><strong>Investigadores con una revisión bibliográfica.</strong> Guarda como notas las tablas que comparan artículos; las tablas conservan su formato. Consulta también nuestra página para <a href="/es/researchers">investigadores</a>.</li>
+<li><strong>Docentes.</strong> Guarda como nota el esquema de una clase o las soluciones de un cuestionario, expórtalo a Docs y adáptalo al grupo.</li>
+<li><strong>Abogados y analistas.</strong> Mantén notas con citas de las cláusulas o los hallazgos clave, para que la referencia al fragmento exacto se conserve en la nota del expediente.</li>
+<li><strong>Consultores y equipos de producto.</strong> Pega las transcripciones de las entrevistas como notas de texto copiado y pide al chat que extraiga los temas comunes.</li>
+</ul>
+<h2 id="prompts">Prompts de ejemplo para notas</h2>
+<p>
+            Funcionan en el cuadro de chat. Sustituye las palabras entre corchetes. Cuando un prompt hable de “mis notas”, desmarca antes las demás fuentes para que la respuesta se base solo en las notas.
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Guardar</span>
+<h3 class="blog-prompt-card-title">Respuesta lista para guardar como nota</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Responde a esto de forma que pueda guardarlo como nota: [pregunta]. Empieza con un título de una línea, sigue con 5 viñetas de no más de 20 palabras cada una y termina con una lista corta de “Preguntas abiertas”. Cita una fuente en cada viñeta.</p>
+<p class="blog-prompt-note">Después haz clic en Guardar en nota.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Combinar</span>
+<h3 class="blog-prompt-card-title">Combinar mis notas</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Combina las notas seleccionadas en una sola nota de resumen. Quita las repeticiones, conserva todos los datos y cifras distintos, agrupa los puntos bajo títulos claros y enumera al final los puntos en los que las notas se contradicen.</p>
+<p class="blog-prompt-note">Marca solo las notas que quieras combinar.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Comprobación</span>
+<h3 class="blog-prompt-card-title">Comprobar mi nota con las fuentes</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Compara mi nota “[título de la nota]” con las demás fuentes. Enumera cada afirmación de la nota y di si las fuentes la respaldan, la contradicen o no la tratan. Cita textualmente el fragmento relevante de cada una.</p>
+<p class="blog-prompt-note">Útil antes de convertir notas antiguas.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Estudio</span>
+<h3 class="blog-prompt-card-title">Hoja de repaso a partir de las notas</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Usando solo mis notas, haz una hoja de repaso de una página sobre [tema]: los 8 puntos clave, un glosario corto de términos y 5 preguntas de examen probables, con respuestas modelo de dos frases cada una.</p>
+<p class="blog-prompt-note">Guarda el resultado como una nota nueva.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Investigación</span>
+<h3 class="blog-prompt-card-title">Lagunas en mis notas</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Lee mis notas y las fuentes. ¿Qué puntos importantes de las fuentes faltan en mis notas? Enumera las 5 lagunas más grandes, con la fuente y un resumen de una línea de cada una.</p>
+<p class="blog-prompt-note">Deja marcadas las fuentes y las notas.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Entrevistas</span>
+<h3 class="blog-prompt-card-title">Temas comunes en las notas de entrevistas</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Busca los temas recurrentes en las notas de las entrevistas. Para cada tema, da un nombre, cuántas entrevistas lo mencionan y una cita textual corta. Después enumera las opiniones que solo planteó una persona.</p>
+<p class="blog-prompt-note">Funciona bien con transcripciones pegadas.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Escribir</span>
+<h3 class="blog-prompt-card-title">Convertir notas en un esquema</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Convierte mis notas en un esquema para un [ensayo / informe / capítulo] que defienda que [tesis]. Da los títulos de las secciones, el punto principal de cada una y qué nota o fuente la respalda.</p>
+<p class="blog-prompt-note">Exporta el esquema a Docs para empezar a escribir.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Ordenar</span>
+<h3 class="blog-prompt-card-title">Poner en limpio una nota en borrador</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Reescribe mi nota “[título de la nota]” con frases claras y completas, organizadas con títulos. Conserva el sentido y la redacción siempre que sea posible, corrige la ortografía y marca con [revisar] lo que no esté claro.</p>
+<p class="blog-prompt-note">Guarda la versión limpia y elimina el borrador.</p>
+</article>
+</div>
+<p>
+            Para ver más, explora la <a href="/es/tools/notebooklm-prompts">biblioteca de prompts para NotebookLM</a>, gratuita. Si reutilizas a menudo prompts como estos, NotebookTools te permite guardarlos e insertarlos con <strong>/</strong> en el cuadro de chat.
+          </p>
+<h2 id="fixes">Problemas frecuentes y soluciones</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>Problema</th><th>Causa probable</th><th>Solución</th></tr>
+</thead>
+<tbody>
+<tr><td>No se puede escribir en una respuesta guardada</td><td>Las respuestas guardadas con citas no se pueden editar</td><td>Quita las citas para editarla, o crea una nota nueva y pega ahí el texto.</td></tr>
+<tr><td>El chat ignora mis notas</td><td>La nota está sin marcar, o es una nota antigua de Studio</td><td>Márcala en Fuentes, o ábrela en Studio y haz clic en Convertir.</td></tr>
+<tr><td>Las respuestas repiten un error antiguo</td><td>Hay marcada una nota incorrecta</td><td>Desmárcala o elimínala y vuelve a preguntar.</td></tr>
+<tr><td>No aparece Crear nota ni la opción de editar en el teléfono</td><td>El móvil no permite editar notas</td><td>Edita en la web, en notebooklm.google.com.</td></tr>
+<tr><td>Faltan notas en un cuaderno copiado</td><td>Los duplicados no incluyen las notas ni el chat</td><td>Exporta las notas a Docs y añade esos documentos a la copia como fuentes.</td></tr>
+<tr><td>Los cambios de Google Docs no están en la nota</td><td>Exportar a Docs va en un solo sentido</td><td>Vuelve a añadir el documento editado como fuente, o pega el texto en una nota nueva.</td></tr>
+<tr><td>La nota pegada está llena de números sueltos</td><td>Los números de las citas se copiaron como cifras normales</td><td>Pásala por el <a href="/tools/notebooklm-answer-cleaner">limpiador de respuestas</a>.</td></tr>
+<tr><td>Algo no se carga en absoluto</td><td>Problema del servicio o del navegador</td><td>Actualiza la página, comprueba la conexión o prueba con otro navegador.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="faq">Preguntas frecuentes</h2>
+<h3>¿Cómo guardo una respuesta del chat de NotebookLM en una nota?</h3>
+<p>Espera a que la respuesta termine y haz clic en Guardar en nota debajo de ella. La respuesta se guarda como nota, con su formato y sus citas integradas en el texto, y aparece en el panel Fuentes con un icono de nota.</p>
+<h3>¿Dónde están ahora las notas en NotebookLM?</h3>
+<p>En el diseño actual de Gemini Notebook, las notas aparecen en el panel Fuentes, junto a las demás fuentes, cada una con una casilla. Las notas creadas con el diseño anterior se quedan en el panel Studio hasta que las conviertes.</p>
+<h3>¿Cómo convierto una nota en fuente en NotebookLM?</h3>
+<p>Abre la nota antigua en el panel Studio y haz clic en Convertir. Para convertirlas todas a la vez, abre el menú Más de cualquier nota de Studio y elige Convertir todas las notas en fuente. Las notas convertidas aparecen en el panel Fuentes.</p>
+<h3>¿Por qué no puedo editar una nota guardada en NotebookLM?</h3>
+<p>Una nota guardada desde una respuesta del chat conserva sus citas, y Google dice que solo se puede editar después de quitarlas. Las notas tampoco se pueden editar en la app móvil.</p>
+<h3>¿Usa NotebookLM mis notas al responder?</h3>
+<p>Sí, si la nota está en el panel Fuentes y marcada. Las notas sin marcar, y las notas antiguas del panel Studio que no se han convertido, no se usan para las respuestas del chat ni para los resultados de Studio.</p>
+<h3>¿Cómo exporto las notas de NotebookLM?</h3>
+<p>Pasa el cursor sobre la nota, abre su menú Más y elige Exportar a Docs. Se abre como un documento nuevo de Google Docs, que puedes descargar como PDF o Word. Los cambios en el documento no se sincronizan con la nota.</p>
+<h3>¿Puedo combinar notas en NotebookLM?</h3>
+<p>No hay un botón para combinarlas, pero puedes marcar solo las notas que quieras, pedir al chat que las combine en un resumen y guardar esa respuesta como nota nueva. O copiar su texto en una sola nota con Crear nota.</p>
+<h3>¿Se copian las notas cuando duplico un cuaderno?</h3>
+<p>No. La ayuda de Google dice que al duplicar un cuaderno se copian las fuentes y el contenido de Studio, pero no el historial de chat ni las notas. Exporta las notas que necesites antes de fiarte de una copia.</p>
+<h2 id="related">Artículos relacionados</h2>
+<ul>
+<li><a href="/es/blog/export-notebooklm-to-pdf">Exportar NotebookLM a PDF: 3 formas de guardar tu chat</a></li>
+<li><a href="/es/blog/notebooklm-source-limits">Límites de fuentes de NotebookLM por plan</a></li>
+<li><a href="/es/blog/how-to-use-notebooklm-to-study">Cómo usar NotebookLM para estudiar</a></li>
+<li><a href="/es/blog/notebooklm-tutorial-beginners">Tutorial de NotebookLM para principiantes</a></li>
+</ul>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponible en Chrome Web Store" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            Más: <a href="/es/blog/export-notebooklm-to-pdf">Exportar NotebookLM a PDF</a> · <a href="/es/features/chat-export">Exportación del chat</a> · <a href="/tools/notebooklm-answer-cleaner">Limpiador de respuestas</a> · <a href="/es/blog/notebooklm-mind-map">Mapas mentales</a> · <a href="/es/blog/category/tutorials">Tutoriales</a> · <a href="/es/blog">Todos los artículos del blog</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="Instalar NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>Importa a NotebookLM en un clic</h2>
+<p>Extensión gratuita de Chrome. Importa videos de YouTube, páginas web, publicaciones de X y texto destacado a tus cuadernos.</p>
+<ul class="blog-cta-features">
+<li>Botón en la página de reproducción de YouTube</li>
+<li>Clic derecho en cualquier texto destacado</li>
+<li>Funciona con tu inicio de sesión de Google</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponible en Chrome Web Store" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">Gratis · Sin cuenta adicional</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/es/" aria-label="Inicio de NotebookTools">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>La extensión de Chrome para NotebookLM. Importa más rápido, organiza cada cuaderno y saca más partido a tu investigación. Gratis para empezar, Pro de por vida.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Añadir a Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Producto</h2>
+            <a href="/es/features">Funciones</a>
+            <a href="/es/students">Para estudiantes</a>
+            <a href="/es/teachers">Para docentes</a>
+            <a href="/es/researchers">Para investigadores</a>
+            <a href="/es/creators">Para creadores de contenido</a>
+            <a href="/es/#how-it-works">Cómo funciona</a>
+            <a href="/es/#pricing">Precios</a>
+            <a href="/es/#install">Instalar</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Recursos</h2>
+            <a href="/es/blog">Blog</a>
+            <a href="/es/blog/what-is-notebooklm">¿Qué es NotebookLM?</a>
+            <a href="/es/blog/best-notebooklm-prompts">Prompts para NotebookLM</a>
+            <a href="/es/notebooklm-slide-styles">Estilos de presentaciones</a>
+            <a href="/es/blog/notebooklm-tutorial-beginners">Tutorial para principiantes</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Herramientas</h2>
+            <a href="/es/editar-diapositivas-notebooklm">Editar diapositivas de NotebookLM (PPTX)</a>
+            <a href="/es/tools/split-pdf-for-notebooklm">Dividir PDF para NotebookLM</a>
+            <a href="/es/tools/merge-pdf">Unir PDF</a>
+            <a href="/es/tools/pdf-to-text">PDF a texto</a>
+            <a href="/es/tools/image-to-text-ocr">Imagen a texto (OCR)</a>
+            <a href="/es/tools/notebooklm-prompts">Biblioteca de prompts para NotebookLM</a>
+            <a href="/es/tools">Las 13 herramientas gratis →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Empresa</h2>
+            <a href="/es/support">Soporte</a>
+            <a href="/es/privacy">Política de privacidad</a>
+            <a href="/terms">Términos del servicio</a>
+            <a href="/refunds">Política de reembolso</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>Una herramienta independiente para NotebookLM. Sin afiliación con Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/es.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

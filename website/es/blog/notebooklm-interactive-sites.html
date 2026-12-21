@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sitios interactivos en NotebookLM: cómo crearlos, compartirlos y qué prompts usar (2026)</title>
+    <meta name="description" content="Cómo hacer un sitio interactivo en NotebookLM (Gemini Notebook): el prompt “hazme un sitio”, dónde aparecen los sitios, reglas para compartir y descargar, límites, casos de uso y 8 prompts para copiar.">
+    <meta name="keywords" content="sitio interactivo notebooklm, crear página web con notebooklm, sitio gemini notebook, hazme un sitio notebooklm, sitio web notebooklm, sitios interactivos gemini notebook">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/es/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-interactive-sites">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-interactive-sites">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-interactive-sites.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Sitios interactivos en NotebookLM: cómo crearlos, compartirlos y qué prompts usar (2026)">
+    <meta property="og:description" content="Cómo hacer un sitio interactivo en NotebookLM (Gemini Notebook): el prompt “hazme un sitio”, dónde aparecen los sitios, reglas para compartir y descargar, límites, casos de uso y 8 prompts para copiar.">
+    <meta property="og:url" content="https://www.notebooktools.com/es/blog/notebooklm-interactive-sites">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sitios interactivos en NotebookLM: cómo crearlos, compartirlos y qué prompts usar (2026)">
+    <meta name="twitter:description" content="Cómo hacer un sitio interactivo en NotebookLM (Gemini Notebook): el prompt “hazme un sitio”, dónde aparecen los sitios, reglas para compartir y descargar, límites, casos de uso y 8 prompts para copiar.">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Sitios interactivos en NotebookLM: cómo crearlos, compartirlos y qué prompts usar (2026)",
+          "description": "Cómo hacer un sitio interactivo en NotebookLM (Gemini Notebook): el prompt “hazme un sitio”, dónde aparecen los sitios, reglas para compartir y descargar, límites, casos de uso y 8 prompts para copiar.",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-interactive-sites.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/es/blog/notebooklm-interactive-sites",
+          "inLanguage": "es"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Tutoriales",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Sitios interactivos en NotebookLM",
+              "item": "https://www.notebooktools.com/es/blog/notebooklm-interactive-sites"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Cómo hago un sitio interactivo en NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Abre un cuaderno con fuentes en la web, escribe “hazme un sitio” en el chat y describe lo que quieres, por ejemplo una línea de tiempo, un panel de datos o una explicación para estudiar. Gemini Notebook crea el sitio a partir de las fuentes seleccionadas y lo guarda en el panel Studio, donde puedes abrirlo en una pestaña nueva."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Quién puede usar los sitios interactivos de NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Los usuarios de Gemini Notebook mayores de 18 años, incluidos los suscriptores de Google Workspace, en la web. Google lanzó la función el 16 de noviembre de 2026 y dice que llegará más adelante a la app móvil. Necesitas acceso de edición al cuaderno para generar un sitio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Puedo editar un sitio creado en Gemini Notebook?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No hay un editor para el sitio en sí. Para cambiarlo, describe los cambios en el mismo chat y Gemini Notebook vuelve a generar el sitio. Revisa la versión nueva en Studio y elimina las versiones antiguas que no necesites."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo comparto un sitio de NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "En el panel Studio, abre el menú Más del sitio y elige Compartir. Asegúrate de que el cuaderno esté compartido con el destinatario o configurado como Cualquier persona con el enlace, y selecciona Copiar enlace al artefacto y Guardar. Los enlaces públicos requieren una cuenta de Google personal y acceso de propietario o editor."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Se pueden ver mis fuentes cuando comparto un sitio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Los lectores necesitan acceso a todo el cuaderno para abrir un sitio compartido, así que pueden ver sus fuentes. Si el cuaderno contiene material privado, descarga el sitio desde el menú Más y envía el archivo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Pueden otras personas ver lo que escribo en un sitio compartido?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Los sitios guardan las selecciones y lo que introduce cada persona, como casillas, notas y campos de texto, y los demás usuarios, incluido el propietario del cuaderno, no pueden verlo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Son gratis los sitios de NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí, forman parte de Gemini Notebook y cuentan para los límites de uso, que se renuevan cada 5 horas, hasta un tope semanal. Los planes de pago de Google AI ofrecen una cuota mayor."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Puedo hacer un sitio de NotebookLM en el móvil?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Todavía no. Los sitios están disponibles en la web. Google ha dicho que la función llegará a la app móvil."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/es/" aria-label="Inicio de NotebookTools">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
+          <a href="/es/features">Funciones</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editores<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/es/editar-diapositivas-notebooklm"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Editor de diapositivas</strong><small>Presentaciones PDF a PowerPoint editable</small></span></a>
+              <a class="nav-menu-item" href="/es/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Editor de infografías</strong><small>Corrige textos, mueve tarjetas e iconos y descarga PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Para quién<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/es/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Estudiantes</strong><small>Guías de estudio, tarjetas de memoria y pódcasts de repaso</small></span></a>
+              <a class="nav-menu-item" href="/es/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Docentes</strong><small>Planes de clase, cuestionarios y materiales didácticos</small></span></a>
+              <a class="nav-menu-item" href="/es/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Investigadores</strong><small>Revisiones bibliográficas y fuentes bien organizadas</small></span></a>
+              <a class="nav-menu-item" href="/es/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Creadores de contenido</strong><small>Investigación, guiones, publicaciones y carruseles</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>Abogados</strong><small>Expedientes, contratos e investigación jurídica</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>Consultores</strong><small>Investigación de clientes, entrevistas y presentaciones</small></span></a>
+            </div>
+          </div>
+          <a href="/es/#pricing">Precios</a>
+          <a href="/es/blog" aria-current="page">Blog</a>
+          <a href="/es/tools">Herramientas</a>
+          <a href="/es/support">Soporte</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ES</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-interactive-sites" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-interactive-sites" hreflang="es" lang="es" aria-current="true"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-interactive-sites" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-interactive-sites" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-interactive-sites" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Añadir a Chrome — gratis</a>
+            <a class="button button-ghost" href="/es/#pricing">Obtener Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Añadir a Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="Ruta de navegación" class="blog-breadcrumb">
+<a href="/es/blog">Blog</a>
+<span aria-hidden="true">/</span>
+<a href="/es/blog/category/tutorials">Tutoriales</a>
+<span aria-hidden="true">/</span>
+<span>Sitios interactivos en NotebookLM</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">Tutoriales</span>
+<h1>Sitios interactivos en NotebookLM: cómo crearlos, compartirlos y qué prompts usar (2026)</h1>
+<div class="blog-article-byline">
+<span>Actualizado el <time datetime="2026-12-17">17 de diciembre de 2026</time></span>
+<span class="blog-article-dot">·</span>
+<span>12 min de lectura</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="Sitios interactivos en NotebookLM: cómo crearlos, compartirlos y qué prompts usar" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-interactive-sites.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">Respuesta corta</p>
+<p><strong>Para hacer un sitio interactivo en NotebookLM (ahora Gemini Notebook), abre un cuaderno con fuentes y escribe “hazme un sitio” (“make me a site”) en el chat, seguido de lo que debe hacer el sitio.</strong> Gemini Notebook crea a partir de tus fuentes una página web en la que puedes hacer clic, como una línea de tiempo, un panel de datos, un panel de seguimiento o una explicación de estudio con tarjetas y un cuestionario, y la guarda en el panel Studio. Desde ahí puedes abrirla en una pestaña nueva, compartir un enlace, descargarla o eliminarla. La función se lanzó el 16 de noviembre de 2026 en la web para mayores de 18 años, incluidas las cuentas de Google Workspace; está previsto que llegue más adelante a la app móvil.</p>
+</div>
+<h2 id="what-is">Qué es un sitio interactivo de NotebookLM</h2>
+<p>
+            Un sitio interactivo es una pequeña página web que Gemini Notebook escribe para ti a partir de las fuentes de un cuaderno. A diferencia de una <a href="/es/blog/notebooklm-infographic-guide">infografía</a> o una <a href="/es/blog/notebooklm-slide-deck-guide">presentación</a>, que son imágenes, un sitio tiene elementos en los que puedes hacer clic: pestañas, filtros, tarjetas que se abren, casillas, cuestionarios y gráficos. El anuncio de Google da tres tipos de ejemplos: explicaciones visuales para preparar exámenes (una tabla periódica interactiva o una línea de tiempo histórica), paneles para explorar datos (resultados de ventas trimestrales) y paneles de seguimiento de proyectos para tareas y plazos.
+          </p>
+<p>
+            No eliges un sitio con un botón de Studio con opciones fijas. Lo pides en el chat, y tu descripción decide el diseño y las funciones, así que el prompt importa más que en cualquier otro resultado. El sitio terminado se guarda con los demás elementos de Studio del cuaderno, junto a los Resúmenes en audio, los informes, las tarjetas de estudio y los cuestionarios.
+          </p>
+<p>
+            Los sitios llegaron en noviembre de 2026; la cronología completa está en nuestro registro de <a href="/es/blog/notebooklm-updates">novedades de NotebookLM</a>.
+          </p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">Saca más partido a NotebookLM</p>
+<p>NotebookTools es una extensión de Chrome gratuita para NotebookLM (Gemini Notebook). Importa videos de YouTube, páginas web y chats de IA en un clic, ten todos tus cuadernos en una sola tabla y guarda las respuestas en archivos PDF o Word bien presentados.</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>Añadir a Chrome, gratis</a>
+<a class="post-cta-link" href="/es/features">Ver todas las funciones →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="key-facts">Datos clave</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>Qué es</th><td>Una página web interactiva generada a partir de las fuentes de un cuaderno (explicación, panel de datos, panel de seguimiento, herramienta de estudio)</td></tr>
+<tr><th>Cómo empezar</th><td>Escribe “hazme un sitio” y una descripción en el chat del cuaderno</td></tr>
+<tr><th>Dónde aparece</th><td>En el panel Studio, con los demás elementos generados del cuaderno</td></tr>
+<tr><th>Lanzamiento</th><td>16 de noviembre de 2026, con despliegue gradual en todo el mundo</td></tr>
+<tr><th>Quién puede usarla</th><td>Mayores de 18 años, incluidos los suscriptores de Google Workspace; necesitas acceso de edición al cuaderno</td></tr>
+<tr><th>Plataforma</th><td>Web (notebook.google.com). App móvil “próximamente”, según Google</td></tr>
+<tr><th>Acciones</th><td>Abrir en una pestaña nueva, Compartir, Descargar, Eliminar (en el menú Más de Studio)</td></tr>
+<tr><th>Compartir</th><td>Los lectores necesitan acceso a todo el cuaderno; los enlaces públicos requieren una cuenta de Google personal</td></tr>
+<tr><th>Lo que tú introduces</th><td>El sitio guarda las selecciones, casillas, notas y campos de texto de cada persona; los demás usuarios, incluido el propietario, no pueden ver los tuyos</td></tr>
+<tr><th>Costo</th><td>Incluido en Gemini Notebook, dentro de los límites de uso, que se renuevan cada 5 horas, hasta un tope semanal; los planes de pago de Google AI ofrecen más</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="where">Dónde están los sitios en el cuaderno</h2>
+<p>
+            Todo ocurre en el cuaderno normal de tres paneles. Escribes la petición en el panel <strong>Chat</strong>, en el centro, y el sitio terminado aparece en el panel <strong>Studio</strong>, a la derecha. El panel <strong>Fuentes</strong>, a la izquierda, decide con qué se construye el sitio: solo cuentan las fuentes marcadas, así que desmarca lo que no venga al caso antes de pedirlo.
+          </p>
+<p>
+            El ejemplo de toda esta guía es un cuaderno de historia sobre las causas de la Primera Guerra Mundial, con un capítulo de un libro de texto, un video de una clase, un artículo de enciclopedia y los apuntes del propio estudiante. El objetivo es un sitio de repaso: una línea de tiempo interactiva de 1871 a 1914, con tarjetas de estudio y un cuestionario corto.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-rel" style="display:inline-block;zoom:.74">
+<div class="nlm-app" style="min-width:0;width:750px">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">Historia 201: Causas de la PGM</span><span class="nlm-spacer"></span><span class="nlm-btn"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>Compartir</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols" style="grid-template-columns:190px minmax(0,1fr) 270px">
+<div class="nlm-panel" id="f1-sources">
+<div class="nlm-panel-head">Fuentes</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ Añadir</span><span class="nlm-btn">Descubrir</span></div>
+<div class="nlm-source"><span class="nlm-sname">Seleccionar todas las fuentes</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">Lectura cap. 12.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">Video de la clase 9</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Artículo sobre la Crisis de Julio</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">Apuntes de las causas MAIN</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">Enunciado del ensayo.pdf</span><span class="nlm-check off"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Chat</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user" id="f1-prompt">Hazme un sitio: una línea de tiempo interactiva de las causas de la Primera Guerra Mundial, 1871–1914, con tarjetas de estudio y un cuestionario de 10 preguntas.</div>
+<div class="nlm-msg ai"><p>Claro. Estoy creando un sitio de repaso a partir de tus 4 fuentes seleccionadas: una línea de tiempo interactiva agrupada por las cuatro causas MAIN, un conjunto de tarjetas de estudio y un cuestionario <span class="nlm-cite">1</span> <span class="nlm-cite">2</span>. Puedes seguir trabajando mientras se crea. Aparecerá en Studio.</p></div>
+<div class="nlm-input">Empieza a escribir…<span style="flex:1"></span><span class="nlm-count">4 fuentes</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>Resumen en audio</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>Resumen en video</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>Mapa mental</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>Informes</div>
+<div class="nlm-tile flash"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="12" rx="2" width="14" x="3" y="7"></rect><path d="M7 7V5h12a2 2 0 0 1 2 2v10h-4"></path></svg></span>Tarjetas de estudio</div>
+<div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"></path></svg></span>Cuestionario</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output busy" id="f1-site"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg></span><div><div class="nlm-otitle">El camino a la guerra, 1871–1914</div><div class="nlm-ometa">Sitio · 4 fuentes</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">Guía de estudio: Causas de la PGM</div><div class="nlm-ometa">Informe · hace 1 día</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+<span class="nlm-pin" id="f1-p1" style="left:90px;top:67px">1</span>
+<span class="nlm-pin" id="f1-p2" style="left:235px;top:105px">2</span>
+<span class="nlm-pin" id="f1-p3" style="left:471px;top:310px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Fuentes: solo se usan las fuentes marcadas. El enunciado del ensayo está desmarcado para que no entre en el sitio.</li>
+<li><b>2</b>Chat: la petición “hazme un sitio”, con una descripción de lo que hay que crear.</li>
+<li><b>3</b>Studio: el sitio aparece aquí mientras se genera y después se abre desde la lista.</li>
+</ol>
+<figcaption>Ilustración: un Gemini Notebook con fuentes, la petición de un sitio en el chat y el sitio generándose en Studio. Es un dibujo simplificado, no una captura de pantalla.</figcaption>
+</figure>
+<h2 id="how-to">Cómo hacer un sitio interactivo en NotebookLM, paso a paso</h2>
+<ol>
+<li><strong>Abre o crea un cuaderno</strong> en notebook.google.com desde una computadora. Necesitas acceso de edición al cuaderno; los lectores no pueden generar sitios.</li>
+<li><strong>Añade y selecciona tus fuentes.</strong> Sube PDF, pega enlaces o añade videos de YouTube, documentos de Google Docs y notas. Desmarca lo que el sitio no deba usar. Si reúnes fuentes de muchas páginas web, la <a href="/es/features/bulk-import">importación en bloque de NotebookTools</a>, gratuita, añade todas tus pestañas abiertas o una lista de reproducción de una sola vez.</li>
+<li><strong>Escribe la petición en el chat.</strong> Empieza con “hazme un sitio” y describe para quién es, qué secciones necesita y en qué se debe poder hacer clic. Los <a href="#prompts">prompts de más abajo</a> muestran el nivel de detalle que funciona.</li>
+<li><strong>Espera a que se cree.</strong> La generación puede tardar; mientras tanto puedes seguir trabajando en el cuaderno.</li>
+<li><strong>Ábrelo desde Studio.</strong> Haz clic en el sitio en el panel Studio para verlo, o usa el menú <strong>Más</strong> y elige <strong>Abrir en una pestaña nueva</strong> para verlo a pantalla completa.</li>
+<li><strong>Compáralo con tus fuentes.</strong> Recorre todas las secciones, responde el cuestionario y contrasta los datos y las cifras con los originales antes de compartirlo.</li>
+<li><strong>Comparte, descarga o pide una versión nueva.</strong> Usa el menú Más para compartir un enlace o descargar el sitio, o describe los cambios en el chat y genera un sitio actualizado.</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:420px">
+<div class="nlm-panel-head">Chat</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user" id="f2-prompt"><b>Hazme un sitio</b> para un estudiante de primer año de historia que repasa las causas de la Primera Guerra Mundial. Línea de tiempo 1871–1914, con un color por causa. Al hacer clic en un acontecimiento se ve qué pasó y por qué fue importante.</div>
+<div class="nlm-input" id="f2-input">Pregunta lo que quieras…<span style="flex:1"></span><span class="nlm-count" id="f2-count">4 fuentes</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-ring" id="f2-r1" style="left:57px;top:66px;width:122px;height:30px"></span>
+<span class="nlm-pin" id="f2-p1" style="left:30px;top:68px">1</span>
+<span class="nlm-pin" id="f2-p2" style="left:391px;top:110px">2</span>
+<span class="nlm-pin" id="f2-p3" style="left:254px;top:200px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>La frase de activación. “Hazme un sitio” le dice a Gemini Notebook que quieres un sitio, no una respuesta en el chat.</li>
+<li><b>2</b>La descripción: público, estructura y qué ocurre al hacer clic. Esto decide el diseño.</li>
+<li><b>3</b>El número de fuentes seleccionadas con las que se creará el sitio.</li>
+</ol>
+<figcaption>Ilustración: el cuadro de chat con la petición de un sitio, ampliado.</figcaption>
+</figure>
+<h3>Qué incluir en la petición</h3>
+<p>
+            Una petición vaga como “hazme un sitio sobre este PDF” suele dar una página de resumen bonita, pero con poco en lo que hacer clic. Una petición que nombra las partes que necesitas te da una herramienta. Cubre cinco cosas:
+          </p>
+<ul>
+<li><strong>Público.</strong> “Para un estudiante de primer año”, “para un cliente que tiene cinco minutos”, “para nuevas incorporaciones”.</li>
+<li><strong>Tipo de sitio.</strong> Línea de tiempo, panel de datos, panel de seguimiento, explicación, herramienta de comparación, página de curso, preguntas frecuentes.</li>
+<li><strong>Secciones.</strong> Enuméralas en orden, para obtener la estructura que esperas.</li>
+<li><strong>Interacciones.</strong> Filtros, pestañas, tarjetas que se despliegan al hacer clic, listas de verificación, un cuestionario con comentarios, un cuadro de búsqueda.</li>
+<li><strong>Reglas sobre las fuentes.</strong> “Usa solo datos de mis fuentes” y “muestra de qué fuente procede cada dato”.</li>
+</ul>
+<p>
+            Si reutilizas la misma estructura en varios cuadernos (una página de curso por semana, un resumen de una página para el cliente en cada proyecto), guarda la petición como plantilla. La <a href="/es/features/prompts">biblioteca de prompts de NotebookTools</a> te permite escribir <strong>/</strong> en el cuadro de chat e insertar un prompt guardado, y nuestra <a href="/es/tools/notebooklm-prompts">biblioteca de prompts para NotebookLM</a>, gratuita, tiene más prompts de Studio que puedes adaptar.
+          </p>
+<h2 id="manage">Abrir, compartir, descargar y eliminar un sitio</h2>
+<p>
+            Cada sitio tiene un menú <strong>Más</strong> (los tres puntos) en su entrada del panel Studio. Según la página de ayuda de Google, contiene cuatro acciones:
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:340px">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-output" style="background:#f3f6fc"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg></span><div><div class="nlm-otitle">El camino a la guerra, 1871–1914</div><div class="nlm-ometa">Sitio · 4 fuentes · hace 2 min</div></div><span class="nlm-more" id="f3-more">⋮</span></div>
+<div class="nlm-panel solo" style="min-width:0;width:210px;margin-left:auto;padding:6px 0;border-radius:10px">
+<div class="nlm-source" id="f3-open" style="padding:0 16px">Abrir en una pestaña nueva</div>
+<div class="nlm-source" id="f3-share" style="padding:0 16px">Compartir</div>
+<div class="nlm-source" id="f3-download" style="padding:0 16px">Descarga</div>
+<div class="nlm-source" id="f3-delete" style="padding:0 16px">Eliminar</div>
+</div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">Guía de estudio: Causas de la PGM</div><div class="nlm-ometa">Informe · hace 1 día</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+<span class="nlm-pin" id="f3-p1" style="left:316px;top:64px">1</span>
+<span class="nlm-pin" id="f3-p2" style="left:82px;top:138px">2</span>
+<span class="nlm-pin" id="f3-p3" style="left:82px;top:174px">3</span>
+<span class="nlm-pin" id="f3-p4" style="left:82px;top:210px">4</span>
+<span class="nlm-pin" id="f3-p5" style="left:82px;top:246px">5</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Menú Más en la entrada del sitio en Studio.</li>
+<li><b>2</b>Abrir en una pestaña nueva: ver y usar el sitio a pantalla completa.</li>
+<li><b>3</b>Compartir: obtener un enlace para las personas que tienen acceso al cuaderno.</li>
+<li><b>4</b>Descargar: guardar el sitio como un archivo que puedes enviar.</li>
+<li><b>5</b>Eliminar: quitar el sitio. Los enlaces ya compartidos dejan de funcionar.</li>
+</ol>
+<figcaption>Ilustración: el menú Más de un sitio en el panel Studio, ampliado.</figcaption>
+</figure>
+<h3>Compartir un enlace</h3>
+<p>
+            El enlace de un sitio no es una página web independiente. <strong>Cualquiera que abra el enlace necesita acceso a todo el cuaderno</strong>, lo que significa que también puede ver sus fuentes. Los pasos de la página de ayuda de Google:
+          </p>
+<ol>
+<li>En Studio, abre el menú <strong>Más</strong> del sitio y elige <strong>Compartir</strong>.</li>
+<li>Asegúrate de que el propio cuaderno esté compartido con las personas que quieres, o configurado como <strong>Cualquier persona con el enlace</strong>.</li>
+<li>Selecciona <strong>Copiar enlace al artefacto</strong>, después <strong>Guardar</strong>, y envía el enlace.</li>
+</ol>
+<p>
+            Para compartir de forma pública con “Cualquier persona con el enlace” necesitas una cuenta de Google personal, y debes ser propietario o editor del cuaderno. Si eliminas el sitio o dejas de compartirlo, todos los enlaces que hayas enviado dejan de funcionar.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-dialog" style="width:430px">
+<h5>Compartir “El camino a la guerra, 1871–1914”</h5>
+<p class="nlm-sub">Los lectores necesitan acceso al cuaderno “Historia 201: Causas de la PGM”</p>
+<div class="nlm-person"><span class="nlm-avatar">M</span>Tú<span class="nlm-role">Propietario</span></div>
+<div class="nlm-person"><span class="nlm-avatar" style="background:#0b8043">S</span>study-group@gmail.com<span class="nlm-role">Lector ▾</span></div>
+<div class="nlm-field" id="f4-access" style="margin-top:12px"><span class="nlm-label">Acceso al cuaderno</span><div class="nlm-select">Cualquier usuario con el enlace <span>▾</span></div></div>
+<div class="nlm-dialog-actions"><span class="nlm-btn" id="f4-copy">Copiar enlace al artefacto</span><span class="nlm-btn primary" id="f4-save">Guardar</span></div>
+</div>
+<span class="nlm-pin" id="f4-p1" style="left:-8px;top:52px">1</span>
+<span class="nlm-pin" id="f4-p2" style="left:-8px;top:255px">2</span>
+<span class="nlm-pin" id="f4-p3" style="left:158px;top:300px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>El enlace abre el sitio dentro del cuaderno, así que los lectores también pueden ver las fuentes.</li>
+<li><b>2</b>Da acceso al cuaderno a esas personas, o configúralo como Cualquier persona con el enlace (solo cuentas personales).</li>
+<li><b>3</b>Copiar enlace al artefacto y luego Guardar.</li>
+</ol>
+<figcaption>Ilustración: compartir un sitio. Las etiquetas siguen la página de ayuda de Google; el diseño real del cuadro de diálogo puede variar.</figcaption>
+</figure>
+<h3>Descargar en vez de compartir</h3>
+<p>
+            Si el cuaderno contiene algo privado (archivos de clientes, notas de entrevistas, datos sin publicar), descarga el sitio: <strong>Más</strong>, luego <strong>Descargar</strong>, y envía el archivo. La persona recibe el sitio sin entrar en tu cuaderno. Lee <a href="/es/blog/notebooklm-privacy">la privacidad en NotebookLM</a> antes de compartir cuadernos con datos personales o de clientes.
+          </p>
+<h3>Cambiar un sitio</h3>
+<p>
+            La página de ayuda de Google no describe ningún editor de sitios. Para cambiar uno, pídelo en el mismo chat, por ejemplo: “Actualiza el sitio: añade un filtro para cada país y mueve el cuestionario al final”. Gemini Notebook vuelve a crear el sitio a partir de tu petición. Elimina las versiones antiguas en Studio para no compartir la que no es.
+          </p>
+<h2 id="result">Cómo es el sitio terminado</h2>
+<p>
+            Cada sitio tiene su propio diseño, escrito a partir de tu petición y no de una plantilla. Un sitio de repaso para el cuaderno de ejemplo podría ser así: pestañas para la línea de tiempo, las tarjetas y el cuestionario, botones de filtro para las cuatro causas, una ficha de acontecimiento que se abre al hacer clic y una casilla para marcar lo que ya has repasado.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel">
+<div class="nlm-viewer" style="width:556px;min-width:0">
+<div class="nlm-viewer-head"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>El camino a la guerra, 1871–1914<span class="nlm-spacer"></span><div class="nlm-chips"><span class="nlm-chip on">Línea de tiempo</span><span class="nlm-chip">Tarjetas de estudio</span><span class="nlm-chip">Cuestionario</span></div></div>
+<div class="nlm-viewer-body">
+<div class="nlm-chips" id="f5-filters" style="margin-bottom:16px"><span class="nlm-chip on">Militarismo</span><span class="nlm-chip on">Alianzas</span><span class="nlm-chip">Imperialismo</span><span class="nlm-chip">Nacionalismo</span></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:14px">
+<div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1882</span><div><div class="nlm-otitle">Triple Alianza</div><div class="nlm-ometa">Alianzas</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#ffdad6;font:500 11px 'Google Sans',sans-serif">1906</span><div><div class="nlm-otitle">HMS Dreadnought</div><div class="nlm-ometa">Militarismo</div></div></div>
+<div class="nlm-output" style="background:#e9eef6"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1907</span><div><div class="nlm-otitle">Triple Entente</div><div class="nlm-ometa">Alianzas</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#ffdad6;font:500 11px 'Google Sans',sans-serif">1912</span><div><div class="nlm-otitle">Carrera armamentística naval</div><div class="nlm-ometa">Militarismo</div></div></div>
+<div class="nlm-output"><span class="nlm-ticon" style="background:#d3e3fd;font:500 11px 'Google Sans',sans-serif">1914</span><div><div class="nlm-otitle">Crisis de Julio</div><div class="nlm-ometa">Alianzas</div></div></div>
+</div>
+<div>
+<div class="nlm-doc" id="f5-card" style="padding:18px 20px;border:1px solid #e8eaed;border-radius:14px">
+<h6 style="font-size:19px">1907: Triple Entente</h6>
+<div class="nlm-docmeta">Alianzas · Cap. 12, Clase 9</div>
+<p>Gran Bretaña, Francia y Rusia resuelven sus diferencias y se alinean frente a la Triple Alianza. Europa queda dividida en dos bloques armados.</p>
+<span class="nlm-h">Por qué fue importante</span>
+<p>Una crisis local podía arrastrar ahora a todas las grandes potencias a través de los compromisos de los tratados.</p>
+</div>
+<div class="nlm-source" id="f5-check" style="margin-top:12px"><span class="nlm-check"></span><span class="nlm-sname">He repasado este acontecimiento</span></div>
+<div class="nlm-explain" style="margin-top:8px">Tu progreso: 7 de 18 acontecimientos repasados</div>
+</div>
+</div>
+</div>
+</div>
+<span class="nlm-pin" id="f5-p1" style="left:530px;top:-8px">1</span>
+<span class="nlm-pin" id="f5-p2" style="left:-8px;top:79px">2</span>
+<span class="nlm-pin" id="f5-p3" style="left:518px;top:112px">3</span>
+<span class="nlm-pin" id="f5-p4" style="left:392px;top:426px">4</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Pestañas que pedía el prompt: línea de tiempo, tarjetas y cuestionario en un solo sitio.</li>
+<li><b>2</b>Filtros por causa, para que el estudiante pueda estudiar un tema cada vez.</li>
+<li><b>3</b>Una ficha de acontecimiento que se abre al hacer clic e indica las fuentes de las que procede.</li>
+<li><b>4</b>Lo que introduces, como las casillas, se guarda por persona; los demás con acceso, incluido el propietario, no pueden verlo.</li>
+</ol>
+<figcaption>Ilustración: ejemplo de un sitio de repaso generado y abierto en una pestaña nueva. Los sitios reales tienen diseños distintos.</figcaption>
+</figure>
+<p>
+            La pestaña del cuestionario del mismo sitio funciona como un cuestionario del panel Studio, y corrige tus respuestas sobre la marcha:
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-viewer" style="width:540px;min-width:0">
+<div class="nlm-viewer-head">El camino a la guerra, 1871–1914<span class="nlm-spacer"></span><span class="nlm-chip">Cuestionario · 3 / 10</span></div>
+<div class="nlm-viewer-body">
+<div class="nlm-progress"><i style="width:30%"></i></div>
+<div class="nlm-quiz">
+<p class="nlm-q">¿Qué acontecimiento de junio de 1914 desencadenó la Crisis de Julio?</p>
+<div class="nlm-opt"><b>A</b>La primera crisis marroquí</div>
+<div class="nlm-opt right"><b>B</b>El asesinato del archiduque Francisco Fernando en Sarajevo</div>
+<div class="nlm-opt wrong"><b>C</b>La botadura del HMS Dreadnought</div>
+<div class="nlm-opt"><b>D</b>La formación de la Triple Entente</div>
+<div class="nlm-explain"><b>Respuesta correcta: B.</b> El ultimátum de Austria-Hungría a Serbia siguió al asesinato del 28 de junio de 1914 (cap. 12).</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Ilustración: la sección del cuestionario del sitio de ejemplo después de responder una pregunta.</figcaption>
+</figure>
+<h2 id="use-cases">Casos de uso</h2>
+<ul>
+<li><strong>Explicaciones para estudiar (estudiantes).</strong> Convierte apuntes y lecturas en un sitio de repaso con una línea de tiempo, un glosario, tarjetas de estudio y un cuestionario de autoevaluación. Al marcar los temas, tu progreso queda guardado en el sitio. Consulta más formas de estudiar en la página para <a href="/es/students">estudiantes</a>.</li>
+<li><strong>Páginas de cursos y unidades (docentes).</strong> Crea una página por unidad a partir del programa, las lecturas y las diapositivas: objetivos de aprendizaje, términos clave, ejemplos resueltos y un cuestionario de práctica. Comparte el cuaderno con la clase, o descarga el sitio y publica el archivo. Más ideas para <a href="/es/teachers">docentes</a>.</li>
+<li><strong>Resúmenes de una página para clientes (consultores).</strong> Convierte notas de entrevistas e investigación en un resumen interactivo con conclusiones, una tabla comparativa y próximos pasos. Descárgalo en vez de compartir el cuaderno, para que el cliente nunca vea las notas en bruto. Consulta <a href="/consultants">NotebookTools para consultores</a>.</li>
+<li><strong>Paneles de datos (analistas y directivos).</strong> El ejemplo de la propia Google: documentos de ventas trimestrales convertidos en un panel para explorar los resultados. Pide filtros por región o por trimestre.</li>
+<li><strong>Seguimiento de proyectos (equipos).</strong> A partir de la descripción de un proyecto y las notas de reuniones, genera un panel de seguimiento con tareas, responsables, plazos y casillas. Las marcas de cada persona se guardan solo para ella, así que funciona como lista de verificación personal y no como tablero de tareas compartido.</li>
+<li><strong>Mapas de la bibliografía (investigadores).</strong> Haz un sitio que agrupe los artículos por método o hallazgo, con una ficha por artículo y un filtro por año.</li>
+</ul>
+<h2 id="prompts">Prompts de ejemplo para sitios de NotebookLM</h2>
+<p>
+            Pega uno de estos en el cuadro de chat de un cuaderno, sustituye las palabras entre corchetes y envíalo.
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Estudio</span>
+<h3 class="blog-prompt-card-title">Línea de tiempo para repasar</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Hazme un sitio para un estudiante que repasa [tema]. Muestra una línea de tiempo interactiva de los acontecimientos clave de mis fuentes por orden de fecha, con un color por tema y botones de filtro para cada tema. Al hacer clic en un acontecimiento se abre una ficha con qué pasó, por qué fue importante y de qué fuente procede. Añade a cada ficha una casilla para marcarla como repasada y un contador de progreso arriba. Usa solo información de mis fuentes.</p>
+<p class="blog-prompt-note">Ideal para: historia, política, literatura y cualquier curso con fechas.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Estudio</span>
+<h3 class="blog-prompt-card-title">Explicación con tarjetas y cuestionario</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Hazme un sitio que explique [tema] a un principiante. Usa tres pestañas: Aprender (secciones cortas con un diagrama o un ejemplo cada una), Tarjetas (20 tarjetas, con el término en el anverso y la definición en el reverso) y Cuestionario (10 preguntas de opción múltiple que muestren la respuesta correcta y una explicación de una línea después de cada respuesta). Usa un lenguaje sencillo y cíñete a mis fuentes.</p>
+<p class="blog-prompt-note">Ideal para: preparar exámenes, estudiar por cuenta propia, dar clases particulares.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Enseñanza</span>
+<h3 class="blog-prompt-card-title">Página de una unidad del curso</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Hazme un sitio para la semana [número] de mi curso de [asignatura], para estudiantes de nivel [nivel]. Secciones: objetivos de aprendizaje, términos clave con definiciones que aparecen al hacer clic, dos ejemplos resueltos con pasos que se abren de uno en uno, errores frecuentes y un cuestionario de práctica de 5 preguntas. Añade al final una lista de verificación de las lecturas. Usa solo el material de mis fuentes.</p>
+<p class="blog-prompt-note">Ideal para: docentes, formadores, creadores de cursos.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Trabajo</span>
+<h3 class="blog-prompt-card-title">Resumen de una página para un cliente</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Hazme un sitio que resuma este proyecto para [cliente], que tiene cinco minutos. Empieza con la conclusión principal en una frase. Después muestra 4 conclusiones clave en tarjetas, cada una con la cifra que la respalda, una tabla comparativa de las opciones que analizamos y 3 próximos pasos recomendados. Sin notas internas, nombres de personas entrevistadas ni cifras confidenciales. Todos los números deben proceder de mis fuentes.</p>
+<p class="blog-prompt-note">Ideal para: consultores, agencias, autónomos. Descárgalo en vez de compartir el cuaderno.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Datos</span>
+<h3 class="blog-prompt-card-title">Panel de ventas o de métricas</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Hazme un sitio que funcione como panel de datos para [informe o periodo]. Muestra las cifras principales en recuadros grandes, un gráfico para cada métrica principal y filtros por [región / producto / trimestre]. Añade una nota breve de “qué ha cambiado” debajo de cada gráfico. Usa solo cifras que aparezcan en mis fuentes, no redondees ni estimes, y escribe “no consta en las fuentes” donde falten datos.</p>
+<p class="blog-prompt-note">Ideal para: revisiones trimestrales, informes para el consejo, informes de mercado.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Proyectos</span>
+<h3 class="blog-prompt-card-title">Seguimiento de un proyecto</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Hazme un sitio para seguir las tareas de este proyecto. Enumera todas las tareas, responsables y plazos que se mencionan en mis fuentes, agrupados por fase, con una casilla para cada tarea y un filtro por responsable. Destaca las tareas que vencen en las próximas dos semanas y muestra en una sección aparte las preguntas abiertas de las notas de las reuniones.</p>
+<p class="blog-prompt-note">Ideal para: descripciones de proyectos, notas de reuniones, planes.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Investigación</span>
+<h3 class="blog-prompt-card-title">Mapa de la bibliografía</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Hazme un sitio que ofrezca un mapa de los artículos de este cuaderno. Muestra una ficha por artículo con autores, año, método, muestra y hallazgo principal, y déjame filtrar por método y ordenar por año. Añade una sección que indique en qué coinciden y en qué discrepan los artículos, con sus nombres en cada punto. No añadas artículos que no estén en mis fuentes.</p>
+<p class="blog-prompt-note">Ideal para: revisiones bibliográficas, capítulos de tesis, reuniones de laboratorio.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Edita</span>
+<h3 class="blog-prompt-card-title">Pedir una versión revisada</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Actualiza el sitio que acabas de crear. Conserva el diseño y los colores, pero [añade un cuadro de búsqueda / mueve el cuestionario al final / divide la línea de tiempo en dos periodos / usa un texto más grande]. Corrige este error: [qué está mal y qué dice la fuente]. No cambies nada más.</p>
+<p class="blog-prompt-note">Úsalo en el mismo chat, justo después de revisar la primera versión.</p>
+</article>
+</div>
+<h2 id="limits">Límites que conviene conocer antes de empezar</h2>
+<ul>
+<li><strong>Edad y plataforma.</strong> Los sitios son para mayores de 18 años, en la web. Google dice que llegarán más adelante a la app móvil.</li>
+<li><strong>Acceso de edición.</strong> Tienes que poder editar el cuaderno para generar o eliminar un sitio.</li>
+<li><strong>Compartir deja el cuaderno a la vista.</strong> Un enlace compartido da acceso al cuaderno, incluidas sus fuentes. Descarga el sitio si eso es un problema.</li>
+<li><strong>Límites de uso.</strong> Los sitios cuentan para la misma cuota que el chat y los demás resultados de Studio, que se renueva cada 5 horas, hasta un tope semanal. Google AI Plus, Pro y Ultra ofrecen más. Más detalles en <a href="/es/blog/notebooklm-usage-limits">límites de uso de NotebookLM</a> y <a href="/es/blog/notebooklm-pricing-plans">planes y precios</a>.</li>
+<li><strong>Puede haber errores.</strong> Un sitio puede afirmar cosas incorrectas. Comprueba nombres, fechas y cifras con tus fuentes antes de compartirlo.</li>
+<li><strong>Solo conoce tus fuentes.</strong> El sitio se crea a partir de las fuentes seleccionadas. Si el cuaderno está vacío, Gemini Notebook puede ofrecerse a buscar primero en la web; para cualquier cosa importante, añade tú las fuentes y así sabrás qué ha usado.</li>
+</ul>
+<h2 id="fixes">Problemas frecuentes y soluciones</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>Problema</th><th>Causa probable</th><th>Solución</th></tr>
+</thead>
+<tbody>
+<tr><td>El chat responde con texto en vez de crear un sitio</td><td>La petición no pedía claramente un sitio, o la función aún no ha llegado a tu cuenta</td><td>Empieza el mensaje con “hazme un sitio”. Comprueba que estás en la versión web con una cuenta de adulto.</td></tr>
+<tr><td>No está disponible en la app</td><td>Por ahora, los sitios solo están en la web</td><td>Usa notebook.google.com en un navegador de computadora.</td></tr>
+<tr><td>El sitio se ve bien, pero hay poco en lo que hacer clic</td><td>Petición vaga</td><td>Indica las secciones, los filtros, las pestañas y el cuestionario que quieres, como en los prompts de arriba.</td></tr>
+<tr><td>Datos incorrectos o inventados</td><td>Error de la IA, o había seleccionada una fuente de otro tema</td><td>Desmarca las fuentes no relacionadas, añade “usa solo mis fuentes” y pide una versión revisada que corrija el error concreto.</td></tr>
+<tr><td>El destinatario no puede abrir el enlace</td><td>El cuaderno no está compartido con ellas</td><td>Comparte el cuaderno con esa persona o configúralo como Cualquier persona con el enlace, y vuelve a copiar el enlace.</td></tr>
+<tr><td>Un enlace antiguo dejó de funcionar</td><td>El sitio se eliminó o se dejó de compartir</td><td>Vuelve a compartir la versión actual y envía el enlace nuevo.</td></tr>
+<tr><td>No se puede compartir públicamente</td><td>Cuenta de trabajo o escolar, o solo eres lector</td><td>Usa una cuenta personal en la que seas propietario o editor del cuaderno, o descarga el sitio y envía el archivo.</td></tr>
+<tr><td>Mensaje de límite</td><td>Cuota de uso agotada</td><td>Espera a que se renueve; escribe una sola petición detallada en vez de muchos reintentos.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="faq">Preguntas frecuentes</h2>
+<h3>¿Cómo hago un sitio interactivo en NotebookLM?</h3>
+<p>Abre un cuaderno con fuentes en la web, escribe “hazme un sitio” en el chat y describe lo que quieres, por ejemplo una línea de tiempo, un panel de datos o una explicación para estudiar. Gemini Notebook crea el sitio a partir de las fuentes seleccionadas y lo guarda en el panel Studio, donde puedes abrirlo en una pestaña nueva.</p>
+<h3>¿Quién puede usar los sitios interactivos de NotebookLM?</h3>
+<p>Los usuarios de Gemini Notebook mayores de 18 años, incluidos los suscriptores de Google Workspace, en la web. Google lanzó la función el 16 de noviembre de 2026 y dice que llegará más adelante a la app móvil. Necesitas acceso de edición al cuaderno para generar un sitio.</p>
+<h3>¿Puedo editar un sitio creado en Gemini Notebook?</h3>
+<p>No hay un editor para el sitio en sí. Para cambiarlo, describe los cambios en el mismo chat y Gemini Notebook vuelve a generar el sitio. Revisa la versión nueva en Studio y elimina las versiones antiguas que no necesites.</p>
+<h3>¿Cómo comparto un sitio de NotebookLM?</h3>
+<p>En el panel Studio, abre el menú Más del sitio y elige Compartir. Asegúrate de que el cuaderno esté compartido con el destinatario o configurado como Cualquier persona con el enlace, y selecciona Copiar enlace al artefacto y Guardar. Los enlaces públicos requieren una cuenta de Google personal y acceso de propietario o editor.</p>
+<h3>¿Se pueden ver mis fuentes cuando comparto un sitio?</h3>
+<p>Sí. Los lectores necesitan acceso a todo el cuaderno para abrir un sitio compartido, así que pueden ver sus fuentes. Si el cuaderno contiene material privado, descarga el sitio desde el menú Más y envía el archivo.</p>
+<h3>¿Pueden otras personas ver lo que escribo en un sitio compartido?</h3>
+<p>No. Los sitios guardan las selecciones y lo que introduce cada persona, como casillas, notas y campos de texto, y los demás usuarios, incluido el propietario del cuaderno, no pueden verlo.</p>
+<h3>¿Son gratis los sitios de NotebookLM?</h3>
+<p>Sí, forman parte de Gemini Notebook y cuentan para los límites de uso, que se renuevan cada 5 horas, hasta un tope semanal. Los planes de pago de Google AI ofrecen una cuota mayor.</p>
+<h3>¿Puedo hacer un sitio de NotebookLM en el móvil?</h3>
+<p>Todavía no. Los sitios están disponibles en la web. Google ha dicho que la función llegará a la app móvil.</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponible en Chrome Web Store" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            Más: <a href="/es/blog/notebooklm-slide-deck-guide">Guía de presentaciones</a> · <a href="/es/blog/notebooklm-infographic-guide">Guía de infografías</a> · <a href="/es/blog/notebooklm-updates">Novedades de NotebookLM</a> · <a href="/es/blog/notebooklm-usage-limits">Límites de uso</a> · <a href="/es/blog/category/tutorials">Tutoriales</a> · <a href="/es/blog">Todos los artículos del blog</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="Instalar NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>Importa a NotebookLM en un clic</h2>
+<p>Extensión gratuita de Chrome. Importa videos de YouTube, páginas web, publicaciones de X y texto destacado a tus cuadernos.</p>
+<ul class="blog-cta-features">
+<li>Botón en la página de reproducción de YouTube</li>
+<li>Clic derecho en cualquier texto destacado</li>
+<li>Funciona con tu inicio de sesión de Google</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponible en Chrome Web Store" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">Gratis · Sin cuenta adicional</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/es/" aria-label="Inicio de NotebookTools">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>La extensión de Chrome para NotebookLM. Importa más rápido, organiza cada cuaderno y saca más partido a tu investigación. Gratis para empezar, Pro de por vida.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Añadir a Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Producto</h2>
+            <a href="/es/features">Funciones</a>
+            <a href="/es/students">Para estudiantes</a>
+            <a href="/es/teachers">Para docentes</a>
+            <a href="/es/researchers">Para investigadores</a>
+            <a href="/es/creators">Para creadores de contenido</a>
+            <a href="/es/#how-it-works">Cómo funciona</a>
+            <a href="/es/#pricing">Precios</a>
+            <a href="/es/#install">Instalar</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Recursos</h2>
+            <a href="/es/blog">Blog</a>
+            <a href="/es/blog/what-is-notebooklm">¿Qué es NotebookLM?</a>
+            <a href="/es/blog/best-notebooklm-prompts">Prompts para NotebookLM</a>
+            <a href="/es/notebooklm-slide-styles">Estilos de presentaciones</a>
+            <a href="/es/blog/notebooklm-tutorial-beginners">Tutorial para principiantes</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Herramientas</h2>
+            <a href="/es/editar-diapositivas-notebooklm">Editar diapositivas de NotebookLM (PPTX)</a>
+            <a href="/es/tools/split-pdf-for-notebooklm">Dividir PDF para NotebookLM</a>
+            <a href="/es/tools/merge-pdf">Unir PDF</a>
+            <a href="/es/tools/pdf-to-text">PDF a texto</a>
+            <a href="/es/tools/image-to-text-ocr">Imagen a texto (OCR)</a>
+            <a href="/es/tools/notebooklm-prompts">Biblioteca de prompts para NotebookLM</a>
+            <a href="/es/tools">Las 13 herramientas gratis →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Empresa</h2>
+            <a href="/es/support">Soporte</a>
+            <a href="/es/privacy">Política de privacidad</a>
+            <a href="/terms">Términos del servicio</a>
+            <a href="/refunds">Política de reembolso</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>Una herramienta independiente para NotebookLM. Sin afiliación con Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/es.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

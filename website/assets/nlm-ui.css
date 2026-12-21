@@ -101,8 +101,10 @@
 .nlm-input .nlm-send { width: 36px; height: 36px; border-radius: 50%; background: #0b57d0; flex: none; display: grid; place-items: center; color: #fff; font-size: 16px; }
 
 /* Studio tiles */
-.nlm-studio { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nlm-studio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .nlm-tile { position: relative; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 10px; border-radius: 12px; font: 500 13px/1.25 "Google Sans", sans-serif; color: #1f1f1f; background: #f3f6fc; }
+.nlm-tile:not(:lang(en)) { gap: 6px; padding: 8px 5px; font-size: 12px; overflow-wrap: anywhere; }
+.nlm-tile:not(:lang(en)) .nlm-ticon { width: 22px; height: 22px; font-size: 12px; }
 .nlm-tile .nlm-ticon { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex: none; font-size: 14px; }
 .nlm-tile:has(.nlm-pen) { padding-right: 34px; }
 .nlm-tile .nlm-pen { position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #444746; background: rgba(255,255,255,.8); }
@@ -126,6 +128,18 @@
 .nlm-output .nlm-ometa { font-size: 12px; color: #5f6368; }
 .nlm-output .nlm-more { margin-left: auto; color: #5f6368; font-size: 18px; line-height: 1; }
 .nlm-output.busy .nlm-otitle::after { content: " · Generating…"; color: #0b57d0; font-weight: 400; }
+.nlm-output.busy:lang(es) .nlm-otitle::after { content: " · Generando…"; }
+.nlm-output.busy:lang(pt) .nlm-otitle::after { content: " · Gerando…"; }
+.nlm-output.busy:lang(zh-Hans) .nlm-otitle::after { content: " · 正在生成…"; }
+.nlm-output.busy:lang(zh-Hant) .nlm-otitle::after { content: " · 正在產生…"; }
+.nlm-output.busy:lang(vi) .nlm-otitle::after { content: " · Đang tạo…"; }
+.nlm-output.busy:lang(id) .nlm-otitle::after { content: " · Membuat…"; }
+.nlm-output.busy:lang(de) .nlm-otitle::after { content: " · Wird erstellt…"; }
+.nlm-output.busy:lang(fr) .nlm-otitle::after { content: " · Génération…"; }
+.nlm-output.busy:lang(ja) .nlm-otitle::after { content: " · 生成中…"; }
+.nlm-output.busy:lang(it) .nlm-otitle::after { content: " · Generazione…"; }
+.nlm-output.busy:lang(tr) .nlm-otitle::after { content: " · Oluşturuluyor…"; }
+.nlm-output.busy:lang(ko) .nlm-otitle::after { content: " · 생성 중…"; }
 
 /* Dialog (customise) */
 .nlm-dialog { width: 520px; max-width: 100%; background: #fff; border-radius: 24px; padding: 24px; box-shadow: 0 1px 3px rgba(60,64,67,.2), 0 24px 60px -16px rgba(30,40,70,.45); }

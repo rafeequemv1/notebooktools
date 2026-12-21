@@ -2394,8 +2394,10 @@ a {
 }
 
 .blog-cards .blog-card-item-meta {
+  flex-wrap: wrap;
   font-size: 12px;
-  gap: 5px;
+  gap: 0 5px;
+  white-space: normal;
 }
 
 /* 14. Works with your AI chats (homepage) ----------------------------------- */

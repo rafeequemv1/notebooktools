@@ -21,6 +21,7 @@
     <link rel="canonical" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-mcp">
     <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-mcp">
     <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-mcp">
     <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-mcp">
     <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-mcp">
     <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-mcp">
@@ -184,7 +185,7 @@
             <div class="nav-menu-panel nav-lang-panel">
               <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-mcp" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
               <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-mcp" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
-              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-mcp" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
               <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-mcp" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
               <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-mcp" hreflang="zh-Hant" lang="zh-Hant" aria-current="true"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
               <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
@@ -284,7 +285,7 @@
             Google 的 Cloud 文件中有一頁名為<a href="https://cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks" rel="noopener noreferrer" target="_blank">「Create and manage notebooks (API)」</a>（建立及管理筆記本）的說明，適用於 NotebookLM Enterprise。內容涵蓋如何用經過 Google Cloud 驗證的 REST 呼叫來建立和管理筆記本。如果你的公司已經付費使用 NotebookLM Enterprise，那個 API 就是受支援的途徑，你在上面打造的任何東西（包括你自己的 MCP 伺服器）都有正式文件作為依據。
           </p>
           <p>
-            對於其他使用者，Google 現已提供 <a href="https://developers.google.com/notebook" rel="noopener noreferrer" target="_blank">Gemini Notebook API</a> 的文件，這是面向個人 Google 帳戶的搶先體驗公開預覽版。它可以建立、列出和更新筆記本，並加入來源：網頁、YouTube 影片、純文字和 Markdown，或上傳的檔案。向筆記本提問、產生 Studio 產出、刪除、雲端硬碟來源和 Workspace 支援都在 Google 的後續路線圖中，但沒有給出日期。我們的 <a href="/blog/notebooklm-api">NotebookLM API 指南</a>詳細比較了它與 Enterprise API、notebooklm-py 和命令列工具。
+            對於其他使用者，Google 現已提供 <a href="https://developers.google.com/notebook" rel="noopener noreferrer" target="_blank">Gemini Notebook API</a> 的文件，這是面向個人 Google 帳戶的搶先體驗公開預覽版。它可以建立、列出和更新筆記本，並加入來源：網頁、YouTube 影片、純文字和 Markdown，或上傳的檔案。向筆記本提問、產生 Studio 產出、刪除、雲端硬碟來源和 Workspace 支援都在 Google 的後續路線圖中，但沒有給出日期。我們的 <a href="/zh-tw/blog/notebooklm-api">NotebookLM API 指南</a>詳細比較了它與 Enterprise API、notebooklm-py 和命令列工具。
           </p>
 
           <h2 id="official-mcp">Google 官方的 Gemini Notebook MCP 伺服器</h2>
@@ -352,7 +353,7 @@
 
           <h2 id="faq">常見問題</h2>
           <h3>NotebookLM 有 API 嗎？</h3>
-          <p>有，從 2026 年底開始。Google 的 Gemini Notebook API 目前是面向個人 Google 帳戶的搶先體驗公開預覽版，預覽期間免費。它可以建立、列出和更新筆記本並加入來源，但還不能回答問題或產生 Studio 產出。使用 Google Cloud 的組織另有 NotebookLM Enterprise API。請參閱我們的 <a href="/blog/notebooklm-api">NotebookLM API 指南</a>。</p>
+          <p>有，從 2026 年底開始。Google 的 Gemini Notebook API 目前是面向個人 Google 帳戶的搶先體驗公開預覽版，預覽期間免費。它可以建立、列出和更新筆記本並加入來源，但還不能回答問題或產生 Studio 產出。使用 Google Cloud 的組織另有 NotebookLM Enterprise API。請參閱我們的 <a href="/zh-tw/blog/notebooklm-api">NotebookLM API 指南</a>。</p>
           <h3>有官方的 NotebookLM MCP 伺服器嗎？</h3>
           <p>有。作為同一公開預覽版的一部分，Google 在 notebook.googleapis.com/mcp 執行一個面向個人帳戶的遠端 MCP 伺服器。它的工具可以建立、讀取、列出和更新筆記本，以及新增、上傳、讀取和列出來源，但還不能回答關於來源的問題。GitHub 上的其他 NotebookLM MCP 伺服器都是非官方的社群專案。</p>
           <h3>Claude 可以使用 NotebookLM 嗎？</h3>

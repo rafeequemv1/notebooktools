@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 應用程式（Android 和 iOS）：功能、離線音訊與限制（2026）</title>
+    <meta name="description" content="適用於 Android 和 iOS 的 NotebookLM (Gemini Notebook) 應用程式：如何安裝、與網頁版的功能差異、從分享選單加入來源、離線收聽語音摘要、錄音和閃卡。">
+    <meta name="keywords" content="notebooklm 應用程式, notebooklm app, notebooklm android, notebooklm ios, notebooklm 離線, gemini notebook 應用程式, notebooklm 手機版">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-mobile-app">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-mobile-app">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-mobile-app">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-mobile-app">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-mobile-app">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-mobile-app">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-mobile-app">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-mobile-app.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="NotebookLM 應用程式（Android 和 iOS）：功能、離線音訊與限制（2026）">
+    <meta property="og:description" content="適用於 Android 和 iOS 的 NotebookLM (Gemini Notebook) 應用程式：如何安裝、與網頁版的功能差異、從分享選單加入來源、離線收聽語音摘要、錄音和閃卡。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh-tw/blog/notebooklm-mobile-app">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-mobile-app.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 應用程式（Android 和 iOS）：功能、離線音訊與限制（2026）">
+    <meta name="twitter:description" content="適用於 Android 和 iOS 的 NotebookLM (Gemini Notebook) 應用程式：如何安裝、與網頁版的功能差異、從分享選單加入來源、離線收聽語音摘要、錄音和閃卡。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-mobile-app.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM 行動應用程式：在 Android 和 iOS 上能做什麼（2026）",
+          "description": "適用於 Android 和 iOS 的 NotebookLM (Gemini Notebook) 應用程式：如何安裝、與網頁版的功能差異、從分享選單加入來源、離線收聽語音摘要、錄音和閃卡。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-mobile-app.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh-tw/blog/notebooklm-mobile-app",
+          "inLanguage": "zh-Hant"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "部落格",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "NotebookLM",
+              "item": "https://www.notebooktools.com/blog/category/notebooklm"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM 行動應用程式",
+              "item": "https://www.notebooktools.com/zh-tw/blog/notebooklm-mobile-app"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "NotebookLM 有 Android 和 iPhone 應用程式嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "有。官方應用程式現名 Gemini Notebook，可在 Google Play（Android 10 及以上）和 App Store（iOS 17 及以上）免費下載，支援手機和平板。它與網頁版使用同樣的筆記本。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以離線使用 NotebookLM 嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "只能離線收聽。在行動應用程式中，你可以下載語音摘要，在沒有網路時播放。對話、加入來源和產生任何新內容都需要連線上網。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 應用程式有哪些做不到的事？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "根據 Google 說明頁面，應用程式暫時無法產生心智圖、報告、資料表或筆記，不支援對話設定，支援的來源類型也比網頁版少（不支援雲端硬碟中的 Google 文件或投影片）。這些功能請使用網頁版。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何從手機加入來源？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在查看網頁、PDF 或 YouTube 影片時，輕觸「分享」，選擇 Gemini Notebook，再選一個筆記本。你也可以在應用程式內上傳檔案、貼上文字或搜尋網頁。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "應用程式和網頁版的筆記本會同步嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "會。兩者都使用你的 Google 帳戶，因此來源、對話記錄和 Studio 內容會出現在每台裝置上。如果有內容沒顯示，請關閉並重新開啟應用程式。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 應用程式可以錄製講座嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以。輕觸麥克風，每次最長可錄一小時，錄到新筆記本或已有筆記本中。錄音會成為可以對話的來源。錄製他人之前請先徵得同意。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 應用程式免費嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "免費。應用程式不收費，並與你帳戶在網頁版的方案和用量上限相同。語音對話等部分功能會先向付費的 Google AI 方案推出。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主選單">
+          <a href="/zh-tw/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">編輯器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>簡報編輯器</strong><small>將 PDF 簡報轉為可編輯的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>資訊圖表編輯器</strong><small>修改文字、移動卡片和圖示、下載 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">適用對象<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>學生</strong><small>學習指南、字卡和複習 Podcast</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教師</strong><small>教案、測驗和課堂教材</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人員</strong><small>文獻回顧與井然有序的資料來源</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>內容創作者</strong><small>研究、腳本、貼文和輪播圖</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律師</strong><small>案卷、合約與法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>顧問</strong><small>客戶研究、訪談與簡報</small></span></a>
+            </div>
+          </div>
+          <a href="/zh-tw/#pricing">價格</a>
+          <a href="/zh-tw/blog" aria-current="page">部落格</a>
+          <a href="/zh-tw/tools">免費工具</a>
+          <a href="/zh-tw/support">支援</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="語言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>TW</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-mobile-app" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-mobile-app" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-mobile-app" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-mobile-app" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-mobile-app" hreflang="zh-Hant" lang="zh-Hant" aria-current="true"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>加到 Chrome — 免費</a>
+            <a class="button button-ghost" href="/zh-tw/#pricing">取得 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="導覽路徑" class="blog-breadcrumb">
+<a href="/zh-tw/blog">部落格</a>
+<span aria-hidden="true">/</span>
+<a href="/zh-tw/blog/category/notebooklm">NotebookLM</a>
+<span aria-hidden="true">/</span>
+<span>NotebookLM 行動應用程式</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">NotebookLM</span>
+<h1>NotebookLM 行動應用程式：在 Android 和 iOS 上能做什麼（2026）</h1>
+<div class="blog-article-byline">
+<span>更新於 <time datetime="2026-12-17">2026 年 12 月 17 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>閱讀約 12 分鐘</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="NotebookLM 行動應用程式：在 Android 和 iOS 上能做什麼（2026）" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-mobile-app.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">簡短回答</p>
+<p><strong>有，NotebookLM（現稱 Gemini Notebook）提供免費的行動應用程式，支援 Android 10 及以上和 iOS 17 及以上的手機和平板。</strong>它與網頁版使用同一個 Google 帳戶和同樣的筆記本，因此一切都會同步。在應用程式中，你可以與來源對話，從手機的分享選單新增網頁、PDF 和 YouTube 影片，錄製講座，並製作語音摘要、影片摘要、簡報、資訊圖表、閃卡和測驗。語音摘要可在背景播放，也可以下載後離線收聽。根據 Google 說明頁面，心智圖、報告、資料表和筆記目前仍僅限網頁版。</p>
+</div>
+<h2 id="key-facts">NotebookLM 應用程式要點</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>應用程式商店中的名稱</th><td>Gemini Notebook（原 Google NotebookLM）。同一款產品，於 2026 年 7 月更名。</td></tr>
+<tr><th>平台</th><td>Android 10 及以上（手機和平板），在 Google Play 下載；iOS 17 及以上（iPhone 和 iPad），在 App Store 下載。</td></tr>
+<tr><th>價格</th><td>免費下載。付費的 Google AI 方案可提高用量上限，與網頁版相同。</td></tr>
+<tr><th>帳戶</th><td>你的 Google 帳戶。筆記本、來源和 Studio 內容與網頁版同步。工作和學校帳戶需要管理員開啟 Gemini Notebook。</td></tr>
+<tr><th>應用程式中可以新增的來源</th><td>PDF、網站、YouTube、音訊、複製的文字，以及 .odt、.rtf、.hwp 和 .hwpx 檔案。此外還有你在應用程式中錄製的音訊。</td></tr>
+<tr><th>應用程式中的 Studio</th><td>語音摘要、影片摘要、簡報、資訊圖表、閃卡和測驗。</td></tr>
+<tr><th>應用程式中尚未提供</th><td>心智圖、報告、資料表、筆記、對話設定和精選筆記本分頁。</td></tr>
+<tr><th>離線</th><td>僅限已下載的語音摘要。對話和產生任何內容都需要連線上網。</td></tr>
+<tr><th>行動版獨有功能</th><td>從分享選單匯入、錄音機（每段錄音最長一小時）和即時語音對話（18 歲以上，按方案逐步推出）。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="post-note">資料來源：Google 的《Gemini Notebook 行動應用程式使用入門》（<em>Get started with the Gemini Notebook mobile app</em>）說明頁面、Google 2025 年 5 月的發布文章，以及 Google 2026 年 9 月的學習工具公告。該應用程式依國家/地區和語言逐步推出，所以某些功能可能會稍晚才到你的手機上。</p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">把所有 Studio 產出集中到一處</p>
+<p>NotebookTools 讓你無需逐個開啟筆記本，就能瀏覽、播放、重新命名和下載所有筆記本中的語音摘要、簡報和 Studio 檔案。免費 Chrome 擴充功能。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免費加到 Chrome</a>
+<a class="post-cta-link" href="/zh-tw/features/studio-podcasts">查看 Studio 與 Podcast →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="install">如何安裝 NotebookLM 應用程式</h2>
+<ol>
+<li><strong>開啟應用程式商店。</strong>Android 使用 Google Play，iPhone 或 iPad 使用 App Store。</li>
+<li><strong>搜尋「Gemini Notebook」或「NotebookLM」。</strong>選擇由 Google LLC 發布的應用程式。有幾款非官方應用程式使用類似的名稱，所以請核對開發者。</li>
+<li><strong>安裝並登入</strong>，使用你在 <a href="https://notebooklm.google.com/" rel="noreferrer" target="_blank">notebooklm.google.com</a> 上使用的 Google 帳戶。你的筆記本會立即出現。</li>
+<li>如果需要閃卡學習提醒，請<strong>允許通知</strong>。</li>
+</ol>
+<p>
+            如果你的應用程式商店中沒有這款應用程式，可能是你所在的國家/地區還不在支援範圍內。在此期間，網頁版可以在任何行動瀏覽器中使用，只是在小螢幕上顯得擁擠。
+          </p>
+<h2 id="app-vs-web">與網頁版相比，應用程式能做什麼、不能做什麼</h2>
+<p>
+            本指南的範例筆記本是心理學一年級的記憶單元：一份講座 PDF、一段 YouTube 解說影片、一篇關於多重儲存模型的網路文章、以文字形式貼上的章節筆記，以及一段講座錄音。下圖是網頁版中的這個筆記本，僅限網頁版的部分已標出。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage" style="padding:14px">
+<div class="nlm-app" style="zoom:.63">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">心理學 101：記憶</span><span class="nlm-spacer"></span><span class="nlm-btn">分享</span><span class="nlm-avatar">S</span></div>
+<div class="nlm-cols">
+<div class="nlm-panel">
+<div class="nlm-panel-head">來源</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ 新增</span><span class="nlm-btn">發現</span></div>
+<div class="nlm-source"><span class="nlm-sname">選擇所有來源</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">第 5 講 – 記憶模型.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">工作記憶詳解</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">記憶的多重儲存模型</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt">T</span><span class="nlm-sname">第 6 章筆記（貼上的文字）</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon audio">♪</span><span class="nlm-sname">講座錄音 – 10 月 30 日</span><span class="nlm-check"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">對話</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">工作記憶和短期記憶有什麼不同？</div>
+<div class="nlm-msg ai"><p>短期記憶被描述為一個短暫儲存資訊的單一儲存庫<span class="nlm-cite">1</span>。工作記憶則把這個儲存庫拆分為幾個同時也加工資訊的部分：中央執行系統、語音迴路和視覺空間範本<span class="nlm-cite">2</span>。</p></div>
+<div class="nlm-suggest"><span>解釋情節緩衝器</span><span>考考我第 5 講的內容</span></div>
+<div class="nlm-input">開始輸入…<span class="nlm-spacer" style="flex:1"></span><span class="nlm-count">5 個來源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio" style="position:relative">
+<span class="nlm-pin" style="left:50%;top:73px;margin-left:-13px">2</span>
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>語音摘要<span class="nlm-pin" style="right:-6px;top:-8px;width:22px;height:22px;font-size:12px">1</span></div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>影片摘要</div>
+<div class="nlm-tile mindmap nlm-dim"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>心智圖</div>
+<div class="nlm-tile report nlm-dim"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>報告</div>
+<div class="nlm-tile flash"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="12" rx="2" width="14" x="3" y="7"></rect><path d="M7 7V5h12a2 2 0 0 1 2 2v10h-4"></path></svg></span>字卡</div>
+<div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"></path></svg></span>測驗</div>
+<div class="nlm-tile infographic"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 17v-3M12 17V9M16 17v-5"></path></svg></span>資訊圖表</div>
+<div class="nlm-tile slides"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="4"></rect><path d="M12 17v3M8 20h8"></path></svg></span>簡報</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon">🎧</span><div><div class="nlm-otitle">記憶是如何運作的</div><div class="nlm-ometa">深入探討 · 16 分鐘</div></div><span class="nlm-more">⋮</span></div>
+<div class="nlm-output"><span class="nlm-ticon">🃏</span><div><div class="nlm-otitle">記憶關鍵術語</div><div class="nlm-ometa">閃卡 · 24 張</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>音訊、影片、閃卡、測驗、資訊圖表和簡報也可以在應用程式中製作和開啟。</li>
+<li><b>2</b>心智圖和報告（上圖中顯示為灰色）目前只能在網頁版產生。</li>
+</ol>
+<figcaption>示意圖：網頁版中的範例筆記本。同樣的來源、對話記錄和 Studio 內容也會出現在行動應用程式中。</figcaption>
+</figure>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>功能</th><th>行動應用程式</th><th>網路</th></tr>
+</thead>
+<tbody>
+<tr><td>附引用的對話、來源選擇器</td><td>支援</td><td>支援</td></tr>
+<tr><td>新增 PDF、網站、YouTube、音訊、貼上的文字</td><td>可以，也可從分享選單新增</td><td>支援</td></tr>
+<tr><td>Google 文件、投影片和其他雲端硬碟檔案</td><td>不在應用程式支援的清單中</td><td>支援</td></tr>
+<tr><td>搜尋網頁來源 (Fast Research)</td><td>可以，在提示詞輸入框中操作</td><td>可以，另有 Deep Research</td></tr>
+<tr><td>錄製音訊作為來源</td><td>可以，每段錄音最長 1 小時</td><td>需改為上傳錄音</td></tr>
+<tr><td>語音摘要</td><td>可以，支援背景播放、離線下載和互動模式</td><td>支援</td></tr>
+<tr><td>影片摘要、簡報、資訊圖表</td><td>支援</td><td>支援</td></tr>
+<tr><td>閃卡和測驗</td><td>可以，另有學習提醒</td><td>支援</td></tr>
+<tr><td>與筆記本語音對話</td><td>可以，逐步推出中（18 歲以上）</td><td>不會</td></tr>
+<tr><td>心智圖、報告、資料表、筆記</td><td>尚未支援</td><td>支援</td></tr>
+<tr><td>對話設定（目標、風格、長度）</td><td>不會</td><td>支援</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+            要製作心智圖，請在電腦上開啟筆記本；我們的 <a href="/zh-tw/blog/notebooklm-mind-map">NotebookLM 心智圖指南</a>介紹了方法。完整的來源規則，包括檔案大小和免費版每個筆記本 50 個來源的上限，見 <a href="/zh-tw/blog/notebooklm-source-limits">NotebookLM 來源限制</a>。手機和網頁版的規則相同。
+          </p>
+<h2 id="how-to-use">如何使用 NotebookLM 應用程式：逐步說明</h2>
+<p>主螢幕會列出你的筆記本。在筆記本內，三個分頁取代了網頁版的三個面板。</p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-phone" style="width:262px">
+<div class="nlm-phone-screen">
+<div class="nlm-phone-bar"><span>9:41</span><span>● ● ●</span></div>
+<div style="padding:10px 16px 0;display:flex;align-items:center;gap:10px"><span class="nlm-logo" style="width:24px;height:24px"></span><span class="nlm-title" style="font-size:15px;white-space:nowrap">Gemini Notebook</span><span style="flex:1"></span><span class="nlm-avatar" style="width:26px;height:26px;font-size:12px">S</span></div>
+<div class="nlm-chips" style="padding:14px 14px 6px;gap:6px;flex-wrap:nowrap"><span class="nlm-chip on" style="height:26px;padding:0 9px;font-size:11.5px">最近</span><span class="nlm-chip" style="height:26px;padding:0 9px;font-size:11.5px">已共用</span><span class="nlm-chip" style="height:26px;padding:0 9px;font-size:11.5px;position:relative">已下載<span class="nlm-pin" style="right:-8px;top:-16px">1</span></span></div>
+<div style="padding:6px 16px;display:flex;flex-direction:column;gap:8px">
+<div class="nlm-output" style="background:#fff;padding:10px"><span class="nlm-ticon">🧠</span><div><div class="nlm-otitle">心理學 101：記憶</div><div class="nlm-ometa">5 個來源 · 今天</div></div></div>
+<div class="nlm-output" style="background:#fff;padding:10px"><span class="nlm-ticon">🇪🇸</span><div><div class="nlm-otitle">西班牙語 B1 詞彙</div><div class="nlm-ometa">8 個來源 · 週一</div></div></div>
+<div class="nlm-output" style="background:#fff;padding:10px"><span class="nlm-ticon">📚</span><div><div class="nlm-otitle">論文：睡眠與回憶</div><div class="nlm-ometa">12 個來源 · 11 月 28 日</div></div></div>
+</div>
+<div style="margin-top:auto;padding:14px 16px 18px;display:flex;align-items:center;justify-content:flex-end;gap:10px">
+<span class="nlm-round" style="background:#d3e3fd;border-color:#d3e3fd">📷</span>
+<span class="nlm-round" style="background:#d3e3fd;border-color:#d3e3fd;position:relative"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span class="nlm-pin" style="left:-8px;top:-16px">2</span></span>
+<span class="nlm-btn primary" style="position:relative">+ 新增<span class="nlm-pin" style="right:-6px;top:-16px">3</span></span>
+</div>
+</div>
+</div>
+<div class="nlm-phone" style="width:262px">
+<div class="nlm-phone-screen">
+<div class="nlm-phone-bar"><span>9:42</span><span>● ● ●</span></div>
+<div style="padding:8px 16px 0"><div class="nlm-nbhead"><h4 style="font-size:19px">心理學 101：記憶</h4><p>5 個來源</p></div></div>
+<div class="nlm-chat" style="padding:14px 16px 10px;gap:10px">
+<div class="nlm-msg user" style="font-size:13px">用 3 句話解釋多重儲存模型</div>
+<div class="nlm-msg ai" style="font-size:13px"><p>資訊透過注意從感覺記憶進入短期記憶<span class="nlm-cite">3</span>。複述使其進入長期記憶<span class="nlm-cite">1</span>。每個儲存庫的容量和持續時間各不相同<span class="nlm-cite">3</span>。</p></div>
+<div class="nlm-input" style="font-size:13px;padding:6px 6px 6px 14px;position:relative;white-space:nowrap">隨意提問<span style="flex:1"></span><span class="nlm-count">5 個來源</span><span class="nlm-send" style="width:30px;height:30px">➤</span><span class="nlm-pin" style="right:34px;top:-18px">4</span></div>
+</div>
+<div class="nlm-tabs" style="position:relative"><span>來源</span><span class="on">對話</span><span>Studio</span><span class="nlm-pin" style="left:50%;top:-14px;margin-left:-13px">5</span></div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>篩選筆記本：最近使用的、與你共用的，以及有已下載音訊的筆記本。</li>
+<li><b>2</b>麥克風用於開始錄音。在主螢幕上，它會新增一個筆記本；在筆記本的「來源」分頁中，它會把錄音新增到該筆記本。</li>
+<li><b>3</b>「新增」會建立一個空筆記本。</li>
+<li><b>4</b>來源數量顯示對話正在使用多少個來源；可用來源選擇器更改。</li>
+<li><b>5</b>「來源」「對話」和「Studio」分頁取代了網頁版的三個面板。</li>
+</ol>
+<figcaption>示意圖：應用程式的主螢幕和筆記本內的「對話」分頁。圖為簡化繪製，並非截圖。</figcaption>
+</figure>
+<ol>
+<li><strong>開啟或新增筆記本。</strong>在主螢幕上輕觸一個筆記本，或輕觸<strong>新增</strong>。</li>
+<li><strong>加入來源。</strong>在「來源」分頁中，上傳檔案、貼上文字、新增連結，或在提示詞輸入框中輸入搜尋內容來尋找網頁來源 (Fast Research)，並勾選想匯入的結果。</li>
+<li><strong>選擇要使用的來源。</strong>用來源選擇器為對話和 Studio 開啟或關閉來源。這只是臨時設定，不會刪除任何內容。</li>
+<li><strong>在「對話」中提問。</strong>回答帶有編號引用；輕觸引用即可查看它出自哪個段落。對話記錄會一直保留，直到你刪除。</li>
+<li><strong>在 Studio 中產生。</strong>輕觸一種輸出類型即可製作，或先開啟選項，設定語言、長度、難度或自訂提示詞。</li>
+<li><strong>稍後再來看。</strong>產生需要幾分鐘。完成的內容會同時出現在手機和網頁版的 Studio 中。</li>
+</ol>
+<h3 id="share-sheet">從分享選單加入來源</h3>
+<p>
+            在手機上閱讀文章、PDF 或觀看 YouTube 影片時，你不必複製連結再切換應用程式。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-zoom">
+<div class="nlm-panel solo" style="width:300px">
+<div class="nlm-panel-head" style="font-size:14px">分享頁面</div>
+<div class="nlm-panel-body">
+<div style="display:flex;justify-content:space-between;text-align:center;font-size:11px;color:#444746">
+<div><span class="nlm-round" style="margin:0 auto 4px;background:#e9eef6">✉️</span>訊息</div>
+<div><span class="nlm-round" style="margin:0 auto 4px;background:#e9eef6">📝</span>備忘錄</div>
+<div style="position:relative"><span class="nlm-round" style="margin:0 auto 4px;border:2px solid #0b57d0"><span class="nlm-logo" style="width:22px;height:22px"></span></span>Gemini<br/>Notebook<span class="nlm-pin" style="right:-10px;top:-12px">1</span></div>
+<div><span class="nlm-round" style="margin:0 auto 4px;background:#e9eef6">⋯</span>更多</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-label" style="margin:0">選擇筆記本</div>
+<div class="nlm-source" style="position:relative;background:#eaf1fe;border-radius:10px;padding:0 8px"><span class="nlm-sname">心理學 101：記憶</span><span class="nlm-check"></span><span class="nlm-pin" style="right:40px;top:5px">2</span></div>
+<div class="nlm-source" style="padding:0 8px"><span class="nlm-sname">論文：睡眠與回憶</span><span class="nlm-check off"></span></div>
+<div class="nlm-source" style="padding:0 8px;color:#0b57d0">+ 新增筆記本</div>
+<span class="nlm-btn primary block" style="position:relative">加入來源<span class="nlm-pin" style="right:-8px;top:-12px">3</span></span>
+</div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>在瀏覽器或 YouTube 應用程式中，輕觸「分享」，從應用程式清單中選擇 Gemini Notebook。</li>
+<li><b>2</b>選擇要把頁面放進哪個筆記本，或新增一個。</li>
+<li><b>3</b>確認。頁面、PDF 或影片會作為來源新增，並同步到網頁版。</li>
+</ol>
+<figcaption>示意圖：把一篇網路文章分享到筆記本（放大顯示）。Android 和 iOS 上實際的分享選單外觀不同。</figcaption>
+</figure>
+<p>
+            從分享選單匯入適用於網站、PDF 和 YouTube 影片。在電腦上，免費的 NotebookTools Chrome 擴充功能能帶來同樣的一鍵體驗：一個按鈕即可新增目前網頁或 YouTube 影片，<a href="/zh-tw/features/bulk-import">批次匯入</a>則可以處理整個播放清單或所有開啟的分頁。更多方式見<a href="/zh-tw/blog/best-ways-import-content-notebooklm">把內容匯入 NotebookLM 的最佳方法</a>。
+          </p>
+<h2 id="audio">隨時隨地聽語音摘要：背景、離線和互動</h2>
+<p>
+            大多數人安裝這款應用程式是為了聽。在網頁版製作的<a href="/zh-tw/blog/notebooklm-audio-overview">語音摘要</a>會出現在應用程式的「Studio」分頁中，你也可以在那裡製作新的，格式、語言、長度、來源和自訂提示詞的選項都一樣。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-phone">
+<div class="nlm-phone-screen">
+<div class="nlm-phone-bar"><span>8:15</span><span>● ● ●</span></div>
+<div style="padding:10px 18px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#444746"><span>‹ Studio</span><span style="position:relative;font-size:18px">⤓<span class="nlm-pin" style="left:-34px;top:-4px">4</span></span></div>
+<div style="margin:18px auto 0;width:190px;height:190px;border-radius:24px;background:linear-gradient(135deg,#d3e3fd,#e9ddff);display:grid;place-items:center"><svg fill="none" height="72" stroke="#0b57d0" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="72"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></div>
+<div style="padding:16px 22px 0;text-align:center"><div class="nlm-otitle" style="font:500 17px 'Google Sans',sans-serif">記憶是如何運作的</div><div class="nlm-ometa" style="font-size:12px;color:#5f6368">深入探討 · 心理學 101：記憶</div></div>
+<div style="padding:14px 22px 0"><div class="nlm-progress" style="margin-bottom:4px"><i style="width:38%"></i></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#5f6368"><span>6:05</span><span>16:02</span></div></div>
+<div style="display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 0 0;position:relative">
+<span class="nlm-chip" style="height:28px;padding:0 8px;position:relative">1x<span class="nlm-pin" style="left:-12px;top:-18px">2</span></span>
+<span class="nlm-round" style="font-size:12px">↺10</span>
+<span class="nlm-round" style="width:54px;height:54px;background:#0b57d0;border-color:#0b57d0;color:#fff;font-size:18px">❚❚</span>
+<span class="nlm-round" style="font-size:12px">10↻</span>
+</div>
+<div style="padding:16px 22px 18px;margin-top:auto;position:relative"><span class="nlm-btn tonal block">加入</span><span class="nlm-pin" style="right:12px;top:4px">3</span></div>
+<div style="padding:0 22px 16px;position:relative;font-size:11px;color:#5f6368;text-align:center">關閉螢幕後繼續播放<span class="nlm-pin" style="left:4px;top:-6px;width:22px;height:22px;font-size:12px">1</span></div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>切換應用程式或鎖定手機後，仍會在背景繼續播放。</li>
+<li><b>2</b>調整播放速度；倒轉或快轉。</li>
+<li><b>3</b>輕觸「加入」，用語音向主持人提問（互動模式，Beta 版，僅限英文）。</li>
+<li><b>4</b>下載後可離線收聽。已下載的節目列在主螢幕的「已下載」下。</li>
+</ol>
+<figcaption>示意圖：應用程式中的語音摘要播放器。圖示和版面已簡化。</figcaption>
+</figure>
+<ul>
+<li><strong>背景播放。</strong>開始播放一集節目，然後鎖定手機，或切換到地圖、訊息應用程式；播放不會中斷。</li>
+<li><strong>離線收聽。</strong>在乘飛機或通勤經過隧道之前先下載一集節目。不過，你無法在應用程式中把它作為音訊檔案儲存到手機儲存空間。要保留音訊檔案，請在網頁版下載。</li>
+<li><strong>互動模式。</strong>輕觸<strong>加入</strong>，說出你的問題，主持人會根據你的來源回答，然後繼續節目。該模式為 Beta 版，僅限英文，適用於「深入探討」節目。</li>
+<li><strong>沉浸式語音摘要。</strong>這是 Google 新推出的 Beta 版格式，帶有音樂、音效和多種聲音（2026 年 12 月 16 日公布），正在網頁版和行動版向 18 歲及以上使用者逐步推出。</li>
+</ul>
+<p>
+            如果你在多個筆記本中積累了大量節目，免費的 NotebookTools 擴充功能提供<a href="/zh-tw/features/studio-podcasts">適用於所有語音摘要和 Studio 檔案的播放器</a>，在電腦上集中顯示為一個清單，支援下載和重新命名。
+          </p>
+<h2 id="record-voice">錄製講座以及與筆記本交談</h2>
+<p>
+            Google 2026 年 9 月學習功能更新中的兩項功能只在應用程式中提供。
+          </p>
+<p>
+<strong>錄音機。</strong>輕觸主螢幕底部的麥克風，即可把講座、會議或你自己的口述筆記錄到一個新筆記本中；在筆記本的「來源」分頁中輕觸它，則會把錄音新增到該筆記本。它於 2026 年 10 月下旬在 Android 和 iOS 上全面推出。每段錄音最長一小時；講座更長時，請開始第二段錄音，它會成為單獨的來源。鎖定螢幕或切換應用程式時，錄音會繼續。錄完後，錄音會上傳並與其他來源放在一起，你可以像使用任何其他來源一樣與它對話並引用它。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-zoom-lg">
+<div class="nlm-panel solo" style="width:300px">
+<div class="nlm-panel-head" style="font-size:14px">錄音中<span style="color:#b3261e;font-size:12px">● REC</span></div>
+<div class="nlm-panel-body" style="align-items:center">
+<div style="display:flex;align-items:center;gap:3px;height:56px;position:relative">
+<i style="width:4px;height:14px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:30px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:44px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:22px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:36px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:50px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:26px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:12px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:34px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:46px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:20px;background:#0b57d0;border-radius:2px"></i><i style="width:4px;height:30px;background:#c4c7c5;border-radius:2px"></i><i style="width:4px;height:16px;background:#c4c7c5;border-radius:2px"></i><i style="width:4px;height:24px;background:#c4c7c5;border-radius:2px"></i>
+</div>
+<div style="font:500 26px 'Google Sans',sans-serif;position:relative">23:41<span class="nlm-pin" style="right:-34px;top:2px">1</span></div>
+<div style="font-size:12px;color:#5f6368">每段錄音最長 60 分鐘</div>
+<div style="display:flex;gap:28px;margin-top:6px">
+<span class="nlm-round" style="width:48px;height:48px;position:relative">❚❚<span class="nlm-pin" style="left:-14px;top:-12px">2</span></span>
+<span class="nlm-round" style="width:48px;height:48px;background:#0b57d0;border-color:#0b57d0;color:#fff;position:relative">✓<span class="nlm-pin" style="right:-14px;top:-12px">3</span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>即時計時和波形表示錄音正在進行，即使鎖定手機也一樣。</li>
+<li><b>2</b>暫停和繼續，例如在講座休息時。</li>
+<li><b>3</b>勾號會停止錄音，並把它作為來源上傳到筆記本。</li>
+</ol>
+<figcaption>示意圖：錄音控制項（放大顯示）。圖為簡化繪製，依據 Google 的說明和媒體對該功能的報導。</figcaption>
+</figure>
+<p>
+            錄音之前請先徵得講師同意，並了解學校或雇主的規定：在許多地方，未經許可錄音是受限制的。如果你需要離線錄音或即時轉錄，請使用專門的錄音應用程式，之後再上傳音訊檔案。
+          </p>
+<p>
+<strong>語音對話。</strong>你還可以與筆記本即時交談，並在它回答途中打斷它；回答以你的來源為依據，支援近 100 種語言。Google 表示，該功能將首先向 18 歲及以上的 Google AI Ultra 訂閱者推出，接著是 Google AI Pro 和其他使用者。如果你還沒看到，可能是你的方案或地區尚未開放。它與互動模式不同：互動模式讓你加入語音摘要主持人的對談，而語音對話則是用語音進行筆記本的對話。
+          </p>
+<h2 id="flashcards">在手機上使用閃卡和測驗</h2>
+<p>
+            複習很適合在手機上進行：公車上五分鐘，排隊時十分鐘。閃卡和測驗於 2025 年 11 月在該應用程式推出。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-phone" style="width:262px">
+<div class="nlm-phone-screen" style="background:#fff">
+<div class="nlm-phone-bar"><span>7:58</span><span>● ● ●</span></div>
+<div style="padding:8px 16px 0">
+<div style="font:400 19px 'Google Sans',sans-serif;margin-bottom:2px">自訂閃卡</div>
+<div style="font-size:12px;color:#5f6368;margin-bottom:14px">基於 5 個來源</div>
+<div class="nlm-field" style="margin-bottom:12px"><span class="nlm-label">語言</span><div class="nlm-select" style="height:38px">中文 <span>▾</span></div></div>
+<div class="nlm-field" style="margin-bottom:12px"><span class="nlm-label">卡片數量</span><div class="nlm-seg"><span style="padding:7px 12px">較少</span><span class="on" style="padding:7px 12px">標準額度</span><span style="padding:7px 12px">更多</span></div></div>
+<div class="nlm-field" style="margin-bottom:12px"><span class="nlm-label">難度</span><div class="nlm-seg"><span style="padding:7px 12px">簡單</span><span class="on" style="padding:7px 12px">中等</span><span style="padding:7px 12px">困難</span></div></div>
+<div class="nlm-field" style="margin-bottom:12px"><span class="nlm-label">主題是什麼？</span><div class="nlm-textarea" style="min-height:70px;font-size:13px">只要第 5 講的關鍵術語，每個配一個例子。</div></div>
+</div>
+<div style="padding:6px 16px 18px;margin-top:auto"><span class="nlm-btn primary block">產生</span></div>
+</div>
+</div>
+<div class="nlm-phone" style="width:262px">
+<div class="nlm-phone-screen">
+<div class="nlm-phone-bar"><span>8:02</span><span>● ● ●</span></div>
+<div style="padding:8px 16px 0;font:500 15px 'Google Sans',sans-serif">記憶關鍵術語 <span style="float:right;font-size:12px;color:#5f6368">7 / 24</span></div>
+<div style="padding:16px"><div class="nlm-card" style="width:100%;min-height:250px;font-size:19px;padding:22px">Baddeley 和 Hitch 最初的工作記憶模型包含哪三個部分？<div class="nlm-card-foot">輕觸查看答案</div></div></div>
+<div style="display:flex;gap:10px;padding:0 16px"><span class="nlm-btn" style="flex:1;border-color:#b3261e;color:#b3261e">沒記住！</span><span class="nlm-btn" style="flex:1;border-color:#146c2e;color:#146c2e">記住了！</span></div>
+<div style="padding:14px 16px 18px;margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:#5f6368"><span>⇄ 隨機排序</span><span>重做答錯的卡片</span></div>
+</div>
+</div>
+</div>
+<figcaption>示意圖：應用程式中的閃卡選項和學習介面。選項名稱依據 Google 說明頁面；版面已簡化。</figcaption>
+</figure>
+<ol>
+<li>在 Studio 中，開啟<strong>閃卡</strong>或<strong>測驗</strong>的選項。</li>
+<li>設定語言、數量、難度和要使用的來源，並描述主題。</li>
+<li>輕觸卡片即可翻面。標記為<strong>記住了！</strong>或<strong>沒記住！</strong>，打亂卡片順序，然後重做整組卡片或只重做沒記住的卡片。</li>
+<li>開啟學習提醒（2026 年 11 月新增），提醒自己按時複習。</li>
+</ol>
+<p>
+            除選擇題外，測驗現在還包括簡答題、多選題和填空題。要把卡片轉到 Anki、Quizlet 或 Kahoot，請使用電腦：免費的 NotebookTools <a href="/zh-tw/features/flashcards-export">閃卡和測驗匯出</a>可在 NotebookLM 網頁中使用。完整的學習流程請看<a href="/zh-tw/blog/how-to-use-notebooklm-to-study">如何用 NotebookLM 學習</a>和我們的<a href="/zh-tw/students">學生頁面</a>。
+          </p>
+<h2 id="sync">手機與電腦之間的同步</h2>
+<p>
+            無需任何設定：應用程式和網頁版讀取的都是你 Google 帳戶中的同一批筆記本。從手機分享的來源，開啟筆電時就已經在那裡了。用量上限也是共用的。對話和 Studio 共用一份額度，每 5 小時重設一次，並設有每週上限，無論你使用哪台裝置（詳情見 <a href="/zh-tw/blog/notebooklm-usage-limits">NotebookLM 用量上限</a>）。
+          </p>
+<p>
+            同步並不總是即時的。如果有內容沒顯示，Google 自己的建議是關閉應用程式再重新開啟。淺色和深色模式跟隨手機的系統設定。
+          </p>
+<h2 id="use-cases">使用場景</h2>
+<ul>
+<li><strong>通勤途中的學生。</strong>下載本週講座的「深入探討」節目離線收聽；用互動模式詢問沒聽懂的部分。</li>
+<li><strong>把講座錄進正確的筆記本。</strong>開啟課程筆記本，在「來源」分頁中錄音，當晚就要求產生那一講的摘要和測驗。</li>
+<li><strong>收集材料的教師。</strong>瀏覽時用手機把文章和影片分享到單元筆記本，之後在電腦上製作投影片和測驗。</li>
+<li><strong>用平板閱讀的研究人員。</strong>從閱讀應用程式把 PDF 分享到文獻筆記本，在會議間隙快速提問，並獲得附引用的回答。</li>
+<li><strong>與客戶通話前的顧問。</strong>向專案筆記本詢問最關鍵的三個數字，並在計程車上聽一段「摘要」語音摘要。</li>
+<li><strong>邊說邊想。</strong>錄下關於論文的口頭想法，然後在對話中要求把它們整理成大綱。</li>
+</ul>
+<h2 id="prompts">行動應用程式範例提示詞</h2>
+<p>
+            把這些貼上到對話輸入框或 Studio 的提示詞欄中，並替換方括號裡的文字。更多內容見免費的 <a href="/zh-tw/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>。
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">對話</span>
+<h3 class="blog-prompt-card-title">兩分鐘速覽</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">我有兩分鐘時間。用精簡的要點列出[來源名稱]中最重要的 5 點，每點附一條引用。不要寫引言。</p>
+<p class="blog-prompt-note">用於：對話，選取一個來源。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">錄音</span>
+<h3 class="blog-prompt-card-title">講座錄音轉筆記</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">只使用錄音「[錄音名稱]」，依順序列出講師講到的主要主題、給出的定義，以及提到會考的內容。錄音中聽不清的地方標為「不清楚」。</p>
+<p class="blog-prompt-note">用於：對話，錄音上傳後立即使用。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">音訊</span>
+<h3 class="blog-prompt-card-title">通勤節目</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">這集節目用於 20 分鐘的通勤途中收聽，聽的時候不看螢幕。請為一年級學生解說[主題]，使用日常例子，清楚地重複關鍵術語，並以 3 點回顧結尾。</p>
+<p class="blog-prompt-note">用於：語音摘要的自訂提示詞，深入探討。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">互動</span>
+<h3 class="blog-prompt-card-title">向主持人提問</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">能給我舉一個[剛才提到的概念]的真實例子，並說明它出自哪個來源嗎？</p>
+<p class="blog-prompt-note">用於：互動模式，輕觸「加入」之後（直接說出來）。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">字卡</span>
+<h3 class="blog-prompt-card-title">考試關鍵術語</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">只要[講座或章節]中的關鍵術語和有名稱的理論。正面寫術語，背面寫一句話定義和一個例子。跳過來源中沒有的內容。</p>
+<p class="blog-prompt-note">用於：閃卡選項中的「主題應該是什麼？」。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">測驗</span>
+<h3 class="blog-prompt-card-title">找出我的薄弱點</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">聚焦[主題]，以及學生通常會混淆的地方，例如[A 與 B]。使用情境題而不是定義題，並用一條引用解釋每個答案。</p>
+<p class="blog-prompt-note">用於：測驗選項，難度設為「困難」。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">語音</span>
+<h3 class="blog-prompt-card-title">口頭自測</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">圍繞[主題]每次問我一個問題。等我說出答案後，根據來源告訴我哪些答對了、哪些遺漏了，然後再問下一個問題。</p>
+<p class="blog-prompt-note">用於：語音對話（如已開放）。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">研究</span>
+<h3 class="blog-prompt-card-title">這個新來源值得讀嗎？</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">我剛新增了[來源名稱]。用 4 個要點說明：它補充了哪些我其他來源沒有的內容，它在哪些地方與其他來源不一致，以及是否值得讀完全文。</p>
+<p class="blog-prompt-note">用於：對話，從分享選單匯入之後。</p>
+</article>
+</div>
+<h2 id="fixes">常見問題與解決辦法</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>問題</th><th>可能原因</th><th>解決方法</th></tr>
+</thead>
+<tbody>
+<tr><td>應用程式商店中沒有這款應用程式</td><td>在你所在的國家/地區尚未推出，或裝置低於 Android 10 / iOS 17</td><td>如果可以，請更新作業系統；或在行動瀏覽器中使用網頁版。</td></tr>
+<tr><td>分享選單中沒有 Gemini Notebook</td><td>應用程式未安裝，或被分享清單隱藏了</td><td>安裝後先開啟一次應用程式，然後在分享選單中輕觸「更多」（iOS 上為「編輯操作」）並新增它。</td></tr>
+<tr><td>無法新增 Google 文件或雲端硬碟檔案</td><td>不是應用程式支援的來源類型</td><td>在網頁版新增，或從手機分享匯出的 PDF。</td></tr>
+<tr><td>Studio 中沒有心智圖或報告</td><td>應用程式中尚未提供</td><td>在網頁版產生；它們會保留在筆記本中。</td></tr>
+<tr><td>新筆記本或新內容沒有顯示</td><td>同步延遲</td><td>關閉並重新開啟應用程式。確認兩邊登入的是同一個 Google 帳戶。</td></tr>
+<tr><td>找不到下載的 MP3</td><td>應用程式中的下載僅供離線播放</td><td>如果需要檔案，請在網頁版下載音訊。</td></tr>
+<tr><td>沒有「加入」按鈕</td><td>互動模式為 Beta 版，僅限英文，且僅適用於「深入探討」</td><td>重新產生一集英文的「深入探討」。</td></tr>
+<tr><td>沒有麥克風或語音選項</td><td>應用程式版本較舊，或仍在向你的方案逐步推出</td><td>更新應用程式；語音對話會先向 Google AI Ultra 推出。</td></tr>
+<tr><td>限額提示</td><td>共用的使用額度已用完</td><td>等待重設，或升級方案。其他錯誤請看「NotebookLM 無法使用」。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="tips">技巧</h2>
+<ul>
+<li><strong>在電腦上建立，在手機上使用。</strong>批次加入來源、製作心智圖和報告在網頁版更快；收聽、閃卡和快速提問則適合用應用程式。</li>
+<li><strong>少選幾個來源。</strong>在小螢幕上，基於一兩個來源的聚焦回答更容易閱讀。</li>
+<li><strong>保持應用程式更新。</strong>大多數新功能，例如 Studio 中的漫畫（2026 年 12 月），都會透過應用程式更新登上 Android 和 iOS。我們的 <a href="/zh-tw/blog/notebooklm-updates">NotebookLM 更新</a>頁面記錄了哪些功能在哪裡發生了變化。</li>
+</ul>
+<h2 id="faq">常見問題</h2>
+<h3>NotebookLM 有 Android 和 iPhone 應用程式嗎？</h3>
+<p>有。官方應用程式現名 Gemini Notebook，可在 Google Play（Android 10 及以上）和 App Store（iOS 17 及以上）免費下載，支援手機和平板。它與網頁版使用同樣的筆記本。</p>
+<h3>可以離線使用 NotebookLM 嗎？</h3>
+<p>只能離線收聽。在行動應用程式中，你可以下載語音摘要，在沒有網路時播放。對話、加入來源和產生任何新內容都需要連線上網。</p>
+<h3>NotebookLM 應用程式有哪些做不到的事？</h3>
+<p>根據 Google 說明頁面，應用程式暫時無法產生心智圖、報告、資料表或筆記，不支援對話設定，支援的來源類型也比網頁版少（不支援雲端硬碟中的 Google 文件或投影片）。這些功能請使用網頁版。</p>
+<h3>如何從手機加入來源？</h3>
+<p>在查看網頁、PDF 或 YouTube 影片時，輕觸「分享」，選擇 Gemini Notebook，再選一個筆記本。你也可以在應用程式內上傳檔案、貼上文字或搜尋網頁。</p>
+<h3>應用程式和網頁版的筆記本會同步嗎？</h3>
+<p>會。兩者都使用你的 Google 帳戶，因此來源、對話記錄和 Studio 內容會出現在每台裝置上。如果有內容沒顯示，請關閉並重新開啟應用程式。</p>
+<h3>NotebookLM 應用程式可以錄製講座嗎？</h3>
+<p>可以。輕觸麥克風，每次最長可錄一小時，錄到新筆記本或已有筆記本中。錄音會成為可以對話的來源。錄製他人之前請先徵得同意。</p>
+<h3>NotebookLM 應用程式免費嗎？</h3>
+<p>免費。應用程式不收費，並與你帳戶在網頁版的方案和用量上限相同。語音對話等部分功能會先向付費的 Google AI 方案推出。</p>
+<h2 id="related">相關文章</h2>
+<ul>
+<li><a href="/zh-tw/blog/notebooklm-audio-overview">NotebookLM 語音摘要</a></li>
+<li><a href="/zh-tw/blog/notebooklm-video-overview">NotebookLM 影片摘要</a></li>
+<li><a href="/zh-tw/blog/notebooklm-updates">NotebookLM 更新</a></li>
+<li><a href="/zh-tw/blog/is-notebooklm-free">NotebookLM 免費嗎？</a></li>
+</ul>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="可在 Chrome Web Store 取得" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            更多：<a href="/zh-tw/blog/notebooklm-audio-overview">語音摘要</a> · <a href="/zh-tw/blog/how-to-use-notebooklm-to-study">用 NotebookLM 學習</a> · <a href="/zh-tw/features/flashcards-export">匯出閃卡</a> · <a href="/zh-tw/blog/notebooklm-updates">NotebookLM 更新</a> · <a href="/zh-tw/blog/category/notebooklm">NotebookLM</a> · <a href="/zh-tw/blog">全部部落格文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安裝 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一鍵匯入 NotebookLM</h2>
+<p>免費的 Chrome 擴充功能。把 YouTube、網頁、X 貼文和畫線重點匯入你的筆記本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 觀看頁按鈕</li>
+<li>右鍵點選任何畫線重點</li>
+<li>使用你的 Google 登入</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="可在 Chrome Web Store 取得" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免費 · 不需額外帳號</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>專為 NotebookLM 打造的 Chrome 擴充功能。更快匯入、整理每本筆記本，讓你的研究事半功倍。免費開始，Pro 終身使用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>產品</h2>
+            <a href="/zh-tw/features">功能</a>
+            <a href="/zh-tw/students">給學生</a>
+            <a href="/zh-tw/teachers">給教師</a>
+            <a href="/zh-tw/researchers">給研究人員</a>
+            <a href="/zh-tw/creators">給內容創作者</a>
+            <a href="/zh-tw/#how-it-works">運作方式</a>
+            <a href="/zh-tw/#pricing">價格</a>
+            <a href="/zh-tw/#install">安裝</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>資源</h2>
+            <a href="/zh-tw/blog">部落格</a>
+            <a href="/zh-tw/blog/what-is-notebooklm">什麼是 NotebookLM？</a>
+            <a href="/zh-tw/blog/best-notebooklm-prompts">NotebookLM 提示詞</a>
+            <a href="/zh-tw/notebooklm-slide-styles">簡報風格</a>
+            <a href="/zh-tw/blog/notebooklm-tutorial-beginners">新手教學</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免費工具</h2>
+            <a href="/zh-tw/edit-notebooklm-slides">編輯 NotebookLM 簡報 (PPTX)</a>
+            <a href="/zh-tw/tools/split-pdf-for-notebooklm">為 NotebookLM 分割 PDF</a>
+            <a href="/zh-tw/tools/merge-pdf">合併 PDF</a>
+            <a href="/zh-tw/tools/pdf-to-text">PDF 轉文字</a>
+            <a href="/zh-tw/tools/image-to-text-ocr">圖片轉文字 (OCR)</a>
+            <a href="/zh-tw/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>
+            <a href="/zh-tw/tools">全部 13 款免費工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh-tw/support">支援</a>
+            <a href="/zh-tw/privacy">隱私權政策</a>
+            <a href="/terms">服務條款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的獨立工具，與 Google 無任何關聯。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh-tw.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

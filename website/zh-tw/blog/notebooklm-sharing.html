@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>如何分享 NotebookLM 筆記本：角色、公開連結與限制（2026）</title>
+    <meta name="description" content="一步步教你分享 NotebookLM 筆記本：檢視者與編輯者的差別、對話檢視連結、公開筆記本、單獨分享語音摘要、使用情況分析、50 人上限、Workspace 規則以及如何取消分享。">
+    <meta name="keywords" content="分享 notebooklm 筆記本, notebooklm 公開筆記本, notebooklm 協作, notebooklm 檢視者 編輯者, gemini notebook 分享">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-sharing">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-sharing">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-sharing">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-sharing">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-sharing">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-sharing">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-sharing">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-sharing.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="如何分享 NotebookLM 筆記本：角色、公開連結與限制（2026）">
+    <meta property="og:description" content="一步步教你分享 NotebookLM 筆記本：檢視者與編輯者的差別、對話檢視連結、公開筆記本、單獨分享語音摘要、使用情況分析、50 人上限、Workspace 規則以及如何取消分享。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh-tw/blog/notebooklm-sharing">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-sharing.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="如何分享 NotebookLM 筆記本：角色、公開連結與限制（2026）">
+    <meta name="twitter:description" content="一步步教你分享 NotebookLM 筆記本：檢視者與編輯者的差別、對話檢視連結、公開筆記本、單獨分享語音摘要、使用情況分析、50 人上限、Workspace 規則以及如何取消分享。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-sharing.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "如何分享 NotebookLM 筆記本：角色、公開連結與限制（2026）",
+          "description": "一步步教你分享 NotebookLM 筆記本：檢視者與編輯者的差別、對話檢視連結、公開筆記本、單獨分享語音摘要、使用情況分析、50 人上限、Workspace 規則以及如何取消分享。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-sharing.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh-tw/blog/notebooklm-sharing",
+          "inLanguage": "zh-Hant"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "部落格",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教學",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "分享 NotebookLM 筆記本",
+              "item": "https://www.notebooktools.com/zh-tw/blog/notebooklm-sharing"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "如何分享 NotebookLM 筆記本？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "開啟筆記本，點選右上角的「分享」，新增電子郵件地址，為每個人選擇「檢視者」或「編輯者」，然後點選「儲存」。如果想透過連結分享，把筆記本存取權限改為「知道連結的任何人」或「公開」，再點選「複製連結」。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 中的檢視者和編輯者有什麼差別？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "檢視者可以閱讀來源和筆記、與筆記本對話，並使用現有的 Studio 產出。編輯者還可以新增或移除來源和筆記，並把筆記本分享給更多人。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "一個 NotebookLM 筆記本可以分享給多少人？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "個人 Google 帳戶每個筆記本最多 50 人，且不支援 Google 群組。工作和學校帳戶可以分享給組織內的人員和群組；只有管理員允許外部分享時，才能分享到組織外部。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以把 NotebookLM 筆記本設為公開嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以。在分享對話框中，把筆記本存取權限設為「知道連結的任何人」或「公開」，然後複製連結。任何登入了 Google 帳戶的人都能以檢視者身份開啟，「公開」的筆記本還可能出現在搜尋結果中。對於工作和學校帳戶，只有管理員開啟了公開分享筆記本的功能才行。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "在共用筆記本中，別人能看到我的對話記錄嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不能。每個人的對話只屬於自己。檢視者和編輯者能看到來源、筆記和 Studio 產出，但看不到你的提問和回答。複製筆記本時也不會帶走對話記錄。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以只分享語音摘要，不分享筆記本嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "如果你擁有的筆記本已透過連結或公開方式分享，就可以用單個語音摘要或其他 Studio 產出的「分享」選項單獨分享它。任何持有該連結的人都能播放或查看，甚至無需登入，但不能與之互動。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何停止分享 NotebookLM 筆記本？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "點選「分享」，在角色選單中移除相應人員，並把筆記本存取權限改回「受限」，然後儲存。舊連結會失效。別人已經複製的副本不會被刪除。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "對話檢視會對檢視者隱藏我的來源嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "它會在介面上隱藏來源，但 Google 表示，對話檢視並不會完全撤銷檢視者對來源和輸出的存取權限。絕不能讓接收者看到的內容，就不要放進共用筆記本。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主選單">
+          <a href="/zh-tw/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">編輯器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>簡報編輯器</strong><small>將 PDF 簡報轉為可編輯的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>資訊圖表編輯器</strong><small>修改文字、移動卡片和圖示、下載 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">適用對象<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>學生</strong><small>學習指南、字卡和複習 Podcast</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教師</strong><small>教案、測驗和課堂教材</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人員</strong><small>文獻回顧與井然有序的資料來源</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>內容創作者</strong><small>研究、腳本、貼文和輪播圖</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律師</strong><small>案卷、合約與法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>顧問</strong><small>客戶研究、訪談與簡報</small></span></a>
+            </div>
+          </div>
+          <a href="/zh-tw/#pricing">價格</a>
+          <a href="/zh-tw/blog" aria-current="page">部落格</a>
+          <a href="/zh-tw/tools">免費工具</a>
+          <a href="/zh-tw/support">支援</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="語言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>TW</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-sharing" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-sharing" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-sharing" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-sharing" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-sharing" hreflang="zh-Hant" lang="zh-Hant" aria-current="true"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>加到 Chrome — 免費</a>
+            <a class="button button-ghost" href="/zh-tw/#pricing">取得 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="導覽路徑" class="blog-breadcrumb">
+<a href="/zh-tw/blog">部落格</a>
+<span aria-hidden="true">/</span>
+<a href="/zh-tw/blog/category/tutorials">教學</a>
+<span aria-hidden="true">/</span>
+<span>分享 NotebookLM 筆記本</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">教學</span>
+<h1>如何分享 NotebookLM 筆記本：角色、公開連結與限制（2026）</h1>
+<div class="blog-article-byline">
+<span>更新於 <time datetime="2026-12-17">2026 年 12 月 17 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>閱讀約 12 分鐘</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="如何分享 NotebookLM 筆記本：角色、公開連結與限制" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-sharing.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">簡短回答</p>
+<p><strong>要分享 NotebookLM 筆記本，請開啟它，點選右上角的「分享」，透過電子郵件新增對方並選擇「檢視者」或「編輯者」，然後點選「儲存」。</strong>檢視者可以閱讀來源並與筆記本對話；編輯者還可以新增或移除來源和筆記，並繼續分享給別人。如果不想逐個新增電子郵件，可以把<strong>筆記本存取權限</strong>從「受限」改為<strong>知道連結的任何人</strong>或<strong>公開</strong>，然後複製連結。個人 Google 帳戶最多可以把一個筆記本分享給 50 人；工作和學校帳戶遵循管理員的設定。</p>
+</div>
+<p>
+            分享功能把 NotebookLM（現在也叫 Gemini Notebook）從個人研究工具變成了團隊工具：一個人建立筆記本並產生語音摘要，其他人都可以針對同樣的來源提問。本指南會解說分享對話框、每種角色能看到什麼，以及傳送連結之前需要了解的限制和隱私要點。
+          </p>
+<p>
+            全文使用的範例是一份關於飲用水中微塑膠的文獻回顧：一位擁有者、兩位負責編輯的共同作者，以及一位只閱讀的指導教授。
+          </p>
+<h2 id="key-facts">NotebookLM 分享要點</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>位置</th><td>開啟的筆記本右上角的<strong>分享</strong>按鈕（網頁版和行動應用程式）。</td></tr>
+<tr><th>誰可以分享</th><td>擁有者和任何擁有編輯者權限的人。檢視者不能再次分享。</td></tr>
+<tr><th>角色</th><td>檢視者（閱讀來源和筆記、對話、使用 Studio 產出）和編輯者（還可以新增或移除來源和筆記，以及分享）。</td></tr>
+<tr><th>筆記本存取權限</th><td>受限（僅限你新增的人）、知道連結的任何人，或公開（可能出現在公開搜尋結果中，目前僅限英文）。</td></tr>
+<tr><th>接收者需要</th><td>對於筆記本，需要有 Google 帳戶並登入。公開筆記本中分享的 Studio 產出無需登入即可查看。</td></tr>
+<tr><th>個人帳戶限制</th><td>每個筆記本最多 50 人；不能分享給 Google 群組。</td></tr>
+<tr><th>工作和學校帳戶</th><td>可在組織內部分享；能否分享到組織外部取決於一項預設關閉的管理員設定。</td></tr>
+<tr><th>附加功能</th><td>對話檢視連結、<strong>允許複製</strong>核取方塊和使用情況分析。</td></tr>
+<tr><th>費用</th><td>所有方案都免費。分享不會改變任何人的用量上限。</td></tr>
+</tbody>
+</table>
+</div>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">讓 NotebookLM 發揮更大作用</p>
+<p>NotebookTools 是一款適用於 NotebookLM（Gemini Notebook）的免費 Chrome 擴充功能。一鍵匯入 YouTube、網頁和 AI 對話，在一張表格中管理所有筆記本，並把回答儲存為整潔的 PDF 或 Word 檔案。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免費加到 Chrome</a>
+<a class="post-cta-link" href="/zh-tw/features">查看全部功能 →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="where">「分享」按鈕在哪裡</h2>
+<p>
+            開啟任意筆記本。<strong>分享</strong>按鈕位於頂端列、標題右側，緊挨著<strong>分析</strong>圖示（下文介紹）。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-rel" style="zoom:0.62">
+<div class="nlm-app" style="zoom:.64">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">飲用水中的微塑膠：文獻回顧</span><span class="nlm-spacer"></span><span class="nlm-btn" style="position:relative"><span class="nlm-pin" style="left:-16px;top:-10px">2</span><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-9"></path></svg>分析</span><span class="nlm-btn" style="position:relative"><span class="nlm-ring" style="inset:-6px"></span><span class="nlm-pin" style="right:-16px;top:-10px">1</span><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>分享</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols">
+<div class="nlm-panel">
+<div class="nlm-panel-head">來源</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ 新增</span><span class="nlm-btn">發現</span></div>
+<div class="nlm-source"><span class="nlm-sname">選擇所有來源</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">WHO：飲用水中的微塑膠.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">瓶裝水顆粒研究.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">水處理廠去除率</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">會議主旨演講：取樣方法</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">回顧計畫書 v3</span><span class="nlm-check"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">對話</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">哪些研究使用了相同的粒徑下限？</div>
+<div class="nlm-msg ai"><p>其中兩項研究統計的顆粒小至 1 µm <span class="nlm-cite">2</span><span class="nlm-cite">3</span>，而 WHO 報告指出，許多早期研究採用了更大的粒徑下限，因此各項計數難以比較 <span class="nlm-cite hl">1</span>。</p></div>
+<div class="nlm-suggest"><span>總結取樣方法</span><span>列出證據中的空白</span></div>
+<div class="nlm-input">開始輸入……<span style="flex:1"></span><span class="nlm-count">5 個來源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>語音摘要</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>影片摘要</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>心智圖</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>報告</div>
+<div class="nlm-tile infographic"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 17v-3M12 17V9M16 17v-5"></path></svg></span>資訊圖表</div>
+<div class="nlm-tile slides"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="4"></rect><path d="M12 17v3M8 20h8"></path></svg></span>簡報</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon">🎧</span><div><div class="nlm-otitle">關於自來水中的微塑膠，我們知道些什麼</div><div class="nlm-ometa">深入探討 · 5 個來源</div></div><span class="nlm-more">⋮</span></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">簡報文件：目前的證據</div><div class="nlm-ometa">報告 · 1 天前</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>分享：新增人員、選擇角色、更改筆記本存取權限並複製連結。</li>
+<li><b>2</b>分析：共用筆記本過去七天的使用情況。</li>
+</ol>
+<figcaption>示意圖：一個共用的研究筆記本。「分享」按鈕和「分析」圖示位於頂端列、標題右側。</figcaption>
+</figure>
+<h2 id="how-to-share">如何把 NotebookLM 筆記本分享給指定的人</h2>
+<ol>
+<li><strong>開啟筆記本</strong>：前往 notebooklm.google.com（或使用行動應用程式）。你必須是擁有者或編輯者。</li>
+<li>點選右上角的<strong>分享</strong>。</li>
+<li><strong>新增人員。</strong>輸入一個或多個電子郵件地址。工作和學校帳戶還可以新增 Google 群組。</li>
+<li>為每個人<strong>選擇角色</strong>：<strong>檢視者</strong>或<strong>編輯者</strong>。之後可以在同一個對話框中更改。</li>
+<li><strong>決定是否允許複製。</strong>勾選或取消勾選<strong>允許複製</strong>，控制對方能否把筆記本複製到自己的筆記本清單中。</li>
+<li><strong>點選「儲存」</strong>。如果想自己把連結貼上到電子郵件、聊天或課程頁面，再點選<strong>複製連結</strong>。</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-zoom">
+<div class="nlm-dialog" style="width:420px">
+<h5>分享「微塑膠文獻回顧」</h5>
+<div class="nlm-field" style="margin-top:14px;position:relative"><div class="nlm-select" style="color:#5f6368">新增人員和群組</div><span class="nlm-pin" style="right:-14px;top:-12px">1</span></div>
+<div class="nlm-person"><span class="nlm-avatar">M</span>你<span class="nlm-role">擁有者</span></div>
+<div class="nlm-person"><span class="nlm-avatar" style="background:#0b8043">J</span>j.osei@example.org<span class="nlm-role" style="position:relative"><span class="nlm-ring" style="inset:-6px -8px"></span><span class="nlm-pin" style="right:-20px;top:-14px">2</span>編輯者 ▾</span></div>
+<div class="nlm-person"><span class="nlm-avatar" style="background:#c5221f">L</span>l.martin@example.org<span class="nlm-role">編輯者 ▾</span></div>
+<div class="nlm-person"><span class="nlm-avatar" style="background:#e37400">P</span>prof.reyes@example.edu<span class="nlm-role">檢視者 ▾</span></div>
+<div class="nlm-field" style="margin-top:12px;position:relative"><span class="nlm-label">筆記本存取權限</span><div class="nlm-select">受限 <span>▾</span></div><span class="nlm-pin" style="right:-14px;top:14px">3</span></div>
+<div class="nlm-source" style="margin-bottom:8px"><span class="nlm-check"></span><span class="nlm-sname" style="flex:none">允許複製</span><span class="nlm-pin" style="position:static">4</span></div>
+<div class="nlm-dialog-actions" style="position:relative;flex-wrap:wrap"><span class="nlm-btn">複製對話檢視連結</span><span class="nlm-btn">複製連結</span><span class="nlm-btn primary">儲存</span><span class="nlm-pin" style="left:-22px;top:5px">5</span></div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>輸入電子郵件地址（工作或學校帳戶還可以輸入 Google 群組）。</li>
+<li><b>2</b>每個人的角色：檢視者或編輯者。開啟選單可更改角色或移除此人。</li>
+<li><b>3</b>筆記本存取權限：「受限」表示只有列出的人才能開啟。</li>
+<li><b>4</b>允許複製：對方能否複製整個筆記本，包括來源和 Studio 產出。</li>
+<li><b>5</b>複製普通連結，或複製以對話檢視開啟的連結，然後儲存。</li>
+</ol>
+<figcaption>示意圖：分享對話框放大圖。圖示已簡化，網頁版和應用程式的具體版面有所不同。</figcaption>
+</figure>
+<p>
+            撤銷存取權限也是在每個人的角色選單中操作（見<a href="#unshare">如何取消分享</a>）。擁有者和編輯者對來源、筆記和 Studio 產出的更改會自動顯示給所有人，無需重新傳送。
+          </p>
+<h2 id="roles">檢視者與編輯者：每種角色能做什麼</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>能否……</th><th>檢視者</th><th>編輯者</th><th>擁有者</th></tr>
+</thead>
+<tbody>
+<tr><td>閱讀來源和筆記</td><td>支援</td><td>支援</td><td>支援</td></tr>
+<tr><td>與筆記本對話</td><td>支援</td><td>支援</td><td>支援</td></tr>
+<tr><td>播放和閱讀現有的 Studio 產出</td><td>支援</td><td>支援</td><td>支援</td></tr>
+<tr><td>新增或移除來源和筆記</td><td>不會</td><td>支援</td><td>支援</td></tr>
+<tr><td>把筆記本分享給更多人</td><td>不會</td><td>支援</td><td>支援</td></tr>
+<tr><td>更改筆記本存取權限（連結、公開）</td><td>不會</td><td>支援</td><td>支援</td></tr>
+<tr><td>把筆記本複製到自己的筆記本清單</td><td>僅當「允許複製」開啟時</td><td>僅當「允許複製」開啟時</td><td>支援</td></tr>
+<tr><td>查看其他人的對話</td><td>不會</td><td>不會</td><td>不會</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+            對話記錄是個人的：每個人的提問只出現在自己的畫面中，複製筆記本時會帶走來源和 Studio 內容，但不包括對話記錄和筆記。每個人的對話消耗自己的<a href="/zh-tw/blog/notebooklm-usage-limits">使用額度</a>。
+          </p>
+<p class="post-note">編輯者權限要慎給：編輯者可以刪除來源，還可以把筆記本分享給你沒有選定的人。對班級、客戶或指導教授，請用「檢視者」。</p>
+<h2 id="chat-view">對話檢視：只分享對話</h2>
+<p>
+            如果想讓別人直接提問，而不必翻閱 40 份 PDF，請使用分享對話框中的<strong>複製對話檢視連結</strong>。該連結會把筆記本開啟為單一的對話介面，隱藏來源和 Studio 產出。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div style="zoom:0.7">
+<div class="nlm-app" style="min-width:760px">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">飲用水中的微塑膠：文獻回顧</span><span class="nlm-spacer"></span><span class="nlm-chip" style="position:relative"><span class="nlm-ring" style="inset:-7px"></span><span class="nlm-pin" style="right:-18px;top:-12px">1</span>對話檢視</span><span class="nlm-avatar" style="background:#e37400">P</span></div>
+<div class="nlm-cols one" style="min-height:340px">
+<div class="nlm-panel">
+<div class="nlm-panel-body" style="max-width:640px;width:100%;margin:0 auto;padding:22px 16px">
+<div class="nlm-chat">
+<div class="nlm-nbhead"><h4>飲用水中的微塑膠：文獻回顧</h4><p>與你共用 · 5 個來源</p></div>
+<div class="nlm-msg user">在目前的暴露程度下，有證據顯示會影響健康嗎？</div>
+<div class="nlm-msg ai" style="position:relative"><span class="nlm-pin" style="left:-34px;top:0">2</span><p>來源表示證據有限。WHO 報告的結論是，沒有足夠的資料來評估飲用水中現有含量的風險 <span class="nlm-cite">1</span>，回顧計畫書也把這一點列為需要填補的空白 <span class="nlm-cite">5</span>。</p></div>
+<div class="nlm-input">就此筆記本提問……<span style="flex:1"></span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>筆記本以對話檢視開啟：只有一個對話，沒有「來源」或 Studio 面板。</li>
+<li><b>2</b>回答仍會用編號引用筆記本中的來源。</li>
+</ol>
+<figcaption>示意圖：檢視者開啟對話檢視連結後看到的介面。</figcaption>
+</figure>
+<p>
+            對話檢視只是一種顯示方式，不是一把鎖。Google 表示，它隱藏材料是為了讓體驗更專注，但並不會完全撤銷檢視者對材料的存取權限，對方仍可能找到被隱藏的來源。如果某個檔案絕不能讓人看到，就根本不要放進共用筆記本。更多內容見 <a href="/zh-tw/blog/notebooklm-privacy">NotebookLM 隱私</a>。
+          </p>
+<h2 id="public">公開連結：「知道連結的任何人」與公開筆記本</h2>
+<p>
+            面對一整個階梯教室、一份電子報或一場會議演講，逐個新增電子郵件行不通。這時可以在分享對話框中更改<strong>筆記本存取權限</strong>：
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-zoom-lg">
+<div class="nlm-panel solo" style="width:340px;min-width:0">
+<div class="nlm-panel-body">
+<span class="nlm-label">筆記本存取權限</span>
+<div class="nlm-select" style="border-color:#0b57d0">知道連結的任何人 <span>▴</span></div>
+<div class="nlm-output" style="padding:8px 6px;position:relative"><div><div class="nlm-otitle">受限</div><div class="nlm-ometa">只有你新增的人才能開啟</div></div><span class="nlm-pin" style="right:4px;top:12px">1</span></div>
+<div class="nlm-output" style="padding:8px 6px;background:#d3e3fd;position:relative"><div><div class="nlm-otitle">知道連結的任何人</div><div class="nlm-ometa">持有連結且已登入的 Google 使用者</div></div><span class="nlm-pin" style="right:4px;top:12px">2</span></div>
+<div class="nlm-output" style="padding:8px 6px;position:relative"><div><div class="nlm-otitle">公開</div><div class="nlm-ometa">還可能出現在公開搜尋中</div></div><span class="nlm-pin" style="right:4px;top:12px">3</span></div>
+<div class="nlm-dialog-actions"><span class="nlm-btn">複製連結</span><span class="nlm-btn primary">儲存</span></div>
+</div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>受限：關閉連結分享。切換回此選項後，你發出的所有連結都會失效。</li>
+<li><b>2</b>知道連結的任何人：任何登入了 Google 帳戶並持有連結的人，都能以檢視者身份開啟筆記本。</li>
+<li><b>3</b>公開：同上，而且筆記本有資格出現在公開搜尋結果中（目前僅限英文，且不保證）。</li>
+</ol>
+<figcaption>示意圖：筆記本存取權限選單放大圖。選項名稱參照 Google 說明頁面，說明文字已簡化。</figcaption>
+</figure>
+<p>
+            開啟連結分享或公開筆記本的人可以向它提問，也可以使用你產生的輸出，例如語音摘要或簡報文件。他們不能更改你的來源。只有擁有者和編輯者可以建立分享連結。
+          </p>
+<p>
+            Google 的<strong>精選筆記本</strong>也是同樣的方式，這是出版社和作者製作的公開筆記本，顯示在個人帳戶的主頁上：訪客可以閱讀來源、對話和使用語音摘要，但除非把筆記本複製到自己的筆記本清單，否則不能加入來源或產生輸出。
+          </p>
+<p class="post-note">如果筆記本中有用 Google Play 圖書電子書產生的輸出，通常不能公開分享，接收者可能也需要擁有該電子書才能看到這個來源。</p>
+<h2 id="share-outputs">單獨分享語音摘要或其他 Studio 產出</h2>
+<p>
+            如果你擁有的筆記本已透過連結或公開方式分享，你還可以單獨分享某個 Studio 產出，例如<a href="/zh-tw/blog/notebooklm-audio-overview">語音摘要</a>、<a href="/zh-tw/blog/notebooklm-slide-deck-guide">簡報</a>或報告。任何持有該輸出連結的人都能查看或播放，甚至無需登入。他們可以收聽，但不能與之互動（沒有互動模式，也沒有對話）。
+          </p>
+<ol>
+<li>按上文所述，把筆記本的存取權限設為「知道連結的任何人」或「公開」。</li>
+<li>在 Studio 中開啟該輸出（音訊則開啟播放器），選擇<strong>分享</strong>。</li>
+<li>確認存取權限設定，點選<strong>複製連結</strong>，然後點選<strong>儲存</strong>。</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div style="display:flex;flex-direction:column;gap:20px;align-items:center">
+<div class="nlm-zoom">
+<div class="nlm-viewer" style="width:420px;min-width:0">
+<div class="nlm-viewer-head"><span class="nlm-ticon">🎧</span>自來水中的微塑膠<span class="nlm-spacer"></span><span class="nlm-btn" style="position:relative"><span class="nlm-ring" style="inset:-6px"></span><span class="nlm-pin" style="right:-14px;top:-12px">1</span>分享</span><span style="color:#5f6368;font-size:18px">⋮</span></div>
+<div class="nlm-viewer-body">
+<div class="nlm-progress"><i style="width:35%"></i></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#5f6368;margin-top:-10px;margin-bottom:14px"><span>4:12</span><span>12:05</span></div>
+<div style="display:flex;justify-content:center;gap:14px;align-items:center"><span class="nlm-round">⟲</span><span class="nlm-round" style="width:52px;height:52px;background:#0b57d0;color:#fff;border-color:#0b57d0">❚❚</span><span class="nlm-round">⟳</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel solo" style="width:420px;min-width:0;position:relative">
+<div class="nlm-panel-head">接收者開啟連結<span class="nlm-chip">未登入</span></div>
+<div class="nlm-panel-body">
+<div class="nlm-output" style="background:#f3f6fc;padding:10px"><span class="nlm-ticon">🎧</span><div><div class="nlm-otitle">關於自來水中的微塑膠，我們知道些什麼</div><div class="nlm-ometa">語音摘要 · 12 分鐘 · 僅可播放</div></div><span class="nlm-round" style="margin-left:auto">▶</span><span class="nlm-pin" style="position:static">2</span></div>
+</div>
+</div>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>語音摘要播放器上的「分享」會產生只指向這個輸出的連結。</li>
+<li><b>2</b>接收者可以透過連結播放，甚至無需登入，但不能對話或更改。</li>
+</ol>
+<figcaption>示意圖：從播放器分享一個語音摘要，以及開啟該連結的人看到的內容。</figcaption>
+</figure>
+<p>
+            如果你刪除某個輸出，它的分享連結就會失效。如果你刪除筆記本或把它改回「受限」，指向它的所有連結也是如此。想保留的內容請先下載：音訊儲存為檔案，簡報儲存為 PDF，資訊圖表儲存為 PNG。免費的 NotebookTools 擴充功能會把<a href="/zh-tw/features/studio-podcasts">所有筆記本的 Studio 檔案集中到一個清單</a>，方便你在清理之前播放、重新命名和下載。
+          </p>
+<figure style="margin:24px 0">
+<img alt="NotebookTools 的 Studio 檔案檢視畫面，列出多個筆記本中的語音摘要、簡報和其他產出" height="1032" loading="lazy" src="/assets/app/studio-files.webp" style="width:100%;height:auto;border-radius:12px" width="1600"/>
+<figcaption>截圖：NotebookTools 的 Studio 檔案檢視畫面，所有筆記本的輸出集中在一處。</figcaption>
+</figure>
+<h2 id="analytics">筆記本分析：誰在使用你分享的筆記本</h2>
+<p>
+            筆記本分享之後，頂端列的<strong>分析</strong>圖示會顯示它過去七天的使用情況：<strong>每日使用者數</strong>和<strong>每日提問數</strong>。只有當筆記本至少分享給另外 4 個人，並且過去 7 天內有對話活動時，才會顯示分析資料。資料大約每 24 小時更新一次。這些只是計數，不是日誌：你看不到誰問了什麼。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-viewer" style="width:600px;min-width:0">
+<div class="nlm-viewer-head">分析<span class="nlm-spacer"></span><span class="nlm-chip">過去 7 天</span></div>
+<div class="nlm-viewer-body" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div>
+<span class="nlm-label">每日使用者數</span>
+<div style="display:flex;align-items:flex-end;gap:8px;height:120px;border-bottom:1px solid #c4c7c5">
+<i style="flex:1;height:30%;background:#d3e3fd;border-radius:4px 4px 0 0"></i><i style="flex:1;height:45%;background:#d3e3fd;border-radius:4px 4px 0 0"></i><i style="flex:1;height:40%;background:#d3e3fd;border-radius:4px 4px 0 0"></i><i style="flex:1;height:85%;background:#0b57d0;border-radius:4px 4px 0 0"></i><i style="flex:1;height:60%;background:#d3e3fd;border-radius:4px 4px 0 0"></i><i style="flex:1;height:20%;background:#d3e3fd;border-radius:4px 4px 0 0"></i><i style="flex:1;height:15%;background:#d3e3fd;border-radius:4px 4px 0 0"></i>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#5f6368;margin-top:4px"><span>週一</span><span>週四</span><span>週日</span></div>
+</div>
+<div>
+<span class="nlm-label">每日提問數</span>
+<div style="display:flex;align-items:flex-end;gap:8px;height:120px;border-bottom:1px solid #c4c7c5">
+<i style="flex:1;height:20%;background:#c4eed0;border-radius:4px 4px 0 0"></i><i style="flex:1;height:35%;background:#c4eed0;border-radius:4px 4px 0 0"></i><i style="flex:1;height:30%;background:#c4eed0;border-radius:4px 4px 0 0"></i><i style="flex:1;height:95%;background:#146c2e;border-radius:4px 4px 0 0"></i><i style="flex:1;height:55%;background:#c4eed0;border-radius:4px 4px 0 0"></i><i style="flex:1;height:12%;background:#c4eed0;border-radius:4px 4px 0 0"></i><i style="flex:1;height:10%;background:#c4eed0;border-radius:4px 4px 0 0"></i>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#5f6368;margin-top:4px"><span>週一</span><span>週四</span><span>週日</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>示意圖：顯示每日使用者數和提問數的筆記本分析。長條為範例數值，實際圖表樣式可能不同。</figcaption>
+</figure>
+<p>
+            教師可以從中看出考試前有沒有人開啟過複習筆記本；顧問可以看出客戶有沒有使用研究資料包。
+          </p>
+<h2 id="limits">不同帳戶類型的分享限制</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>帳戶</th><th>與個人分享</th><th>群組</th><th>連結與公開分享</th></tr>
+</thead>
+<tbody>
+<tr><td>個人 Google 帳戶（免費版或 Google AI 方案）</td><td>每個筆記本最多 50 人</td><td>不會</td><td>可以：「知道連結的任何人」和「公開」</td></tr>
+<tr><td>Google Workspace（工作）</td><td>組織內的任何人</td><td>支援</td><td>僅在管理員允許時（預設關閉）</td></tr>
+<tr><td>Workspace for Education</td><td>學校或大學內的任何人</td><td>支援</td><td>僅在管理員允許時（預設關閉）</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+            自 2026 年 9 月起，Workspace 管理員可以依網域、機構單位或群組設定 Gemini Notebook 的外部分享：<strong>關閉</strong>（預設）、<strong>受信任的網域</strong>、<strong>開啟</strong>（任何外部地址）或<strong>開啟並允許公開分享筆記本</strong>。如果分享對話框拒絕外部地址，原因就在這項設定。一些較早的指南說工作和學校帳戶無法公開分享，那是這次變更之前的情況。
+          </p>
+<p>
+            所有方案都可以免費分享，但限額不會合併：每位協作者都在自己的方案額度內對話和產生。各方案包含的內容，請看 <a href="/zh-tw/blog/is-notebooklm-free">NotebookLM 免費嗎</a>和 <a href="/zh-tw/blog/notebooklm-pricing-plans">NotebookLM 價格與方案</a>。
+          </p>
+<h2 id="privacy">隱私：分享會暴露什麼</h2>
+<ul>
+<li><strong>分享的是來源，而不只是回答。</strong>檢視者可以閱讀筆記本中的每個來源和每則筆記，即使是透過對話檢視連結開啟的。</li>
+<li><strong>連結會流傳。</strong>任何人都可以轉發連結。機密內容請使用「受限」，並逐個指定人員。</li>
+<li><strong>副本會一直存在。</strong>如果開啟了「允許複製」，今天複製的副本，在你明天取消分享後依然存在。</li>
+<li><strong>客戶和學生資料。</strong><a href="/lawyers">律師</a>和<a href="/consultants">顧問</a>應把客戶材料放在工作帳戶中，並把分享範圍限制在組織內部；<a href="/zh-tw/teachers">教師</a>應遵守學校有關學生資料的規定。</li>
+</ul>
+<p>
+            對於共用筆記本，Google 的訓練和審查政策是一樣的；請看我們的 <a href="/zh-tw/blog/notebooklm-privacy">NotebookLM 隱私指南</a>。
+          </p>
+<h2 id="unshare">如何取消分享筆記本或移除某人</h2>
+<ol>
+<li>以擁有者（或編輯者）身份開啟筆記本，點選<strong>分享</strong>。</li>
+<li>要移除某個人，開啟其姓名旁的角色選單，移除存取權限，然後點選<strong>儲存</strong>。</li>
+<li>要停止連結分享，把<strong>筆記本存取權限</strong>改為<strong>受限</strong>，然後點選<strong>儲存</strong>。你發出的所有連結都會失效，筆記本也會從公開搜尋中消失。</li>
+<li>要禁止複製，取消勾選<strong>允許複製</strong>。已經複製的副本仍歸其擁有者。</li>
+<li>要徹底結束分享，請先<a href="/zh-tw/features/chat-export">匯出對話回答</a>並下載需要的 Studio 檔案，然後刪除筆記本。</li>
+</ol>
+<h2 id="use-cases">共用筆記本的使用場景</h2>
+<ul>
+<li><strong>教師：班級複習筆記本。</strong>放入本單元的閱讀材料，產生語音摘要和測驗，然後以「檢視者」權限分享給全班。更多思路見我們的<a href="/zh-tw/teachers">教師專頁</a>。</li>
+<li><strong>學生：學習小組。</strong>由一個人匯入課堂簡報和錄音（免費的 NotebookTools 擴充功能可以<a href="/zh-tw/features/bulk-import">批次匯入</a>分頁和播放清單），其他人以「編輯者」身份加入並新增自己的筆記。參見<a href="/zh-tw/blog/how-to-use-notebooklm-to-study">如何用 NotebookLM 學習</a>。</li>
+<li><strong>研究人員：實驗室文獻回顧。</strong>共同作者負責編輯，指導教授負責檢視，回顧計畫書作為來源放在筆記本中，讓回答遵循它。我們的<a href="/zh-tw/researchers">研究人員專頁</a>介紹了來源管理。</li>
+<li><strong>顧問：客戶研究資料包。</strong>以「檢視者」權限分享訪談筆記和市場報告，讓客戶團隊在兩次會議之間也能提問。參見 <a href="/consultants">NotebookTools 顧問專頁</a>。</li>
+<li><strong>律師：案件資料。</strong>把訴訟文書和往來信函放在一個筆記本裡，只在事務所的 Workspace 網域內分享。</li>
+<li><strong>創作者和作者：公開的配套筆記本。</strong>用你的書籍或課程的公開材料發布一個筆記本，讓讀者可以提問並播放語音摘要。</li>
+<li><strong>團隊與活動。</strong>把員工手冊筆記本的對話檢視連結傳給新進員工，或者把公開筆記本的連結放在演講的最後一頁。</li>
+</ul>
+<h2 id="prompts">適用於共用筆記本的提示詞範例</h2>
+<p>
+            以擁有者身份在對話中執行這些提示詞，把好的回答儲存為筆記，或者用作 Studio 產出的自訂提示詞。請替換方括號裡的文字。
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">新人引導</span>
+<h3 class="blog-prompt-card-title">「從這裡開始」筆記</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">為第一次開啟這個筆記本的人寫一份精簡的「從這裡開始」指南。在 150 字以內，說明筆記本涵蓋的內容，依類型列出來源（每類一行），並推薦 5 個適合先問的問題。只使用來源中的資訊。</p>
+<p class="blog-prompt-note">把回答儲存為筆記，讓每位檢視者都能看到。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">班級</span>
+<h3 class="blog-prompt-card-title">學生常見問題</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">寫出 [課程] 的學生最可能就 [單元] 提出的 10 個問題，每個問題用兩句話回答，並附上來源引用。使用適合 [年齡層] 的淺顯語言。不要加入來源中沒有的內容。</p>
+<p class="blog-prompt-note">適合在把複習筆記本分享給班級之前使用。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">客戶</span>
+<h3 class="blog-prompt-card-title">主管簡報</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">為 [客戶] 的領導團隊製作一份關於 [主題] 的一頁簡報。先寫三項主要發現，給出每項背後的證據並附引用，最後列出我們仍需回答的問題。保持中立，避免提出來源不支持的建議。</p>
+<p class="blog-prompt-note">用作簡報文件報告的自訂提示詞。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">音訊</span>
+<h3 class="blog-prompt-card-title">面向共用受眾的語音摘要</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">本集節目將分享給沒有讀過來源的 [受眾]。請從頭解說 [主題]，在專業術語首次出現時給出定義，涵蓋 [3] 項最重要的發現，並以仍然未知的內容收尾。時長控制在 [12] 分鐘以內。</p>
+<p class="blog-prompt-note">分享連結之前，貼上到語音摘要的自訂框中。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">檢視</span>
+<h3 class="blog-prompt-card-title">公開之前先檢查</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">列出來源和筆記中所有包含個人姓名、電子郵件地址、電話號碼、客戶名稱、內部資料或任何標示為機密的內容的位置。每一處都給出來源標題和一小段原文，方便我找到。</p>
+<p class="blog-prompt-note">在把筆記本存取權限切換為「公開」之前執行。你自己仍要檢查一遍，AI 可能會遺漏。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">學習小組</span>
+<h3 class="blog-prompt-card-title">分工</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">把這些來源中的材料大致平均分成 [4] 份，供學習小組使用。每一份給出標題、對應的來源、需要向其他人解說的關鍵概念，以及兩個用來考查小組的問題。</p>
+<p class="blog-prompt-note">以「編輯者」權限分享筆記本，讓每位成員都能為自己的部分新增筆記。</p>
+</article>
+</div>
+<p>
+            想依任務尋找更多填空式提示詞，請瀏覽免費的 <a href="/zh-tw/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>。
+          </p>
+<h2 id="fixes">常見問題與解決辦法</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>問題</th><th>可能原因</th><th>解決方法</th></tr>
+</thead>
+<tbody>
+<tr><td>接收者看到「無存取權限」或登入頁面</td><td>未登入，或登入的 Google 帳戶不是你邀請的那個</td><td>請對方用受邀的地址登入，或者新增對方實際使用的地址。</td></tr>
+<tr><td>無法新增外部電子郵件地址</td><td>工作或學校帳戶關閉了外部分享（預設設定）</td><td>請 Workspace 管理員為 Gemini Notebook 允許受信任的網域或外部分享。</td></tr>
+<tr><td>無法新增更多人</td><td>個人帳戶已達到 50 人上限，或正在嘗試新增 Google 群組</td><td>改用「知道連結的任何人」，或者把筆記本移到工作或學校帳戶。</td></tr>
+<tr><td>「公開」選項缺失或顯示為灰色</td><td>管理員設定所致，或筆記本中有用 Play 圖書電子書產生的輸出</td><td>向管理員確認，或移除用 Play 圖書產生的輸出後再次分享。</td></tr>
+<tr><td>「分析」圖示沒有顯示資料</td><td>其他使用者不足 4 人，或過去 7 天內沒有對話</td><td>分享給更多人並等待；資料大約每天更新一次。</td></tr>
+<tr><td>舊連結失效</td><td>筆記本被設為「受限」、輸出已刪除，或筆記本已刪除</td><td>重新分享並傳送新連結。</td></tr>
+<tr><td>「分享」按鈕沒有反應</td><td>瀏覽器擴充功能衝突或暫時性服務中斷</td><td>先試試無痕視窗，再參閱 <a href="/zh-tw/blog/notebooklm-not-working">NotebookLM 無法使用</a>。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="faq">常見問題</h2>
+<h3>如何分享 NotebookLM 筆記本？</h3>
+<p>開啟筆記本，點選右上角的「分享」，新增電子郵件地址，為每個人選擇「檢視者」或「編輯者」，然後點選「儲存」。如果想透過連結分享，把筆記本存取權限改為「知道連結的任何人」或「公開」，再點選「複製連結」。</p>
+<h3>NotebookLM 中的檢視者和編輯者有什麼差別？</h3>
+<p>檢視者可以閱讀來源和筆記、與筆記本對話，並使用現有的 Studio 產出。編輯者還可以新增或移除來源和筆記，並把筆記本分享給更多人。</p>
+<h3>一個 NotebookLM 筆記本可以分享給多少人？</h3>
+<p>個人 Google 帳戶每個筆記本最多 50 人，且不支援 Google 群組。工作和學校帳戶可以分享給組織內的人員和群組；只有管理員允許外部分享時，才能分享到組織外部。</p>
+<h3>可以把 NotebookLM 筆記本設為公開嗎？</h3>
+<p>可以。在分享對話框中，把筆記本存取權限設為「知道連結的任何人」或「公開」，然後複製連結。任何登入了 Google 帳戶的人都能以檢視者身份開啟，「公開」的筆記本還可能出現在搜尋結果中。對於工作和學校帳戶，只有管理員開啟了公開分享筆記本的功能才行。</p>
+<h3>在共用筆記本中，別人能看到我的對話記錄嗎？</h3>
+<p>不能。每個人的對話只屬於自己。檢視者和編輯者能看到來源、筆記和 Studio 產出，但看不到你的提問和回答。複製筆記本時也不會帶走對話記錄。</p>
+<h3>可以只分享語音摘要，不分享筆記本嗎？</h3>
+<p>如果你擁有的筆記本已透過連結或公開方式分享，就可以用單個語音摘要或其他 Studio 產出的「分享」選項單獨分享它。任何持有該連結的人都能播放或查看，甚至無需登入，但不能與之互動。</p>
+<h3>如何停止分享 NotebookLM 筆記本？</h3>
+<p>點選「分享」，在角色選單中移除相應人員，並把筆記本存取權限改回「受限」，然後儲存。舊連結會失效。別人已經複製的副本不會被刪除。</p>
+<h3>對話檢視會對檢視者隱藏我的來源嗎？</h3>
+<p>它會在介面上隱藏來源，但 Google 表示，對話檢視並不會完全撤銷檢視者對來源和輸出的存取權限。絕不能讓接收者看到的內容，就不要放進共用筆記本。</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="可在 Chrome Web Store 取得" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            更多：<a href="/zh-tw/blog/notebooklm-privacy">NotebookLM 隱私</a> · <a href="/zh-tw/blog/notebooklm-usage-limits">使用與分享限額</a> · <a href="/zh-tw/blog/notebooklm-audio-overview">語音摘要</a> · <a href="/zh-tw/blog/notebooklm-pricing-plans">價格與方案</a> · <a href="/zh-tw/blog/category/tutorials">教學</a> · <a href="/zh-tw/blog">全部部落格文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安裝 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一鍵匯入 NotebookLM</h2>
+<p>免費的 Chrome 擴充功能。把 YouTube、網頁、X 貼文和畫線重點匯入你的筆記本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 觀看頁按鈕</li>
+<li>右鍵點選任何畫線重點</li>
+<li>使用你的 Google 登入</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="可在 Chrome Web Store 取得" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免費 · 不需額外帳號</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>專為 NotebookLM 打造的 Chrome 擴充功能。更快匯入、整理每本筆記本，讓你的研究事半功倍。免費開始，Pro 終身使用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>產品</h2>
+            <a href="/zh-tw/features">功能</a>
+            <a href="/zh-tw/students">給學生</a>
+            <a href="/zh-tw/teachers">給教師</a>
+            <a href="/zh-tw/researchers">給研究人員</a>
+            <a href="/zh-tw/creators">給內容創作者</a>
+            <a href="/zh-tw/#how-it-works">運作方式</a>
+            <a href="/zh-tw/#pricing">價格</a>
+            <a href="/zh-tw/#install">安裝</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>資源</h2>
+            <a href="/zh-tw/blog">部落格</a>
+            <a href="/zh-tw/blog/what-is-notebooklm">什麼是 NotebookLM？</a>
+            <a href="/zh-tw/blog/best-notebooklm-prompts">NotebookLM 提示詞</a>
+            <a href="/zh-tw/notebooklm-slide-styles">簡報風格</a>
+            <a href="/zh-tw/blog/notebooklm-tutorial-beginners">新手教學</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免費工具</h2>
+            <a href="/zh-tw/edit-notebooklm-slides">編輯 NotebookLM 簡報 (PPTX)</a>
+            <a href="/zh-tw/tools/split-pdf-for-notebooklm">為 NotebookLM 分割 PDF</a>
+            <a href="/zh-tw/tools/merge-pdf">合併 PDF</a>
+            <a href="/zh-tw/tools/pdf-to-text">PDF 轉文字</a>
+            <a href="/zh-tw/tools/image-to-text-ocr">圖片轉文字 (OCR)</a>
+            <a href="/zh-tw/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>
+            <a href="/zh-tw/tools">全部 13 款免費工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh-tw/support">支援</a>
+            <a href="/zh-tw/privacy">隱私權政策</a>
+            <a href="/terms">服務條款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的獨立工具，與 Google 無任何關聯。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh-tw.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>
