@@ -102,8 +102,8 @@ META = {
         "Add an X (Twitter) post or a whole thread to NotebookLM (Gemini Notebook) as a clean source in one click. Free Chrome extension.",
     ),
     "blog/is-notebooklm-free.html": (
-        "NotebookLM Free: What You Get & How to Start (2026 Guide)",
-        "NotebookLM (now Gemini Notebook) is free with any Google account: 100 notebooks, 50 sources each, Audio Overviews included. Free vs paid limits, how to start in 2 minutes, and student tips.",
+        "Is NotebookLM Free? Yes: Limits and What Costs Extra (2026)",
+        "NotebookLM is free: 100 notebooks, 50 sources each, no card or trial. See what happens at the limits, what paid plans add, and which students get a free year.",
     ),
     "blog/what-is-notebooklm.html": (
         "What Is NotebookLM (“Notebook LLM”)? Google's AI Notebook Explained",
@@ -118,8 +118,8 @@ META = {
         "Paste a public YouTube link with captions as a source and NotebookLM reads its transcript, so you can summarize and quiz yourself on it. How to add whole playlists and fix videos that won't import.",
     ),
     "es/es-notebooklm-gratis.html": (
-        "NotebookLM gratis: qué incluye y cómo usarlo paso a paso (2026)",
-        "NotebookLM (ahora Gemini Notebook) es gratis con tu cuenta de Google: 100 cuadernos y 50 fuentes en cada uno. Cómo usarlo paso a paso, límites gratis vs de pago y consejos para estudiantes.",
+        "NotebookLM gratis: límites, estudiantes y cómo entrar (2026)",
+        "NotebookLM es gratis: 100 cuadernos y 50 fuentes en cada uno, sin tarjeta ni prueba. Cómo entrar, qué pasa al llegar al límite y qué estudiantes tienen un año gratis.",
     ),
 }
 
