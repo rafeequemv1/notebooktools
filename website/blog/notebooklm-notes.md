@@ -155,7 +155,7 @@ If you have notes from before the layout change, they are listed in the Studio p
 2. **All notes at once:** on any note in Studio, open the More menu and choose **Convert all notes to source**.
 3. Check the Sources panel. Each converted note now has a note icon and a checkbox.
 
-Before you convert everything, read through the old notes. Anything wrong, outdated or speculative will now feed into answers. Delete or untick those first. If you are close to your plan's source cap (50 per notebook on the free plan; see [NotebookLM source limits](https://www.notebooktools.com/blog/notebooklm-source-limits)), keep an eye on the count: Google's notes help page doesn't say whether note sources count toward that cap.
+Before you convert everything, read through the old notes. Anything wrong, outdated or speculative will now feed into answers. Delete or untick those first. If you are close to your plan's source cap (50 per notebook on the free plan; see [NotebookLM source limits](https://www.notebooktools.com/blog/notebooklm-source-limits)), converting is safe: Google counts notes separately, up to 500 per notebook on Free, Plus and Pro.
 
 Note
 

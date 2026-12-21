@@ -43,7 +43,7 @@ Questions? See [support](https://www.notebooktools.com/support) or our [privacy 
 
 [NotebookLM tips 7 ways to use NotebookLM to study Student workflows for lectures, notes, and exam prep. June 22, 2026 · 8 min](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study)
 
-[NotebookLM tips NotebookLM source limits explained 50 sources per notebook, file caps, and workarounds. June 22, 2026 · 7 min](https://www.notebooktools.com/blog/notebooklm-source-limits)
+[NotebookLM tips NotebookLM source limits by plan 50 sources per notebook, file caps, and workarounds. June 22, 2026 · 7 min](https://www.notebooktools.com/blog/notebooklm-source-limits)
 
 [NotebookLM tips 6 best ways to import content Every import method ranked — including NotebookTools. June 22, 2026 · 8 min](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm)
 

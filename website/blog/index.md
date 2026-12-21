@@ -91,7 +91,7 @@ Prompt cluster
 
 [NotebookLM tips 7 ways to use NotebookLM to study smarter Proven student workflows: lecture videos, textbook chapters, practice questions, and revision. June 22, 2026 · 8 min read](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study)
 
-[NotebookLM tips NotebookLM source limits explained How many sources per notebook, file size caps, and tips to work within NotebookLM limits. June 22, 2026 · 7 min read](https://www.notebooktools.com/blog/notebooklm-source-limits)
+[NotebookLM tips NotebookLM source limits by plan Free 50, Plus 100, Pro 300, Ultra 500 to 600. What counts, and five ways to make room in a full notebook. June 22, 2026 · 7 min read](https://www.notebooktools.com/blog/notebooklm-source-limits)
 
 [NotebookLM tips 6 best ways to import content into NotebookLM From manual URL paste to the NotebookTools Chrome extension — every import method ranked. June 22, 2026 · 8 min read](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm)
 

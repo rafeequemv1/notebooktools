@@ -110,8 +110,8 @@ META = {
         "NotebookLM, often searched as “Notebook LLM” and now called Gemini Notebook, is Google's free AI notebook: add PDFs, links and videos, then get cited answers, study guides and Audio Overviews.",
     ),
     "blog/notebooklm-source-limits.html": (
-        "NotebookLM Source Limit Reached? Limits by Plan + 4 Fixes (2026)",
-        "Free NotebookLM allows 50 sources per notebook and 100 notebooks; Plus 100, Pro 300, Ultra 500+. What to do when a notebook hits its source limit, file size caps and what counts as a source.",
+        "NotebookLM Source Limits by Plan: Free 50, Pro 300 (2026)",
+        "Free NotebookLM takes 50 sources per notebook, Plus 100, Pro 300 and Ultra 500 to 600. Notes have a separate cap. See what counts and 5 ways past a full notebook.",
     ),
     "blog/youtube-to-notebooklm.html": (
         'How to Add YouTube Videos to NotebookLM (+ Playlists, 2026)',
