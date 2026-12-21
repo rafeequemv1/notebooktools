@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — NotebookLM ve Gemini Notebook için içe ve dışa aktarma"
+  "message": "NotebookTools - Gemini Notebook (NotebookLM) için içe ve dışa aktarma"
  },
  "extDescription": {
   "message": "ChatGPT, Claude, YouTube, X, Reddit ve web sayfalarını NotebookLM'e (Gemini Notebook) aktarın, not defterlerini tabloda düzenleyin."
  },
  "extActionTitle": {
-  "message": "NotebookTools — NotebookLM ve Gemini Notebook için içe ve dışa aktarma"
+  "message": "NotebookTools - Gemini Notebook (NotebookLM) için içe ve dışa aktarma"
  },
  "cmdCaptureSnapshot": {
   "message": "Anlık görüntü alanı yakala (seçmek için sürükleyin, sonra not ekleyin)"

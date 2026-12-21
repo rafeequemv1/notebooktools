@@ -458,5 +458,5 @@
  "Segments: {n}": "Bölümler: {n}",
  "{thing} from video": "Videodan {thing}",
  "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "ChatGPT, Claude, YouTube, X, Reddit ve web sayfalarını NotebookLM'e (Gemini Notebook) aktarın, not defterlerini tabloda düzenleyin.",
- "NotebookTools — Import, Organize & Export for NotebookLM & Gemini Notebook": "NotebookTools — NotebookLM ve Gemini Notebook için içe ve dışa aktarma"
+ "NotebookTools - Import, Organize & Export for Gemini Notebook (NotebookLM)": "NotebookTools - Gemini Notebook (NotebookLM) için içe ve dışa aktarma"
 }

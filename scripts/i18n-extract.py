@@ -32,9 +32,9 @@ LOCAL_T = {"notebooklm-ribbon.js", "sidepanel.js", "platform-button.js", "youtub
 
 # Store listing and manifest strings: fixed keys (manifest uses __MSG_key__)
 STORE = {
-    "extName": "NotebookTools — Import, Organize & Export for NotebookLM & Gemini Notebook",
+    "extName": "NotebookTools - Import, Organize & Export for Gemini Notebook (NotebookLM)",
     "extDescription": "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.",
-    "extActionTitle": "NotebookTools — Import, Organize & Export for NotebookLM & Gemini Notebook",
+    "extActionTitle": "NotebookTools - Import, Organize & Export for Gemini Notebook (NotebookLM)",
     "cmdCaptureSnapshot": "Capture snapshot area (drag to select, then annotate)",
 }
 

@@ -1,12 +1,12 @@
 {
  "extName": {
-  "message": "NotebookTools — NotebookLM 与 Gemini Notebook 导入、整理与导出"
+  "message": "NotebookTools - Gemini Notebook（NotebookLM）导入、整理与导出"
  },
  "extDescription": {
   "message": "将 ChatGPT、Claude、YouTube、X、Reddit 和网页导入 NotebookLM（Gemini Notebook），并在一个表格中整理所有笔记本。"
  },
  "extActionTitle": {
-  "message": "NotebookTools — NotebookLM 与 Gemini Notebook 导入、整理与导出"
+  "message": "NotebookTools - Gemini Notebook（NotebookLM）导入、整理与导出"
  },
  "cmdCaptureSnapshot": {
   "message": "截取快照区域（拖动选择，然后添加注释）"
