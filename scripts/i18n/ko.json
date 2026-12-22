@@ -457,6 +457,6 @@
  "Notebooks loaded: {n}": "불러온 노트북: {n}",
  "Segments: {n}": "세그먼트: {n}",
  "{thing} from video": "동영상으로 만든 {thing}",
- "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "ChatGPT, Claude, YouTube, X, Reddit, 웹페이지를 NotebookLM(Gemini Notebook)으로 가져오고 모든 노트북을 하나의 표로 정리하세요.",
- "NotebookTools - Import, Organize & Export for Gemini Notebook (NotebookLM)": "NotebookTools - Gemini Notebook(NotebookLM) 가져오기, 정리, 내보내기"
+ "NotebookTools - Import, Organize & Export for Gemini Notebook (NotebookLM)": "NotebookTools - Gemini Notebook(NotebookLM) 가져오기, 정리, 내보내기",
+ "Send videos, webpages and AI chats to NotebookLM (Gemini Notebook) in one click, and keep every notebook organized.": "동영상, 웹페이지, AI 채팅을 클릭 한 번으로 NotebookLM(Gemini Notebook)에 보내고 모든 노트북을 정리하세요."
 }

@@ -457,6 +457,6 @@
  "Notebooks loaded: {n}": "已加载笔记本：{n}",
  "Segments: {n}": "片段：{n}",
  "{thing} from video": "根据视频生成的{thing}",
- "Import ChatGPT, Claude, YouTube, X, Reddit and webpages into NotebookLM (Gemini Notebook), and organize every notebook in one table.": "将 ChatGPT、Claude、YouTube、X、Reddit 和网页导入 NotebookLM（Gemini Notebook），并在一个表格中整理所有笔记本。",
- "NotebookTools - Import, Organize & Export for Gemini Notebook (NotebookLM)": "NotebookTools - Gemini Notebook（NotebookLM）导入、整理与导出"
+ "NotebookTools - Import, Organize & Export for Gemini Notebook (NotebookLM)": "NotebookTools - Gemini Notebook（NotebookLM）导入、整理与导出",
+ "Send videos, webpages and AI chats to NotebookLM (Gemini Notebook) in one click, and keep every notebook organized.": "一键将视频、网页和 AI 对话发送到 NotebookLM（Gemini Notebook），并让所有笔记本井井有条。"
 }

@@ -3,7 +3,7 @@
   "message": "NotebookTools - Gemini Notebook（NotebookLM）のインポート・整理・エクスポート"
  },
  "extDescription": {
-  "message": "ChatGPT、Claude、YouTube、X、Reddit、ウェブページを NotebookLM（Gemini Notebook）にインポートし、すべてのノートブックを 1 つの表で整理。"
+  "message": "動画、ウェブページ、AI チャットをワンクリックで NotebookLM（Gemini Notebook）に送信し、すべてのノートブックを整理。"
  },
  "extActionTitle": {
   "message": "NotebookTools - Gemini Notebook（NotebookLM）のインポート・整理・エクスポート"
