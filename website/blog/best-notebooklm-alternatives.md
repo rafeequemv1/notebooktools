@@ -81,6 +81,8 @@ First, one common mix-up: **Gemini Notebook is not an alternative to NotebookLM.
 
 NotebookLM's moat is not raw intelligence — it is *structured source grounding* at zero cost for personal use (100 notebooks with 50 sources each on the free plan), plus native YouTube support and Audio Overviews. Most alternatives win on ecosystem fit (Notion, Google Workspace) or specialized domains (Elicit for papers, Perplexity for live web). If your bottleneck is getting sources *into* NotebookLM, fix the workflow before switching tools: [install NotebookTools](https://www.notebooktools.com/#install) for one-click YouTube and web imports, then build your notebook as usual.
 
+If slides are your main output, see [NotebookLM slides vs Gamma](https://www.notebooktools.com/compare/notebooklm-vs-gamma).
+
 ## When a NotebookLM alternative is not the answer
 
 Switching tools rarely fixes a weak research process. If summaries feel shallow, try better prompts (see our [NotebookLM prompts guide](https://www.notebooktools.com/blog/best-notebooklm-prompts)) or add complementary sources. If imports are slow, use NotebookTools rather than abandoning a notebook that already holds your semester's PDFs and videos.

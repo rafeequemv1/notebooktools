@@ -521,7 +521,7 @@
   buildGhost();
   P.dropZone($("#seDrop"), IG
     ? { label: "Drop a NotebookLM infographic (PNG, JPG or PDF)", hint: "or", multiple: false, accept: ".pdf,application/pdf,image/png,image/jpeg,image/webp", sample: "infographic" }
-    : { label: "Drop slide PDF or images", hint: "or", multiple: true, accept: ".pdf,application/pdf,image/png,image/jpeg,image/webp", sample: "deck" }, openFiles);
+    : { label: "Drop slide PDF, PowerPoint or images", hint: "or", multiple: true, accept: ".pdf,application/pdf,.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/png,image/jpeg,image/webp", sample: "deck" }, openFiles);
 
   /* ---------- Import progress: frames fill in slide by slide ---------- */
   const loader = {
@@ -581,7 +581,7 @@
   const NLM_HOWTO = "In NotebookLM, open the slide deck in Studio, then ⋮ → Download, and open that PDF here.";
   function unsupportedReason(files) {
     const name = (files[0] && files[0].name) || "";
-    if (/\.(pptx?|key|odp)$/i.test(name)) return { text: `“${name}” is already a presentation file. This editor opens NotebookLM slide decks saved as PDF (or slide images). ${NLM_HOWTO}` };
+    if (/\.(ppt|key|odp)$/i.test(name)) return { text: `“${name}” can't be opened here. Save it as PDF or .pptx first, then open that file. ${NLM_HOWTO}` };
     if (/\.(heic|heif)$/i.test(name)) return { text: "iPhone HEIC photos can't be opened in the browser. Save them as JPG or PNG first, then try again." };
     if (/\.(docx?|txt|md|html?)$/i.test(name)) return { text: `“${name}” is a document, not a slide deck. Open a NotebookLM slide deck PDF, or slide images (PNG, JPG, WebP). ${NLM_HOWTO}` };
     return { text: `That file type isn't supported. Open a NotebookLM slide deck PDF, or slide images (PNG, JPG, WebP). ${NLM_HOWTO}` };
@@ -600,6 +600,8 @@
       case "too-large": return { text: "This deck is too large for the browser to open in one go. Split it into smaller parts, then open each part.", link: [SPLIT_URL, "Split the PDF free"] };
       case "too-many-pages": return { text: `This PDF has ${error.pages} pages. The editor opens decks of up to 150 slides; split it into parts, then open each part.`, link: [SPLIT_URL, "Split the PDF free"] };
       case "bad-image": return { text: `“${error.file}” couldn't be read as an image. Save it as PNG or JPG, then try again.` };
+      case "pptx-editable": return { text: "This PowerPoint already has real text or shapes, so you can edit it in PowerPoint or Google Slides. To edit it here instead, save it as a PDF and open that." };
+      case "invalid-pptx": return { text: `This PowerPoint file couldn't be read: it may be damaged, password-protected or not fully downloaded. Download it again, or download the deck as a PDF and open that.` };
       case "empty": return { text: "No slides were found in that file." };
       default: return { text: `That file couldn't be opened${error?.message ? ` (${error.message})` : ""}. Try downloading the deck again, or open slide images instead.` };
     }
@@ -637,12 +639,14 @@
     $("#seEditor").hidden = false;
     status("Opening…");
     startError("");
+    const isPptx = (f) => /presentationml\.presentation/i.test(f.type) || /\.pptx$/i.test(f.name);
     const pdfs = files.filter((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name));
+    const decks = files.filter(isPptx);
     const images = files.filter((f) => /^image\/(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.type) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name));
-    if (!pdfs.length && !images.length) return openFailed(unsupportedReason(files), "unsupported", files);
+    if (!pdfs.length && !decks.length && !images.length) return openFailed(unsupportedReason(files), "unsupported", files);
     if (!loader.isOpen()) loader.show("Opening your deck");
     try {
-      newDeck(options.title || P.baseName((pdfs[0] || images[0] || { name: "slides" }).name), options.source);
+      newDeck(options.title || P.baseName((pdfs[0] || decks[0] || images[0] || { name: "slides" }).name), options.source);
       for (const f of pdfs) {
         if (f.size > 300 * 1024 * 1024) throw Object.assign(new Error("big"), { kind: "too-large" });
         let opened;
@@ -654,6 +658,20 @@
           const page = await S.renderOriginal(pdf, i);
           deck.slides.push(S.newSlide(page));
           loader.frame(i - 1, pageCount, page);
+          if (deck.slides.length === 1) renderAll();
+        }
+      }
+      for (const f of decks) {
+        if (f.size > 300 * 1024 * 1024) throw Object.assign(new Error("big"), { kind: "too-large" });
+        const pptx = await S.loadPptx(await P.bytesOf(f));
+        if (pptx.pageCount > 150) throw Object.assign(new Error("pages"), { kind: "too-many-pages", pages: pptx.pageCount });
+        for (let i = 0; i < pptx.pageCount; i += 1) {
+          status(`Opening slide ${i + 1} of ${pptx.pageCount}…`);
+          const { canvas, notes } = await pptx.render(i);
+          const slide = S.newSlide(canvas);
+          slide.notes = notes;
+          deck.slides.push(slide);
+          loader.frame(i, pptx.pageCount, canvas);
           if (deck.slides.length === 1) renderAll();
         }
       }
@@ -674,7 +692,7 @@
     }
     loader.hide();
     const readStart = Date.now();
-    track("Slide deck opened", { slides: deck.slides.length, from: files.some((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) ? "pdf" : "images", ocr: ocr ? "on" : "off" });
+    track("Slide deck opened", { slides: deck.slides.length, from: files.some((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) ? "pdf" : decks.length ? "pptx" : "images", ocr: ocr ? "on" : "off" });
     renderAll();
     scheduleSave(200);
     status(ocr ? "Reading the text on each slide. A slide is ready to edit as soon as its spinner goes; the rest follow in order." : "Opened. Text stays part of the slide image.");

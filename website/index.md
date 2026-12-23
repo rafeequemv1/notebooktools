@@ -1,6 +1,6 @@
-# NotebookTools: Free NotebookLM Tools Chrome Extension (Gemini Notebook)
+# NotebookTools: Free NotebookLM Tools, Slide Editor & YouTube Import
 
-> NotebookTools is a free set of NotebookLM tools in one Chrome extension for NotebookLM, now Gemini Notebook: bulk import YouTube, webpages and AI chats, organise notebooks in a table, track source limits and export answers.
+> Free NotebookLM tools in one Chrome extension (now Gemini Notebook): edit NotebookLM slides as PowerPoint, bulk import YouTube, webpages and AI chats, organise notebooks in a table and export answers.
 > Source: https://www.notebooktools.com/
 
 The toolkit for Gemini Notebook, formerly NotebookLM

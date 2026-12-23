@@ -13,7 +13,7 @@ post-cta
 
 Haal meer uit het gratis abonnement
 
-NotebookTools importeert links, open tabbladen en YouTube-playlists in één keer en toont bij elk notebook een bronnenmeter, gratis. Pro (eenmalig $49) vindt dubbele bronnen en ruimt notebooks in bulk op.
+NotebookTools importeert links, open tabbladen en YouTube-playlists in één keer en toont bij elk notebook een bronnenmeter, gratis. Het vindt ook dubbele bronnen. Pro (eenmalig $49) ruimt notebooks in bulk op.
 
 [Toevoegen aan Chrome, gratis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Bronnen in bulk beheren →](https://www.notebooktools.com/features/manage-sources)
 
@@ -49,7 +49,7 @@ Importeert YouTube-playlists, webpagina's en tabbladen met één klik in Noteboo
 | Grootte per bron | Tot 500.000 woorden of 200 MB bij elk abonnement |  |  |  |
 | Chat en Studio (audio-overzichten, presentaties, quizzen…) | Inbegrepen, met gebruikslimieten | Hogere limieten | Hogere limieten | Hoogste limieten |
 
-Sinds september 2026 meet Google het chat- en Studio-gebruik met limieten die om de paar uur worden aangevuld, tot een wekelijks maximum, in plaats van een vast aantal per dag. Betaalde abonnementen krijgen meer. Google past deze aantallen en prijzen vaak aan, dus controleer de abonnementspagina in Gemini Notebook voordat je betaalt.
+Sinds september 2026 meet Google het chat- en Studio-gebruik met limieten die om de 5 uur worden aangevuld, tot een wekelijks maximum, in plaats van een vast aantal per dag. Betaalde abonnementen krijgen meer. Google past deze aantallen en prijzen vaak aan, dus controleer de abonnementspagina in Gemini Notebook voordat je betaalt.
 
 ## Wat het gratis abonnement omvat
 
@@ -75,7 +75,7 @@ Studenten, docenten en de meeste zelfstandige onderzoekers redden het prima met 
 3. **Voeg kleine bronnen samen.** Tien korte artikelen in één Google-document tellen als één bron.
 4. **Importeer in bulk, niet één voor één.** Dat scheelt tijd, al niet het aantal plekken.
 
-De gratis [NotebookTools-extensie](https://www.notebooktools.com/features) helpt bij al deze stappen. Ze toont bij elk notebook een bronnenmeter, vindt dubbele bronnen (Pro) en importeert links, open tabbladen en YouTube-playlists in één keer. De [notebooktabel](https://www.notebooktools.com/features/notebooks-hub) houdt bovendien 100 notebooks overzichtelijk met mappen en tags.
+De gratis [NotebookTools-extensie](https://www.notebooktools.com/features) helpt bij al deze stappen. Ze toont bij elk notebook een bronnenmeter, vindt dubbele bronnen en importeert links, open tabbladen en YouTube-playlists in één keer. De [notebooktabel](https://www.notebooktools.com/features/notebooks-hub) houdt bovendien 100 notebooks overzichtelijk met mappen en tags.
 
 ## Hoe het zich verhoudt tot betaalde AI-tools
 
@@ -101,7 +101,7 @@ Ja. Je hebt alleen een persoonlijk Google-account nodig, bijvoorbeeld je Gmail-a
 
 ### Is NotebookLM gratis voor studenten?
 
-Ja. Het gratis abonnement werkt met elk Google-account, dus ook voor studenten. Daarnaast heeft Google in sommige landen gratis Google AI Pro-aanbiedingen voor studenten gehad. Kijk op de studentenpagina van Google of je op dit moment in aanmerking komt.
+Ja. Het gratis abonnement werkt met elk Google-account, dus ook voor studenten. In Nederland geeft Google studenten van 18 jaar en ouder die in aanmerking komen nu [een jaar gratis Google AI Plus](https://gemini.google/nl/students/) (100 bronnen per notebook), te claimen tot en met 31 december 2026. Je hebt een betaalmethode nodig en zonder opzegging kost het daarna € 4,99 per maand.
 
 ### Hoeveel bronnen kan ik toevoegen met het gratis abonnement?
 
@@ -121,7 +121,7 @@ Ja. Google heeft NotebookLM in 2026 hernoemd naar Gemini Notebook. Het is hetzel
 
 ### Is NotebookTools gratis?
 
-Ja, voor importeren. NotebookTools is gratis voor elke importoptie (YouTube, webpagina's, X, gemarkeerde tekst, linklijsten). Pro is een eenmalige lifetime-upgrade van $49 die het notebookdashboard, brontools, blog- en carrouselmakers en de promptbibliotheek ontgrendelt.
+Ja, voor importeren. NotebookTools is gratis voor elke importoptie (YouTube, webpagina's, X, gemarkeerde tekst, linklijsten). Ook het notebookdashboard is gratis. Voor mappen, chatexport, opgeslagen prompts, snapshots en de blog- en carrouselmakers gelden gratis limieten, die Pro (eenmalig $49, levenslang) opheft.
 
 [Lees dit artikel in het Engels](https://www.notebooktools.com/blog/is-notebooklm-free)
 

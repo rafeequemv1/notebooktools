@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2026 年的 NotebookLM API：官方预览版、notebooklm-py 与 CLI 工具</title>
+    <meta name="description" content="有：Google 现已为个人账号推出处于公开预览阶段的 Gemini Notebook API，另有一个 Enterprise API。本文将它们与 notebooklm-py 和 nlm CLI 进行对比。">
+    <meta name="keywords" content="notebooklm api, notebooklm-py, notebooklm cli, notebooklm python, gemini notebook api, notebooklm enterprise api, notebooklm 接口">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/notebooklm-api">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-api">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-api">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-api">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-api">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-api">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-api">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-api.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="2026 年的 NotebookLM API：官方预览版、notebooklm-py 与 CLI 工具">
+    <meta property="og:description" content="有：Google 现已为个人账号推出处于公开预览阶段的 Gemini Notebook API，另有一个 Enterprise API。本文将它们与 notebooklm-py 和 nlm CLI 进行对比。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/notebooklm-api">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-api.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2026 年的 NotebookLM API：官方预览版、notebooklm-py 与 CLI 工具">
+    <meta name="twitter:description" content="有：Google 现已为个人账号推出处于公开预览阶段的 Gemini Notebook API，另有一个 Enterprise API。本文将它们与 notebooklm-py 和 nlm CLI 进行对比。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-api.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM 有 API 吗？官方方案、notebooklm-py 与 CLI 工具（2026）",
+          "description": "有：Google 现已为个人账号推出处于公开预览阶段的 Gemini Notebook API，另有一个 Enterprise API。本文将它们与 notebooklm-py 和 nlm CLI 进行对比。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-api.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/notebooklm-api",
+          "inLanguage": "zh-Hans"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教程",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM API 指南",
+              "item": "https://www.notebooktools.com/zh/blog/notebooklm-api"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "NotebookLM 有官方 API 吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "有。Google 的 Gemini Notebook API 正处于抢先体验公开预览阶段，面向个人 Google 账号，预览期间免费。它可以创建、列出和更新笔记本，并添加来源。使用 Google Cloud 的组织另有独立的 NotebookLM Enterprise API，同样处于预览阶段。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM API 能回答问题或制作音频概览吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "面向个人用户的 Gemini Notebook API 暂时不能。Google 在路线图中列出了检索信息和生成内容产物，但没有给出日期。Enterprise API 的文档包含创建音频概览。notebooklm-py 等非官方库目前两者都能做到。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "notebooklm-py 是官方的吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不是。它是一个开源社区项目，与 Google 无关联。它使用 NotebookLM 网站的未公开端点和你的 Google 会话 Cookie，因此可能在没有通知的情况下失效，也可能违反 Google 的条款。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "有 NotebookLM CLI 吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Google 没有提供。社区方案有 notebooklm-py 的 notebooklm 命令，以及 notebooklm-mcp-cli 的 nlm 命令。两者都通过浏览器登录，并使用非官方端点。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "API 支持 Google Workspace 账号吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "预览期间不支持。Workspace 账号会收到权限错误；Google 已把 Workspace 支持列入路线图。目前就需要 API 的 Workspace 组织可以考虑 NotebookLM Enterprise。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "用 API 能绕过 NotebookLM 的来源上限吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不能。API 与应用使用相同的套餐限额，例如免费版每个笔记本 50 个来源、共 100 个笔记本，并且另有自己的请求速率限制。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "有 NotebookLM API 密钥吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "没有。官方 API 不使用 API 密钥，而是使用你 Google 账号的 OAuth 2.0 访问令牌和一个 Google Cloud 项目。非官方工具则使用你的浏览器会话。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/zh/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">编辑器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>幻灯片编辑器</strong><small>将 PDF 幻灯片转为可编辑的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>信息图编辑器</strong><small>修改文字、移动卡片和图标、下载 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">适用人群<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学习指南、抽认卡和复习播客</small></span></a>
+              <a class="nav-menu-item" href="/zh/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教师</strong><small>教案、测验和课堂材料</small></span></a>
+              <a class="nav-menu-item" href="/zh/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人员</strong><small>文献综述与井然有序的来源管理</small></span></a>
+              <a class="nav-menu-item" href="/zh/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>内容创作者</strong><small>调研、脚本、帖子和轮播图</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律师</strong><small>案卷、合同与法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>咨询顾问</strong><small>客户调研、访谈与演示文稿</small></span></a>
+            </div>
+          </div>
+          <a href="/zh/#pricing">价格</a>
+          <a href="/zh/blog" aria-current="page">博客</a>
+          <a href="/zh/tools">免费工具</a>
+          <a href="/zh/support">支持</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ZH</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-api" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-api" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-api" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-api" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-api" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>添加到 Chrome — 免费</a>
+            <a class="button button-ghost" href="/zh/#pricing">获取 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="面包屑导航" class="blog-breadcrumb">
+<a href="/zh/blog">博客</a>
+<span aria-hidden="true">/</span>
+<a href="/zh/blog/category/tutorials">教程</a>
+<span aria-hidden="true">/</span>
+<span>NotebookLM API 指南</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">教程</span>
+<h1>NotebookLM 有 API 吗？官方方案、notebooklm-py 与 CLI 工具</h1>
+<div class="blog-article-byline">
+<span>更新于 <time datetime="2026-12-17">2026 年 12 月 17 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>阅读约 10 分钟</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="NotebookLM 有 API 吗？官方方案、notebooklm-py 与 CLI 工具" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-api.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">简短回答</p>
+<p><strong>有，但目前功能还很少。</strong>2026 年末，Google 以抢先体验公开预览版的形式，向<strong>个人 Google 账号</strong>开放了 <strong>Gemini Notebook API</strong>（Gemini Notebook 是 NotebookLM 的新名称）。它在预览期间免费，可以创建、列出和更新笔记本，也可以添加来源，但还不能提问，也不能生成音频概览、演示文稿或其他 Studio 输出。使用 Google Cloud 的公司另有一个独立的 <strong>NotebookLM Enterprise API</strong>，同样处于预览阶段。<strong>notebooklm-py</strong> 和 <strong>nlm</strong> CLI 等社区工具的功能多得多，但它们使用未公开的端点和你的 Google 会话，因此可能失效，也可能不符合 Google 的条款。</p>
+</div>
+<h2 id="options">自动化 NotebookLM 的所有方式对比</h2>
+<p>目前有五条现实可行的路线。选哪条取决于你的账号类型，以及你是需要向笔记本<em>提问</em>，还是只需要往里面添加来源。</p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th></th><th>Gemini Notebook API</th><th>NotebookLM Enterprise API</th><th>notebooklm-py</th><th>nlm CLI / MCP</th><th>NotebookTools 扩展</th></tr>
+</thead>
+<tbody>
+<tr><th>开发者</th><td>Google</td><td>Google Cloud</td><td>社区（开源）</td><td>社区（开源）</td><td>NotebookTools</td></tr>
+<tr><th>状态</th><td>公开预览版</td><td>预览版</td><td>非官方</td><td>非官方</td><td>Chrome 应用商店</td></tr>
+<tr><th>账号</th><td>仅限个人 Google 账号</td><td>Cloud 项目中拥有许可的用户</td><td>你自己的 Google 账号</td><td>你自己的 Google 账号</td><td>你自己的 Google 账号</td></tr>
+<tr><th>登录方式</th><td>OAuth 2.0 令牌</td><td>Google Cloud 凭据和 IAM 角色</td><td>浏览器登录，保存 Cookie</td><td>浏览器登录，保存 Cookie</td><td>你平常使用的浏览器会话</td></tr>
+<tr><th>创建笔记本、添加来源</th><td>支持</td><td>支持</td><td>支持</td><td>支持</td><td>支持（批量导入）</td></tr>
+<tr><th>提问</th><td>暂不支持（已列入路线图）</td><td>我们查阅的页面中未提及</td><td>支持</td><td>支持</td><td>支持（提示词队列）</td></tr>
+<tr><th>Studio 输出</th><td>暂不支持（已列入路线图）</td><td>音频概览</td><td>生成和下载</td><td>生成和下载</td><td>浏览、播放、导出</td></tr>
+<tr><th>网页应用改版后可能失效</th><td>不会</td><td>不会</td><td>支持</td><td>支持</td><td>可能；我们会发布修复</td></tr>
+<tr><th>费用</th><td>预览期间免费</td><td>Enterprise 许可</td><td>免费版</td><td>免费版</td><td>免费；Pro 一次性 $49</td></tr>
+</tbody>
+</table>
+</div>
+<p class="post-note">内容已于 2026 年 12 月对照 Google 的开发者文档、Cloud 文档以及各项目的 README。预览版 API 和非官方工具经常变化，在此基础上开发之前请先查看所链接的文档。</p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">让 NotebookLM 发挥更大作用</p>
+<p>NotebookTools 是一款适用于 NotebookLM（Gemini Notebook）的免费 Chrome 扩展。一键导入 YouTube、网页和 AI 对话，在一张表格中管理所有笔记本，并把回答保存为整洁的 PDF 或 Word 文件。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免费添加到 Chrome</a>
+<a class="post-cta-link" href="/zh/features">查看全部功能 →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="gemini-notebook-api">官方 Gemini Notebook API（个人账号）</h2>
+<p>多年来，对“NotebookLM 有 API 吗？”的如实回答一直是没有，除非你所在的公司使用 Google Cloud。2026 年末，情况变了。Google 现在在 developers.google.com/notebook 上提供 <strong>Gemini Notebook API</strong> 的文档，服务地址为 <code>notebook.googleapis.com</code>。Google 称之为<em>抢先体验公开预览版</em>：它可以使用，但可能变动，也不提供支持保证。</p>
+<h3>目前能做什么</h3>
+<p>v1 API 有两种资源：笔记本和来源。</p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>方法</th><th>作用</th></tr>
+</thead>
+<tbody>
+<tr><th>notebooks.create、list、get、patch</th><td>创建笔记本、列出你的笔记本、读取单个笔记本、重命名笔记本</td></tr>
+<tr><th>notebooks.sources.create</th><td>添加公开网页、带字幕的 YouTube 视频，或纯文本和 Markdown</td></tr>
+<tr><th>sources:upload</th><td>上传文件，例如 PDF、文档、音频文件或图片（最大 200 MiB）</td></tr>
+<tr><th>notebooks.sources.list、get</th><td>列出笔记本的来源，并检查每个来源是否已处理完成</td></tr>
+</tbody>
+</table>
+</div>
+<p>全部功能就是这些。Google 的路线图页面列出了尚缺的功能：Workspace 账号、删除笔记本和来源、添加云端硬盘文件、<strong>从笔记本中检索信息</strong>以及<strong>生成内容产物</strong>，但没有给出日期。所以目前官方 API 的用途就是自动往笔记本里<em>添加</em>内容。要对话或制作音频概览，你仍需在浏览器中打开 Gemini Notebook。</p>
+<h3>谁可以使用，需要什么条件</h3>
+<ul>
+<li><strong>个人 Google 账号。</strong>预览期间，Workspace 账号会收到权限错误。</li>
+<li><strong>一个已启用 Gemini Notebook API 的 Google Cloud 项目。</strong>请求需要携带具有笔记本权限范围的 OAuth 2.0 访问令牌；没有 API 密钥。</li>
+<li><strong>先登录一次 Gemini Notebook。</strong>Google 的快速入门文档说明，账号必须先打开过一次该产品，API 才能创建笔记本。</li>
+<li><strong>套餐的限额依然有效。</strong>API 与应用使用相同的套餐上限：免费版为 100 个笔记本、每个笔记本 50 个来源，Google AI 套餐更高。每个来源仍以 500,000 个单词为上限。完整表格请看 <a href="/zh/blog/notebooklm-source-limits">NotebookLM 来源上限</a>。</li>
+<li><strong>速率限制。</strong>Google 列出的限制是每个项目每分钟 100 次读取和 100 次写入请求，每位用户每分钟 20 个新来源。超出后会返回 HTTP 429，应采用退避策略重试。</li>
+</ul>
+<p>Google 表示，该 API 在公开预览期间免费使用，但没有说明之后如何定价。</p>
+<h3>官方 MCP 服务器</h3>
+<p>同一预览版还包含一个远程 MCP 服务器，地址为 <code>https://notebook.googleapis.com/mcp</code>。Google 列出的客户端有 Claude Code 和 Cursor，以及任何支持远程 Streamable HTTP 服务器的 MCP 客户端。它的八个工具与 API 对应：创建、获取、列出和更新笔记本；创建、上传、获取和列出来源。通过 MCP 只能上传小文件（4 MiB）。与 API 一样，它可以添加和整理来源，但还不能回答问题。我们的 <a href="/zh/blog/notebooklm-mcp">NotebookLM MCP 指南</a>更详细地介绍了社区 MCP 服务器及其风险。</p>
+<h2 id="enterprise-api">NotebookLM Enterprise API（Google Cloud）</h2>
+<p>通过 Google Cloud 购买 NotebookLM Enterprise 的组织（文档现归在 Gemini Enterprise 之下，旧链接指向 Agentspace）有一个独立的 API，同样标注为预览版。我们查阅的页面涵盖：</p>
+<ul>
+<li><strong>笔记本：</strong>创建、获取、列出最近查看过的笔记本、删除，以及与其他用户分享。</li>
+<li><strong>来源：</strong>批量添加（Google 文档和幻灯片、网页、YouTube 视频、原始文本）、上传文件、获取和删除。</li>
+<li><strong>音频概览：</strong>有单独的指南介绍如何为笔记本创建音频概览。</li>
+</ul>
+<p>要调用它，你需要一个 Google Cloud 项目、分配给你的 NotebookLM Enterprise 许可，以及 Cloud NotebookLM User IAM 角色。请求发送到区域性的 Discovery Engine 端点，并使用 Google Cloud 令牌进行身份验证。如果你的公司已经购买 Enterprise，这是功能最完整的官方路线；如果没有，个人想靠它获得 API 访问并不现实。套餐价格请看我们的 <a href="/zh/blog/notebooklm-pricing-plans">NotebookLM 价格指南</a>。</p>
+<h2 id="notebooklm-py">notebooklm-py：非官方 Python 库和 CLI</h2>
+<p><strong>notebooklm-py</strong>（github.com/teng-lin/notebooklm-py，在 PyPI 上名为 <code>notebooklm-py</code>，MIT 许可证）是最知名的社区项目。它自称是<em>非官方</em>的 Python API 和 CLI，与 Google 无关联。它调用的是 Gemini Notebook 网站所用的同一批内部端点，因此应用能做的事它几乎都能做：</p>
+<ul>
+<li>创建、复制、重命名和删除笔记本；添加网址、YouTube 视频、文件、云端硬盘文件和粘贴的文本。</li>
+<li>提问并获得带引用的回答，把回答保存为笔记，运行网络和云端硬盘研究。</li>
+<li>生成音频概览和视频概览、演示文稿、信息图、测验、闪卡、报告、数据表和思维导图，并下载下来（MP3、MP4、PDF、PPTX、PNG、JSON、Markdown、CSV）。</li>
+<li>一个 MCP 服务器、一个本地 REST 服务器，以及供 Claude Code 和 Codex 等编程智能体使用的技能。</li>
+</ul>
+<p>它的 README 给出了以下命令行快速入门（复制自该项目；运行前请查看 README 中的当前版本）：</p>
+<pre style="overflow-x:auto;padding:14px 16px;border-radius:10px;background:#f4f5f7;font-size:14px;line-height:1.5"><code>uv tool install "notebooklm-py[browser]" notebooklm login notebooklm create "My Research" notebooklm use &lt;notebook_id&gt; notebooklm source add "./paper.pdf" notebooklm ask "What are the key themes?"</code></pre>
+<p><code>notebooklm login</code> 会打开浏览器让你登录 Google，然后该工具把你的会话 Cookie 保存在磁盘上。这个库还支持从已登录的 Chrome 个人资料导入 Cookie，以及供服务器使用、有效期更长的“主令牌”。在 Python 中，它提供异步的 <code>NotebookLMClient</code>；完整的调用方法见 README 中的 Python API 文档。</p>
+<p>在依赖它之前，请先读一读它自己的警告。README 说明它使用<strong>未公开的 Google API，这些 API 可能随时更改，恕不另行通知</strong>；大量使用可能会被限流；它最适合原型、研究和个人项目。</p>
+<h2 id="nlm-cli">nlm CLI 与其他社区工具</h2>
+<p><strong>notebooklm-mcp-cli</strong>（作者 jacob-bd，现位于 github.com/jacob-bd/gemini-notebook-mcp-cli）会安装一个名为 <code>nlm</code> 的命令行工具和一个 MCP 服务器。它涵盖笔记本、来源、研究、带引用的对话、分享，以及生成和下载 Studio 的各种格式。<code>nlm login</code> 会打开浏览器，你登录后它便提取 Cookie。它的免责声明说明，它使用的内部 API 未公开、可能随时更改且不另行通知、需要你浏览器中的 Cookie，并且<strong>可能不符合 Google 的服务条款</strong>。</p>
+<p>你还会找到其他语言的移植版（例如 Go 客户端）、驱动浏览器的 MCP 服务器，以及把同样的技术封装成 REST 端点的付费托管服务。托管服务会在你和你的 Google 账号之间加入第三方，请仔细阅读其隐私条款。</p>
+<h3>风险概要</h3>
+<ul>
+<li><strong>你的 Google 会话就是钥匙。</strong>保存下来的 Cookie 文件或主令牌能访问的不只是 NotebookLM。请妥善保密，条件允许时使用单独的 Google 账号。</li>
+<li><strong>失效。</strong>Google 更改网页应用后，这些工具就会停止工作，直到有人更新它们。</li>
+<li><strong>条款。</strong>在官方 API 之外进行自动化访问可能违反 Google 的服务条款。未经 IT 部门批准，不要在工作账号上使用这些工具。</li>
+<li><strong>使用限额。</strong>对话和 Studio 的使用会计入你套餐的限额，该限额每 5 小时刷新一次，并设有每周上限。脚本可能很快就用完一天的额度。</li>
+</ul>
+<p>无论走哪条路线，我们的 <a href="/zh/blog/notebooklm-privacy">NotebookLM 隐私指南</a>都说明了 Google 会如何处理你的来源。</p>
+<h2 id="browser-automation">自己动手做浏览器自动化</h2>
+<p>你也可以用 Playwright、Puppeteer 或 Selenium 自己写脚本，在已登录的浏览器中打开 Gemini Notebook 并逐步点击。一些 MCP 服务器就是这样工作的。它不需要逆向工程得来的端点，却是最脆弱的方案：按钮改名或布局更新都会让它失效；而且速度慢，因为它要像真人一样等待页面加载。条款和会话方面的风险同样存在。对大多数任务来说，上面的某条路线更省事。</p>
+<h2 id="no-code">用 NotebookTools 扩展实现无代码自动化</h2>
+<p>很多搜索 NotebookLM API 的人想要的是三件事：一次添加大量来源、在每个笔记本上运行同一组提示词，以及把结果导出来。使用 <a href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">NotebookTools Chrome 扩展</a>，这三件事都可以在浏览器中、在你正常的 Google 登录状态下完成：</p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>你想要</th><th>在扩展中</th><th>套餐</th></tr>
+</thead>
+<tbody>
+<tr><th>添加大量来源</th><td><a href="/zh/features/bulk-import">批量导入</a>：一次导入所有打开的标签页、YouTube 播放列表中的视频或页面上的每个链接，并跟踪来源上限</td><td>免费版</td></tr>
+<tr><th>运行一组提示词</th><td><a href="/zh/features/prompt-queue">提示词队列</a>：最多 25 条提示词依次发送，然后把所有回答复制或下载为 Markdown</td><td>Pro</td></tr>
+<tr><th>导出回答</th><td><a href="/zh/features/chat-export">对话导出</a>：最后一条回答可导出为 PDF、Word 或 Markdown；整个对话可导出为 Markdown、JSON、CSV、HTML 或 PDF；整个笔记本可导出为 ZIP</td><td>Pro</td></tr>
+<tr><th>导出闪卡和测验</th><td><a href="/zh/features/flashcards-export">闪卡导出</a>：可导出到 Anki、Quizlet、Kahoot、Moodle，或导出为 CSV、Markdown</td><td>免费版</td></tr>
+<tr><th>编辑演示文稿</th><td><a href="/zh/edit-notebooklm-slides">幻灯片编辑器</a>：在浏览器中把演示文稿 PDF 转为可编辑的 PowerPoint</td><td>免费网页工具</td></tr>
+</tbody>
+</table>
+</div>
+<p>这不是 API，你无法从服务器或 cron 任务中调用它。但它不需要 Cloud 项目，也不需要 Cookie 文件，而且支持 Workspace 账号，这是官方预览版 API 目前还不支持的。Pro 为一次性 $49，不是订阅。</p>
+<h2 id="which">应该选哪个方案？</h2>
+<ul>
+<li><strong>你想用脚本向笔记本添加内容，而且使用个人账号：</strong>使用官方 Gemini Notebook API。这是 Google 唯一支持的个人用户路线。</li>
+<li><strong>你的公司有 NotebookLM Enterprise：</strong>使用 Enterprise API，并向 IT 部门申请许可和 IAM 角色。</li>
+<li><strong>你现在就需要用代码提问或生成 Studio 输出：</strong>只有 notebooklm-py 或 nlm 可选，并伴有上述风险。请使用单独的账号和不敏感的来源，锁定版本，并做好它会失效的准备。</li>
+<li><strong>你希望 Claude 或其他智能体使用你的笔记本：</strong>添加来源可以试试 Google 的官方 MCP 服务器；使用社区服务器之前，请先阅读我们的 <a href="/zh/blog/notebooklm-mcp">MCP 指南</a>。</li>
+<li><strong>你不写代码：</strong>用扩展来完成批量导入、提示词队列和导出。</li>
+</ul>
+<h2 id="faq">常见问题</h2>
+<h3>NotebookLM 有官方 API 吗？</h3>
+<p>有。Google 的 Gemini Notebook API 正处于抢先体验公开预览阶段，面向个人 Google 账号，预览期间免费。它可以创建、列出和更新笔记本，并添加来源。使用 Google Cloud 的组织另有独立的 NotebookLM Enterprise API，同样处于预览阶段。</p>
+<h3>NotebookLM API 能回答问题或制作音频概览吗？</h3>
+<p>面向个人用户的 Gemini Notebook API 暂时不能。Google 在路线图中列出了检索信息和生成内容产物，但没有给出日期。Enterprise API 的文档包含创建音频概览。notebooklm-py 等非官方库目前两者都能做到。</p>
+<h3>notebooklm-py 是官方的吗？</h3>
+<p>不是。它是一个开源社区项目，与 Google 无关联。它使用 NotebookLM 网站的未公开端点和你的 Google 会话 Cookie，因此可能在没有通知的情况下失效，也可能违反 Google 的条款。</p>
+<h3>有 NotebookLM CLI 吗？</h3>
+<p>Google 没有提供。社区方案有 notebooklm-py 的 <code>notebooklm</code> 命令，以及 notebooklm-mcp-cli 的 <code>nlm</code> 命令。两者都通过浏览器登录，并使用非官方端点。</p>
+<h3>API 支持 Google Workspace 账号吗？</h3>
+<p>预览期间不支持。Workspace 账号会收到权限错误；Google 已把 Workspace 支持列入路线图。目前就需要 API 的 Workspace 组织可以考虑 NotebookLM Enterprise。</p>
+<h3>用 API 能绕过 NotebookLM 的来源上限吗？</h3>
+<p>不能。API 与应用使用相同的套餐限额，例如免费版每个笔记本 50 个来源、共 100 个笔记本，并且另有自己的请求速率限制。</p>
+<h3>有 NotebookLM API 密钥吗？</h3>
+<p>没有。官方 API 不使用 API 密钥，而是使用你 Google 账号的 OAuth 2.0 访问令牌和一个 Google Cloud 项目。非官方工具则使用你的浏览器会话。</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            更多：<a href="/zh/blog/notebooklm-mcp">NotebookLM MCP 指南</a> · <a href="/zh/blog/what-is-gemini-notebook">什么是 Gemini Notebook？</a> · <a href="/zh/blog/notebooklm-chrome-extensions">NotebookLM Chrome 扩展</a> · <a href="/zh/blog/category/tutorials">教程</a> · <a href="/zh/support">支持</a> · <a href="/zh/blog">全部博客文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安装 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一键导入 NotebookLM</h2>
+<p>免费 Chrome 扩展。把 YouTube、网页、X 帖子和划线摘录导入你的笔记本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 观看页按钮</li>
+<li>右键点击任意划线内容</li>
+<li>使用你的 Google 登录</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免费 · 无需额外账号</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>专为 NotebookLM 打造的 Chrome 扩展程序。更快导入，整理每个笔记本，让你的研究事半功倍。免费开始，Pro 终身可用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>产品</h2>
+            <a href="/zh/features">功能</a>
+            <a href="/zh/students">学生版</a>
+            <a href="/zh/teachers">教师版</a>
+            <a href="/zh/researchers">研究人员版</a>
+            <a href="/zh/creators">内容创作者版</a>
+            <a href="/zh/#how-it-works">使用方法</a>
+            <a href="/zh/#pricing">价格</a>
+            <a href="/zh/#install">安装</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>资源</h2>
+            <a href="/zh/blog">博客</a>
+            <a href="/zh/blog/what-is-notebooklm">什么是 NotebookLM？</a>
+            <a href="/zh/blog/best-notebooklm-prompts">NotebookLM 提示词</a>
+            <a href="/zh/notebooklm-slide-styles">幻灯片风格</a>
+            <a href="/zh/blog/notebooklm-tutorial-beginners">新手教程</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免费工具</h2>
+            <a href="/zh/edit-notebooklm-slides">编辑 NotebookLM 幻灯片 (PPTX)</a>
+            <a href="/zh/tools/split-pdf-for-notebooklm">为 NotebookLM 拆分 PDF</a>
+            <a href="/zh/tools/merge-pdf">合并 PDF</a>
+            <a href="/zh/tools/pdf-to-text">PDF 转文本</a>
+            <a href="/zh/tools/image-to-text-ocr">图片转文字 (OCR)</a>
+            <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>
+            <a href="/zh/tools">全部 13 款免费工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh/support">支持</a>
+            <a href="/zh/privacy">隐私政策</a>
+            <a href="/terms">服务条款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的独立工具，与 Google 无关联。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

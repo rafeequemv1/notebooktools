@@ -56,7 +56,7 @@ The tools sit where the work happens. You don't switch to another page to tidy s
 
 On a narrow window the ribbon shortens its labels and then shows icons only, so it never pushes NotebookLM's panels around.
 
-**Free and Pro.** The ribbon, Copy, the Type filters and the slide deck Edit button are free; Manage, folders and tags, prompts, All notebooks, export and the makers are part of Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** The ribbon, Copy, the Type filters, All notebooks and the slide deck Edit button are free. Folders, tags, prompts, export, Manage and the makers have free limits, and Pro ($49 one-time, lifetime) removes them. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 

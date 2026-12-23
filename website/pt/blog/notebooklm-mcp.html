@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Servidor MCP e API do NotebookLM: prévia oficial e comunidade (2026)</title>
+    <meta
+      name="description"
+      content="O Google agora tem uma API e um servidor MCP oficiais do Gemini Notebook em Public Preview para contas pessoais. O que fazem, os servidores MCP da comunidade e seus riscos."
+    >
+    <meta name="keywords" content="notebooklm mcp, servidor mcp notebooklm, claude notebooklm, api notebooklm, api gemini notebook, api notebooklm enterprise">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/pt/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-mcp">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-mcp.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Servidor MCP e API do NotebookLM: prévia oficial e comunidade (2026)">
+    <meta property="og:description" content="A API e o servidor MCP oficiais do Gemini Notebook (Public Preview), a API Enterprise, os servidores MCP não oficiais da comunidade para o Claude e seus riscos.">
+    <meta property="og:url" content="https://www.notebooktools.com/pt/blog/notebooklm-mcp">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-mcp.jpg">
+    <meta property="article:published_time" content="2026-11-19">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Servidor MCP e API do NotebookLM: prévia oficial e comunidade (2026)">
+    <meta name="twitter:description" content="A API e o servidor MCP oficiais do Gemini Notebook (Public Preview), a API Enterprise, os servidores MCP não oficiais da comunidade para o Claude e seus riscos.">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-mcp.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Servidor MCP e API do NotebookLM: prévia oficial e comunidade (2026)",
+          "description": "Como conectar o Claude e outros agentes de IA ao NotebookLM: a API e o servidor MCP oficiais do Gemini Notebook (Public Preview), a API Enterprise, os servidores MCP não oficiais da comunidade, seus riscos e um fluxo de trabalho mais seguro.",
+          "datePublished": "2026-11-19",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-mcp.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/pt/blog/notebooklm-mcp",
+          "inLanguage": "pt-BR"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Tutoriais",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Guia de MCP do NotebookLM",
+              "item": "https://www.notebooktools.com/pt/blog/notebooklm-mcp"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "O NotebookLM tem uma API?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim, desde o fim de 2026. A API do Gemini Notebook, do Google, está em Public Preview de acesso antecipado para Contas do Google pessoais e é gratuita durante a prévia. Ela pode criar, listar e atualizar cadernos e adicionar fontes, mas ainda não responde a perguntas nem gera resultados do Studio. Organizações no Google Cloud têm a API do NotebookLM Enterprise, que é separada."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Existe um servidor MCP oficial do NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim. O Google mantém um servidor MCP remoto em notebook.googleapis.com/mcp como parte da mesma Public Preview, para contas pessoais. Suas ferramentas criam, leem, listam e atualizam cadernos e adicionam, enviam, leem e listam fontes. Ele ainda não responde a perguntas sobre suas fontes. Os outros servidores MCP do NotebookLM no GitHub são projetos não oficiais da comunidade."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O Claude pode usar o NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Em parte. O Claude Code e outros clientes MCP podem se conectar ao servidor MCP oficial do Google para criar cadernos e adicionar fontes. Para levar respostas dos seus cadernos ao Claude, use um servidor MCP não oficial por sua conta e risco, ou exporte as respostas do NotebookLM para PDF ou Word e anexe-as a um chat do Claude."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Os servidores MCP do NotebookLM são seguros?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O servidor MCP oficial do Google usa OAuth e a API documentada do Google, então traz apenas os riscos normais de uma prévia. Os servidores da comunidade trazem riscos reais: precisam de acesso à sua sessão conectada do Google, podem quebrar sempre que o NotebookLM muda, e os próprios autores avisam que talvez não respeitem os termos do Google. Se for testar um, use uma conta separada e fontes não confidenciais."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "A mudança de nome para Gemini Notebook altera o acesso à API?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. Gemini Notebook é o novo nome do NotebookLM. A nova API para desenvolvedores e o servidor MCP usam o nome Gemini Notebook, e a API Enterprise continua sendo o caminho para organizações."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/pt/" aria-label="Página inicial do NotebookTools">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
+          <a href="/pt/features">Recursos</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editores<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/pt/editar-slides-notebooklm"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Editor de slides</strong><small>Apresentação em PDF para PowerPoint editável</small></span></a>
+              <a class="nav-menu-item" href="/pt/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Editor de infográficos</strong><small>Corrija textos, mova cards e ícones, baixe em PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Para quem<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/pt/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Estudantes</strong><small>Guias de estudo, flashcards e podcasts de revisão</small></span></a>
+              <a class="nav-menu-item" href="/pt/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Professores</strong><small>Planos de aula, quizzes e materiais didáticos</small></span></a>
+              <a class="nav-menu-item" href="/pt/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Pesquisadores</strong><small>Revisões de literatura e fontes bem organizadas</small></span></a>
+              <a class="nav-menu-item" href="/pt/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Criadores de conteúdo</strong><small>Pesquisa, roteiros, posts e carrosséis</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>Advogados</strong><small>Processos, contratos e pesquisa jurídica</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>Consultores</strong><small>Pesquisa de clientes, entrevistas e apresentações</small></span></a>
+            </div>
+          </div>
+          <a href="/pt/#pricing">Preços</a>
+          <a href="/pt/blog" aria-current="page">Blog</a>
+          <a href="/pt/tools">Ferramentas</a>
+          <a href="/pt/support">Suporte</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>PT</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-mcp" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-mcp" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-mcp" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-mcp" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-mcp" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Adicionar ao Chrome — grátis</a>
+            <a class="button button-ghost" href="/pt/#pricing">Assinar Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Adicionar ao Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="Trilha de navegação" class="blog-breadcrumb">
+<a href="/pt/blog">Blog</a>
+<span aria-hidden="true">/</span>
+<a href="/pt/blog/category/tutorials">Tutoriais</a>
+<span aria-hidden="true">/</span>
+<span>Guia de MCP do NotebookLM</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">Tutoriais</span>
+<h1>Servidor MCP e API do NotebookLM: o que funciona em 2026</h1>
+<div class="blog-article-byline">
+<span>Atualizado em <time datetime="2026-12-17">17 de dezembro de 2026</time></span>
+<span class="blog-article-dot">·</span>
+<span>9 min de leitura</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="Servidor MCP e API do NotebookLM: o que funciona em 2026" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-mcp.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">Resposta curta</p>
+<p><strong>Sim, agora existe um oficial, mas ele é limitado.</strong> No fim de 2026, o Google abriu a <strong>API do Gemini Notebook</strong> e um <strong>servidor MCP</strong> remoto (<code>notebook.googleapis.com/mcp</code>) como Public Preview de acesso antecipado para <strong>Contas do Google pessoais</strong>. Eles podem criar cadernos e adicionar fontes; <strong>ainda não respondem a perguntas</strong> sobre suas fontes nem criam Resumos em Áudio. Empresas no Google Cloud têm uma API separada, a do <strong>NotebookLM Enterprise</strong>. Os outros servidores MCP do NotebookLM no GitHub são <strong>projetos não oficiais da comunidade</strong>, que controlam seu navegador conectado ou reutilizam os cookies da sua sessão do Google, então podem quebrar sem aviso e talvez não respeitem os termos do Google.</p>
+</div>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">Uma forma mais segura de levar respostas do NotebookLM ao Claude</p>
+<p>As importações são grátis. O painel de notebooks também é grátis. As pastas, a exportação do chat, os prompts salvos, os snapshots e os criadores de blog e carrossel têm limites gratuitos, e o Pro ($49, pagamento único, vitalício) remove esses limites.</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>Adicionar ao Chrome, grátis</a>
+<a class="post-cta-link" href="/pt/features/chat-export">Exportar chats do NotebookLM para PDF ou Word →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="what-is-mcp">O que é MCP, em um parágrafo</h2>
+<p>
+            O MCP (Model Context Protocol) é um padrão aberto que a Anthropic apresentou em novembro de 2024. Ele permite que um assistente de IA como o Claude acione ferramentas externas por meio de pequenos programas chamados <em>servidores MCP</em>. Um servidor oferece ações (“pesquisar neste caderno”, “adicionar esta fonte”) e o assistente decide quando usá-las. O Claude Desktop, o Claude Code e uma lista crescente de outros clientes podem se conectar a servidores MCP.
+          </p>
+<p>
+            Assim, um “servidor MCP do NotebookLM” é um programa que fica entre o Claude e o NotebookLM (agora Gemini Notebook). O Claude envia um pedido, o servidor fala com o NotebookLM e a resposta volta para o seu chat do Claude. A parte difícil é a etapa do meio: como o servidor consegue chegar ao NotebookLM.
+          </p>
+<h2 id="api-status">Existe uma API do NotebookLM?</h2>
+<p>Sim, e desde o fim de 2026 não só para empresas. Depende de qual NotebookLM você usa.</p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th></th><th>NotebookLM para consumidores (Gemini Notebook)</th><th>NotebookLM Enterprise</th></tr>
+</thead>
+<tbody>
+<tr><th>Para quem é</th><td>Contas do Google pessoais (a prévia da API ainda não aceita contas do Workspace)</td><td>Organizações no Google Cloud</td></tr>
+<tr><th>API oficial</th><td><strong>Sim</strong>, a API do Gemini Notebook (Public Preview, gratuita durante a prévia)</td><td><strong>Sim</strong>, documentada pelo Google Cloud (Prévia)</td></tr>
+<tr><th>Como você se autentica</th><td>Token OAuth 2.0 da sua Conta do Google, mais um projeto do Google Cloud</td><td>Credenciais do Google Cloud e papéis do IAM</td></tr>
+<tr><th>Do que você precisa</th><td>Uma Conta do Google pessoal e um projeto do Cloud com a API ativada</td><td>Um projeto do Cloud, licenças do NotebookLM Enterprise e o papel certo do IAM</td></tr>
+<tr><th>Servidor MCP oficial</th><td><strong>Sim</strong>, em notebook.googleapis.com/mcp (Public Preview)</td><td>Nenhum do Google que tenhamos conseguido confirmar</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+            A documentação do Google Cloud tem uma página chamada <a href="https://cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks" rel="noopener noreferrer" target="_blank">“Create and manage notebooks (API)”</a> para o NotebookLM Enterprise. Ela explica como criar e gerenciar cadernos com chamadas REST autenticadas pelo Google Cloud. Se a sua empresa já paga pelo NotebookLM Enterprise, essa API é o caminho com suporte, e tudo o que você construir sobre ela (inclusive seu próprio servidor MCP) tem uma base documentada.
+          </p>
+<p>
+            Para todos os outros, o Google agora documenta a <a href="https://developers.google.com/notebook" rel="noopener noreferrer" target="_blank">API do Gemini Notebook</a>, uma Public Preview de acesso antecipado para Contas do Google pessoais. Ela pode criar, listar e atualizar cadernos e adicionar fontes: páginas da web, vídeos do YouTube, texto simples e Markdown, ou arquivos enviados. O roteiro do Google lista como trabalho futuro, sem datas, fazer perguntas a um caderno, gerar resultados do Studio, excluir, usar fontes do Drive e oferecer suporte ao Workspace. Nosso <a href="/pt/blog/notebooklm-api">guia da API do NotebookLM</a> a compara em detalhes com a API Enterprise, o notebooklm-py e ferramentas de linha de comando.
+          </p>
+<h2 id="official-mcp">O servidor MCP oficial do Gemini Notebook, do Google</h2>
+<p>
+            A mesma prévia inclui um servidor MCP remoto em <code>https://notebook.googleapis.com/mcp</code>. Ele usa Streamable HTTP, e o Google cita o Claude Code e o Cursor como clientes, além de qualquer cliente MCP que aceite servidores remotos Streamable HTTP. Ele tem oito ferramentas:
+          </p>
+<ul>
+<li><strong>Cadernos:</strong> create_notebook, get_notebook, list_notebooks, update_notebook.</li>
+<li><strong>Fontes:</strong> create_source (uma URL da web, um vídeo do YouTube ou texto simples ou Markdown), upload_source (um arquivo local pequeno, de até 4 MiB), get_source e list_sources (para conferir o status do processamento).</li>
+</ul>
+<p>
+<strong>O que ele ainda não faz:</strong> fazer perguntas a um caderno, devolver respostas com citações, gerar Resumos em Áudio ou outros resultados do Studio, nem excluir nada. Ou seja, hoje ele é uma forma de um agente criar e abastecer cadernos; para conversar com eles, você ainda abre o Gemini Notebook.
+          </p>
+<p>
+<strong>Do que ele precisa:</strong> uma Conta do Google pessoal (contas do Workspace ainda não são aceitas) que já tenha entrado no Gemini Notebook pelo menos uma vez, um projeto do Google Cloud e um token de acesso OAuth 2.0 com o escopo de cadernos. Os tokens do <code>gcloud</code> expiram depois de uma hora, então planeje como renová-los. É uma prévia: o Google pode mudá-la, e os limites normais de cadernos e fontes do seu plano continuam valendo.
+          </p>
+<h2 id="community-servers">Servidores MCP do NotebookLM feitos pela comunidade</h2>
+<p>
+            Vários projetos de código aberto no GitHub se apresentam como servidores MCP do NotebookLM. Nenhum deles é feito ou endossado pelo Google. Ao contrário do servidor oficial, a maioria consegue fazer perguntas aos seus cadernos, e é por isso que ainda há quem os use. Dois exemplos conhecidos, em dezembro de 2026:
+          </p>
+<ul>
+<li>
+<strong><a href="https://github.com/PleasePrompto/notebooklm-mcp" rel="noopener noreferrer" target="_blank">PleasePrompto/notebooklm-mcp</a></strong> (TypeScript). Ele controla um navegador Chrome de verdade: você entra no Google uma vez em uma janela visível, e ele reutiliza esse perfil do navegador para fazer perguntas aos seus cadernos e devolver respostas com citações. O README agora diz que o projeto está <strong>arquivado e sem manutenção</strong>, e que pode parar de funcionar quando o NotebookLM mudar.
+            </li>
+<li>
+<strong><a href="https://github.com/jacob-bd/gemini-notebook-mcp-cli" rel="noopener noreferrer" target="_blank">jacob-bd/gemini-notebook-mcp-cli</a></strong> (Python, no PyPI como notebooklm-mcp-cli). Ele traz uma ferramenta de linha de comando e um servidor MCP. A autenticação é feita extraindo os cookies da sua sessão do Google de um perfil do navegador, e ele chama os endpoints web internos do NotebookLM. O aviso do próprio projeto diz que esses endpoints não são documentados, podem mudar sem aviso, e que a ferramenta pode não estar alinhada aos Termos de Serviço do Google.
+            </li>
+</ul>
+<p>
+            Existem outros forks e projetos menores, e novos aparecem com frequência. A maioria segue um destes dois padrões: <strong>automação do navegador</strong> ou <strong>cookies de sessão reutilizados</strong>. Não listamos comandos de instalação aqui porque eles mudam entre versões. Se decidir testar um, siga o README atual do repositório exato e leia antes as issues abertas.
+          </p>
+<h2 id="risks">Riscos dos servidores MCP não oficiais do NotebookLM</h2>
+<p>Antes de conectar o Claude aos seus cadernos desse jeito, pese estes pontos:</p>
+<ul>
+<li><strong>Não é oficial.</strong> O Google não dá suporte a essas ferramentas. Se algo der errado, não há central de atendimento. Se você só precisa criar cadernos e adicionar fontes, use o servidor MCP oficial do Google.</li>
+<li><strong>Usa a sua sessão do Google.</strong> Um perfil do navegador ou um arquivo de cookies conectado à sua Conta do Google muitas vezes dá acesso a mais do que o NotebookLM. Quem obtiver esse arquivo pode conseguir agir em seu nome. Use uma Conta do Google separada se for experimentar.</li>
+<li><strong>Pode quebrar a qualquer momento.</strong> O app web do NotebookLM muda com frequência. Um redesenho, uma nova verificação de login ou um botão renomeado pode parar um servidor da noite para o dia. Um dos projetos mais conhecidos já está arquivado.</li>
+<li><strong>Os termos do Google.</strong> O acesso automatizado aos serviços do Google fora das APIs oficiais pode entrar em conflito com os Termos de Serviço do Google. Leia-os você mesmo e não use essas ferramentas em uma conta de trabalho sem a aprovação da equipe de TI.</li>
+<li><strong>Os limites de uso continuam valendo.</strong> Desde setembro de 2026, o uso do chat e do Studio do NotebookLM é medido com limites renovados a cada 5 horas, até um teto semanal. Um agente que dispara muitas perguntas pode esgotar sua cota rapidamente.</li>
+<li><strong>Os dados passam por dois serviços de IA.</strong> As respostas dos seus cadernos entram no contexto do Claude. Verifique se você tem permissão para compartilhar esse material com os dois provedores. Nosso <a href="/pt/blog/notebooklm-privacy">guia de privacidade do NotebookLM</a> trata do lado do Google.</li>
+</ul>
+<h2 id="safer-workflow">Um fluxo mais seguro: NotebookLM e Claude sem servidor MCP</h2>
+<p>
+            Para a maioria das pessoas o objetivo é simples: usar as respostas do NotebookLM, baseadas em fontes, dentro de uma conversa no Claude. Dá para fazer isso sem entregar seu login do Google a uma ferramenta de terceiros.
+          </p>
+<ol>
+<li><strong>Monte o caderno no NotebookLM.</strong> Adicione seus PDFs, Google Docs, páginas da web e vídeos do YouTube. Contas gratuitas têm 50 fontes por caderno; veja <a href="/pt/blog/notebooklm-source-limits">limites de fontes do NotebookLM</a>.</li>
+<li><strong>Faça ao NotebookLM as perguntas que dependem das fontes.</strong> Deixe que ele faça o que faz bem: respostas com citações das suas próprias fontes. Nosso <a href="/pt/blog/best-notebooklm-prompts">guia de prompts do NotebookLM</a> traz pontos de partida.</li>
+<li><strong>Exporte as respostas.</strong> Copie as respostas, salve-as como notas ou use a <a href="/pt/features/chat-export">exportação do chat do NotebookTools para PDF ou Word</a> para salvar a conversa inteira com a formatação.</li>
+<li><strong>Entregue a exportação ao Claude.</strong> Anexe o arquivo PDF ou Word a um chat ou projeto do Claude. O Claude pode então reescrever, comparar ou planejar a partir dele, e você controla exatamente o que ele vê.</li>
+<li><strong>Mantenha as fontes em comum no Google Drive.</strong> Se as duas ferramentas precisam dos mesmos documentos originais, guarde-os no Drive. Adicione-os ao NotebookLM como fontes do Drive e envie os mesmos arquivos ao Claude quando precisar.</li>
+<li><strong>Use uma API oficial para automação.</strong> Em uma conta pessoal, a API e o servidor MCP do Gemini Notebook podem criar cadernos e adicionar fontes. Equipes no Google Cloud devem consultar a TI sobre o NotebookLM Enterprise e sua API documentada, em vez de recorrer a ferramentas baseadas em cookies.</li>
+</ol>
+<p>
+            Isso exige alguns cliques a mais do que um servidor MCP, mas nada quebra quando o NotebookLM é atualizado, e sua sessão do Google nunca sai do navegador.
+          </p>
+<h2 id="when-mcp">Quando um servidor MCP não oficial ainda pode fazer sentido</h2>
+<p>
+            Se você é desenvolvedor e está experimentando em uma Conta do Google pessoal descartável, com fontes não confidenciais, um servidor da comunidade pode ser uma forma útil de ver como funcionam os fluxos com agentes. Trate-o como um protótipo. Fixe uma versão específica, mantenha os arquivos de cookies ou de perfil em local privado e conte com a necessidade de consertá-lo quando o NotebookLM mudar. Para tudo de que você depende, use a API ou o servidor MCP oficial do Gemini Notebook, a API Enterprise ou o fluxo de exportação acima.
+          </p>
+<h2 id="faq">Perguntas frequentes</h2>
+<h3>O NotebookLM tem uma API?</h3>
+<p>Sim, desde o fim de 2026. A API do Gemini Notebook, do Google, está em Public Preview de acesso antecipado para Contas do Google pessoais e é gratuita durante a prévia. Ela pode criar, listar e atualizar cadernos e adicionar fontes, mas ainda não responde a perguntas nem gera resultados do Studio. Organizações no Google Cloud têm a API do NotebookLM Enterprise, que é separada. Veja nosso <a href="/pt/blog/notebooklm-api">guia da API do NotebookLM</a>.</p>
+<h3>Existe um servidor MCP oficial do NotebookLM?</h3>
+<p>Sim. O Google mantém um servidor MCP remoto em notebook.googleapis.com/mcp como parte da mesma Public Preview, para contas pessoais. Suas ferramentas criam, leem, listam e atualizam cadernos e adicionam, enviam, leem e listam fontes. Ele ainda não responde a perguntas sobre suas fontes. Os outros servidores MCP do NotebookLM no GitHub são projetos não oficiais da comunidade.</p>
+<h3>O Claude pode usar o NotebookLM?</h3>
+<p>Em parte. O Claude Code e outros clientes MCP podem se conectar ao servidor MCP oficial do Google para criar cadernos e adicionar fontes. Para levar respostas dos seus cadernos ao Claude, use um servidor MCP não oficial por sua conta e risco, ou exporte as respostas do NotebookLM para PDF ou Word e anexe-as a um chat do Claude.</p>
+<h3>Os servidores MCP do NotebookLM são seguros?</h3>
+<p>O servidor MCP oficial do Google usa OAuth e a API documentada do Google, então traz apenas os riscos normais de uma prévia. Os servidores da comunidade trazem riscos reais: precisam de acesso à sua sessão conectada do Google, podem quebrar sempre que o NotebookLM muda, e os próprios autores avisam que talvez não respeitem os termos do Google. Se for testar um, use uma conta separada e fontes não confidenciais.</p>
+<h3>A mudança de nome para Gemini Notebook altera o acesso à API?</h3>
+<p>Não. Gemini Notebook é o novo nome do NotebookLM. A nova API para desenvolvedores e o servidor MCP usam o nome Gemini Notebook, e a API Enterprise continua sendo o caminho para organizações.</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponível na Chrome Web Store" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            Mais: <a href="/pt/blog/what-is-notebooklm">O que é o NotebookLM?</a> · <a href="/pt/blog/notebooklm-privacy">Privacidade do NotebookLM</a> · <a href="/pt/blog/notebooklm-vs-chatgpt">NotebookLM vs ChatGPT</a> · <a href="/pt/blog/category/tutorials">Tutoriais</a> · <a href="/pt/support">Suporte</a> · <a href="/pt/blog">Todos os posts do blog</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="Instale o NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>Importe para o NotebookLM com um clique</h2>
+<p>Extensão gratuita para Chrome. Importe YouTube, páginas da web, posts do X e trechos destacados para seus cadernos.</p>
+<ul class="blog-cta-features">
+<li>Botão na página de vídeo do YouTube</li>
+<li>Clique com o botão direito em qualquer trecho destacado</li>
+<li>Funciona com o seu login do Google</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponível na Chrome Web Store" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">Grátis · Sem conta extra</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/pt/" aria-label="Página inicial do NotebookTools">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>A extensão do Chrome para o NotebookLM. Importe mais rápido, organize todos os seus cadernos e aproveite mais a sua pesquisa. Grátis para começar, Pro vitalício.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Adicionar ao Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Produto</h2>
+            <a href="/pt/features">Recursos</a>
+            <a href="/pt/students">Para estudantes</a>
+            <a href="/pt/teachers">Para professores</a>
+            <a href="/pt/researchers">Para pesquisadores</a>
+            <a href="/pt/creators">Para criadores de conteúdo</a>
+            <a href="/pt/#how-it-works">Como funciona</a>
+            <a href="/pt/#pricing">Preços</a>
+            <a href="/pt/#install">Instalar</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Recursos</h2>
+            <a href="/pt/blog">Blog</a>
+            <a href="/pt/blog/what-is-notebooklm">O que é o NotebookLM?</a>
+            <a href="/pt/blog/best-notebooklm-prompts">Prompts para NotebookLM</a>
+            <a href="/notebooklm-slide-styles">Estilos de apresentação</a>
+            <a href="/pt/blog/notebooklm-tutorial-beginners">Tutorial para iniciantes</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Ferramentas</h2>
+            <a href="/pt/editar-slides-notebooklm">Editar slides do NotebookLM (PPTX)</a>
+            <a href="/pt/tools/split-pdf-for-notebooklm">Dividir PDF para o NotebookLM</a>
+            <a href="/pt/tools/merge-pdf">Juntar PDFs</a>
+            <a href="/pt/tools/pdf-to-text">PDF para texto</a>
+            <a href="/pt/tools/image-to-text-ocr">Imagem para texto (OCR)</a>
+            <a href="/pt/tools/notebooklm-prompts">Biblioteca de prompts para NotebookLM</a>
+            <a href="/pt/tools">Todas as 13 ferramentas grátis →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Empresa</h2>
+            <a href="/pt/support">Suporte</a>
+            <a href="/pt/privacy">Política de privacidade</a>
+            <a href="/terms">Termos de serviço</a>
+            <a href="/refunds">Política de reembolso</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>Uma ferramenta independente para o NotebookLM. Sem afiliação com o Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/pt.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

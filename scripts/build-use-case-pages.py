@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the use-case pages (/students, /teachers, /researchers, /creators) from the data below.
+"""Build the use-case pages (/students, /teachers, /researchers, /creators, /lawyers, /consultants) from the data below.
 
     python3 scripts/build-use-case-pages.py && python3 scripts/sync-site-chrome.py
 
@@ -33,6 +33,7 @@ F = {  # feature chips → demo pages
     "snapshots": ("Snapshots", "/features/snapshots"),
     "chats": ("AI chat import", "/#works-with"),
     "answer": ("Answer to PDF / Word", "/features/chat-export"),
+    "slides": ("Slide editor", "/features/slide-editor"),
 }
 
 LOGOS = [("chatgpt", "ChatGPT"), ("claude", "Claude"), ("gemini", "Gemini"), ("perplexity", "Perplexity"), ("grok", "Grok"), ("kimi", "Kimi")]
@@ -134,7 +135,7 @@ PAGES = {
         ],
         "faq": [
             ("Is NotebookLM good for studying?", "Yes. It answers only from the material you add, such as your lecture slides and textbook, and cites the exact passage, so you can check everything. Its Studio also makes flashcards, quizzes, mind maps and Audio Overviews from the same material."),
-            ("Is it free for students?", "Yes. Gemini Notebook (NotebookLM) is free with a Google account, with up to 100 notebooks of 50 sources each. NotebookTools is free for every import option; Pro ($49 once) adds the notebooks dashboard, prompt library and study tools."),
+            ("Is it free for students?", "Yes. Gemini Notebook (NotebookLM) is free with a Google account, with up to 100 notebooks of 50 sources each. NotebookTools is free for every import option. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them."),
             ("Is using it cheating?", "Using it to understand, practise and revise is studying. Follow your school's rules on AI, and write graded work yourself. The prompts on this page help you learn and plan; the essay prompt deliberately stops at an outline."),
             ("Can I study with friends?", "Yes. Share a notebook with your study group so everyone asks questions of the same sources and uses the same flashcards and quizzes."),
             ("Where can I find more study prompts?", "See our list of the best NotebookLM prompts for studying, and save the ones you like to your prompt library so they're one / away."),
@@ -384,6 +385,226 @@ PAGES = {
             ("Is it free for teachers?", "Yes. Every feature works on the free plan. Pro is a one-time lifetime upgrade."),
         ],
     },
+    "lawyers": {
+        "slug": "lawyers",
+        "eyebrow": "For lawyers",
+        "title": "NotebookLM for Lawyers: Case Files, Contracts & Legal Research",
+        "description": "How lawyers use NotebookLM (Gemini Notebook) for case files, contract review, discovery documents, legal research and client briefings, with prompts to copy.",
+        "h1": "Know the file <span class=\"grad\">down to the page</span>",
+        "lead": "Practical ways lawyers, paralegals and in-house teams use Gemini Notebook (formerly NotebookLM) with NotebookTools: chronologies from the case file, contract reviews against your playbook, research notes and client briefings, each answer cited back to the document and page.",
+        "uses_heading": "10 ways to use it on your next matter",
+        "uses_eyebrow": "Matter by matter",
+        "uses": [
+            ("Build a chronology from the case file",
+             "Hundreds of pages of pleadings, letters and emails, and you need the story in date order.",
+             ["Make one notebook for the matter and upload the pleadings, orders, correspondence and key emails as PDFs.",
+              "Paste the prompt below.",
+              "Click any citation to check the entry against the page it came from.",
+              "In the ribbon, click Export, then Last answer only, then Word, and keep working on it in your own template."],
+             ["answer", "prompts"],
+             "Chronology · Word",
+             "Using only my sources, build a chronology of [matter] as a table with these columns: date, event, people involved, source document and page. Put the entries in date order. Where sources give different dates for the same event, list both and say which source says what. Do not add anything that is not in the sources."),
+            ("Review a contract against your playbook",
+             "A counterparty draft lands and you need to know where it departs from your standard terms.",
+             ["Add the draft contract and your playbook or standard terms to the same notebook.",
+              "Paste the prompt below.",
+              "Check every flagged clause in the contract itself before you mark it up.",
+              "Export the answer to Word as the start of your issues list."],
+             ["answer", "prompts"],
+             "Issues list · Word",
+             "Compare the draft contract in my sources with my playbook / standard terms. As a table, list each clause in the draft that differs from the playbook: clause number, what the draft says, what the playbook says, and why the difference matters. Then list any playbook positions the draft does not address at all. Quote the exact wording and cite the clause."),
+            ("Work through a document production",
+             "A batch of produced documents, and you need every one that mentions a person, a date or a term.",
+             ["Split the production across notebooks by custodian or date range; each notebook takes a limited number of sources (50 on the standard plan).",
+              "Scan each notebook for duplicate sources and remove them in bulk.",
+              "Paste the prompt in each notebook and compare the results.",
+              "Treat the answer as a lead list for human review, not as the review itself."],
+             ["sources", "hub", "prompts"],
+             "Document list",
+             "List every document in my sources that mentions [person / term / event]. For each one give the document title, date, author and recipients where shown, and quote the passage that mentions it. Mark any document that seems to contradict another, and say which one."),
+            ("Research a point of law",
+             "Judgments, the statute and commentary are open in a dozen tabs.",
+             ["Open the Bulk tab and add your open tabs, or paste a list of links to judgments and articles.",
+              "Highlight key passages as you read and send them to the notebook from the right-click menu.",
+              "Paste the prompt below, then check every authority against the official report before you rely on it."],
+             ["bulk", "web", "highlights", "prompts"],
+             "Research note",
+             "From my sources, summarise how each case treats [legal issue]. For each case give the name, court and year as stated in the source, the facts in one sentence, the holding, and the passage that supports it. Then say where the cases agree, where they conflict, and which points my sources do not answer."),
+            ("Compare witness statements and transcripts",
+             "Three witnesses, two depositions, and the accounts do not quite line up.",
+             ["Add each statement and transcript as its own source.",
+              "Paste the prompt below.",
+              "Follow each citation to the exact line before you use it in cross-examination notes."],
+             ["answer", "prompts"],
+             "Inconsistencies · PDF",
+             "Compare the witness statements and transcripts in my sources about [event or topic]. As a table, list each point where the accounts differ: the topic, what each witness says, and the source and page or line for each. Then list the points on which all the accounts agree."),
+            ("Brief the client in plain English",
+             "The client wants to know where things stand without reading the file.",
+             ["Ask for a draft briefing with the prompt below.",
+              "Edit it yourself: the advice and the judgement calls are yours.",
+              "Export the last answer to Word and put it on your letterhead."],
+             ["answer", "prompts"],
+             "Client briefing · Word",
+             "Using my sources, draft a short briefing on [matter] for a client who is not a lawyer. Cover: what has happened so far, the key documents and what they show, the open questions, and the upcoming dates. Use plain English and short paragraphs, and cite the source for each fact. Do not give legal advice or predict the outcome."),
+            ("Keep live drafts current",
+             "The agreement is being negotiated in a shared Google Doc and the notebook copy is out of date.",
+             ["Add the working drafts from Google Drive as sources.",
+              "Check which Drive sources have changed and refresh them in bulk.",
+              "Ask what changed between the last two rounds and where it shows up in the draft."],
+             ["drive", "sources"]),
+            ("Prepare for a hearing on the move",
+             "The bundle is long and the hearing is in the morning.",
+             ["In Studio, open Audio Overview, choose Customize and ask it to focus on the issues for the hearing.",
+              "Make a Mind map to see how the documents and issues connect.",
+              "Download the audio from Studio files in the ribbon and listen on the way in."],
+             ["studio"]),
+            ("Turn the matter summary into slides",
+             "Partners or the client want a short deck, and Studio's slides come out as flat images.",
+             ["Generate a slide deck in Studio from the matter notebook.",
+              "Open it in the slide editor to fix wording, names and dates as real text.",
+              "Download PowerPoint and finish it in your firm's template."],
+             ["studio", "slides"]),
+            ("One notebook per matter, filed by client",
+             "Matters pile up and the right notebook is hard to find.",
+             ["Make one notebook per matter and put them in a folder per client.",
+              "Tag notebooks by status (open, on hold, closed) and filter the table.",
+              "Save your best prompts (chronology, issues list) and insert them with / in any notebook."],
+             ["hub", "prompts"]),
+        ],
+        "workflow_heading": "From the file to a cited work product",
+        "workflow": [
+            ("Add", "Pleadings, contracts, correspondence, transcripts and authorities."),
+            ("Ask", "Paste a prompt from this page, or save it and type /."),
+            ("Check", "Follow every citation to the page. You sign off, not the AI."),
+            ("Export", "The last answer as a clean Word or PDF file."),
+        ],
+        "note": {
+            "eyebrow": "Before you upload",
+            "heading": "Client confidentiality",
+            "paras": [
+                "Google says NotebookLM does not use your sources, questions or notebook content to train its AI models in normal use. On a personal Google account, feedback is the exception: if you click thumbs up or down, the related content may be reviewed by people. Google Workspace accounts get stricter terms. Read <a href=\"/blog/notebooklm-privacy\">what NotebookLM does with your data</a> before you decide.",
+                "Check your firm's AI policy, your engagement terms and your professional rules before adding client material. Use your firm's Workspace account where you have one, and remove or anonymise details a task does not need.",
+                "NotebookTools runs in your browser with your own Google sign-in, so your notebooks stay in your Google account. See our <a href=\"/privacy\">privacy policy</a>. Nothing on this page is legal advice, and AI answers can be wrong: check every citation before you rely on it.",
+            ],
+        },
+        "faq": [
+            ("Is NotebookLM good for legal research?", "It is good for working with documents you already have. It answers only from the sources you add, such as judgments, statutes, contracts and the case file, and cites the passage behind each point. It does not search case law databases for you, so add the authorities yourself and check each one against the official report."),
+            ("Can NotebookLM review contracts?", "It can compare a draft against your playbook or standard terms and list the differences with the clause wording quoted, which gives you a fast first pass. A lawyer still has to read the contract and decide what matters."),
+            ("Is it safe to upload client documents?", "Google says NotebookLM does not train its models on your notebook content in normal use, and Workspace accounts get stricter protections than personal ones. Whether you may upload a client's documents depends on your firm's policy, the engagement terms and your professional rules, so check those first."),
+            ("Will it make up cases?", "It answers from your sources and cites them, which makes errors easier to catch, but AI can still misread or misstate a source. Follow every citation to the page, and never cite an authority you have not read."),
+            ("How many documents can one notebook hold?", "Up to 50 sources per notebook on the standard plan, with higher limits on paid Google plans. NotebookTools shows a source meter on every notebook, so you can split a large file by custodian, date or issue before it fills up."),
+            ("Is NotebookTools free?", "Yes. Every import and the slide editor are free with no limits. Folders, tags, exports and saved prompts are free every day with limits; Pro removes the limits for a single $49 payment."),
+        ],
+    },
+    "consultants": {
+        "slug": "consultants",
+        "eyebrow": "For consultants",
+        "title": "NotebookLM for Consultants: Client Research, Interviews & Decks",
+        "description": "How consultants use NotebookLM (Gemini Notebook) for client research, interview synthesis, market reports, proposals and slide decks, with prompts to copy.",
+        "h1": "From client research <span class=\"grad\">to the final deck</span>",
+        "lead": "Practical ways strategy, management and independent consultants use Gemini Notebook (formerly NotebookLM) with NotebookTools: get up to speed on a client fast, synthesise interviews, check market figures, and turn findings into a deck you can edit.",
+        "uses_heading": "10 ways to use it on your next engagement",
+        "uses_eyebrow": "Engagement by engagement",
+        "uses": [
+            ("Get up to speed on a new client",
+             "Kick-off is on Monday and you have not read the annual report yet.",
+             ["Make a notebook for the engagement and upload the annual report, investor presentation and any briefing pack.",
+              "Open the Bulk tab and add the client's web pages and recent news from your open tabs.",
+              "Paste the prompt below and export the answer as a PDF to read before the meeting."],
+             ["bulk", "web", "answer", "prompts"],
+             "Client one-pager · PDF",
+             "From my sources, write a one-page brief on [client]: what the business does and how it makes money, its main segments and markets, the strategic priorities management states, the main risks and challenges, and 5 key figures with the year and source for each. End with 5 questions I should ask at kick-off."),
+            ("Synthesise stakeholder interviews",
+             "Twelve interviews, a page of notes each, and the steering committee wants the themes.",
+             ["Add each set of interview notes or transcripts as its own source, labelled by role rather than name.",
+              "Paste the prompt below.",
+              "Click the citations to check each quote, then export the answer to Word."],
+             ["answer", "prompts"],
+             "Interview themes · Word",
+             "From the interview notes in my sources, identify the main themes. For each theme give: a one-line summary, how many interviews raise it, one or two short quotes with the source, and any interviews that disagree. Then list points raised by only one interviewee that may still matter. Do not name individuals; refer to them by role."),
+            ("Check market figures across reports",
+             "Three industry reports, three different market sizes.",
+             ["Add the reports and the relevant web pages to one notebook.",
+              "Paste the prompt below.",
+              "Use the table to decide which figure to put in the deck, and footnote its source."],
+             ["bulk", "answer", "prompts"],
+             "Market figures · table",
+             "From my sources, list every figure for [market size / growth rate / share] as a table: the figure, the year it refers to, the definition or scope used, and the source and page. Then explain why the figures differ, and say which definitions are comparable."),
+            ("Tear down the competition",
+             "You need to know how five competitors talk about their strategy.",
+             ["Import earnings call or conference videos from YouTube (public videos with captions) and the competitors' own pages.",
+              "Paste the prompt for a side-by-side comparison.",
+              "Export the table and keep the notebook for follow-up questions."],
+             ["youtube", "web", "answer"],
+             "Competitor table",
+             "Compare the companies in my sources as a table with one row per company and these columns: stated strategy, target customers, products or services, recent moves, and stated priorities for the next year. Cite the source for each cell, and leave a cell empty if my sources do not say."),
+            ("Answer an RFP with a compliance matrix",
+             "The RFP runs to 40 pages and the proposal is due Friday.",
+             ["Add the RFP, your past proposals and your case studies to a proposal notebook.",
+              "Paste the prompt below for a requirements matrix.",
+              "Write the proposal yourself, using the matrix as a checklist."],
+             ["answer", "prompts"],
+             "Requirements matrix · Word",
+             "From the RFP in my sources, list every requirement and deliverable as a table: requirement, section and page, whether it is mandatory, and which of our past proposals or case studies (if any) shows relevant experience. Then list the evaluation criteria and any deadlines or format rules."),
+            ("Build the deck, then edit it properly",
+             "Studio makes a good first deck, but every slide is a flat image.",
+             ["Generate a slide deck in Studio, with a style from the slide prompts.",
+              "Open it in the slide editor: fix the text, add the client's logo and your own figures.",
+              "Download PowerPoint and move it into your firm's template.",
+              "Click Blog in the ribbon to turn the deck into a written leave-behind report."],
+             ["studio", "slides", "prompts", "blog"],
+             "Slide deck · PowerPoint"),
+            ("Write the weekly status update",
+             "Every Friday you rebuild the same update from the shared tracker.",
+             ["Add the workstream tracker and meeting notes from Google Drive as sources.",
+              "Refresh the Drive sources that have changed since last week.",
+              "Paste the prompt and export the update to Word."],
+             ["drive", "answer", "prompts"],
+             "Status update · Word",
+             "Using my sources, write this week's status update for [engagement]: progress by workstream, decisions needed from the client, risks and issues with an owner for each, and next week's priorities. Keep it under one page and cite the source for each point."),
+            ("Check your AI desk research",
+             "You did early research in ChatGPT or Perplexity and are not sure what holds up.",
+             ["Open the conversation and click Import.",
+              "The chat lands in your notebook next to the reports.",
+              "Ask which claims in the chat your reports support, contradict or do not mention."],
+             ["chats"]),
+            ("Collect evidence as you read",
+             "Useful quotes and posts turn up between meetings and get lost.",
+             ["Highlight a passage on any page and send it to the engagement notebook from the right-click menu.",
+              "Import LinkedIn posts or X threads from industry voices as sources.",
+              "Ask for the strongest evidence for and against your hypothesis, with sources."],
+             ["highlights", "x"]),
+            ("One notebook per engagement and workstream",
+             "Clients, workstreams and proposals all blur together.",
+             ["Make a notebook per workstream and put them in a folder per client.",
+              "Tag notebooks by phase: proposal, diagnostic, delivery, closed.",
+              "Save your best prompts (interview themes, client one-pager) and insert them with / in any notebook."],
+             ["hub", "prompts"]),
+        ],
+        "workflow_heading": "From kick-off to the final deck",
+        "workflow": [
+            ("Collect", "Client documents, reports, interviews, videos and web pages."),
+            ("Synthesise", "Themes, figures and comparisons, each one cited."),
+            ("Build", "Studio decks you can edit, then download as PowerPoint."),
+            ("Report", "Briefs, updates and leave-behinds as Word or PDF."),
+        ],
+        "note": {
+            "eyebrow": "Before you upload",
+            "heading": "Client data and confidentiality",
+            "paras": [
+                "Google says NotebookLM does not use your sources, questions or notebook content to train its AI models in normal use. On a personal Google account, feedback is the exception, and Google Workspace accounts get stricter terms. Read <a href=\"/blog/notebooklm-privacy\">what NotebookLM does with your data</a>.",
+                "Check your firm's AI policy and the client's contract or NDA before adding client material, use your firm's Workspace account where you have one, and anonymise interview notes. NotebookTools runs in your browser with your own Google sign-in; the <a href=\"/tools/edit-notebooklm-slides\">slide editor</a> reads decks on your computer and never uploads them.",
+            ],
+        },
+        "faq": [
+            ("Is NotebookLM useful for consultants?", "Yes, for the reading-heavy parts of the work: getting up to speed on a client, synthesising interviews, comparing reports and drafting briefs. It answers only from the sources you add and cites them, so you can check every point before it reaches a client."),
+            ("Can NotebookLM make a PowerPoint deck?", "Studio makes slide decks, but each slide is a flat image. The NotebookTools slide editor turns them into real text boxes and pictures you can edit, then downloads a PowerPoint file. It is free and runs in your browser."),
+            ("Can it analyse interview notes?", "Yes. Add each set of notes as a source and ask for themes with quotes and counts. Every quote links back to its source, so you can check it. Anonymise notes before you upload them."),
+            ("Is it safe to use with client data?", "Google says NotebookLM does not train its models on your notebook content in normal use, and Workspace accounts get stricter protections. Whether you may upload a client's data depends on your contract, NDA and firm policy, so check those first."),
+            ("How many reports can one notebook hold?", "Up to 50 sources per notebook on the standard plan, with higher limits on paid Google plans. Use one notebook per workstream, and the NotebookTools source meter shows when a notebook is filling up."),
+            ("Is NotebookTools free?", "Yes. Every import and the slide editor are free with no limits. Folders, tags, exports and saved prompts are free every day with limits; Pro removes the limits for a single $49 payment."),
+        ],
+    },
 }
 
 PAGE_LINKS = {
@@ -391,6 +612,8 @@ PAGE_LINKS = {
     "teachers": ("For teachers", "Exam papers and worksheets from your own material."),
     "researchers": ("For researchers", "Do a week of reading in an afternoon."),
     "creators": ("For content creators", "Research once, publish everywhere."),
+    "lawyers": ("For lawyers", "Case files, contracts and research, with citations."),
+    "consultants": ("For consultants", "From client research to the final deck."),
 }
 OTHER = {slug: [(o, *PAGE_LINKS[o]) for o in PAGE_LINKS if o != slug] for slug in PAGE_LINKS}
 
@@ -444,6 +667,19 @@ def page(p: dict) -> str:
     flow = "".join(
         f'<li><span class="uc-flow-n">{i}</span><b>{e(t)}</b><span>{e(d)}</span></li>' for i, (t, d) in enumerate(p["workflow"], 1)
     )
+    note = ""
+    if p.get("note"):
+        n = p["note"]
+        paras = "".join(f"<p>{x}</p>" for x in n["paras"])
+        note = f"""
+      <section class="uc-section uc-faq">
+        <div class="section-head center">
+          <p class="eyebrow">{e(n['eyebrow'])}</p>
+          <h2>{e(n['heading'])}</h2>
+        </div>
+        <div class="uc-faq-item">{paras}</div>
+      </section>
+"""
     faq = "".join(f"<details class=\"uc-faq-item\"><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p["faq"])
     ld = {
         "@context": "https://schema.org",
@@ -533,7 +769,7 @@ def page(p: dict) -> str:
         </div>
         <ol class="uc-flow">{flow}</ol>
       </section>
-
+{note}
       <section class="uc-section uc-faq">
         <div class="section-head center"><h2>Questions</h2></div>
         {faq}

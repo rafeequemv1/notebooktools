@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM API in 2026: Official Preview, notebooklm-py and CLI Tools</title>
+    <meta name="description" content="Yes: Google now has a Gemini Notebook API in Public Preview for personal accounts, plus an Enterprise API. How they compare with notebooklm-py and the nlm CLI.">
+    <meta name="keywords" content="notebooklm api, notebooklm-py, notebooklm cli, notebooklm python, gemini notebook api, notebooklm enterprise api">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/blog/notebooklm-api">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-api">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-api">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-api">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-api">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-api">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-api">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-api.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="NotebookLM API in 2026: Official Preview, notebooklm-py and CLI Tools">
+    <meta property="og:description" content="Yes: Google now has a Gemini Notebook API in Public Preview for personal accounts, plus an Enterprise API. How they compare with notebooklm-py and the nlm CLI.">
+    <meta property="og:url" content="https://www.notebooktools.com/blog/notebooklm-api">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-api.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM API in 2026: Official Preview, notebooklm-py and CLI Tools">
+    <meta name="twitter:description" content="Yes: Google now has a Gemini Notebook API in Public Preview for personal accounts, plus an Enterprise API. How they compare with notebooklm-py and the nlm CLI.">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-api.jpg">
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Is There a NotebookLM API? Official Options, notebooklm-py and CLI Tools (2026)",
+      "description": "Yes: Google now has a Gemini Notebook API in Public Preview for personal accounts, plus an Enterprise API. How they compare with notebooklm-py and the nlm CLI.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "NotebookTools"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotebookTools",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.notebooktools.com/assets/logo-mark.png"
+        }
+      },
+      "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-api.jpg",
+      "mainEntityOfPage": "https://www.notebooktools.com/blog/notebooklm-api"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.notebooktools.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tutorials",
+          "item": "https://www.notebooktools.com/blog/category/tutorials"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "NotebookLM API guide",
+          "item": "https://www.notebooktools.com/blog/notebooklm-api"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there an official NotebookLM API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Google’s Gemini Notebook API is in early access Public Preview for personal Google accounts and is free during the preview. It can create, list and update notebooks and add sources. Organizations on Google Cloud have the separate NotebookLM Enterprise API, also in Preview."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the NotebookLM API answer questions or make Audio Overviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not the consumer Gemini Notebook API, yet. Google lists retrieving information and generating artifacts on its roadmap without dates. The Enterprise API documents creating Audio Overviews. Unofficial libraries such as notebooklm-py can do both today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is notebooklm-py official?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an open-source community project, not affiliated with Google. It uses undocumented endpoints from the NotebookLM website and your Google session cookies, so it can break without notice and may conflict with Google’s terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a NotebookLM CLI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not from Google. The community options are the notebooklm command from notebooklm-py and the nlm command from notebooklm-mcp-cli. Both sign in through your browser and use unofficial endpoints."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the API work with Google Workspace accounts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not during the preview. Workspace accounts get a permission error; Google lists Workspace support on its roadmap. Workspace organizations that need an API today should look at NotebookLM Enterprise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the API get around NotebookLM’s source limits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The API uses the same plan limits as the app, such as 50 sources per notebook and 100 notebooks on the free plan, and adds its own request rate limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a NotebookLM API key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The official API takes no API keys. It uses an OAuth 2.0 access token for your Google account and a Google Cloud project. Unofficial tools use your browser session instead."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="NotebookTools home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editors<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Slide editor</strong><small>Slide deck PDF to editable PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Infographic editor</strong><small>Fix text, move cards and icons, download PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Study guides, flashcards and revision podcasts</small></span></a>
+              <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
+              <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
+              <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>Lawyers</strong><small>Case files, contracts and legal research</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>Consultants</strong><small>Client research, interviews and decks</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/blog" aria-current="page">Blog</a>
+          <a href="/tools">Free tools</a>
+          <a href="/support">Support</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-api" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-api" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-api" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-api" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-api" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-ghost" href="/#pricing">Get Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-article-wrap">
+      <div class="blog-article-layout">
+        <div class="blog-article">
+      <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/category/tutorials">Tutorials</a>
+        <span aria-hidden="true">/</span>
+        <span>NotebookLM API guide</span>
+      </nav>
+
+      <article>
+        <header class="blog-article-header">
+          <span class="blog-card-tag">Tutorials</span>
+          <h1>Is there a NotebookLM API? Official options, notebooklm-py and CLI tools</h1>
+          <div class="blog-article-byline">
+            <span>Updated <time datetime="2026-12-17">December 17, 2026</time></span>
+            <span class="blog-article-dot">·</span>
+            <span>10 min read</span>
+          </div>
+        </header>
+
+        <figure class="blog-article-hero"><img src="/assets/blog/notebooklm-api.webp" alt="Is there a NotebookLM API? Official options, notebooklm-py and CLI tools" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
+
+        <div class="blog-article-body">
+          <div class="post-answer">
+            <p class="post-answer-label">Short answer</p>
+            <p><strong>Yes, but only a small one so far.</strong> In late 2026 Google opened the <strong>Gemini Notebook API</strong> (Gemini Notebook is NotebookLM&rsquo;s new name) as an early access Public Preview for <strong>personal Google accounts</strong>. It is free during the preview and it can create, list and update notebooks and add sources. It cannot yet ask questions or generate Audio Overviews, slide decks or other Studio outputs. Companies on Google Cloud have a separate <strong>NotebookLM Enterprise API</strong>, also in Preview. Community tools such as <strong>notebooklm-py</strong> and the <strong>nlm</strong> CLI cover far more, but they use undocumented endpoints and your Google session, so they can break and may not fit Google&rsquo;s terms.</p>
+          </div>
+
+          <h2 id="options">Every way to automate NotebookLM, compared</h2>
+          <p>There are now five realistic routes. Which one fits depends on your account type and on whether you need to <em>ask</em> notebooks things or only fill them with sources.</p>
+          <div class="post-table-wrap">
+            <table class="post-table">
+              <thead>
+                <tr><th></th><th>Gemini Notebook API</th><th>NotebookLM Enterprise API</th><th>notebooklm-py</th><th>nlm CLI / MCP</th><th>NotebookTools extension</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Made by</th><td>Google</td><td>Google Cloud</td><td>Community (open source)</td><td>Community (open source)</td><td>NotebookTools</td></tr>
+                <tr><th>Status</th><td>Public Preview</td><td>Preview</td><td>Unofficial</td><td>Unofficial</td><td>Chrome Web Store</td></tr>
+                <tr><th>Accounts</th><td>Personal Google accounts only</td><td>Licensed users in a Cloud project</td><td>Your own Google account</td><td>Your own Google account</td><td>Your own Google account</td></tr>
+                <tr><th>Sign-in</th><td>OAuth 2.0 token</td><td>Google Cloud credentials and IAM role</td><td>Browser login, saved cookies</td><td>Browser login, saved cookies</td><td>Your normal browser session</td></tr>
+                <tr><th>Create notebooks, add sources</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes (bulk import)</td></tr>
+                <tr><th>Ask questions</th><td>Not yet (on the roadmap)</td><td>Not in the pages we checked</td><td>Yes</td><td>Yes</td><td>Yes (prompt queue)</td></tr>
+                <tr><th>Studio outputs</th><td>Not yet (on the roadmap)</td><td>Audio Overviews</td><td>Generate and download</td><td>Generate and download</td><td>Browse, play, export</td></tr>
+                <tr><th>Can break when the web app changes</th><td>No</td><td>No</td><td>Yes</td><td>Yes</td><td>Can; we ship fixes</td></tr>
+                <tr><th>Cost</th><td>Free during preview</td><td>Enterprise licenses</td><td>Free</td><td>Free</td><td>Free; Pro $49 once</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="post-note">Checked against Google&rsquo;s developer and Cloud documentation and each project&rsquo;s README in December 2026. Preview APIs and unofficial tools change often; check the linked docs before you build on them.</p>
+
+          <!-- post-cta -->
+          <aside class="post-cta" aria-label="NotebookTools">
+            <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+            <div class="post-cta-text">
+              <p class="post-cta-title">Get more out of NotebookLM</p>
+              <p>NotebookTools is a free Chrome extension for NotebookLM (Gemini Notebook). Import YouTube, webpages and AI chats in one click, keep every notebook in one table, and save answers as clean PDF or Word files.</p>
+            </div>
+            <div class="post-cta-actions">
+              <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome, free</a>
+              <a class="post-cta-link" href="/features">See all features →</a>
+            </div>
+          </aside>
+          <!-- /post-cta -->
+
+          <h2 id="gemini-notebook-api">The official Gemini Notebook API (personal accounts)</h2>
+          <p>For years the honest answer to &ldquo;does NotebookLM have an API?&rdquo; was no, unless you worked for a company on Google Cloud. That changed in late 2026. Google now documents a <strong>Gemini Notebook API</strong> at developers.google.com/notebook, served from <code>notebook.googleapis.com</code>. Google calls it an <em>early access Public Preview</em>: it works, but it can change and has no support guarantees.</p>
+          <h3>What it can do today</h3>
+          <p>The v1 API has two resources, notebooks and sources:</p>
+          <div class="post-table-wrap">
+            <table class="post-table">
+              <thead>
+                <tr><th>Method</th><th>What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>notebooks.create, list, get, patch</th><td>Create a notebook, list yours, read one, rename it</td></tr>
+                <tr><th>notebooks.sources.create</th><td>Add a public web page, a YouTube video with captions, or plain text and Markdown</td></tr>
+                <tr><th>sources:upload</th><td>Upload a file such as a PDF, document, audio file or image (up to 200 MiB)</td></tr>
+                <tr><th>notebooks.sources.list, get</th><td>List a notebook&rsquo;s sources and check whether each has finished processing</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>That is the whole list. Google&rsquo;s roadmap page names what is missing: Workspace accounts, deleting notebooks and sources, adding Drive files, <strong>retrieving information from a notebook</strong> and <strong>generating artifacts</strong>. It gives no dates. So right now the official API is a way to <em>fill</em> notebooks automatically. You still open Gemini Notebook in the browser to chat or make an Audio Overview.</p>
+          <h3>Who can use it and what it needs</h3>
+          <ul>
+            <li><strong>A personal Google account.</strong> During the preview, Workspace accounts get a permission error.</li>
+            <li><strong>A Google Cloud project</strong> with the Gemini Notebook API enabled. Requests carry an OAuth 2.0 access token with the notebook scope; there are no API keys.</li>
+            <li><strong>One sign-in to Gemini Notebook first.</strong> Google&rsquo;s quickstart says the account must have opened the product once before the API can create notebooks.</li>
+            <li><strong>Your plan&rsquo;s limits still apply.</strong> The API uses the same per-plan caps as the app: 100 notebooks and 50 sources per notebook on the free plan, more on Google AI plans. Each source is still capped at 500,000 words. See <a href="/blog/notebooklm-source-limits">NotebookLM source limits</a> for the full table.</li>
+            <li><strong>Rate limits.</strong> Google lists 100 read and 100 write requests per minute per project, and 20 new sources per minute per user. Above that you get HTTP 429 and should retry with backoff.</li>
+          </ul>
+          <p>Google says the API is free to use during the Public Preview. It has not said what happens to pricing afterwards.</p>
+          <h3>The official MCP server</h3>
+          <p>The same preview includes a remote MCP server at <code>https://notebook.googleapis.com/mcp</code>. Google lists Claude Code and Cursor as clients, plus any MCP client that supports remote Streamable HTTP servers. Its eight tools mirror the API: create, get, list and update notebooks; create, upload, get and list sources. Uploads through MCP are limited to small files (4 MiB). Like the API, it adds and organizes sources but does not answer questions yet. Our <a href="/blog/notebooklm-mcp">NotebookLM MCP guide</a> covers the community MCP servers and their risks in more detail.</p>
+
+          <h2 id="enterprise-api">The NotebookLM Enterprise API (Google Cloud)</h2>
+          <p>Organizations that buy NotebookLM Enterprise through Google Cloud (the docs now sit under Gemini Enterprise; older links pointed to Agentspace) have a separate API. It is also marked Preview. The pages we checked cover:</p>
+          <ul>
+            <li><strong>Notebooks:</strong> create, get, list recently viewed, delete, and share with other users.</li>
+            <li><strong>Sources:</strong> add in batches (Google Docs and Slides, web pages, YouTube videos, raw text), upload a file, get and delete.</li>
+            <li><strong>Audio Overviews:</strong> a separate guide covers creating one for a notebook.</li>
+          </ul>
+          <p>To call it, you need a Google Cloud project, a NotebookLM Enterprise license assigned to your user, and the Cloud NotebookLM User IAM role. Requests go to the regional Discovery Engine endpoint and authenticate with a Google Cloud token. If your company already pays for Enterprise, this is the most complete official route. If it does not, it is not a practical way to get API access as an individual. Plan prices are in our <a href="/blog/notebooklm-pricing-plans">NotebookLM pricing guide</a>.</p>
+
+          <h2 id="notebooklm-py">notebooklm-py: the unofficial Python library and CLI</h2>
+          <p><strong>notebooklm-py</strong> (github.com/teng-lin/notebooklm-py, on PyPI as <code>notebooklm-py</code>, MIT licence) is the best-known community project. It describes itself as an <em>unofficial</em> Python API and CLI, not affiliated with Google. It talks to the same internal endpoints the Gemini Notebook website uses, so it can do almost everything the app can:</p>
+          <ul>
+            <li>Create, copy, rename and delete notebooks; add URLs, YouTube videos, files, Drive files and pasted text.</li>
+            <li>Ask questions and get cited answers, save answers as notes, run web and Drive research.</li>
+            <li>Generate Audio and Video Overviews, slide decks, infographics, quizzes, flashcards, reports, data tables and mind maps, and download them (MP3, MP4, PDF, PPTX, PNG, JSON, Markdown, CSV).</li>
+            <li>An MCP server, a local REST server and a skill for coding agents such as Claude Code and Codex.</li>
+          </ul>
+          <p>Its README gives this quick start for the command line (copied from the project; check the README for the current version before you run it):</p>
+          <pre style="overflow-x:auto;padding:14px 16px;border-radius:10px;background:#f4f5f7;font-size:14px;line-height:1.5"><code>uv tool install "notebooklm-py[browser]"
+notebooklm login
+notebooklm create "My Research"
+notebooklm use &lt;notebook_id&gt;
+notebooklm source add "./paper.pdf"
+notebooklm ask "What are the key themes?"</code></pre>
+          <p><code>notebooklm login</code> opens a browser so you sign in to Google, then the tool keeps your session cookies on disk. The library also supports importing cookies from a signed-in Chrome profile and a longer-lived &ldquo;master token&rdquo; for servers. In Python, it exposes an async <code>NotebookLMClient</code>; the README&rsquo;s Python API docs show the full set of calls.</p>
+          <p>Read its own warning before you rely on it. The README says it uses <strong>undocumented Google APIs that can change without notice</strong>, that heavy use may be throttled, and that it is best for prototypes, research and personal projects.</p>
+
+          <h2 id="nlm-cli">The nlm CLI and other community tools</h2>
+          <p><strong>notebooklm-mcp-cli</strong> (by jacob-bd, now at github.com/jacob-bd/gemini-notebook-mcp-cli) installs a command-line tool called <code>nlm</code> and an MCP server. It covers notebooks, sources, research, cited chat, sharing, and generating and downloading Studio formats. <code>nlm login</code> opens a browser, you sign in, and it extracts the cookies. Its disclaimer says it uses internal APIs that are undocumented, may change without notice, need cookies from your browser, and <strong>may not be aligned with Google&rsquo;s Terms of Service</strong>.</p>
+          <p>You will also find ports in other languages (a Go client, for example), browser-driving MCP servers, and paid hosted services that wrap these same techniques behind a REST endpoint. A hosted service adds a third party between you and your Google account, so read its privacy terms closely.</p>
+          <h3>The risks, in short</h3>
+          <ul>
+            <li><strong>Your Google session is the key.</strong> A saved cookie file or master token can reach more than NotebookLM. Keep it private, and use a separate Google account if you can.</li>
+            <li><strong>Breakage.</strong> When Google changes the web app, these tools stop working until someone updates them.</li>
+            <li><strong>Terms.</strong> Automated access outside official APIs may conflict with Google&rsquo;s Terms of Service. Do not use these on a work account without IT approval.</li>
+            <li><strong>Usage limits.</strong> Chat and Studio use counts against your plan&rsquo;s limits, which refresh every 5 hours up to a weekly cap. A script can use up a day&rsquo;s allowance quickly.</li>
+          </ul>
+          <p>Our <a href="/blog/notebooklm-privacy">NotebookLM privacy guide</a> covers what Google does with your sources either way.</p>
+
+          <h2 id="browser-automation">Do-it-yourself browser automation</h2>
+          <p>You can also write your own script with Playwright, Puppeteer or Selenium that opens Gemini Notebook in a logged-in browser and clicks through it. This is how some MCP servers work. It needs no reverse-engineered endpoints, but it is the most fragile option: a renamed button or a new layout breaks it, and it is slow because it waits for the page like a person would. The same terms and session risks apply. For most jobs, one of the routes above is less work.</p>
+
+          <h2 id="no-code">No-code automation with the NotebookTools extension</h2>
+          <p>Many people who search for a NotebookLM API want three things: add lots of sources at once, run the same set of prompts on every notebook, and get the results out. You can do all three from the browser, inside your normal Google sign-in, with the <a href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">NotebookTools Chrome extension</a>:</p>
+          <div class="post-table-wrap">
+            <table class="post-table">
+              <thead>
+                <tr><th>You want to</th><th>In the extension</th><th>Plan</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Add many sources</th><td><a href="/features/bulk-import">Bulk import</a>: all open tabs, the videos in a YouTube playlist, or every link on a page, in one run with the source limit tracked</td><td>Free</td></tr>
+                <tr><th>Run a list of prompts</th><td><a href="/features/prompt-queue">Prompt queue</a>: up to 25 prompts sent one after another, then all answers copied or downloaded as Markdown</td><td>Pro</td></tr>
+                <tr><th>Get answers out</th><td><a href="/features/chat-export">Chat export</a>: last answer to PDF, Word or Markdown; whole chat to Markdown, JSON, CSV, HTML or PDF; whole notebook as a ZIP</td><td>Pro</td></tr>
+                <tr><th>Get flashcards and quizzes out</th><td><a href="/features/flashcards-export">Flashcards export</a> to Anki, Quizlet, Kahoot, Moodle, CSV or Markdown</td><td>Free</td></tr>
+                <tr><th>Edit slide decks</th><td><a href="/tools/edit-notebooklm-slides">Slide editor</a>: slide deck PDF to editable PowerPoint, in your browser</td><td>Free web tool</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>This is not an API. You cannot call it from a server or a cron job. But it needs no Cloud project and no cookie files, and it works with Workspace accounts, which the official preview API does not yet support. Pro is $49 once, not a subscription.</p>
+
+          <h2 id="which">Which option should you use?</h2>
+          <ul>
+            <li><strong>You want to fill notebooks from a script, with a personal account:</strong> use the official Gemini Notebook API. It is the only consumer route Google supports.</li>
+            <li><strong>Your company has NotebookLM Enterprise:</strong> use the Enterprise API and ask IT for a license and the IAM role.</li>
+            <li><strong>You need to ask questions or generate Studio outputs from code today:</strong> notebooklm-py or nlm are the only options, with the risks above. Use a separate account and non-sensitive sources, pin a version, and expect breakage.</li>
+            <li><strong>You want Claude or another agent to use your notebooks:</strong> try Google&rsquo;s official MCP server for adding sources, and read our <a href="/blog/notebooklm-mcp">MCP guide</a> before using a community one.</li>
+            <li><strong>You do not write code:</strong> use the extension for bulk import, prompt queues and exports.</li>
+          </ul>
+
+          <h2 id="faq">FAQ</h2>
+          <h3>Is there an official NotebookLM API?</h3>
+          <p>Yes. Google&rsquo;s Gemini Notebook API is in early access Public Preview for personal Google accounts and is free during the preview. It can create, list and update notebooks and add sources. Organizations on Google Cloud have the separate NotebookLM Enterprise API, also in Preview.</p>
+          <h3>Can the NotebookLM API answer questions or make Audio Overviews?</h3>
+          <p>Not the consumer Gemini Notebook API, yet. Google lists retrieving information and generating artifacts on its roadmap without dates. The Enterprise API documents creating Audio Overviews. Unofficial libraries such as notebooklm-py can do both today.</p>
+          <h3>Is notebooklm-py official?</h3>
+          <p>No. It is an open-source community project, not affiliated with Google. It uses undocumented endpoints from the NotebookLM website and your Google session cookies, so it can break without notice and may conflict with Google&rsquo;s terms.</p>
+          <h3>Is there a NotebookLM CLI?</h3>
+          <p>Not from Google. The community options are the <code>notebooklm</code> command from notebooklm-py and the <code>nlm</code> command from notebooklm-mcp-cli. Both sign in through your browser and use unofficial endpoints.</p>
+          <h3>Does the API work with Google Workspace accounts?</h3>
+          <p>Not during the preview. Workspace accounts get a permission error; Google lists Workspace support on its roadmap. Workspace organizations that need an API today should look at NotebookLM Enterprise.</p>
+          <h3>Does the API get around NotebookLM&rsquo;s source limits?</h3>
+          <p>No. The API uses the same plan limits as the app, such as 50 sources per notebook and 100 notebooks on the free plan, and adds its own request rate limits.</p>
+          <h3>Is there a NotebookLM API key?</h3>
+          <p>No. The official API takes no API keys. It uses an OAuth 2.0 access token for your Google account and a Google Cloud project. Unofficial tools use your browser session instead.</p>
+        </div>
+
+        <footer class="blog-article-footer">
+          <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+            <img class="chrome-store-badge" src="../assets/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="248" height="60">
+          </a>
+          <p class="blog-article-footer-note">
+            More: <a href="/blog/notebooklm-mcp">NotebookLM MCP guide</a> ·
+            <a href="/blog/what-is-gemini-notebook">What is Gemini Notebook?</a> ·
+            <a href="/blog/notebooklm-chrome-extensions">NotebookLM Chrome extensions</a> ·
+            <a href="/blog/category/tutorials">Tutorials</a> ·
+            <a href="/support">Support</a> ·
+            <a href="/blog">All blog posts</a>
+          </p>
+        </footer>
+      </article>
+        </div>
+        <aside class="blog-cta-sidebar" aria-label="Install NotebookTools">
+          <div class="blog-cta-card">
+            <img class="blog-cta-logo" src="/assets/logo-wordmark-sm.png" alt="NotebookTools" width="140" height="20">
+            <h2>Import to NotebookLM in one click</h2>
+            <p>Free Chrome extension. Import YouTube, webpages, X posts, and highlights into your notebooks.</p>
+            <ul class="blog-cta-features">
+              <li>YouTube watch-page button</li>
+              <li>Right-click any highlight</li>
+              <li>Works with your Google sign-in</li>
+            </ul>
+            <a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer">
+              <img class="chrome-store-badge" src="/assets/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="54">
+            </a>
+            <p class="blog-cta-note">Free · No extra account</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="NotebookTools home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>The Chrome extension for NotebookLM. Import faster, organize every notebook, and get more from your research. Free to start, Pro for life.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">Features</a>
+            <a href="/students">For students</a>
+            <a href="/teachers">For teachers</a>
+            <a href="/researchers">For researchers</a>
+            <a href="/creators">For content creators</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#install">Install</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="/blog">Blog</a>
+            <a href="/blog/what-is-notebooklm">What is NotebookLM?</a>
+            <a href="/blog/best-notebooklm-prompts">NotebookLM prompts</a>
+            <a href="/notebooklm-slide-styles">Slide deck styles</a>
+            <a href="/blog/notebooklm-tutorial-beginners">Beginner tutorial</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Free tools</h2>
+            <a href="/tools/edit-notebooklm-slides">Edit NotebookLM slides (PPTX)</a>
+            <a href="/tools/split-pdf-for-notebooklm">Split PDF for NotebookLM</a>
+            <a href="/tools/merge-pdf">Merge PDFs</a>
+            <a href="/tools/pdf-to-text">PDF to text</a>
+            <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
+            <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
+            <a href="/tools">All 19 free tools →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="/terms">Terms of service</a>
+            <a href="/refunds">Refund policy</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>An independent tool for NotebookLM. Not affiliated with Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

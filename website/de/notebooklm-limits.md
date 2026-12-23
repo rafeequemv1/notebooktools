@@ -13,7 +13,7 @@ post-cta
 
 50 Quellen füllen, ohne jede einzeln hinzuzufügen
 
-NotebookTools importiert YouTube-Playlists, Webseiten und offene Tabs mit einem Klick in NotebookLM und stoppt am Limit des Notebooks. Importe sind kostenlos; Pro ($49, einmalig) ergänzt die Quellenverwaltung mit Duplikatsuche.
+NotebookTools importiert YouTube-Playlists, Webseiten und offene Tabs mit einem Klick in NotebookLM und stoppt am Limit des Notebooks. Importe sind kostenlos. Auch das Notebook-Dashboard ist kostenlos. Für Ordner, Chat-Export, gespeicherte Prompts, Snapshots sowie Blog- und Karussell-Ersteller gelten Gratis-Limits, die Pro ($49 einmalig, lebenslang) aufhebt.
 
 [Zu Chrome hinzufügen, kostenlos](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Quellen gesammelt verwalten →](https://www.notebooktools.com/features/manage-sources)
 
@@ -26,7 +26,7 @@ NotebookTools importiert YouTube-Playlists, Webseiten und offene Tabs mit einem 
 | Quellen pro Notebook | **50** | 100 | 300 | 500+ |
 | Notebooks | 100 | Mehr als im Gratisplan | 500 | Am meisten |
 | Größe pro Quelle | Bis zu 500.000 Wörter oder 200 MB in jedem Plan |  |  |  |
-| Chat- und Studio-Nutzung | Limits, die sich alle paar Stunden erneuern, bis zu einer wöchentlichen Obergrenze | Höher | Höher | Am höchsten |
+| Chat- und Studio-Nutzung | Limits, die sich alle 5 Stunden erneuern, bis zu einer wöchentlichen Obergrenze | Höher | Höher | Am höchsten |
 
 Google ändert diese Werte von Zeit zu Zeit. Die aktuellen Zahlen finden Sie auf der Planseite in Gemini Notebook. Was die einzelnen Pläne kosten, steht in unserem Überblick [NotebookLM Preise und Kosten](https://www.notebooktools.com/de/notebooklm-preise).
 
@@ -43,7 +43,7 @@ Enthält ein Notebook bereits die Höchstzahl an Quellen für Ihren Plan (50 im 
 3. **Teilen Sie das Projekt auf.** Verschieben Sie einen Teil des Materials in ein zweites Notebook mit engerem Thema. Im Gratisplan haben Sie 100 Notebooks.
 4. **Wechseln Sie den Plan.** Google AI Plus hebt das Limit auf 100 Quellen pro Notebook, Google AI Pro auf 300.
 
-Die kostenlose NotebookTools-Erweiterung zeigt in jedem Notebook einen Quellenzähler, damit Sie das Limit kommen sehen. Mit Pro findet die [Quellenverwaltung von NotebookTools](https://www.notebooktools.com/features/manage-sources) doppelte Quellen mit einem Klick.
+Die kostenlose NotebookTools-Erweiterung zeigt in jedem Notebook einen Quellenzähler, damit Sie das Limit kommen sehen. Die [Quellenverwaltung](https://www.notebooktools.com/features/manage-sources) findet außerdem kostenlos doppelte Quellen.
 
 ## Was als Quelle zählt (und was nicht)
 
@@ -60,7 +60,7 @@ Ein 300-seitiges PDF, als eine Datei hochgeladen, zählt als *eine* Quelle, sola
 
 ## Limits für Chat und Studio
 
-Neben der Zahl der Quellen gibt es Nutzungslimits. Seit September 2026 misst Google Chat-Anfragen und Studio-Ausgaben wie Audio-Zusammenfassungen, Video-Zusammenfassungen, Präsentationen, Mindmaps, Berichte, Lernleitfäden, Karteikarten und Quizze mit Limits, die sich alle paar Stunden erneuern, bis zu einer wöchentlichen Obergrenze. Eine feste Tageszahl gibt es nicht mehr.
+Neben der Zahl der Quellen gibt es Nutzungslimits. Seit September 2026 misst Google Chat-Anfragen und Studio-Ausgaben wie Audio-Zusammenfassungen, Video-Zusammenfassungen, Präsentationen, Mindmaps, Berichte, Lernleitfäden, Karteikarten und Quizze mit Limits, die sich alle 5 Stunden erneuern, bis zu einer wöchentlichen Obergrenze. Eine feste Tageszahl gibt es nicht mehr.
 
 Stoßen Sie an dieses Limit, warten Sie, bis es sich erneuert, oder verteilen Sie große Aufgaben über die Woche. Google AI Plus, Pro und Ultra bieten jeweils mehr Spielraum. Die Quellenlimits bleiben davon unberührt: Ein volles Notebook bleibt voll, auch wenn sich Ihr Nutzungslimit erneuert hat.
 
@@ -80,7 +80,7 @@ Die Verarbeitungszeit wächst mit der Größe der Quelle. Eine 90-minütige YouT
 - **Primärquellen zuerst.** Fachartikel, Transkripte und Standardwerke vor Zusammenfassungen von Material, das Sie schon haben.
 - **Monatlich aufräumen.** Löschen Sie veraltete Quellen, zu denen Sie keine Fragen mehr stellen.
 - **Bündeln statt vervielfachen.** Fassen Sie verwandte kurze Notizen in einem Dokument zusammen.
-- **Effizient importieren.** Mit [NotebookTools](https://www.notebooktools.com/) fügen Sie YouTube-Videos und Webseiten mit einem Klick hinzu. Siehe auch [die besten Wege, Inhalte zu importieren](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm) (Englisch).
+- **Effizient importieren.** Mit [NotebookTools](https://www.notebooktools.com/de/) fügen Sie YouTube-Videos und Webseiten mit einem Klick hinzu. Siehe auch [die besten Wege, Inhalte zu importieren](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm) (Englisch).
 
 ## Wann sich mehrere Notebooks lohnen
 

@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gemini 中的 NotebookLM：在 Gemini 应用和 Google 文档中使用笔记本（2026）</title>
+    <meta name="description" content="如何在 Gemini 应用和 Google 文档中使用 NotebookLM（Gemini Notebook）笔记本：把笔记本添加到对话或 Gem、@Gemini Notebook 关联应用、学习笔记本、谁可以使用以及限额。">
+    <meta name="keywords" content="gemini 中的 notebooklm, 将笔记本添加到 gemini, gemini notebook 关联应用, notebooklm google 文档, gemini 笔记本, gemini 学习笔记本, notebooklm in gemini">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-gemini-app">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-gemini-app.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Gemini 中的 NotebookLM：在 Gemini 应用和 Google 文档中使用笔记本（2026）">
+    <meta property="og:description" content="如何在 Gemini 应用和 Google 文档中使用 NotebookLM（Gemini Notebook）笔记本：把笔记本添加到对话或 Gem、@Gemini Notebook 关联应用、学习笔记本、谁可以使用以及限额。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/notebooklm-gemini-app">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-gemini-app.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gemini 中的 NotebookLM：在 Gemini 应用和 Google 文档中使用笔记本（2026）">
+    <meta name="twitter:description" content="如何在 Gemini 应用和 Google 文档中使用 NotebookLM（Gemini Notebook）笔记本：把笔记本添加到对话或 Gem、@Gemini Notebook 关联应用、学习笔记本、谁可以使用以及限额。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-gemini-app.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Gemini 中的 NotebookLM：如何在 Gemini 应用和 Google 文档中使用你的笔记本",
+          "description": "如何在 Gemini 应用和 Google 文档中使用 NotebookLM（Gemini Notebook）笔记本：把笔记本添加到对话或 Gem、@Gemini Notebook 关联应用、学习笔记本、谁可以使用以及限额。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-gemini-app.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh/blog/notebooklm-gemini-app",
+          "inLanguage": "zh-Hans"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教程",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Gemini 中的 NotebookLM",
+              "item": "https://www.notebooktools.com/zh/blog/notebooklm-gemini-app"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "可以在 Gemini 应用中使用 NotebookLM 笔记本吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以。NotebookLM（现称 Gemini Notebook）与 Gemini 应用同步。你的笔记本会出现在 Gemini 侧边菜单的“笔记本”下，你可以用 + 按钮把笔记本附加到对话，也可以输入 @Gemini Notebook 来管理它们。在其中一个应用里删除笔记本，另一个应用里也会删除。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何把笔记本添加到 Gemini 对话？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在 Gemini 对话中，点击提示框里的 +，打开你的笔记本并选择一个。之后 Gemini 会根据其中的来源回答；这在 Gem、Canvas 和 Deep Research 中同样适用。使用工作或学校账号时，管理员必须已开启 Gemini Notebook。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "什么是 Gemini Notebook 关联应用？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "它是 Gemini 中的一个关联应用，于 2026 年 10 月推出，让你用自然语言创建、编辑或删除笔记本，添加或移除来源，列出笔记本，以及跨笔记本提问。在对话中输入 @Gemini Notebook 即可使用。除欧洲经济区外，它默认开启；在欧洲经济区，需要在“设置 > 关联应用”中开启。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Gemini 能根据笔记本制作音频概览或演示文稿吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不能。音频概览和视频概览、演示文稿、信息图、思维导图、闪卡和测验等 Studio 内容，只能在 notebooklm.google.com 的 Gemini Notebook 中制作。请在那里打开同一个笔记本。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以在 Google 文档中使用 NotebookLM 笔记本吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以，需要符合条件的套餐。在 Google 文档中打开 Gemini，在侧边栏或提示栏中输入 @ 并选择笔记本。之后 Gemini 会根据其中的来源写作，并带有文内引用。支持的套餐：Business Standard 和 Plus、Enterprise Standard 和 Plus、Education Plus、Google AI Pro 和 Ultra，以及部分附加服务。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Gemini 中的学习笔记本是什么？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "学习笔记本是 Gemini 中专为学习打造的笔记本。点击“新建笔记本”，选择“学习”，说明你在学什么并上传资料。你会得到进度检查测验、简短课程和进度仪表盘。它们可在 gemini.google.com 上使用，并需要开启 Gemini 历史记录。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "为什么我共享的笔记本没有出现在 Gemini 中？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "来自 Gemini Notebook 的共享笔记本不会列在 Gemini 侧边菜单中，即使是你自己拥有的也一样。你仍然可以在 Gemini Notebook 中打开它们。另外，含有 Gemini 对话的笔记本是私密的，无法分享。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/zh/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">编辑器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>幻灯片编辑器</strong><small>将 PDF 幻灯片转为可编辑的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>信息图编辑器</strong><small>修改文字、移动卡片和图标、下载 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">适用人群<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学习指南、抽认卡和复习播客</small></span></a>
+              <a class="nav-menu-item" href="/zh/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教师</strong><small>教案、测验和课堂材料</small></span></a>
+              <a class="nav-menu-item" href="/zh/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人员</strong><small>文献综述与井然有序的来源管理</small></span></a>
+              <a class="nav-menu-item" href="/zh/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>内容创作者</strong><small>调研、脚本、帖子和轮播图</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律师</strong><small>案卷、合同与法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>咨询顾问</strong><small>客户调研、访谈与演示文稿</small></span></a>
+            </div>
+          </div>
+          <a href="/zh/#pricing">价格</a>
+          <a href="/zh/blog" aria-current="page">博客</a>
+          <a href="/zh/tools">免费工具</a>
+          <a href="/zh/support">支持</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ZH</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-gemini-app" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-gemini-app" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-gemini-app" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-gemini-app" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-gemini-app" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>添加到 Chrome — 免费</a>
+            <a class="button button-ghost" href="/zh/#pricing">获取 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="面包屑导航" class="blog-breadcrumb">
+<a href="/zh/blog">博客</a>
+<span aria-hidden="true">/</span>
+<a href="/zh/blog/category/tutorials">教程</a>
+<span aria-hidden="true">/</span>
+<span>Gemini 中的 NotebookLM</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">教程</span>
+<h1>Gemini 中的 NotebookLM：如何在 Gemini 应用和 Google 文档中使用你的笔记本</h1>
+<div class="blog-article-byline">
+<span>更新于 <time datetime="2026-12-17">2026 年 12 月 17 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>阅读约 11 分钟</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="Gemini 中的 NotebookLM：如何在 Gemini 应用和 Google 文档中使用你的笔记本" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-gemini-app.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">简短回答</p>
+<p><strong>可以，你能在 Gemini 应用和 Google 文档中使用你的 NotebookLM（Gemini Notebook）笔记本。</strong>在 Gemini 对话中，点击提示词框中的 <strong>+</strong> 并选择一个笔记本作为来源；或者输入 <strong>@Gemini Notebook</strong>，用自然语言创建、编辑和查询笔记本。笔记本也会显示在 Gemini 侧边菜单中，并与 Gemini Notebook 双向同步。在 Google 文档中，在 Gemini 面板里输入 <strong>@</strong> 并选择一个笔记本，草稿就会以其中的来源为依据，并带有文内引用。音频概览、演示文稿和信息图等 Studio 输出仍然只存在于 Gemini Notebook 本身。</p>
+</div>
+<p>
+            自从 NotebookLM 于 2026 年 7 月更名为 Gemini Notebook 后，你的笔记本会出现在三个地方：独立的 Gemini Notebook 应用（notebooklm.google.com）、Gemini 应用，以及 Google 文档中的 Gemini。本指南介绍后两者（每次发布的日期见我们的 <a href="/zh/blog/notebooklm-updates">NotebookLM 更新</a>日志）：每项集成的功能、谁可以使用、分步操作方法，以及什么时候直接打开笔记本更合适。如果你刚接触这款产品，请从<a href="/zh/blog/what-is-gemini-notebook">什么是 Gemini Notebook？</a>开始。至于该用哪个工具，请看 <a href="/zh/blog/notebooklm-vs-gemini">NotebookLM 与 Gemini 对比</a>。
+          </p>
+<h2 id="key-facts">要点</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>集成方式</th><th>在哪里找到</th><th>作用</th><th>谁可以使用</th></tr>
+</thead>
+<tbody>
+<tr><th>把笔记本用作来源</th><td>Gemini 应用，提示词框中的 <strong>+</strong></td><td>让对话、Gem、Canvas、Deep Research 或引导式学习以笔记本为依据</td><td>个人 Google 账号和所有 Google Workspace 客户；工作和学校账号需由管理员开启 Gemini Notebook</td></tr>
+<tr><th>Gemini 中的笔记本</th><td>Gemini 侧边菜单的<strong>笔记本</strong>下</td><td>创建笔记本，添加文件、链接、文本和对话，设置指令；与 Gemini Notebook 同步</td><td>Gemini 网页版和移动应用（逐步推出）；Gemini Mac 应用也支持笔记本</td></tr>
+<tr><th>Gemini Notebook 关联应用</th><td>在对话中输入 <strong>@Gemini Notebook</strong></td><td>创建、编辑或删除笔记本，添加或移除来源，列出笔记本，并跨笔记本提问</td><td>所有 Workspace 客户、Workspace Individual 和个人账号。默认开启，但欧洲经济区除外，需自行开启。Mac 应用中不提供</td></tr>
+<tr><th>学习笔记本</th><td>Gemini 侧边菜单，<strong>新建笔记本</strong> &gt; <strong>学习</strong>（Study and learn）</td><td>根据你的资料提供测验、短课程和进度仪表盘</td><td>个人账号，以及已开启 Gemini 和 Gemini Notebook 的各年龄段 Workspace 账号。仅限网页版，需开启 Gemini 历史记录</td></tr>
+<tr><th>Google 文档中的笔记本</th><td>文档中的 Gemini，输入 <strong>@</strong></td><td>让 Gemini 撰写的内容以笔记本的来源为依据，并带有文内引用</td><td>Business Standard/Plus、Enterprise Standard/Plus、Education Plus、Google AI Pro 和 Ultra，以及部分附加服务（AI Expanded Access、Google AI Pro for Education）</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>同步是双向的。</strong>重命名、来源和自定义指令会在应用之间同步。在任一应用中删除笔记本，两边都会删除。</li>
+<li><strong>Studio 仍在 Gemini Notebook 中。</strong>音频概览和视频概览、演示文稿、信息图以及其他 Studio 输出不能在 Gemini 应用中制作。</li>
+<li><strong>回答的依据不同。</strong>Gemini Notebook 根据你的来源回答；Gemini 应用还可能使用网络搜索和其他工具。</li>
+<li><strong>限额取决于你的套餐。</strong>无论在哪里打开，笔记本可容纳的来源数都相同，从免费版的 50 个到最高档套餐的 600 个。请看 <a href="/zh/blog/notebooklm-source-limits">NotebookLM 来源上限</a>。</li>
+</ul>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">让 NotebookLM 发挥更大作用</p>
+<p>NotebookTools 是一款适用于 NotebookLM（Gemini Notebook）的免费 Chrome 扩展。一键导入 YouTube、网页和 AI 对话，在一张表格中管理所有笔记本，并把回答保存为整洁的 PDF 或 Word 文件。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免费添加到 Chrome</a>
+<a class="post-cta-link" href="/zh/features">查看全部功能 →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="where">笔记本在 Gemini 应用中的位置</h2>
+<p>
+            打开 gemini.google.com 或 Gemini 移动应用，然后打开菜单。笔记本在侧边菜单中有自己的区域，与 Gem 和你的对话并列，顶部是<strong>新建笔记本</strong>，点击<strong>所有笔记本</strong>可查看完整列表。你在 Gemini Notebook 中创建的笔记本会自动出现在这里，在这里新建的笔记本也会出现在 Gemini Notebook 中。
+          </p>
+<p>
+            在 Gemini 中打开笔记本，你会进入一个对话，它记得笔记本的来源、自定义指令和之前的对话。本文全程使用的例子是一个名为“太阳能电站市场调研”的笔记本，其中有一份展望报告 PDF、一份成本报告、访谈笔记和一张价格表。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-app" style="min-width:0">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">Gemini</span><span class="nlm-spacer"></span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols" style="grid-template-columns:200px 1fr">
+<div class="nlm-panel">
+<div class="nlm-panel-head">菜单</div>
+<div class="nlm-panel-body" style="gap:4px">
+<span class="nlm-btn" style="justify-content:flex-start">✎ 新对话</span>
+<span class="nlm-label" style="margin:10px 0 2px">笔记本数量</span>
+<div class="nlm-source"><span class="nlm-sicon txt">+</span><span class="nlm-sname">新建笔记本</span></div>
+<div class="nlm-source" style="background:#d3e3fd;border-radius:10px;padding:0 6px"><span class="nlm-sicon book">☀</span><span class="nlm-sname"><b>太阳能电站市场调研</b></span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">B</span><span class="nlm-sname">生物学 101 课程</span></div>
+<div class="nlm-source"><span class="nlm-sicon txt">⋯</span><span class="nlm-sname">所有笔记本</span></div>
+<span class="nlm-label" style="margin:10px 0 2px">Gem</span>
+<div class="nlm-source"><span class="nlm-sicon web">G</span><span class="nlm-sname">市场分析师</span></div>
+<span class="nlm-label" style="margin:10px 0 2px">对话</span>
+<div class="nlm-source"><span class="nlm-sname">第三季度竞争对手扫描</span></div>
+<div class="nlm-source"><span class="nlm-sname">逆变器供应商名单</span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">太阳能电站市场调研</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">根据我的来源，明年哪些成本因素对公用事业规模的项目影响最大？</div>
+<div class="nlm-msg ai"><p>你的来源指出了三个因素：组件价格 <span class="nlm-cite">1</span>、并网延误 <span class="nlm-cite">2</span> 和融资成本 <span class="nlm-cite">3</span>。对安装商的访谈还补充说，熟练工人短缺是项目延期最常见的原因 <span class="nlm-cite">4</span>。</p><p>需要我把这些与网上的最新新闻进行对比吗？</p></div>
+<div class="nlm-input">问问 Gemini<span style="flex:1"></span><span class="nlm-count">+ 工具</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>示意图：在 Gemini 应用中打开的笔记本，侧边菜单中笔记本列在 Gem 和对话上方。这是简化图，不是截图；网页版和移动端的实际布局有所不同。</figcaption>
+</figure>
+<h2 id="add-as-source">如何把笔记本添加到 Gemini 对话</h2>
+<p>
+            这是把你的研究带入普通 Gemini 对话的最快方式。它也能与 Gemini 的工具配合使用：Deep Research 可以用网络来源扩充笔记本的内容，Canvas 可以把它变成草稿。
+          </p>
+<ol>
+<li><strong>打开新对话</strong>：在 gemini.google.com 或 Gemini 应用中。</li>
+<li><strong>点击提示词框中的 +。</strong>用来添加文件的菜单也会列出你的笔记本。（更名之前，它的标签是 NotebookLM。）</li>
+<li><strong>选择笔记本。</strong>它会像附加的文件一样，以标签块的形式显示在提示词上方。</li>
+<li><strong>提出问题</strong>，或选择 Deep Research、Canvas 等工具。Gemini 会依据笔记本的来源工作，也可能使用网络。</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:420px">
+<div class="nlm-panel-body">
+<div class="nlm-panel solo" style="width:230px;min-width:0;box-shadow:0 8px 24px -10px rgba(30,40,70,.4);border:1px solid #e3e3e3">
+<div class="nlm-panel-body" style="gap:2px;padding:8px">
+<div class="nlm-source"><span class="nlm-sicon txt">⇪</span><span class="nlm-sname">上传文件</span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">从云端硬盘添加</span></div>
+<div class="nlm-source" style="background:#e9eef6;border-radius:8px;padding:0 4px"><span class="nlm-sicon book">N</span><span class="nlm-sname"><b>笔记本数量</b></span><span>›</span></div>
+<div class="nlm-source" style="padding-left:30px;font-size:12.5px"><span class="nlm-sname">☀ 太阳能电站市场调研</span></div>
+<div class="nlm-source" style="padding-left:30px;font-size:12.5px"><span class="nlm-sname">📘 生物学 101 课程</span></div>
+</div>
+</div>
+<div class="nlm-chips"><span class="nlm-chip on">☀ 太阳能电站市场调研 ✕</span></div>
+<div class="nlm-input"><span class="nlm-round" style="width:30px;height:30px">+</span>总结一个 50 MW 项目的主要风险<span style="flex:1"></span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+<span class="nlm-ring" style="left:28px;top:283px;width:42px;height:44px"></span>
+<span class="nlm-pin" style="left:4px;top:272px">1</span>
+<span class="nlm-ring" style="left:19px;top:93px;width:224px;height:48px"></span>
+<span class="nlm-pin" style="left:230px;top:80px">2</span>
+<span class="nlm-pin" style="left:243px;top:233px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>点击 Gemini 提示词框中的 <strong>+</strong>。</li>
+<li><b>2</b>打开你的笔记本列表并选择一个。</li>
+<li><b>3</b>笔记本以标签块的形式附加。点击 ✕ 移除它，即可回到普通对话。</li>
+</ol>
+<figcaption>示意图：放大显示从 + 菜单把笔记本附加到 Gemini 对话。菜单标签已简化，可能因应用版本而异。</figcaption>
+</figure>
+<h3>把笔记本添加到 Gem</h3>
+<p>
+            Google 把“将笔记本添加到 Gem”列为在 Gemini 中使用笔记本的方式之一：打开 Gem 编辑器，在添加 Gem 知识文件的位置添加笔记本，然后保存。Google 没有公布这项操作的分步说明，因此标签可能略有不同。之后每次使用这个 Gem（例如“市场分析师”Gem），它都会根据该笔记本回答。由于笔记本会同步，你之后在 Gemini Notebook 中添加的来源也会同步到这个 Gem。
+          </p>
+<h2 id="connected-app">Gemini Notebook 关联应用：用提问的方式管理笔记本</h2>
+<p>
+            自 2026 年 10 月起，Gemini Notebook 也成为 Gemini 中的关联应用，就像 Gmail 或 Google 云端硬盘一样。在提示词开头输入 <strong>@Gemini Notebook</strong> 即可直接调用它，也可以直接提问，让 Gemini 判断何时需要用到该应用。
+          </p>
+<p>根据 Google 的公告，该应用可以：</p>
+<ul>
+<li>创建、编辑或删除笔记本；</li>
+<li>在笔记本中添加、更新或删除来源，包括当前对话的副本；</li>
+<li>列出你的笔记本以及每个笔记本中的来源；</li>
+<li>利用笔记本中的内容回答问题。</li>
+</ul>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:460px">
+<div class="nlm-panel-head">第三季度竞争对手扫描</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user"><b style="color:#0b57d0">@Gemini Notebook</b> 把这段对话的副本添加到我关于太阳能电站市场趋势的笔记本</div>
+<div class="nlm-msg ai"><p>完成。我已把这段对话作为来源添加到你的笔记本。</p></div>
+<div class="nlm-output" style="border:1px solid #e3e3e3;padding:10px 12px"><span class="nlm-ticon">☀</span><div><div class="nlm-otitle">太阳能电站市场调研</div><div class="nlm-ometa">Gemini Notebook · 6 个来源</div></div><span class="nlm-btn" style="margin-left:auto;height:30px">打开</span></div>
+<div class="nlm-suggest"><span>列出这个笔记本里的来源</span><span>我的笔记本里关于关税说了什么？</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-ring" style="left:60px;top:68px;width:143px;height:30px"></span>
+<span class="nlm-pin" style="left:42px;top:52px">1</span>
+<span class="nlm-pin" style="left:4px;top:170px">2</span>
+<span class="nlm-ring" style="left:355px;top:194px;width:82px;height:42px"></span>
+<span class="nlm-pin" style="left:426px;top:178px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>输入 <strong>@Gemini Notebook</strong>，直接调用关联应用。</li>
+<li><b>2</b>Gemini 会确认操作，并显示它改动的笔记本。</li>
+<li><b>3</b>在 Gemini Notebook 中打开该笔记本继续工作，例如制作音频概览。</li>
+</ol>
+<figcaption>示意图：用 Gemini Notebook 关联应用把 Gemini 对话保存到笔记本（放大显示）。</figcaption>
+</figure>
+<h3>开启或关闭关联应用</h3>
+<ol>
+<li>在 Gemini 应用中，打开<strong>设置</strong> &gt; <strong>关联应用</strong>。</li>
+<li>找到 <strong>Gemini Notebook</strong>，将它开启或关闭。在欧洲经济区，它默认关闭；你也可以在提示词中输入 @Gemini Notebook，再按屏幕上的步骤完成关联。</li>
+<li>使用工作或学校账号时，只有管理员为你所在的群组或组织单元同时开启了 Gemini 应用和 Gemini Notebook，才能使用这个应用。</li>
+</ol>
+<h3>笔记本的自定义指令</h3>
+<p>
+            每个笔记本都有一套自定义指令，由 Gemini 和 Gemini Notebook 共用。在 Gemini 中打开菜单，进入<strong>所有笔记本</strong>，点击笔记本旁边的<strong>更多</strong>，选择<strong>笔记本设置</strong>，写好指令后点击<strong>保存</strong>。受众、语气、单位等每次提示词都要重复说明的内容，都适合写在这里。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-dialog" style="width:400px">
+<h5>关联应用</h5>
+<p class="nlm-sub">允许 Gemini 使用你的应用来回答问题和执行操作</p>
+<div class="nlm-person"><span class="nlm-sicon book">N</span>Gemini Notebook<span class="nlm-role"><span class="nlm-toggle"></span></span></div>
+<div class="nlm-person"><span class="nlm-sicon doc">W</span>Google Workspace<span class="nlm-role"><span class="nlm-toggle"></span></span></div>
+<div class="nlm-person"><span class="nlm-sicon yt">▶</span>YouTube<span class="nlm-role"><span class="nlm-toggle off"></span></span></div>
+</div>
+<div class="nlm-dialog" style="width:420px">
+<h5>笔记本设置</h5>
+<p class="nlm-sub">太阳能电站市场调研</p>
+<div class="nlm-field"><span class="nlm-label">指令</span><div class="nlm-textarea">我正在为一位欧洲投资者准备市场进入备忘录。请使用欧元和 MW。数据要与来源中的写法完全一致；如果某个来源没有涉及某一点，请说明。</div></div>
+<div class="nlm-dialog-actions"><span class="nlm-btn">取消</span><span class="nlm-btn primary">保存</span></div>
+</div>
+</div>
+<figcaption>示意图：Gemini Notebook 的关联应用设置，以及笔记本的自定义指令。已简化；你列表中的其他应用会有所不同。</figcaption>
+</figure>
+<h2 id="study-notebooks">Gemini 中的学习笔记本</h2>
+<p>
+            学习笔记本是 Gemini 中的一种特殊笔记本，用来学习一门学科，而不是研究某个课题。创建方法：在 Gemini 侧边菜单中点击<strong>新建笔记本</strong>，选择<strong>学习</strong>（Study and learn）卡片，说明你在学什么，并上传课程资料。之后 Gemini 会提供：
+          </p>
+<ul>
+<li><strong>进度检查测验</strong>，找出你的强项和薄弱点，并确定学习起点；</li>
+<li><strong>简短课程</strong>，内置练习题，你随时可以提问；</li>
+<li><strong>进度仪表盘</strong>，把你的总目标拆分为多个小目标，将主题归入“强项”和“重点关注”，并建议接下来学什么。</li>
+</ul>
+<p>
+            学习笔记本可在 gemini.google.com 上使用，移动应用中不可用，并且需要开启 Gemini 历史记录。学习目标设定后无法更改，只能另建一个学习笔记本。自 2026 年 9 月起，只要管理员开启了 Gemini 和 Gemini Notebook，各年龄段的工作和学校账号都可以使用。闪卡、测验和音频概览的用法，请看<a href="/zh/blog/how-to-use-notebooklm-to-study">如何用 NotebookLM 学习</a>。
+          </p>
+<h2 id="google-docs">在 Google 文档中使用笔记本</h2>
+<p>
+            Google 文档中的 Gemini 可以把笔记本用作上下文，这样草稿就会以你已收集的研究资料为依据，并带有文内引用。
+          </p>
+<ol>
+<li>打开文档，然后打开 <strong>Gemini</strong>（侧边栏，或页面底部的提示栏）。</li>
+<li>输入 <strong>@</strong>，从列表中选择一个笔记本。</li>
+<li>写下你的要求，例如“根据这个笔记本起草市场概况部分”。</li>
+<li>检查引用，然后把文本插入文档并进行编辑。</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-rel" style="display:flex;gap:14px;align-items:flex-start;width:max-content">
+<div class="nlm-viewer" style="min-width:0;width:250px">
+<div class="nlm-viewer-head"><span class="nlm-sicon doc">D</span>文档<span class="nlm-spacer"></span><span class="nlm-btn" style="height:30px">分享</span></div>
+<div class="nlm-doc">
+<h6 style="font-size:18px">市场进入备忘录</h6>
+<div class="nlm-docmeta">草稿 · 战略团队</div>
+<span class="nlm-h">1. 市场概况</span>
+<span class="nlm-line dark" style="width:96%"></span><span class="nlm-line dark" style="width:88%"></span><span class="nlm-line dark" style="width:64%"></span>
+<span class="nlm-h">2. 成本驱动因素</span>
+<span class="nlm-line" style="width:92%"></span><span class="nlm-line" style="width:80%"></span><span class="nlm-line" style="width:86%"></span><span class="nlm-line" style="width:50%"></span>
+</div>
+</div>
+<div class="nlm-panel solo" style="width:300px;min-width:0">
+<div class="nlm-panel-head">Gemini</div>
+<div class="nlm-panel-body">
+<div class="nlm-msg ai" style="max-width:100%"><p>组件价格全年走低<span class="nlm-cite">1</span>，而并网排队成为项目延误的主要原因<span class="nlm-cite hl">2</span>。融资成本仍是最大的不确定因素<span class="nlm-cite">3</span>。</p></div>
+<div class="nlm-chips"><span class="nlm-btn tonal" style="height:30px">插入</span><span class="nlm-btn" style="height:30px">重试</span></div>
+<div class="nlm-panel solo" style="min-width:0;border:1px solid #e3e3e3;box-shadow:0 8px 24px -10px rgba(30,40,70,.4)">
+<div class="nlm-panel-body" style="gap:2px;padding:8px">
+<span class="nlm-label" style="margin:0 0 4px">笔记本数量</span>
+<div class="nlm-source" style="background:#e9eef6;border-radius:8px;padding:0 4px"><span class="nlm-sicon book">☀</span><span class="nlm-sname">太阳能电站市场调研</span></div>
+<div class="nlm-source" style="padding:0 4px"><span class="nlm-sicon doc">B</span><span class="nlm-sname">生物学 101 课程</span></div>
+</div>
+</div>
+<div class="nlm-input" style="padding-left:14px">太阳能<span style="flex:1"></span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+<span class="nlm-pin" style="left:251px;top:349px">1</span>
+<span class="nlm-ring" style="left:283px;top:236px;width:262px;height:48px"></span>
+<span class="nlm-pin" style="left:532px;top:222px">2</span>
+<span class="nlm-ring" style="left:274px;top:86px;width:282px;height:96px"></span>
+<span class="nlm-pin" style="left:542px;top:72px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>在文档的 Gemini 面板中输入 <strong>@</strong>。</li>
+<li><b>2</b>选择笔记本，让回答以其中的来源为依据。</li>
+<li><b>3</b>文内引用会指回笔记本中的来源；核对之后再插入文本。</li>
+</ol>
+<figcaption>示意图：一份 Google 文档，Gemini 侧边栏正在引用笔记本。图为简化绘制，文档中实际的工具栏和面板外观有所不同。</figcaption>
+</figure>
+<p>
+            此功能需要 Business Standard 或 Plus、Enterprise Standard 或 Plus、Education Plus、Google AI Pro 或 Ultra 套餐，或者 AI Expanded Access、Google AI Pro for Education 等附加服务。必须开启 Workspace 智能功能；工作账号则遵循管理员对“云端硬盘中的 Gemini”的设置。
+          </p>
+<h2 id="vs-direct">Gemini 应用与直接打开 Gemini Notebook 的区别</h2>
+<p>
+            两处的笔记本是同一个，但能用它做的事并不一样。Google 帮助页面列出了主要区别：
+          </p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th></th><th>Gemini 应用中的笔记本</th><th>Gemini Notebook (notebooklm.google.com)</th></tr>
+</thead>
+<tbody>
+<tr><th>对话回答</th><td>使用你的笔记本来源，也可能使用网页搜索和 Gemini 工具</td><td>以你的笔记本来源为依据，带编号的引用指向确切段落</td></tr>
+<tr><th>Studio 输出</th><td>不可用</td><td>音频概览和视频概览、演示文稿、信息图、思维导图、报告、闪卡、测验、漫画</td></tr>
+<tr><th>其他工具</th><td>Canvas、Deep Research、引导式学习、图片和视频工具、Gem</td><td>发现来源、笔记本内的 Deep Research、笔记</td></tr>
+<tr><th>把 Play 图书电子书用作来源</th><td>不支持</td><td>支持符合条件的电子书</td></tr>
+<tr><th>共享的笔记本</th><td>不显示在侧边菜单中，即使是你自己拥有的也一样</td><td>会列出，功能完整可用</td></tr>
+<tr><th>把 Gemini 对话用作来源</th><td>在这里添加和管理</td><td>显示为只读来源；不能在那里编辑或移除</td></tr>
+<tr><th>分享</th><td>通过 Gemini Notebook 分享</td><td>可分享给指定的人或通过链接分享；含有 Gemini 对话的笔记本保持私密</td></tr>
+<tr><th>最适合</th><td>把研究资料与网页内容结合、起草、快速提问、用语音或文字管理笔记本</td><td>可对照来源核实的回答、学习资料、Studio 的各类内容</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-app" style="min-width:0;width:780px;zoom:.71">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">太阳能电站市场调研</span><span class="nlm-spacer"></span><span class="nlm-btn">分享</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols">
+<div class="nlm-panel">
+<div class="nlm-panel-head">来源</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ 添加</span><span class="nlm-btn">发现</span></div>
+<div class="nlm-source"><span class="nlm-sname">选择所有来源</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">太阳能市场展望.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">大型电站成本报告</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">安装商访谈笔记</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon book">S</span><span class="nlm-sname">组件价格跟踪表</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt">✦</span><span class="nlm-sname">Gemini 对话 · 第三季度扫描</span><span class="nlm-check"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">对话</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">哪些竞争对手正在西班牙南部建设项目？</div>
+<div class="nlm-msg ai"><p>竞争对手扫描中提到了两家开发商<span class="nlm-cite hl">5</span>，展望报告则提到同一地区存在电网容量限制<span class="nlm-cite">1</span>。你的来源没有给出这两家的项目规模。</p></div>
+<div class="nlm-suggest"><span>对比各来源的成本估算</span><span>制作一份简报文档</span></div>
+<div class="nlm-input">提问…<span style="flex:1"></span><span class="nlm-count">5 个来源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>音频概览</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>视频概览</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>思维导图</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>报告</div>
+<div class="nlm-tile infographic"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 17v-3M12 17V9M16 17v-5"></path></svg></span>信息图</div>
+<div class="nlm-tile slides"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="4"></rect><path d="M12 17v3M8 20h8"></path></svg></span>演示文稿</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">简报文档：太阳能市场</div><div class="nlm-ometa">报告 · 1 小时前</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>示意图：直接在 Gemini Notebook 中打开同一个笔记本。从 Gemini 保存的对话显示为只读来源，Studio 面板只有这里才有。</figcaption>
+</figure>
+<p>
+            一个简单的工作方式：先在 Gemini 应用中收集资料和提问，那里的网页搜索和 Deep Research 可以找到新材料；当你需要可引用的回答，或需要<a href="/zh/blog/notebooklm-audio-overview">音频概览</a>、<a href="/zh/blog/notebooklm-slide-deck-guide">演示文稿</a>等 Studio 内容时，再切换到 Gemini Notebook。
+          </p>
+<h2 id="use-cases">使用场景</h2>
+<ul>
+<li><strong>学生：</strong>把课堂幻灯片和阅读材料放进 Gemini 的学习笔记本，用来做测验和上课；再用 Gemini Notebook 制作闪卡和音频概览。更多思路见我们的<a href="/zh/students">学生页面</a>。</li>
+<li><strong>教师：</strong>把单元笔记本附加到一个 Gem，让它按学校的格式起草练习单和课程大纲，这样每份草稿都不会超出你收集的课程内容。</li>
+<li><strong>研究人员：</strong>附上文献笔记本运行 Deep Research，查找较新的论文，然后添加有用的论文，并借助引用核对论断。参见<a href="/zh/researchers">研究人员页面</a>。</li>
+<li><strong>顾问和分析师：</strong>每个客户使用一个笔记本，跨项目提问“@Gemini Notebook，我的笔记本里关于定价说了什么？”，并在文档中以该笔记本为依据起草客户备忘录。参见<a href="/consultants">顾问页面</a>。</li>
+<li><strong>使用 Workspace 的团队：</strong>在文档的 Gemini 中引用项目笔记本，让提案引用的都是大家已经审阅过的文件。</li>
+</ul>
+<h2 id="prompts">在 Gemini 中使用笔记本的示例提示词</h2>
+<p>
+            请替换方括号中的文字。前三条使用关联应用；其余的需要用 <strong>+</strong> 或 <strong>@</strong> 附加笔记本。更多笔记本提示词见我们免费的 <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>。
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">创建</span>
+<h3 class="blog-prompt-card-title">从对话创建笔记本</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">Gemini Notebook 创建一个名为“[项目名称]”的笔记本，并把这个对话的副本作为来源添加进去。</p>
+<p class="blog-prompt-note">需要开启 Gemini 历史记录（保留活动记录）。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">整理</span>
+<h3 class="blog-prompt-card-title">检查笔记本的来源</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">Gemini Notebook 列出我关于[主题]的笔记本中的所有来源。标出看起来过时或重复的来源，但先不要删除任何内容。</p>
+<p class="blog-prompt-note">移除任何内容之前，先核对列表。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">搜索</span>
+<h3 class="blog-prompt-card-title">跨笔记本提问</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">Gemini Notebook 我的笔记本里关于[问题]说了什么？请注明每个观点出自哪个笔记本和哪个来源，如果它们之间有分歧，也请说明。</p>
+<p class="blog-prompt-note">会搜索你的所有笔记本。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">研究</span>
+<h3 class="blog-prompt-card-title">用网页内容补全空白</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">根据附加的笔记本，列出关于[主题]、我的来源没有回答的 5 个问题。然后针对每个问题搜索网页，给出我可以添加为来源的链接。请把来自我笔记本的内容和来自网页的内容清楚地分开。</p>
+<p class="blog-prompt-note">用 + 附加笔记本。与 Deep Research 搭配效果很好。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Gem</span>
+<h3 class="blog-prompt-card-title">以笔记本为依据的 Gem 指令</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">你是[项目]的[角色]。请优先根据附加的笔记本回答。如果笔记本没有涉及该问题，请先说明，再使用其他内容。回答控制在 200 字以内，并在结尾列出你使用的来源。</p>
+<p class="blog-prompt-note">粘贴到 Gem 的指令中，然后添加笔记本。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">文档</span>
+<h3 class="blog-prompt-card-title">在 Google 文档中起草一个章节</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">[笔记本名称] 为[受众]起草本文档的“[章节标题]”部分，约 250 字。只使用笔记本中的事实，所有数字都要与来源中的写法完全一致，并为每个论断注明引用。</p>
+<p class="blog-prompt-note">在文档的 Gemini 面板中输入 @，然后选择笔记本。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">学习</span>
+<h3 class="blog-prompt-card-title">设置学习笔记本</h3>
+</div>
+<button class="blog-prompt-copy" type="button">复制</button>
+</div>
+<p class="blog-prompt-text">我正在学习[课程或技能]，目标是[日期]的[考试或目标]。先根据我上传的资料做一个简短的进度检查测验，然后规划课程，优先安排我最薄弱的主题。</p>
+<p class="blog-prompt-note">在点击“新建笔记本 &gt; 学习”之后使用。</p>
+</article>
+</div>
+<h2 id="fixes">常见问题与解决办法</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>问题</th><th>可能原因</th><th>解决方法</th></tr>
+</thead>
+<tbody>
+<tr><td>+ 菜单中没有笔记本选项</td><td>工作或学校账号未开启 Gemini Notebook，或该功能尚未向你的账号推出</td><td>请管理员为你所在的群组开启 Gemini Notebook。</td></tr>
+<tr><td>Gemini Notebook 没有反应</td><td>关联应用处于关闭状态（欧洲经济区的默认设置），或者你在使用 Gemini Mac 应用</td><td>在“设置 &gt; 关联应用”中开启它，或改用网页版或移动应用。</td></tr>
+<tr><td>Gemini 中找不到共享的笔记本</td><td>共享的笔记本不会显示在 Gemini 侧边菜单中，即使是你自己拥有的也一样</td><td>在 Gemini Notebook 中打开它，或者向 Gemini 询问，它可以给出链接。</td></tr>
+<tr><td>无法分享笔记本</td><td>其中含有 Gemini 对话，因此保持私密</td><td>先在 Gemini 应用中移除这些对话，或把有用的内容复制到笔记或文本来源中。</td></tr>
+<tr><td>Gemini 中没有音频概览或演示文稿按钮</td><td>Studio 内容只存在于 Gemini Notebook 中</td><td>在 Gemini Notebook 中打开该笔记本，使用 Studio 面板。</td></tr>
+<tr><td>Google 文档中没有笔记本</td><td>你的套餐不包含此功能，或智能功能已关闭</td><td>查看上面列出的套餐，并开启 Workspace 智能功能。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="tips">技巧</h2>
+<ul>
+<li><strong>留意隐私设置。</strong>使用笔记本的 Gemini 对话遵循你的 Gemini 历史记录设置；关闭历史记录不会删除笔记本数据。参见我们的 <a href="/zh/blog/notebooklm-privacy">NotebookLM 隐私指南</a>。</li>
+<li><strong>也把其他 AI 工具的对话带进来。</strong>Google 的集成功能会保存 Gemini 对话。如果你的研究还分散在 ChatGPT、Claude 或 Perplexity 中，免费的 NotebookTools 扩展可以<a href="/zh/features/ai-chats">把这些对话发送到笔记本</a>，作为文本来源。</li>
+<li><strong>让众多笔记本便于查找。</strong>一旦 Gemini 和 Gemini Notebook 都在产生笔记本，列表很快就会变长。NotebookTools 的<a href="/zh/features/notebooks-hub">笔记本中心</a>为所有笔记本加上文件夹、标签和搜索。3 个文件夹和 5 个标签免费，Pro（一次性 $49）则两者都不限数量。</li>
+</ul>
+<h2 id="faq">常见问题</h2>
+<h3>可以在 Gemini 应用中使用 NotebookLM 笔记本吗？</h3>
+<p>可以。NotebookLM（现称 Gemini Notebook）与 Gemini 应用同步。你的笔记本会出现在 Gemini 侧边菜单的“笔记本”下，你可以用 + 按钮把笔记本附加到对话，也可以输入 @Gemini Notebook 来管理它们。在其中一个应用里删除笔记本，另一个应用里也会删除。</p>
+<h3>如何把笔记本添加到 Gemini 对话？</h3>
+<p>在 Gemini 对话中，点击提示框里的 +，打开你的笔记本并选择一个。之后 Gemini 会根据其中的来源回答；这在 Gem、Canvas 和 Deep Research 中同样适用。使用工作或学校账号时，管理员必须已开启 Gemini Notebook。</p>
+<h3>什么是 Gemini Notebook 关联应用？</h3>
+<p>它是 Gemini 中的一个关联应用，于 2026 年 10 月推出，让你用自然语言创建、编辑或删除笔记本，添加或移除来源，列出笔记本，以及跨笔记本提问。在对话中输入 @Gemini Notebook 即可使用。除欧洲经济区外，它默认开启；在欧洲经济区，需要在“设置 &gt; 关联应用”中开启。</p>
+<h3>Gemini 能根据笔记本制作音频概览或演示文稿吗？</h3>
+<p>不能。音频概览和视频概览、演示文稿、信息图、思维导图、闪卡和测验等 Studio 内容，只能在 notebooklm.google.com 的 Gemini Notebook 中制作。请在那里打开同一个笔记本。</p>
+<h3>可以在 Google 文档中使用 NotebookLM 笔记本吗？</h3>
+<p>可以，需要符合条件的套餐。在 Google 文档中打开 Gemini，在侧边栏或提示栏中输入 @ 并选择笔记本。之后 Gemini 会根据其中的来源写作，并带有文内引用。支持的套餐：Business Standard 和 Plus、Enterprise Standard 和 Plus、Education Plus、Google AI Pro 和 Ultra，以及部分附加服务。</p>
+<h3>Gemini 中的学习笔记本是什么？</h3>
+<p>学习笔记本是 Gemini 中专为学习打造的笔记本。点击“新建笔记本”，选择“学习”，说明你在学什么并上传资料。你会得到进度检查测验、简短课程和进度仪表盘。它们可在 gemini.google.com 上使用，并需要开启 Gemini 历史记录。</p>
+<h3>为什么我共享的笔记本没有出现在 Gemini 中？</h3>
+<p>来自 Gemini Notebook 的共享笔记本不会列在 Gemini 侧边菜单中，即使是你自己拥有的也一样。你仍然可以在 Gemini Notebook 中打开它们。另外，含有 Gemini 对话的笔记本是私密的，无法分享。</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            更多：<a href="/zh/blog/what-is-gemini-notebook">什么是 Gemini Notebook？</a> · <a href="/zh/blog/notebooklm-vs-gemini">NotebookLM 与 Gemini 对比</a> · <a href="/zh/blog/notebooklm-updates">NotebookLM 更新</a> · <a href="/zh/blog/how-to-use-notebooklm-to-study">用 NotebookLM 学习</a> · <a href="/zh/blog/category/tutorials">教程</a> · <a href="/zh/blog">全部博客文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安装 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一键导入 NotebookLM</h2>
+<p>免费 Chrome 扩展。把 YouTube、网页、X 帖子和划线摘录导入你的笔记本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 观看页按钮</li>
+<li>右键点击任意划线内容</li>
+<li>使用你的 Google 登录</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="在 Chrome Web Store 获取" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免费 · 无需额外账号</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>专为 NotebookLM 打造的 Chrome 扩展程序。更快导入，整理每个笔记本，让你的研究事半功倍。免费开始，Pro 终身可用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>产品</h2>
+            <a href="/zh/features">功能</a>
+            <a href="/zh/students">学生版</a>
+            <a href="/zh/teachers">教师版</a>
+            <a href="/zh/researchers">研究人员版</a>
+            <a href="/zh/creators">内容创作者版</a>
+            <a href="/zh/#how-it-works">使用方法</a>
+            <a href="/zh/#pricing">价格</a>
+            <a href="/zh/#install">安装</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>资源</h2>
+            <a href="/zh/blog">博客</a>
+            <a href="/zh/blog/what-is-notebooklm">什么是 NotebookLM？</a>
+            <a href="/zh/blog/best-notebooklm-prompts">NotebookLM 提示词</a>
+            <a href="/zh/notebooklm-slide-styles">幻灯片风格</a>
+            <a href="/zh/blog/notebooklm-tutorial-beginners">新手教程</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免费工具</h2>
+            <a href="/zh/edit-notebooklm-slides">编辑 NotebookLM 幻灯片 (PPTX)</a>
+            <a href="/zh/tools/split-pdf-for-notebooklm">为 NotebookLM 拆分 PDF</a>
+            <a href="/zh/tools/merge-pdf">合并 PDF</a>
+            <a href="/zh/tools/pdf-to-text">PDF 转文本</a>
+            <a href="/zh/tools/image-to-text-ocr">图片转文字 (OCR)</a>
+            <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>
+            <a href="/zh/tools">全部 13 款免费工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh/support">支持</a>
+            <a href="/zh/privacy">隐私政策</a>
+            <a href="/terms">服务条款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的独立工具，与 Google 无关联。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

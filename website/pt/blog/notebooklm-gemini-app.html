@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM no Gemini: use cadernos no app Gemini e no Docs (2026)</title>
+    <meta name="description" content="Como usar cadernos do NotebookLM (Gemini Notebook) no app Gemini e no Google Docs: anexar a um chat ou Gem, o app conectado @Gemini Notebook, cadernos de estudo e limites.">
+    <meta name="keywords" content="notebooklm no gemini, adicionar caderno ao gemini, gemini notebook app conectado, notebooklm google docs, cadernos no gemini, cadernos de estudo gemini">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/pt/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-gemini-app">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-gemini-app">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-gemini-app.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="NotebookLM no Gemini: use cadernos no app Gemini e no Docs (2026)">
+    <meta property="og:description" content="Como usar cadernos do NotebookLM (Gemini Notebook) no app Gemini e no Google Docs: anexar a um chat ou Gem, o app conectado @Gemini Notebook, cadernos de estudo e limites.">
+    <meta property="og:url" content="https://www.notebooktools.com/pt/blog/notebooklm-gemini-app">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-gemini-app.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM no Gemini: use cadernos no app Gemini e no Docs (2026)">
+    <meta name="twitter:description" content="Como usar cadernos do NotebookLM (Gemini Notebook) no app Gemini e no Google Docs: anexar a um chat ou Gem, o app conectado @Gemini Notebook, cadernos de estudo e limites.">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-gemini-app.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM no Gemini: como usar seus cadernos no app Gemini e no Google Docs",
+          "description": "Como usar cadernos do NotebookLM (Gemini Notebook) no app Gemini e no Google Docs: anexar a um chat ou Gem, o app conectado @Gemini Notebook, cadernos de estudo e limites.",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-gemini-app.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/pt/blog/notebooklm-gemini-app",
+          "inLanguage": "pt-BR"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Tutoriais",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM no Gemini",
+              "item": "https://www.notebooktools.com/pt/blog/notebooklm-gemini-app"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Posso usar cadernos do NotebookLM no app Gemini?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim. O NotebookLM, agora chamado Gemini Notebook, é sincronizado com o app Gemini. Seus cadernos aparecem no menu lateral do Gemini, em Cadernos, você pode anexar um a um chat com o botão + e pode gerenciá-los digitando @Gemini Notebook. Excluir um caderno em um app o exclui nos dois."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como adiciono um caderno a um chat do Gemini?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Em um chat do Gemini, clique em + na caixa de prompt, abra seus cadernos e escolha um. O Gemini passa a responder com base nas fontes dele; isso também funciona com Gems, Canvas e Deep Research. Em contas de trabalho ou escola, o administrador precisa ter ativado o Gemini Notebook."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O que é o app conectado Gemini Notebook?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "É um app conectado no Gemini, lançado em outubro de 2026, que permite criar, editar ou excluir cadernos, adicionar ou remover fontes, listar cadernos e fazer perguntas a vários deles em linguagem comum. Digite @Gemini Notebook em um chat para usá-lo. Ele vem ativado por padrão, exceto no Espaço Econômico Europeu, onde você o ativa em Configurações > Apps conectados."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O Gemini pode criar Resumos em Áudio ou apresentações de slides a partir de um caderno?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. Resultados do Studio, como Resumos em Áudio e em Vídeo, apresentações de slides, infográficos, mapas mentais, flashcards e testes, só são criados no Gemini Notebook, em notebooklm.google.com. Abra o mesmo caderno lá."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Posso usar um caderno do NotebookLM no Google Docs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim, em planos qualificados. Abra o Gemini no Google Docs, digite @ no painel lateral ou na barra de prompt e escolha um caderno. O Gemini então escreve com base nas fontes dele, com citações no texto. Planos: Business Standard e Plus, Enterprise Standard e Plus, Education Plus, Google AI Pro e Ultra e alguns complementos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O que são os cadernos de estudo no Gemini?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "São cadernos no Gemini feitos para aprender. Clique em Novo caderno, escolha Estudar e aprender, diga o que você está estudando e envie seus materiais. Você recebe testes de verificação de progresso, lições curtas e um painel de progresso. Eles funcionam em gemini.google.com com o histórico do Gemini ativado."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Por que meus cadernos compartilhados não aparecem no Gemini?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Os cadernos compartilhados do Gemini Notebook, mesmo os que são seus, não são listados no menu lateral do Gemini. Você ainda pode abri-los no Gemini Notebook. Além disso, um caderno que contém chats do Gemini é privado e não pode ser compartilhado."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/pt/" aria-label="Página inicial do NotebookTools">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
+          <a href="/pt/features">Recursos</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editores<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/pt/editar-slides-notebooklm"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Editor de slides</strong><small>Apresentação em PDF para PowerPoint editável</small></span></a>
+              <a class="nav-menu-item" href="/pt/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Editor de infográficos</strong><small>Corrija textos, mova cards e ícones, baixe em PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Para quem<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/pt/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Estudantes</strong><small>Guias de estudo, flashcards e podcasts de revisão</small></span></a>
+              <a class="nav-menu-item" href="/pt/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Professores</strong><small>Planos de aula, quizzes e materiais didáticos</small></span></a>
+              <a class="nav-menu-item" href="/pt/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Pesquisadores</strong><small>Revisões de literatura e fontes bem organizadas</small></span></a>
+              <a class="nav-menu-item" href="/pt/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Criadores de conteúdo</strong><small>Pesquisa, roteiros, posts e carrosséis</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>Advogados</strong><small>Processos, contratos e pesquisa jurídica</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>Consultores</strong><small>Pesquisa de clientes, entrevistas e apresentações</small></span></a>
+            </div>
+          </div>
+          <a href="/pt/#pricing">Preços</a>
+          <a href="/pt/blog" aria-current="page">Blog</a>
+          <a href="/pt/tools">Ferramentas</a>
+          <a href="/pt/support">Suporte</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>PT</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-gemini-app" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-gemini-app" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-gemini-app" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-gemini-app" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-gemini-app" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Adicionar ao Chrome — grátis</a>
+            <a class="button button-ghost" href="/pt/#pricing">Assinar Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Adicionar ao Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="Trilha de navegação" class="blog-breadcrumb">
+<a href="/pt/blog">Blog</a>
+<span aria-hidden="true">/</span>
+<a href="/pt/blog/category/tutorials">Tutoriais</a>
+<span aria-hidden="true">/</span>
+<span>NotebookLM no Gemini</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">Tutoriais</span>
+<h1>NotebookLM no Gemini: como usar seus cadernos no app Gemini e no Google Docs</h1>
+<div class="blog-article-byline">
+<span>Atualizado em <time datetime="2026-12-17">17 de dezembro de 2026</time></span>
+<span class="blog-article-dot">·</span>
+<span>11 min de leitura</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="NotebookLM no Gemini: como usar seus cadernos no app Gemini e no Google Docs" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-gemini-app.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">Resposta curta</p>
+<p><strong>Sim, você pode usar seus cadernos do NotebookLM (Gemini Notebook) dentro do app Gemini e do Google Docs.</strong> Em um chat do Gemini, clique em <strong>+</strong> na caixa de prompt e escolha um caderno para usá-lo como fonte, ou digite <strong>@Gemini Notebook</strong> para criar, editar e consultar cadernos pedindo em linguagem comum. Os cadernos também ficam no menu lateral do Gemini e são sincronizados nos dois sentidos com o Gemini Notebook. No Google Docs, digite <strong>@</strong> no painel do Gemini e escolha um caderno para que o rascunho se baseie nas fontes dele, com citações no texto. Resultados do Studio, como Resumos em Áudio, apresentações de slides e infográficos, continuam existindo apenas no próprio Gemini Notebook.</p>
+</div>
+<p>
+            Desde que o NotebookLM virou Gemini Notebook, em julho de 2026, seus cadernos aparecem em três lugares: o app independente Gemini Notebook em notebooklm.google.com, o app Gemini e o Gemini no Google Docs. Este guia trata dos dois últimos (a data de cada lançamento está no nosso registro de <a href="/pt/blog/notebooklm-updates">novidades do NotebookLM</a>): o que cada integração faz, quem tem acesso, como usar passo a passo e quando é melhor abrir o caderno diretamente. Se o produto é novo para você, comece por <a href="/pt/blog/what-is-gemini-notebook">O que é o Gemini Notebook?</a>. Para a questão geral de qual ferramenta usar, veja <a href="/pt/blog/notebooklm-vs-gemini">NotebookLM vs Gemini</a>.
+          </p>
+<h2 id="key-facts">Fatos principais</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>Integração</th><th>Onde encontrar</th><th>O que faz</th><th>Quem pode usar</th></tr>
+</thead>
+<tbody>
+<tr><th>Caderno como fonte</th><td>App Gemini, <strong>+</strong> na caixa de prompt</td><td>Baseia um chat, um Gem, o Canvas, o Deep Research ou o Aprendizado Guiado em um caderno</td><td>Contas pessoais do Google e todos os clientes do Google Workspace; em contas de trabalho e escola, o administrador precisa ativar o Gemini Notebook</td></tr>
+<tr><th>Cadernos no Gemini</th><td>Menu lateral do Gemini, em <strong>Cadernos</strong></td><td>Criar cadernos, adicionar arquivos, links, texto e chats, definir instruções; sincroniza com o Gemini Notebook</td><td>Gemini na web e no celular (liberação gradual); o app Gemini para Mac também aceita cadernos</td></tr>
+<tr><th>App conectado Gemini Notebook</th><td>Digite <strong>@Gemini Notebook</strong> em um chat</td><td>Criar, editar ou excluir cadernos, adicionar ou remover fontes, listar cadernos e fazer perguntas a vários deles</td><td>Todos os clientes do Workspace, Workspace Individual e contas pessoais. Ativado por padrão, exceto no Espaço Econômico Europeu, onde você mesmo o ativa. Não está no app para Mac</td></tr>
+<tr><th>Cadernos de estudo</th><td>Menu lateral do Gemini, <strong>Novo caderno</strong> &gt; <strong>Estudar e aprender</strong></td><td>Testes, lições curtas e um painel de progresso a partir dos seus materiais</td><td>Contas pessoais e contas do Workspace de todas as idades, quando o Gemini e o Gemini Notebook estão ativados. Só na web, exige o histórico do Gemini ativado</td></tr>
+<tr><th>Cadernos no Google Docs</th><td>Gemini no Docs, digite <strong>@</strong></td><td>Baseia o que o Gemini escreve nas fontes de um caderno, com citações no texto</td><td>Business Standard/Plus, Enterprise Standard/Plus, Education Plus, Google AI Pro e Ultra e alguns complementos (AI Expanded Access, Google AI Pro for Education)</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>A sincronização funciona nos dois sentidos.</strong> Renomeações, fontes e instruções personalizadas são sincronizadas entre os apps. Excluir um caderno em um dos apps o exclui nos dois.</li>
+<li><strong>O Studio continua no Gemini Notebook.</strong> Resumos em Áudio e em Vídeo, apresentações de slides, infográficos e outros resultados do Studio não são criados no app Gemini.</li>
+<li><strong>As respostas têm bases diferentes.</strong> O Gemini Notebook responde a partir das suas fontes; o app Gemini também pode usar a pesquisa na web e outras ferramentas.</li>
+<li><strong>Os limites seguem o seu plano.</strong> Um caderno comporta o mesmo número de fontes onde quer que você o abra, de 50 no plano gratuito até 600 nos planos mais altos. Veja <a href="/pt/blog/notebooklm-source-limits">limites de fontes do NotebookLM</a>.</li>
+</ul>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">Aproveite melhor o NotebookLM</p>
+<p>O NotebookTools é uma extensão gratuita do Chrome para o NotebookLM (Gemini Notebook). Importe YouTube, páginas da web e chats de IA com um clique, mantenha todos os cadernos em uma só tabela e salve as respostas em arquivos PDF ou Word bem formatados.</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>Adicionar ao Chrome, grátis</a>
+<a class="post-cta-link" href="/pt/features">Ver todos os recursos →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="where">Onde seus cadernos aparecem no app Gemini</h2>
+<p>
+            Abra gemini.google.com ou o app Gemini no celular e abra o menu. Os cadernos têm uma seção própria no menu lateral, ao lado dos Gems e dos seus chats, com <strong>Novo caderno</strong> no topo e <strong>Todos os cadernos</strong> para a lista completa. Os cadernos criados no Gemini Notebook aparecem ali automaticamente, e os que você começa ali aparecem no Gemini Notebook.
+          </p>
+<p>
+            Abra um caderno no Gemini e você terá um chat que lembra as fontes, as instruções personalizadas e as conversas anteriores dele. Nosso exemplo em todo o guia é um caderno chamado “Pesquisa de mercado: usinas solares”, com um PDF de perspectivas, um relatório de custos, anotações de entrevistas e uma planilha de preços.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-app" style="min-width:0">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">Gemini</span><span class="nlm-spacer"></span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols" style="grid-template-columns:200px 1fr">
+<div class="nlm-panel">
+<div class="nlm-panel-head">Menu</div>
+<div class="nlm-panel-body" style="gap:4px">
+<span class="nlm-btn" style="justify-content:flex-start">✎ Novo chat</span>
+<span class="nlm-label" style="margin:10px 0 2px">Cadernos</span>
+<div class="nlm-source"><span class="nlm-sicon txt">+</span><span class="nlm-sname">Novo caderno</span></div>
+<div class="nlm-source" style="background:#d3e3fd;border-radius:10px;padding:0 6px"><span class="nlm-sicon book">☀</span><span class="nlm-sname"><b>Pesquisa de mercado: usinas solares</b></span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">B</span><span class="nlm-sname">Curso de Biologia 101</span></div>
+<div class="nlm-source"><span class="nlm-sicon txt">⋯</span><span class="nlm-sname">Todos os cadernos</span></div>
+<span class="nlm-label" style="margin:10px 0 2px">Gems</span>
+<div class="nlm-source"><span class="nlm-sicon web">G</span><span class="nlm-sname">Analista de mercado</span></div>
+<span class="nlm-label" style="margin:10px 0 2px">Chats</span>
+<div class="nlm-source"><span class="nlm-sname">Análise de concorrentes do 3º trimestre</span></div>
+<div class="nlm-source"><span class="nlm-sname">Lista de fornecedores de inversores</span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Pesquisa de mercado: usinas solares</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">Segundo minhas fontes, quais fatores de custo vão pesar mais nos projetos de grande escala no próximo ano?</div>
+<div class="nlm-msg ai"><p>Suas fontes apontam três: preços dos módulos <span class="nlm-cite">1</span>, atrasos na conexão à rede <span class="nlm-cite">2</span> e custos de financiamento <span class="nlm-cite">3</span>. As entrevistas com instaladores acrescentam que a mão de obra qualificada é a causa mais comum de projetos atrasados <span class="nlm-cite">4</span>.</p><p>Quer que eu compare isso com notícias atuais da web?</p></div>
+<div class="nlm-input">Pergunte ao Gemini<span style="flex:1"></span><span class="nlm-count">+ Ferramentas</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Ilustração: um caderno aberto no app Gemini, com os cadernos listados no menu lateral acima dos Gems e dos chats. Desenho simplificado, não é uma captura de tela; o layout exato varia entre web e celular.</figcaption>
+</figure>
+<h2 id="add-as-source">Como adicionar um caderno a um chat do Gemini</h2>
+<p>
+            Esta é a forma mais rápida de levar sua pesquisa para um chat comum do Gemini. Ela também funciona com as ferramentas do Gemini: o Deep Research pode ampliar um caderno com fontes da web, e o Canvas pode transformá-lo em um rascunho.
+          </p>
+<ol>
+<li><strong>Abra um novo chat</strong> em gemini.google.com ou no app Gemini.</li>
+<li><strong>Clique em + na caixa de prompt.</strong> O menu que adiciona arquivos também lista seus cadernos. (Antes da mudança de nome, a opção se chamava NotebookLM.)</li>
+<li><strong>Escolha o caderno.</strong> Ele aparece como uma etiqueta acima do prompt, como um arquivo anexado.</li>
+<li><strong>Faça sua pergunta</strong> ou escolha uma ferramenta, como Deep Research ou Canvas. O Gemini trabalha com as fontes do caderno e também pode usar a web.</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:420px">
+<div class="nlm-panel-body">
+<div class="nlm-panel solo" style="width:230px;min-width:0;box-shadow:0 8px 24px -10px rgba(30,40,70,.4);border:1px solid #e3e3e3">
+<div class="nlm-panel-body" style="gap:2px;padding:8px">
+<div class="nlm-source"><span class="nlm-sicon txt">⇪</span><span class="nlm-sname">Enviar arquivos</span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">Adicionar do Drive</span></div>
+<div class="nlm-source" style="background:#e9eef6;border-radius:8px;padding:0 4px"><span class="nlm-sicon book">N</span><span class="nlm-sname"><b>Cadernos</b></span><span>›</span></div>
+<div class="nlm-source" style="padding-left:30px;font-size:12.5px"><span class="nlm-sname">☀ Pesquisa de mercado: usinas solares</span></div>
+<div class="nlm-source" style="padding-left:30px;font-size:12.5px"><span class="nlm-sname">📘 Curso de Biologia 101</span></div>
+</div>
+</div>
+<div class="nlm-chips"><span class="nlm-chip on">☀ Pesquisa de mercado: usinas solares ✕</span></div>
+<div class="nlm-input"><span class="nlm-round" style="width:30px;height:30px">+</span>Resuma os principais riscos de um projeto de 50 MW<span style="flex:1"></span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+<span class="nlm-ring" style="left:28px;top:283px;width:42px;height:44px"></span>
+<span class="nlm-pin" style="left:4px;top:272px">1</span>
+<span class="nlm-ring" style="left:19px;top:93px;width:224px;height:48px"></span>
+<span class="nlm-pin" style="left:230px;top:80px">2</span>
+<span class="nlm-pin" style="left:243px;top:233px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Clique em <strong>+</strong> na caixa de prompt do Gemini.</li>
+<li><b>2</b>Abra seus cadernos e escolha um.</li>
+<li><b>3</b>O caderno é anexado como uma etiqueta. Remova-o no ✕ para voltar a um chat comum.</li>
+</ol>
+<figcaption>Ilustração: um caderno sendo anexado a um chat do Gemini pelo menu +, ampliada. Os rótulos do menu estão simplificados e podem variar conforme a versão do app.</figcaption>
+</figure>
+<h3>Adicionar um caderno a um Gem</h3>
+<p>
+            O Google lista “adicionar um caderno a um Gem” como uma das formas de usar cadernos no Gemini: abra o editor de Gems, adicione o caderno no mesmo lugar dos arquivos de conhecimento do Gem e salve. O Google não publicou instruções passo a passo para isso, então os rótulos podem ser um pouco diferentes. O Gem passa a responder com base nesse caderno sempre que você o usa, por exemplo um Gem “Analista de mercado”. Como os cadernos são sincronizados, as fontes que você adicionar depois no Gemini Notebook também chegam ao Gem.
+          </p>
+<h2 id="connected-app">O app conectado Gemini Notebook: gerencie cadernos pedindo</h2>
+<p>
+            Desde outubro de 2026, o Gemini Notebook também é um app conectado (Connected App) no Gemini, como o Gmail ou o Google Drive. Digite <strong>@Gemini Notebook</strong> no início de um prompt para chamá-lo diretamente, ou simplesmente peça e deixe o Gemini decidir quando o app é relevante.
+          </p>
+<p>Segundo o anúncio do Google, o app pode:</p>
+<ul>
+<li>criar, editar ou excluir um caderno;</li>
+<li>adicionar, atualizar ou excluir fontes de um caderno, inclusive uma cópia do chat atual;</li>
+<li>listar seus cadernos e as fontes de cada um;</li>
+<li>responder a perguntas usando o que está nos seus cadernos.</li>
+</ul>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:460px">
+<div class="nlm-panel-head">Análise de concorrentes do 3º trimestre</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user"><b style="color:#0b57d0">@Gemini Notebook</b> adicione uma cópia deste chat ao meu caderno sobre tendências do mercado de usinas solares</div>
+<div class="nlm-msg ai"><p>Pronto. Adicionei esta conversa ao seu caderno como fonte.</p></div>
+<div class="nlm-output" style="border:1px solid #e3e3e3;padding:10px 12px"><span class="nlm-ticon">☀</span><div><div class="nlm-otitle">Pesquisa de mercado: usinas solares</div><div class="nlm-ometa">Gemini Notebook · 6 fontes</div></div><span class="nlm-btn" style="margin-left:auto;height:30px">Abrir</span></div>
+<div class="nlm-suggest"><span>Listar as fontes deste caderno</span><span>O que meus cadernos dizem sobre tarifas?</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-ring" style="left:60px;top:68px;width:143px;height:30px"></span>
+<span class="nlm-pin" style="left:42px;top:52px">1</span>
+<span class="nlm-pin" style="left:4px;top:170px">2</span>
+<span class="nlm-ring" style="left:355px;top:194px;width:82px;height:42px"></span>
+<span class="nlm-pin" style="left:426px;top:178px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Digite <strong>@Gemini Notebook</strong> para chamar o app conectado diretamente.</li>
+<li><b>2</b>O Gemini confirma a ação e mostra o caderno que alterou.</li>
+<li><b>3</b>Abra o caderno no Gemini Notebook para continuar trabalhando nele, por exemplo para criar um Resumo em Áudio.</li>
+</ol>
+<figcaption>Ilustração: um chat do Gemini sendo salvo em um caderno com o app conectado Gemini Notebook, ampliada.</figcaption>
+</figure>
+<h3>Ativar ou desativar o app conectado</h3>
+<ol>
+<li>No app Gemini, abra <strong>Configurações</strong> &gt; <strong>Apps conectados</strong>.</li>
+<li>Encontre <strong>Gemini Notebook</strong> e ative ou desative. No Espaço Econômico Europeu, ele começa desativado; você também pode conectá-lo digitando @Gemini Notebook em um prompt e seguindo os passos na tela.</li>
+<li>Em uma conta de trabalho ou escola, o app só fica disponível se o administrador tiver ativado o app Gemini e o Gemini Notebook para o seu grupo ou unidade organizacional.</li>
+</ol>
+<h3>Instruções personalizadas para um caderno</h3>
+<p>
+            Cada caderno tem um único conjunto de instruções personalizadas, compartilhado entre o Gemini e o Gemini Notebook. No Gemini, abra o menu, vá em <strong>Todos os cadernos</strong>, clique em <strong>Mais</strong> ao lado do caderno, escolha <strong>Configurações do caderno</strong>, escreva suas instruções e clique em <strong>Salvar</strong>. Use-as para público, tom, unidades e outras coisas que você repetiria em cada prompt.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-dialog" style="width:400px">
+<h5>Apps conectados</h5>
+<p class="nlm-sub">Permita que o Gemini use seus apps para responder e realizar ações</p>
+<div class="nlm-person"><span class="nlm-sicon book">N</span>Gemini Notebook<span class="nlm-role"><span class="nlm-toggle"></span></span></div>
+<div class="nlm-person"><span class="nlm-sicon doc">W</span>Google Workspace<span class="nlm-role"><span class="nlm-toggle"></span></span></div>
+<div class="nlm-person"><span class="nlm-sicon yt">▶</span>YouTube<span class="nlm-role"><span class="nlm-toggle off"></span></span></div>
+</div>
+<div class="nlm-dialog" style="width:420px">
+<h5>Configurações do caderno</h5>
+<p class="nlm-sub">Pesquisa de mercado: usinas solares</p>
+<div class="nlm-field"><span class="nlm-label">Instruções</span><div class="nlm-textarea">Estou preparando um memorando de entrada no mercado para um investidor europeu. Use euros e MW. Cite os valores exatamente como aparecem nas fontes e avise quando uma fonte não tratar de um ponto.</div></div>
+<div class="nlm-dialog-actions"><span class="nlm-btn">Cancelar</span><span class="nlm-btn primary">Salvar</span></div>
+</div>
+</div>
+<figcaption>Ilustração: a configuração de apps conectados para o Gemini Notebook e as instruções personalizadas de um caderno. Simplificada; os outros apps da sua lista serão diferentes.</figcaption>
+</figure>
+<h2 id="study-notebooks">Cadernos de estudo no Gemini</h2>
+<p>
+            Um caderno de estudo é um tipo especial de caderno no Gemini, feito para aprender uma matéria em vez de pesquisá-la. Para criar um, clique em <strong>Novo caderno</strong> no menu lateral do Gemini, selecione o bloco <strong>Estudar e aprender</strong>, diga o que você está estudando e envie seus materiais de aula. O Gemini então oferece:
+          </p>
+<ul>
+<li><strong>Testes de verificação de progresso</strong> que encontram seus pontos fortes e lacunas e definem um ponto de partida;</li>
+<li><strong>Lições curtas</strong> com perguntas práticas incluídas, nas quais você pode tirar dúvidas a qualquer momento;</li>
+<li><strong>Um painel de progresso</strong> que organiza sua meta em objetivos, separa os temas em “Pontos fortes” e “Áreas de foco” e sugere o que estudar em seguida.</li>
+</ul>
+<p>
+            Os cadernos de estudo funcionam em gemini.google.com, não no app para celular, e exigem o histórico do Gemini ativado. A meta de aprendizado não pode ser alterada depois; crie um novo caderno de estudo. Desde setembro de 2026, contas de trabalho e escola de todas as idades podem usá-los se o administrador tiver ativado o Gemini e o Gemini Notebook. Para flashcards, testes e Resumos em Áudio, veja <a href="/pt/blog/how-to-use-notebooklm-to-study">como usar o NotebookLM para estudar</a>.
+          </p>
+<h2 id="google-docs">Usar um caderno no Google Docs</h2>
+<p>
+            O Gemini no Google Docs pode usar um caderno como contexto, para que o rascunho se baseie em uma pesquisa que você já reuniu, com citações no texto.
+          </p>
+<ol>
+<li>Abra o documento e abra o <strong>Gemini</strong> (o painel lateral ou a barra de prompt na parte inferior da página).</li>
+<li>Digite <strong>@</strong> e escolha um caderno da lista.</li>
+<li>Escreva seu pedido, por exemplo: “Escreva um rascunho da seção de visão geral do mercado com base neste caderno”.</li>
+<li>Confira as citações, depois insira o texto no documento e edite-o.</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-rel" style="display:flex;gap:14px;align-items:flex-start;width:max-content">
+<div class="nlm-viewer" style="min-width:0;width:250px">
+<div class="nlm-viewer-head"><span class="nlm-sicon doc">D</span>Docs<span class="nlm-spacer"></span><span class="nlm-btn" style="height:30px">Compartilhar</span></div>
+<div class="nlm-doc">
+<h6 style="font-size:18px">Memorando de entrada no mercado</h6>
+<div class="nlm-docmeta">Rascunho · Equipe de estratégia</div>
+<span class="nlm-h">1. Visão geral do mercado</span>
+<span class="nlm-line dark" style="width:96%"></span><span class="nlm-line dark" style="width:88%"></span><span class="nlm-line dark" style="width:64%"></span>
+<span class="nlm-h">2. Fatores de custo</span>
+<span class="nlm-line" style="width:92%"></span><span class="nlm-line" style="width:80%"></span><span class="nlm-line" style="width:86%"></span><span class="nlm-line" style="width:50%"></span>
+</div>
+</div>
+<div class="nlm-panel solo" style="width:300px;min-width:0">
+<div class="nlm-panel-head">Gemini</div>
+<div class="nlm-panel-body">
+<div class="nlm-msg ai" style="max-width:100%"><p>Os preços dos módulos caíram ao longo do ano <span class="nlm-cite">1</span>, enquanto as filas de conexão à rede se tornaram a principal causa de atrasos <span class="nlm-cite hl">2</span>. Os custos de financiamento continuam sendo a maior incerteza <span class="nlm-cite">3</span>.</p></div>
+<div class="nlm-chips"><span class="nlm-btn tonal" style="height:30px">Inserir</span><span class="nlm-btn" style="height:30px">Tentar de novo</span></div>
+<div class="nlm-panel solo" style="min-width:0;border:1px solid #e3e3e3;box-shadow:0 8px 24px -10px rgba(30,40,70,.4)">
+<div class="nlm-panel-body" style="gap:2px;padding:8px">
+<span class="nlm-label" style="margin:0 0 4px">Cadernos</span>
+<div class="nlm-source" style="background:#e9eef6;border-radius:8px;padding:0 4px"><span class="nlm-sicon book">☀</span><span class="nlm-sname">Pesquisa de mercado: usinas solares</span></div>
+<div class="nlm-source" style="padding:0 4px"><span class="nlm-sicon doc">B</span><span class="nlm-sname">Curso de Biologia 101</span></div>
+</div>
+</div>
+<div class="nlm-input" style="padding-left:14px">Pesq<span style="flex:1"></span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+<span class="nlm-pin" style="left:251px;top:349px">1</span>
+<span class="nlm-ring" style="left:283px;top:236px;width:262px;height:48px"></span>
+<span class="nlm-pin" style="left:532px;top:222px">2</span>
+<span class="nlm-ring" style="left:274px;top:86px;width:282px;height:96px"></span>
+<span class="nlm-pin" style="left:542px;top:72px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>Digite <strong>@</strong> no painel do Gemini no Docs.</li>
+<li><b>2</b>Escolha o caderno para basear a resposta nas fontes dele.</li>
+<li><b>3</b>As citações no texto apontam para as fontes do caderno; insira o texto depois de conferi-lo.</li>
+</ol>
+<figcaption>Ilustração: um documento do Google Docs com o painel lateral do Gemini fazendo referência a um caderno. Desenho simplificado; a barra de ferramentas e o painel reais do Docs são diferentes.</figcaption>
+</figure>
+<p>
+            É preciso ter o Business Standard ou Plus, o Enterprise Standard ou Plus, o Education Plus, um plano Google AI Pro ou Ultra, ou um complemento como o AI Expanded Access ou o Google AI Pro for Education. Os recursos inteligentes do Workspace precisam estar ativados e, em contas de trabalho, vale a configuração do administrador para o Gemini no Drive.
+          </p>
+<h2 id="vs-direct">App Gemini ou abrir o Gemini Notebook diretamente</h2>
+<p>
+            O caderno é o mesmo objeto nos dois lugares, mas o que você pode fazer com ele não é. A página de ajuda do Google lista as principais diferenças:
+          </p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th></th><th>Caderno no app Gemini</th><th>Gemini Notebook (notebooklm.google.com)</th></tr>
+</thead>
+<tbody>
+<tr><th>Respostas no chat</th><td>Usam as fontes do seu caderno e também podem usar a pesquisa na web e as ferramentas do Gemini</td><td>Ancoradas nas fontes do seu caderno, com citações numeradas do trecho exato</td></tr>
+<tr><th>Resultados do Studio</th><td>Não disponível</td><td>Resumos em Áudio e em Vídeo, apresentações de slides, infográficos, mapas mentais, relatórios, flashcards, testes, HQs</td></tr>
+<tr><th>Outras ferramentas</th><td>Canvas, Deep Research, Aprendizado Guiado, ferramentas de imagem e vídeo, Gems</td><td>Descobrir fontes, Deep Research dentro do caderno, notas</td></tr>
+<tr><th>E-books do Play Livros como fontes</th><td>Não aceitos</td><td>Aceitos para e-books qualificados</td></tr>
+<tr><th>Cadernos compartilhados</th><td>Não aparecem no menu lateral, nem mesmo os que são seus</td><td>Aparecem na lista e são totalmente utilizáveis</td></tr>
+<tr><th>Chats do Gemini como fontes</th><td>Adicionados e gerenciados aqui</td><td>Aparecem como fontes somente leitura; não dá para editá-los nem removê-los ali</td></tr>
+<tr><th>Compartilhamento</th><td>Pelo Gemini Notebook</td><td>Compartilhe com pessoas ou por link; um caderno que contém chats do Gemini continua privado</td></tr>
+<tr><th>Ideal para</th><td>Combinar sua pesquisa com a web, escrever rascunhos, perguntas rápidas, gerenciar cadernos por voz ou texto</td><td>Respostas conferidas nas fontes, material de estudo, tudo o que vem do Studio</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-app" style="min-width:0;width:780px;zoom:.71">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">Pesquisa de mercado: usinas solares</span><span class="nlm-spacer"></span><span class="nlm-btn">Compartilhar</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols">
+<div class="nlm-panel">
+<div class="nlm-panel-head">Fontes</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ Adicionar</span><span class="nlm-btn">Descobrir</span></div>
+<div class="nlm-source"><span class="nlm-sname">Selecionar todas as fontes</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">Perspectivas do mercado solar.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Relatório de custos de grande escala</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">Anotações das entrevistas com instaladores</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon book">S</span><span class="nlm-sname">Acompanhamento de preços de painéis</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt">✦</span><span class="nlm-sname">Chat do Gemini · Análise do 3º tri</span><span class="nlm-check"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Chat</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">Quais concorrentes estão construindo no sul da Espanha?</div>
+<div class="nlm-msg ai"><p>Dois desenvolvedores são citados na análise de concorrentes <span class="nlm-cite hl">5</span>, e o relatório de perspectivas menciona limites de capacidade da rede na mesma região <span class="nlm-cite">1</span>. Suas fontes não informam o tamanho dos projetos de nenhum dos dois.</p></div>
+<div class="nlm-suggest"><span>Compare as estimativas de custo entre as fontes</span><span>Crie um documento informativo</span></div>
+<div class="nlm-input">Pergunte…<span style="flex:1"></span><span class="nlm-count">5 fontes</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>Resumo em Áudio</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>Resumo em Vídeo</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>Mapa mental</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>Relatórios</div>
+<div class="nlm-tile infographic"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 17v-3M12 17V9M16 17v-5"></path></svg></span>Infográfico</div>
+<div class="nlm-tile slides"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="4"></rect><path d="M12 17v3M8 20h8"></path></svg></span>Apresentação de slides</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">Documento informativo: mercado solar</div><div class="nlm-ometa">Relatório · há 1 h</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Ilustração: o mesmo caderno aberto diretamente no Gemini Notebook. O chat salvo do Gemini aparece como fonte somente leitura, e o painel Studio só existe aqui.</figcaption>
+</figure>
+<p>
+            Um jeito simples de trabalhar: reúna material e faça perguntas no app Gemini, onde a pesquisa na web e o Deep Research podem encontrar conteúdo novo, e passe para o Gemini Notebook quando precisar de respostas que possa citar ou de um resultado do Studio, como um <a href="/pt/blog/notebooklm-audio-overview">Resumo em Áudio</a> ou uma <a href="/pt/blog/notebooklm-slide-deck-guide">apresentação de slides</a>.
+          </p>
+<h2 id="use-cases">Casos de uso</h2>
+<ul>
+<li><strong>Estudantes:</strong> transforme slides de aula e leituras em um caderno de estudo no Gemini para ter testes e lições, e use o Gemini Notebook para flashcards e Resumos em Áudio. Mais ideias na nossa <a href="/pt/students">página para estudantes</a>.</li>
+<li><strong>Professores:</strong> anexe o caderno de uma unidade a um Gem que escreva rascunhos de folhas de exercícios e roteiros de aula no formato da sua escola, para que cada rascunho fique dentro do currículo que você reuniu.</li>
+<li><strong>Pesquisadores:</strong> rode o Deep Research com um caderno de literatura anexado para encontrar artigos mais recentes, depois adicione os úteis e verifique as afirmações com citações. Veja <a href="/pt/researchers">para pesquisadores</a>.</li>
+<li><strong>Consultores e analistas:</strong> mantenha um caderno por cliente, pergunte “@Gemini Notebook, o que meus cadernos dizem sobre preços?” para vários projetos e escreva o memorando do cliente no Docs com base naquele caderno. Veja <a href="/consultants">para consultores</a>.</li>
+<li><strong>Equipes no Workspace:</strong> faça referência ao caderno do projeto pelo Gemini no Docs para que uma proposta cite documentos que todos já revisaram.</li>
+</ul>
+<h2 id="prompts">Prompts de exemplo para cadernos no Gemini</h2>
+<p>
+            Troque as palavras entre colchetes. Os três primeiros usam o app conectado; os demais precisam de um caderno anexado com <strong>+</strong> ou <strong>@</strong>. Mais prompts para cadernos estão na nossa <a href="/pt/tools/notebooklm-prompts">biblioteca de prompts para o NotebookLM</a>, gratuita.
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Crie</span>
+<h3 class="blog-prompt-card-title">Começar um caderno a partir de um chat</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Gemini Notebook Crie um caderno chamado “[nome do projeto]” e adicione uma cópia deste chat a ele como fonte.</p>
+<p class="blog-prompt-note">Exige o histórico do Gemini (Manter atividade) ativado.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Organizar</span>
+<h3 class="blog-prompt-card-title">Auditar as fontes de um caderno</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Gemini Notebook Mostre uma lista de todas as fontes do meu caderno sobre [tema]. Marque as que parecem desatualizadas ou duplicadas, mas não exclua nada ainda.</p>
+<p class="blog-prompt-note">Confira a lista antes de remover qualquer coisa.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Buscar</span>
+<h3 class="blog-prompt-card-title">Perguntar a vários cadernos</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Gemini Notebook O que meus cadernos dizem sobre [pergunta]? Indique o caderno e a fonte de cada ponto e diga se há divergências entre eles.</p>
+<p class="blog-prompt-note">Pesquisa em todos os seus cadernos.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Pesquisa</span>
+<h3 class="blog-prompt-card-title">Preencher as lacunas com a web</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Usando o caderno anexado, liste as 5 perguntas sobre [tema] que minhas fontes não respondem. Depois, pesquise cada uma na web e me dê links que eu possa adicionar como fontes. Mantenha claramente separado o que vem do meu caderno e o que vem da web.</p>
+<p class="blog-prompt-note">Anexe o caderno com +. Funciona bem com o Deep Research.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Gem</span>
+<h3 class="blog-prompt-card-title">Instruções para um Gem baseado em caderno</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Você é [função] em [projeto]. Responda primeiro com base no caderno anexado. Se o caderno não tratar da pergunta, avise antes de usar qualquer outra coisa. Mantenha as respostas com menos de 200 palavras e termine com as fontes que você usou.</p>
+<p class="blog-prompt-note">Cole nas instruções do Gem e depois adicione o caderno.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Docs</span>
+<h3 class="blog-prompt-card-title">Escrever o rascunho de uma seção no Google Docs</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">[nome do caderno] Escreva um rascunho da seção “[título da seção]” deste documento em cerca de 250 palavras para [público]. Use apenas fatos do caderno, mantenha cada número exatamente como está nas fontes e cite a fonte de cada afirmação.</p>
+<p class="blog-prompt-note">Digite @ no painel do Gemini no Docs e escolha o caderno.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Estudo</span>
+<h3 class="blog-prompt-card-title">Configurar um caderno de estudo</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Estou estudando [curso ou habilidade] para [prova ou objetivo] em [data]. Comece com um teste curto de verificação de progresso sobre os materiais que enviei e depois planeje lições que foquem primeiro nos temas em que tenho mais dificuldade.</p>
+<p class="blog-prompt-note">Use depois de Novo caderno &gt; Estudar e aprender.</p>
+</article>
+</div>
+<h2 id="fixes">Problemas comuns e soluções</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>Problema</th><th>Causa provável</th><th>Solução</th></tr>
+</thead>
+<tbody>
+<tr><td>Sem opção de caderno no +</td><td>Conta de trabalho ou escola com o Gemini Notebook desativado, ou o recurso ainda não chegou à sua conta</td><td>Peça ao administrador para ativar o Gemini Notebook para o seu grupo.</td></tr>
+<tr><td>Gemini Notebook não faz nada</td><td>O app conectado está desativado (padrão no EEE) ou você está no app Gemini para Mac</td><td>Ative-o em Configurações &gt; Apps conectados ou use a web ou o app para celular.</td></tr>
+<tr><td>Um caderno compartilhado não aparece no Gemini</td><td>Cadernos compartilhados não aparecem no menu lateral do Gemini, nem mesmo os que são seus</td><td>Abra-o no Gemini Notebook ou pergunte ao Gemini sobre ele, que pode fornecer o link.</td></tr>
+<tr><td>Não consigo compartilhar um caderno</td><td>Ele contém chats do Gemini, o que o mantém privado</td><td>Remova os chats no app Gemini ou copie antes o conteúdo útil para uma nota ou fonte de texto.</td></tr>
+<tr><td>Sem botão de Resumo em Áudio ou apresentação de slides no Gemini</td><td>Os resultados do Studio só existem no Gemini Notebook</td><td>Abra o caderno no Gemini Notebook e use o painel Studio.</td></tr>
+<tr><td>Sem cadernos no Google Docs</td><td>Seu plano não inclui o recurso, ou os recursos inteligentes estão desativados</td><td>Confira os planos listados acima e ative os recursos inteligentes do Workspace.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="tips">Dicas</h2>
+<ul>
+<li><strong>Preste atenção às configurações de privacidade.</strong> Os chats do Gemini com um caderno seguem as configurações do seu histórico do Gemini; desativar o histórico não exclui os dados do caderno. Veja nosso <a href="/pt/blog/notebooklm-privacy">guia de privacidade do NotebookLM</a>.</li>
+<li><strong>Traga também chats de outras ferramentas de IA.</strong> A integração do Google salva chats do Gemini. Se a sua pesquisa também está no ChatGPT, no Claude ou no Perplexity, a extensão gratuita NotebookTools pode <a href="/pt/features/ai-chats">enviar esses chats para um caderno</a> como fontes de texto.</li>
+<li><strong>Mantenha muitos cadernos fáceis de achar.</strong> Quando os cadernos vêm do Gemini e do Gemini Notebook, a lista cresce rápido. A <a href="/pt/features/notebooks-hub">central de cadernos</a> do NotebookTools adiciona pastas, tags e busca em todos eles. 3 pastas e 5 tags são gratuitas, e o Pro (US$ 49, pagamento único) torna ambas ilimitadas.</li>
+</ul>
+<h2 id="faq">Perguntas frequentes</h2>
+<h3>Posso usar cadernos do NotebookLM no app Gemini?</h3>
+<p>Sim. O NotebookLM, agora chamado Gemini Notebook, é sincronizado com o app Gemini. Seus cadernos aparecem no menu lateral do Gemini, em Cadernos, você pode anexar um a um chat com o botão + e pode gerenciá-los digitando @Gemini Notebook. Excluir um caderno em um app o exclui nos dois.</p>
+<h3>Como adiciono um caderno a um chat do Gemini?</h3>
+<p>Em um chat do Gemini, clique em + na caixa de prompt, abra seus cadernos e escolha um. O Gemini passa a responder com base nas fontes dele; isso também funciona com Gems, Canvas e Deep Research. Em contas de trabalho ou escola, o administrador precisa ter ativado o Gemini Notebook.</p>
+<h3>O que é o app conectado Gemini Notebook?</h3>
+<p>É um app conectado no Gemini, lançado em outubro de 2026, que permite criar, editar ou excluir cadernos, adicionar ou remover fontes, listar cadernos e fazer perguntas a vários deles em linguagem comum. Digite @Gemini Notebook em um chat para usá-lo. Ele vem ativado por padrão, exceto no Espaço Econômico Europeu, onde você o ativa em Configurações &gt; Apps conectados.</p>
+<h3>O Gemini pode criar Resumos em Áudio ou apresentações de slides a partir de um caderno?</h3>
+<p>Não. Resultados do Studio, como Resumos em Áudio e em Vídeo, apresentações de slides, infográficos, mapas mentais, flashcards e testes, só são criados no Gemini Notebook, em notebooklm.google.com. Abra o mesmo caderno lá.</p>
+<h3>Posso usar um caderno do NotebookLM no Google Docs?</h3>
+<p>Sim, em planos qualificados. Abra o Gemini no Google Docs, digite @ no painel lateral ou na barra de prompt e escolha um caderno. O Gemini então escreve com base nas fontes dele, com citações no texto. Planos: Business Standard e Plus, Enterprise Standard e Plus, Education Plus, Google AI Pro e Ultra e alguns complementos.</p>
+<h3>O que são os cadernos de estudo no Gemini?</h3>
+<p>São cadernos no Gemini feitos para aprender. Clique em Novo caderno, escolha Estudar e aprender, diga o que você está estudando e envie seus materiais. Você recebe testes de verificação de progresso, lições curtas e um painel de progresso. Eles funcionam em gemini.google.com com o histórico do Gemini ativado.</p>
+<h3>Por que meus cadernos compartilhados não aparecem no Gemini?</h3>
+<p>Os cadernos compartilhados do Gemini Notebook, mesmo os que são seus, não são listados no menu lateral do Gemini. Você ainda pode abri-los no Gemini Notebook. Além disso, um caderno que contém chats do Gemini é privado e não pode ser compartilhado.</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponível na Chrome Web Store" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            Mais: <a href="/pt/blog/what-is-gemini-notebook">O que é o Gemini Notebook?</a> · <a href="/pt/blog/notebooklm-vs-gemini">NotebookLM vs Gemini</a> · <a href="/pt/blog/notebooklm-updates">Novidades do NotebookLM</a> · <a href="/pt/blog/how-to-use-notebooklm-to-study">Estudar com o NotebookLM</a> · <a href="/pt/blog/category/tutorials">Tutoriais</a> · <a href="/pt/blog">Todos os posts do blog</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="Instale o NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>Importe para o NotebookLM com um clique</h2>
+<p>Extensão gratuita para Chrome. Importe YouTube, páginas da web, posts do X e trechos destacados para seus cadernos.</p>
+<ul class="blog-cta-features">
+<li>Botão na página de vídeo do YouTube</li>
+<li>Clique com o botão direito em qualquer trecho destacado</li>
+<li>Funciona com o seu login do Google</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponível na Chrome Web Store" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">Grátis · Sem conta extra</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/pt/" aria-label="Página inicial do NotebookTools">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>A extensão do Chrome para o NotebookLM. Importe mais rápido, organize todos os seus cadernos e aproveite mais a sua pesquisa. Grátis para começar, Pro vitalício.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Adicionar ao Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Produto</h2>
+            <a href="/pt/features">Recursos</a>
+            <a href="/pt/students">Para estudantes</a>
+            <a href="/pt/teachers">Para professores</a>
+            <a href="/pt/researchers">Para pesquisadores</a>
+            <a href="/pt/creators">Para criadores de conteúdo</a>
+            <a href="/pt/#how-it-works">Como funciona</a>
+            <a href="/pt/#pricing">Preços</a>
+            <a href="/pt/#install">Instalar</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Recursos</h2>
+            <a href="/pt/blog">Blog</a>
+            <a href="/pt/blog/what-is-notebooklm">O que é o NotebookLM?</a>
+            <a href="/pt/blog/best-notebooklm-prompts">Prompts para NotebookLM</a>
+            <a href="/notebooklm-slide-styles">Estilos de apresentação</a>
+            <a href="/pt/blog/notebooklm-tutorial-beginners">Tutorial para iniciantes</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Ferramentas</h2>
+            <a href="/pt/editar-slides-notebooklm">Editar slides do NotebookLM (PPTX)</a>
+            <a href="/pt/tools/split-pdf-for-notebooklm">Dividir PDF para o NotebookLM</a>
+            <a href="/pt/tools/merge-pdf">Juntar PDFs</a>
+            <a href="/pt/tools/pdf-to-text">PDF para texto</a>
+            <a href="/pt/tools/image-to-text-ocr">Imagem para texto (OCR)</a>
+            <a href="/pt/tools/notebooklm-prompts">Biblioteca de prompts para NotebookLM</a>
+            <a href="/pt/tools">Todas as 13 ferramentas grátis →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Empresa</h2>
+            <a href="/pt/support">Suporte</a>
+            <a href="/pt/privacy">Política de privacidade</a>
+            <a href="/terms">Termos de serviço</a>
+            <a href="/refunds">Política de reembolso</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>Uma ferramenta independente para o NotebookLM. Sem afiliação com o Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/pt.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

@@ -46,7 +46,7 @@ NotebookLM keeps each Audio Overview inside the notebook that made it, so catchi
 
 Audio Overviews are made for listening on a walk or a commute, but finding last week's episode in one of 50 notebooks is slow. One player with every episode, and a saved position in each, turns them into a podcast feed for your own material. The Studio tab gives you the same overview for quizzes, reports and slide decks.
 
-**Pro.** Studio files and the podcast player are part of NotebookTools Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free.** Studio files and the podcast player are free with no limits. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 
@@ -66,4 +66,4 @@ Yes. It saves your position in each Audio Overview and resumes from there the ne
 
 ### Is the Audio Overview player free?
 
-The player and Studio files are part of NotebookTools Pro, a one-time $49 payment. Creating Audio Overviews in NotebookLM itself is free within Google's usage limits.
+Yes. The player and Studio files are free in NotebookTools. Creating Audio Overviews in NotebookLM itself is free within Google's usage limits.

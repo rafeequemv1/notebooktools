@@ -16,19 +16,19 @@ Google changes packaging and prices often, so treat dollar amounts as pointers a
 |  | Free | Google AI Plus | Google AI Pro | Google AI Ultra |
 |---|---|---|---|---|
 | Price | **$0** | Entry paid tier, price varies by country | $19.99 / month (US) | Top tier, see Google's plan page |
-| Notebooks | 100 | More than Free | 500 | Highest |
+| Notebooks | 100 | 200 | 500 | 500 |
 | Sources per notebook | 50 | 100 | 300 | 500+ |
 | Size of each source | Up to 500,000 words or 200 MB on every plan |  |  |  |
 | Chat and Studio (Audio Overviews, slides, quizzes…) | Included, with usage limits | Higher limits | Higher limits | Highest limits |
 | Best for | Students, solo researchers, writers | Light power users | Large literature reviews, heavy Studio use | Teams of one with huge projects |
 
-Since September 2026, Google measures chat and Studio use with limits that refresh every few hours, up to a weekly cap, instead of a fixed number per day. Paid plans get more. Business and school accounts get NotebookLM through Google Workspace instead (see below).
+Since September 2026, Google measures chat and Studio use with limits that refresh every 5 hours, up to a weekly cap, instead of a fixed number per day. Paid plans get more. Business and school accounts get NotebookLM through Google Workspace instead (see below).
 
 post-cta
 
 Make the free plan go further
 
-NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. Pro ($49 once) finds duplicate sources and cleans up notebooks in bulk.
+NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. It also finds duplicate sources. Pro ($49 once) cleans up notebooks in bulk.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Manage sources in bulk →](https://www.notebooktools.com/features/manage-sources)
 

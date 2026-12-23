@@ -13,7 +13,7 @@ post-cta
 
 Mehr aus NotebookLM holen, ohne mehr zu zahlen
 
-NotebookTools importiert YouTube-Playlists, Webseiten und offene Tabs mit einem Klick in NotebookLM. Importe sind kostenlos; Pro ($49, einmalig) ergänzt Quellenverwaltung und Notebook-Dashboard.
+NotebookTools importiert YouTube-Playlists, Webseiten und offene Tabs mit einem Klick in NotebookLM. Importe sind kostenlos. Auch das Notebook-Dashboard ist kostenlos. Für Ordner, Chat-Export, gespeicherte Prompts, Snapshots sowie Blog- und Karussell-Ersteller gelten Gratis-Limits, die Pro ($49 einmalig, lebenslang) aufhebt.
 
 [Zu Chrome hinzufügen, kostenlos](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Quellen gesammelt verwalten →](https://www.notebooktools.com/features/manage-sources)
 
@@ -32,7 +32,7 @@ Google ändert Pakete und Preise häufig. Verstehen Sie die Dollarbeträge desha
 | Chat und Studio (Audio-Zusammenfassungen, Präsentationen, Quizze …) | Enthalten, mit Nutzungslimits | Höhere Limits | Höhere Limits | Höchste Limits |
 | Geeignet für | Studierende, Einzelforschende, Autorinnen und Autoren | Alle, die gelegentlich mehr als 50 Quellen brauchen | Große Literaturrecherchen, intensive Studio-Nutzung | Einzelpersonen mit sehr großen Projekten |
 
-Seit September 2026 misst Google die Chat- und Studio-Nutzung mit Limits, die sich alle paar Stunden erneuern, bis zu einer wöchentlichen Obergrenze – statt mit einer festen Anzahl pro Tag. Bezahlpläne erhalten mehr. Unternehmen und Schulen bekommen NotebookLM stattdessen über Google Workspace (siehe unten).
+Seit September 2026 misst Google die Chat- und Studio-Nutzung mit Limits, die sich alle 5 Stunden erneuern, bis zu einer wöchentlichen Obergrenze – statt mit einer festen Anzahl pro Tag. Bezahlpläne erhalten mehr. Unternehmen und Schulen bekommen NotebookLM stattdessen über Google Workspace (siehe unten).
 
 ## Was kostet NotebookLM? Der Gratisplan
 
@@ -54,7 +54,7 @@ Ein Upgrade lohnt sich, wenn Sie in den meisten Wochen **mehr als 50 Quellen in 
 
 ## Gibt es einen Rabatt für Studierende?
 
-Studierende nutzen denselben Gratisplan wie alle anderen; ein privates Google-Konto genügt. Google hat in einigen Ländern zudem kostenlose oder vergünstigte Google AI Pro-Angebote für Studierende angeboten, die NotebookLM auf Pro-Limits anheben. Ob Sie aktuell berechtigt sind, sehen Sie auf Googles Seite für Studierende. Mehr dazu in unserem Leitfaden [NotebookLM für Studierende](https://www.notebooktools.com/students) (Englisch).
+Studierende nutzen denselben Gratisplan wie alle anderen; ein privates Google-Konto genügt. Google hat in einigen Ländern zudem kostenlose oder vergünstigte Google AI Pro-Angebote für Studierende angeboten, die NotebookLM auf Pro-Limits anheben. Ob Sie aktuell berechtigt sind, sehen Sie auf Googles Seite für Studierende. Mehr dazu in unserem Leitfaden [NotebookLM für Studierende](https://www.notebooktools.com/de/students) (Englisch).
 
 ## Preise für Workspace und Unternehmen
 
@@ -73,9 +73,9 @@ Viele nutzen NotebookLM kostenlos für die Arbeit mit Dokumenten und zahlen für
 
 ## NotebookTools kostet nichts extra
 
-[NotebookTools](https://www.notebooktools.com/features) ist eine kostenlose Chrome-Erweiterung für NotebookLM: Import mit einem Klick von YouTube, Webseiten, X-Posts und markiertem Text, dazu ein Quellenzähler in jedem Notebook. Sie nutzt Ihre bestehende Google-Anmeldung. Mit dem [Sammelimport von NotebookTools](https://www.notebooktools.com/features/bulk-import) fügen Sie eine Linkliste oder eine ganze YouTube-Playlist auf einmal hinzu. Zusammen mit dem Gratisplan von NotebookLM haben Sie eine Recherche-Umgebung ganz ohne Abo.
+[NotebookTools](https://www.notebooktools.com/de/features) ist eine kostenlose Chrome-Erweiterung für NotebookLM: Import mit einem Klick von YouTube, Webseiten, X-Posts und markiertem Text, dazu ein Quellenzähler in jedem Notebook. Sie nutzt Ihre bestehende Google-Anmeldung. Mit dem [Sammelimport von NotebookTools](https://www.notebooktools.com/features/bulk-import) fügen Sie eine Linkliste oder eine ganze YouTube-Playlist auf einmal hinzu. Zusammen mit dem Gratisplan von NotebookLM haben Sie eine Recherche-Umgebung ganz ohne Abo.
 
-Pro ist ein optionales, einmaliges Upgrade für $49 auf Lebenszeit. Es schaltet das Notebook-Dashboard, die Quellenverwaltung (Duplikatsuche, Drive-Aktualisierung), Studio-Dateien, Blog- und Karussell-Ersteller, Snapshots, die Prompt-Bibliothek mit /-Befehlen und den Chat-Export als PDF oder Word frei.
+Auch das Notebook-Dashboard ist kostenlos. Für Ordner, Chat-Export, gespeicherte Prompts, Snapshots sowie Blog- und Karussell-Ersteller gelten Gratis-Limits, die Pro ($49 einmalig, lebenslang) aufhebt.
 
 ## Welcher Plan passt zu Ihnen? In vier Schritten
 

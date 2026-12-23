@@ -25,7 +25,7 @@ In this guide "NotebookLM" and "Gemini Notebook" mean the same thing, and "Gemin
 | Feature | Gemini Notebook (NotebookLM) | Gemini app |
 |---|---|---|
 | Purpose | Source-grounded research notebook: answers from the material you add | General-purpose AI assistant: brainstorming, writing, coding, web search |
-| Sources | PDFs, URLs, YouTube, Drive files, audio, pasted text; 50 per notebook free, 300 on Google AI Pro | Files per conversation; no persistent source library per project |
+| Sources | PDFs, URLs, YouTube, Drive files, audio, pasted text; 50 per notebook free, 300 on Google AI Pro | Files per conversation; no persistent source library per project unless you attach a notebook |
 | Citations | Inline citations linking to the exact passage in your sources | Web citations in some modes; no passage-level citations to your files |
 | Outputs | Audio and Video Overviews, slide decks, mind maps, reports, flashcards, quizzes | Text, images, code, Deep Research reports, voice chat |
 | Pricing | Free (100 notebooks, 50 sources each); higher limits with Google AI Plus, Pro, Ultra | Free tier; top models with Google AI Pro ($19.99/month US) or Ultra |
@@ -33,11 +33,11 @@ In this guide "NotebookLM" and "Gemini Notebook" mean the same thing, and "Gemin
 
 post-cta
 
-Get more out of NotebookLM
+Edit your NotebookLM slides, free
 
-NotebookTools is a free Chrome extension for NotebookLM (Gemini Notebook). Import YouTube, webpages and AI chats in one click, keep every notebook in one table, and save answers as clean PDF or Word files.
+Open a NotebookLM slide deck PDF in our free editor, change any text, then download an editable PowerPoint. It runs in your browser and nothing is uploaded. The Chrome extension adds one-click import and a notebooks table.
 
-[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [See all features →](https://www.notebooktools.com/features)
+[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Open the free slide editor →](https://www.notebooktools.com/tools/edit-notebooklm-slides)
 
 /post-cta
 
@@ -51,7 +51,7 @@ The Gemini app is Google's general conversational AI. It drafts emails, explains
 
 NotebookLM's strength is persistent source management. Once you import a PDF or [YouTube video](https://www.notebooktools.com/blog/youtube-to-notebooklm), it stays in your notebook until you remove it. You can query across all sources at once, generate study guides, and produce Audio Overviews that synthesize the full collection. Tools like [NotebookTools](https://www.notebooktools.com/blog/what-is-notebooktools) make filling a notebook faster by importing from your browser in one click.
 
-The Gemini app does not keep a source library in the same way. You can upload files to a conversation or use web search for current events, but context does not persist as an organized research project. For ongoing work (a thesis, a case, a product launch) the notebook model is more natural.
+On its own, a Gemini chat does not keep a source library: files you upload stay in that conversation. Since 2026 you can attach a notebook to a Gemini chat or a Gem, and notebooks appear in the Gemini menu, so the two now share sources ([how the Gemini app and notebooks work together](https://www.notebooktools.com/blog/notebooklm-gemini-app)). For ongoing work (a thesis, a case, a product launch) the notebook is still where the organized source library lives.
 
 ## Citations and trust
 
@@ -85,7 +85,7 @@ Yes. Google renamed NotebookLM to Gemini Notebook in 2026. It is the same produc
 
 ### What is the difference between Gemini and NotebookLM?
 
-NotebookLM (Gemini Notebook) answers only from the sources you add and cites the exact passage for each claim. The Gemini app is a general assistant that uses its training and the web, with no persistent source library.
+NotebookLM (Gemini Notebook) answers only from the sources you add and cites the exact passage for each claim. The Gemini app is a general assistant that uses its training and the web, with no persistent source library of its own (you can attach a notebook to a chat).
 
 ### Which is better for studying, Gemini or NotebookLM?
 

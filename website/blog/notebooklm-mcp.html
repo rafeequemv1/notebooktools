@@ -11,29 +11,33 @@
     <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>NotebookLM MCP Server and API: What Works in 2026</title>
+    <title>NotebookLM MCP Server and API: Official Preview and Community Options (2026)</title>
     <meta
       name="description"
-      content="There is no official consumer NotebookLM API or MCP server. Google offers an API only for NotebookLM Enterprise; community MCP servers are unofficial and risky."
+      content="Google now has an official Gemini Notebook API and MCP server in Public Preview for personal accounts. What they can do, community MCP servers and their risks."
     >
     <meta name="keywords" content="notebooklm mcp, notebooklm mcp server, claude notebooklm, notebooklm api, gemini notebook api, notebooklm enterprise api">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.notebooktools.com/blog/notebooklm-mcp">
-    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-mcp.md">
     <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-mcp">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-mcp">
     <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-mcp">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-mcp.md">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="NotebookTools">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="NotebookLM MCP Server and API: What Works in 2026">
-    <meta property="og:description" content="The NotebookLM Enterprise API, unofficial community MCP servers for Claude, their risks, and a safer workflow.">
+    <meta property="og:title" content="NotebookLM MCP Server and API: Official Preview and Community Options (2026)">
+    <meta property="og:description" content="The official Gemini Notebook API and MCP server (Public Preview), the Enterprise API, unofficial community MCP servers for Claude, and their risks.">
     <meta property="og:url" content="https://www.notebooktools.com/blog/notebooklm-mcp">
     <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-mcp.jpg">
     <meta property="article:published_time" content="2026-11-19">
-    <meta property="article:modified_time" content="2026-11-19">
+    <meta property="article:modified_time" content="2026-12-17">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="NotebookLM MCP Server and API: What Works in 2026">
-    <meta name="twitter:description" content="The NotebookLM Enterprise API, unofficial community MCP servers for Claude, their risks, and a safer workflow.">
+    <meta name="twitter:title" content="NotebookLM MCP Server and API: Official Preview and Community Options (2026)">
+    <meta name="twitter:description" content="The official Gemini Notebook API and MCP server (Public Preview), the Enterprise API, unofficial community MCP servers for Claude, and their risks.">
     <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-mcp.jpg">
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,10 +51,10 @@
       "@graph": [
         {
           "@type": "BlogPosting",
-          "headline": "NotebookLM MCP Server and API: What Works in 2026",
-          "description": "How to connect Claude and other AI agents to NotebookLM: the NotebookLM Enterprise API, unofficial community MCP servers, their risks, and a safer workflow.",
+          "headline": "NotebookLM MCP Server and API: Official Preview and Community Options (2026)",
+          "description": "How to connect Claude and other AI agents to NotebookLM: Google's official Gemini Notebook API and MCP server (Public Preview), the Enterprise API, unofficial community MCP servers, their risks, and a safer workflow.",
           "datePublished": "2026-11-19",
-          "dateModified": "2026-11-19",
+          "dateModified": "2026-12-17",
           "author": {
             "@type": "Organization",
             "name": "NotebookTools"
@@ -103,7 +107,7 @@
               "name": "Does NotebookLM have an API?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Consumer NotebookLM (the free version and the one included with Google AI plans) has no public API. Google documents an API only for NotebookLM Enterprise, which runs in a Google Cloud project with licensed users."
+                "text": "Yes, since late 2026. Google's Gemini Notebook API is in early access Public Preview for personal Google accounts and is free during the preview. It can create, list and update notebooks and add sources, but cannot yet answer questions or generate Studio outputs. Organizations on Google Cloud have the separate NotebookLM Enterprise API."
               }
             },
             {
@@ -111,7 +115,7 @@
               "name": "Is there an official NotebookLM MCP server?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. We found no MCP server made by Google for NotebookLM. The NotebookLM MCP servers on GitHub are community projects that automate the website or reuse your Google session cookies."
+                "text": "Yes. Google runs a remote MCP server at notebook.googleapis.com/mcp as part of the same Public Preview, for personal accounts. Its tools create, read, list and update notebooks and add, upload, read and list sources. It does not answer questions about your sources yet. The other NotebookLM MCP servers on GitHub are unofficial community projects."
               }
             },
             {
@@ -119,7 +123,7 @@
               "name": "Can Claude use NotebookLM?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Not directly through an official connection. You can use an unofficial MCP server at your own risk, or export NotebookLM answers to PDF or Word and attach them to a Claude chat."
+                "text": "Partly. Claude Code and other MCP clients can connect to Google's official MCP server to create notebooks and add sources. To get answers from your notebooks into Claude, use an unofficial MCP server at your own risk, or export NotebookLM answers to PDF or Word and attach them to a Claude chat."
               }
             },
             {
@@ -127,7 +131,7 @@
               "name": "Are NotebookLM MCP servers safe?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "They carry real risks. They need access to your signed-in Google session, they can break whenever NotebookLM changes, and their own authors warn they may not fit Google's terms. Use a separate account and non-sensitive sources if you try one."
+                "text": "Google's official MCP server uses OAuth and Google's documented API, so it carries the usual preview risks only. Community servers carry real risks: they need access to your signed-in Google session, they can break whenever NotebookLM changes, and their own authors warn they may not fit Google's terms. Use a separate account and non-sensitive sources if you try one."
               }
             },
             {
@@ -135,7 +139,7 @@
               "name": "Does the Gemini Notebook rename change API access?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Gemini Notebook is the new name for NotebookLM. The consumer product still has no public API, and the Enterprise API is still the official route for organizations."
+                "text": "No. Gemini Notebook is the new name for NotebookLM. The new developer API and MCP server use the Gemini Notebook name, and the Enterprise API is still the route for organizations."
               }
             }
           ]
@@ -167,6 +171,8 @@
               <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
               <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
               <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>Lawyers</strong><small>Case files, contracts and legal research</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>Consultants</strong><small>Client research, interviews and decks</small></span></a>
             </div>
           </div>
           <a href="/#pricing">Pricing</a>
@@ -177,10 +183,10 @@
             <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>EN</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="nav-menu-panel nav-lang-panel">
               <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-mcp" hreflang="en" lang="en" aria-current="true"><span class="nav-menu-text"><strong>English</strong></span></a>
-              <a class="nav-menu-item nav-lang-item" href="/es/" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
-              <a class="nav-menu-item nav-lang-item" href="/pt/" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
-              <a class="nav-menu-item nav-lang-item" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
-              <a class="nav-menu-item nav-lang-item" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-mcp" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-mcp" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-mcp" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-mcp" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
               <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
               <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
               <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
@@ -222,9 +228,9 @@
           <span class="blog-card-tag">Tutorials</span>
           <h1>NotebookLM MCP server and API: what works in 2026</h1>
           <div class="blog-article-byline">
-            <span>Updated <time datetime="2026-11-19">November 19, 2026</time></span>
+            <span>Updated <time datetime="2026-12-17">December 17, 2026</time></span>
             <span class="blog-article-dot">·</span>
-            <span>8 min read</span>
+            <span>9 min read</span>
           </div>
         </header>
 
@@ -233,7 +239,7 @@
         <div class="blog-article-body">
           <div class="post-answer">
             <p class="post-answer-label">Short answer</p>
-            <p><strong>Consumer NotebookLM has no official public API and no official MCP server.</strong> Google documents an API only for <strong>NotebookLM Enterprise</strong>, which runs in a Google Cloud project with per-user licenses. The NotebookLM MCP servers you find on GitHub are <strong>unofficial community projects</strong> that drive your logged-in browser or reuse your Google session cookies, so they can break without notice and may not fit Google&rsquo;s terms.</p>
+            <p><strong>Yes, there is now an official one, but it is limited.</strong> In late 2026 Google opened the <strong>Gemini Notebook API</strong> and a remote <strong>MCP server</strong> (<code>notebook.googleapis.com/mcp</code>) as an early access Public Preview for <strong>personal Google accounts</strong>. They can create notebooks and add sources; they <strong>cannot yet answer questions</strong> about your sources or make Audio Overviews. Companies on Google Cloud have a separate <strong>NotebookLM Enterprise</strong> API. The other NotebookLM MCP servers on GitHub are <strong>unofficial community projects</strong> that drive your logged-in browser or reuse your Google session cookies, so they can break without notice and may not fit Google&rsquo;s terms.</p>
           </div>
 
           <!-- post-cta -->
@@ -241,7 +247,7 @@
             <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
             <div class="post-cta-text">
               <p class="post-cta-title">A safer way to move NotebookLM answers into Claude</p>
-              <p>Imports are free. Pro ($49 one-time, lifetime) unlocks the notebooks dashboard, source manager (duplicate scan, Drive refresh), Studio files, blog and carousel makers, snapshots, a prompt library with / commands, and chat export to PDF/Word.</p>
+              <p>Imports are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.</p>
             </div>
             <div class="post-cta-actions">
               <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome, free</a>
@@ -259,18 +265,18 @@
           </p>
 
           <h2 id="api-status">Is there a NotebookLM API?</h2>
-          <p>It depends on which NotebookLM you use.</p>
+          <p>Yes, and since late 2026 not only for companies. It depends on which NotebookLM you use.</p>
           <div class="post-table-wrap">
             <table class="post-table">
               <thead>
-                <tr><th></th><th>Consumer NotebookLM</th><th>NotebookLM Enterprise</th></tr>
+                <tr><th></th><th>Consumer NotebookLM (Gemini Notebook)</th><th>NotebookLM Enterprise</th></tr>
               </thead>
               <tbody>
-                <tr><th>Who it is for</th><td>Personal Google accounts and most Workspace accounts</td><td>Organizations on Google Cloud</td></tr>
-                <tr><th>Official API</th><td><strong>No</strong> public API</td><td><strong>Yes</strong>, documented by Google Cloud</td></tr>
-                <tr><th>How you sign in</th><td>Your Google account in the browser</td><td>Google Cloud credentials and IAM roles</td></tr>
-                <tr><th>What you need</th><td>A Google account</td><td>A Cloud project, NotebookLM Enterprise licenses, the right IAM role</td></tr>
-                <tr><th>Official MCP server</th><td>None</td><td>None from Google that we could confirm</td></tr>
+                <tr><th>Who it is for</th><td>Personal Google accounts (the API preview does not support Workspace accounts yet)</td><td>Organizations on Google Cloud</td></tr>
+                <tr><th>Official API</th><td><strong>Yes</strong>, the Gemini Notebook API (Public Preview, free during the preview)</td><td><strong>Yes</strong>, documented by Google Cloud (Preview)</td></tr>
+                <tr><th>How you sign in</th><td>OAuth 2.0 token for your Google account, plus a Google Cloud project</td><td>Google Cloud credentials and IAM roles</td></tr>
+                <tr><th>What you need</th><td>A personal Google account and a Cloud project with the API enabled</td><td>A Cloud project, NotebookLM Enterprise licenses, the right IAM role</td></tr>
+                <tr><th>Official MCP server</th><td><strong>Yes</strong>, at notebook.googleapis.com/mcp (Public Preview)</td><td>None from Google that we could confirm</td></tr>
               </tbody>
             </table>
           </div>
@@ -278,19 +284,34 @@
             Google&rsquo;s Cloud documentation has a page called <a href="https://cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks" target="_blank" rel="noopener noreferrer">&ldquo;Create and manage notebooks (API)&rdquo;</a> for NotebookLM Enterprise. It covers creating and managing notebooks with REST calls authenticated through Google Cloud. If your company already pays for NotebookLM Enterprise, that API is the supported route, and anything you build on it (including your own MCP server) rests on documented ground.
           </p>
           <p>
-            The free NotebookLM at notebooklm.google.com, and the versions included with Google AI Plus, Pro and Ultra, have no public API. Everything that automates them works by imitating a person using the website.
+            For everyone else, Google now documents the <a href="https://developers.google.com/notebook" target="_blank" rel="noopener noreferrer">Gemini Notebook API</a>, an early access Public Preview for personal Google accounts. It can create, list and update notebooks and add sources: web pages, YouTube videos, plain text and Markdown, or uploaded files. Google&rsquo;s roadmap lists asking questions of a notebook, generating Studio outputs, deleting, Drive sources and Workspace support as future work, with no dates. Our <a href="/blog/notebooklm-api">NotebookLM API guide</a> compares it in detail with the Enterprise API, notebooklm-py and CLI tools.
+          </p>
+
+          <h2 id="official-mcp">Google&rsquo;s official Gemini Notebook MCP server</h2>
+          <p>
+            The same preview includes a remote MCP server at <code>https://notebook.googleapis.com/mcp</code>. It speaks Streamable HTTP, and Google lists Claude Code and Cursor as clients, plus any MCP client that supports remote Streamable HTTP servers. It has eight tools:
+          </p>
+          <ul>
+            <li><strong>Notebooks:</strong> create_notebook, get_notebook, list_notebooks, update_notebook.</li>
+            <li><strong>Sources:</strong> create_source (a web URL, a YouTube video, or plain text or Markdown), upload_source (a small local file, up to 4 MiB), get_source and list_sources (to check processing status).</li>
+          </ul>
+          <p>
+            <strong>What it cannot do yet:</strong> ask a notebook questions, return cited answers, generate Audio Overviews or other Studio outputs, or delete anything. So today it is a way for an agent to build and fill notebooks; you still open Gemini Notebook to chat with them.
+          </p>
+          <p>
+            <strong>What it needs:</strong> a personal Google account (Workspace accounts are not supported yet) that has signed in to Gemini Notebook at least once, a Google Cloud project, and an OAuth 2.0 access token with the notebook scope. Tokens from <code>gcloud</code> expire after an hour, so plan for refreshing them. It is a preview: Google can change it, and your plan&rsquo;s normal notebook and source limits still apply.
           </p>
 
           <h2 id="community-servers">Community NotebookLM MCP servers</h2>
           <p>
-            Several open-source projects on GitHub call themselves NotebookLM MCP servers. None of them are made or endorsed by Google. Two well-known examples, as of November 2026:
+            Several open-source projects on GitHub call themselves NotebookLM MCP servers. None of them are made or endorsed by Google. Unlike the official server, most of them can ask your notebooks questions, which is why people still use them. Two well-known examples, as of December 2026:
           </p>
           <ul>
             <li>
               <strong><a href="https://github.com/PleasePrompto/notebooklm-mcp" target="_blank" rel="noopener noreferrer">PleasePrompto/notebooklm-mcp</a></strong> (TypeScript). It drives a real Chrome browser: you log in to Google once in a visible window and it reuses that browser profile to ask your notebooks questions and return cited answers. Its README now says the project is <strong>archived and no longer maintained</strong>, and that it may stop working when NotebookLM changes.
             </li>
             <li>
-              <strong><a href="https://github.com/jacob-bd/notebooklm-mcp" target="_blank" rel="noopener noreferrer">jacob-bd/notebooklm-mcp</a></strong> (Python). It ships a command-line tool and an MCP server. It signs in by extracting your Google session cookies from a browser profile and calls NotebookLM&rsquo;s internal web endpoints. Its own disclaimer says those endpoints are undocumented, may change without notice, and that the tool may not be aligned with Google&rsquo;s Terms of Service.
+              <strong><a href="https://github.com/jacob-bd/gemini-notebook-mcp-cli" target="_blank" rel="noopener noreferrer">jacob-bd/gemini-notebook-mcp-cli</a></strong> (Python, on PyPI as notebooklm-mcp-cli). It ships a command-line tool and an MCP server. It signs in by extracting your Google session cookies from a browser profile and calls NotebookLM&rsquo;s internal web endpoints. Its own disclaimer says those endpoints are undocumented, may change without notice, and that the tool may not be aligned with Google&rsquo;s Terms of Service.
             </li>
           </ul>
           <p>
@@ -300,11 +321,11 @@
           <h2 id="risks">Risks of unofficial NotebookLM MCP servers</h2>
           <p>Before you connect Claude to your notebooks this way, weigh these points:</p>
           <ul>
-            <li><strong>It is unofficial.</strong> Google does not support these tools. If something goes wrong, there is no help desk.</li>
+            <li><strong>It is unofficial.</strong> Google does not support these tools. If something goes wrong, there is no help desk. If you only need to create notebooks and add sources, use Google&rsquo;s official MCP server instead.</li>
             <li><strong>It uses your Google session.</strong> A browser profile or a cookie file that is signed in to your Google account can often reach more than NotebookLM. Anyone who gets that file may be able to act as you. Use a separate Google account if you experiment.</li>
             <li><strong>It can break at any time.</strong> NotebookLM&rsquo;s web app changes often. A redesign, a new sign-in check or a renamed button can stop a server overnight. One of the best-known projects is already archived.</li>
             <li><strong>Google&rsquo;s terms.</strong> Automated access to Google services outside official APIs may conflict with Google&rsquo;s Terms of Service. Read them yourself, and do not use these tools on a work account without your IT team&rsquo;s approval.</li>
-            <li><strong>Usage limits still apply.</strong> Since September 2026, NotebookLM chat and Studio use is measured with limits that refresh every few hours up to a weekly cap. An agent that fires many questions can use up your allowance quickly.</li>
+            <li><strong>Usage limits still apply.</strong> Since September 2026, NotebookLM chat and Studio use is measured with limits that refresh every 5 hours up to a weekly cap. An agent that fires many questions can use up your allowance quickly.</li>
             <li><strong>Data flows to two AI services.</strong> Answers from your notebooks pass into Claude&rsquo;s context. Check that you are allowed to share that material with both providers. Our <a href="/blog/notebooklm-privacy">NotebookLM privacy guide</a> covers the Google side.</li>
           </ul>
 
@@ -318,7 +339,7 @@
             <li><strong>Export the answers.</strong> Copy the replies, save them as notes, or use the <a href="/features/chat-export">NotebookTools chat export to PDF or Word</a> to save the whole conversation with its formatting.</li>
             <li><strong>Give the export to Claude.</strong> Attach the PDF or Word file to a Claude chat or project. Claude can now rewrite, compare or plan from it, and you control exactly what it sees.</li>
             <li><strong>Keep shared sources in Google Drive.</strong> If both tools need the same raw documents, keep them in Drive. Add them to NotebookLM as Drive sources and upload the same files to Claude when needed.</li>
-            <li><strong>Use the Enterprise API if your company has it.</strong> Teams that need real automation should ask IT about NotebookLM Enterprise and its documented API rather than cookie-based tools.</li>
+            <li><strong>Use an official API for automation.</strong> On a personal account, the Gemini Notebook API and MCP server can create notebooks and add sources. Teams on Google Cloud should ask IT about NotebookLM Enterprise and its documented API rather than cookie-based tools.</li>
           </ol>
           <p>
             This takes a few more clicks than an MCP server, but nothing breaks when NotebookLM updates, and your Google session never leaves your browser.
@@ -326,20 +347,20 @@
 
           <h2 id="when-mcp">When an unofficial MCP server might still make sense</h2>
           <p>
-            If you are a developer experimenting on a personal, throwaway Google account with non-sensitive sources, a community server can be a useful way to see how agent workflows feel. Treat it as a prototype. Pin a specific version, keep the cookie or profile files private, and expect to fix it when NotebookLM changes. For anything you depend on, use the official Enterprise API or the export workflow above.
+            If you are a developer experimenting on a personal, throwaway Google account with non-sensitive sources, a community server can be a useful way to see how agent workflows feel. Treat it as a prototype. Pin a specific version, keep the cookie or profile files private, and expect to fix it when NotebookLM changes. For anything you depend on, use the official Gemini Notebook API or MCP server, the Enterprise API, or the export workflow above.
           </p>
 
           <h2 id="faq">FAQ</h2>
           <h3>Does NotebookLM have an API?</h3>
-          <p>Consumer NotebookLM (the free version and the one included with Google AI plans) has no public API. Google documents an API only for NotebookLM Enterprise, which runs in a Google Cloud project with licensed users.</p>
+          <p>Yes, since late 2026. Google&rsquo;s Gemini Notebook API is in early access Public Preview for personal Google accounts and is free during the preview. It can create, list and update notebooks and add sources, but cannot yet answer questions or generate Studio outputs. Organizations on Google Cloud have the separate NotebookLM Enterprise API. See our <a href="/blog/notebooklm-api">NotebookLM API guide</a>.</p>
           <h3>Is there an official NotebookLM MCP server?</h3>
-          <p>No. We found no MCP server made by Google for NotebookLM. The NotebookLM MCP servers on GitHub are community projects that automate the website or reuse your Google session cookies.</p>
+          <p>Yes. Google runs a remote MCP server at notebook.googleapis.com/mcp as part of the same Public Preview, for personal accounts. Its tools create, read, list and update notebooks and add, upload, read and list sources. It does not answer questions about your sources yet. The other NotebookLM MCP servers on GitHub are unofficial community projects.</p>
           <h3>Can Claude use NotebookLM?</h3>
-          <p>Not directly through an official connection. You can use an unofficial MCP server at your own risk, or export NotebookLM answers to PDF or Word and attach them to a Claude chat.</p>
+          <p>Partly. Claude Code and other MCP clients can connect to Google&rsquo;s official MCP server to create notebooks and add sources. To get answers from your notebooks into Claude, use an unofficial MCP server at your own risk, or export NotebookLM answers to PDF or Word and attach them to a Claude chat.</p>
           <h3>Are NotebookLM MCP servers safe?</h3>
-          <p>They carry real risks. They need access to your signed-in Google session, they can break whenever NotebookLM changes, and their own authors warn they may not fit Google&#x27;s terms. Use a separate account and non-sensitive sources if you try one.</p>
+          <p>Google&rsquo;s official MCP server uses OAuth and Google&rsquo;s documented API, so it carries the usual preview risks only. Community servers carry real risks: they need access to your signed-in Google session, they can break whenever NotebookLM changes, and their own authors warn they may not fit Google&rsquo;s terms. Use a separate account and non-sensitive sources if you try one.</p>
           <h3>Does the Gemini Notebook rename change API access?</h3>
-          <p>No. Gemini Notebook is the new name for NotebookLM. The consumer product still has no public API, and the Enterprise API is still the official route for organizations.</p>
+          <p>No. Gemini Notebook is the new name for NotebookLM. The new developer API and MCP server use the Gemini Notebook name, and the Enterprise API is still the route for organizations.</p>
         </div>
 
         <footer class="blog-article-footer">
@@ -414,7 +435,7 @@
             <a href="/tools/pdf-to-text">PDF to text</a>
             <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
             <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
-            <a href="/tools">All 13 free tools →</a>
+            <a href="/tools">All 19 free tools →</a>
           </nav>
           <nav class="footer-col" aria-label="Company">
             <h2>Company</h2>

@@ -1,6 +1,6 @@
 # Free tools for NotebookLM
 
-> Thirteen free tools for people who work in NotebookLM (now Gemini Notebook), all running in your browser with nothing uploaded. A slide editor turns NotebookLM slide decks into editable PowerPoint files. PDF and image tools get files ready for NotebookLM: split, merge, compress, extract pages, count words against the limits, convert PDF to text, read images with OCR, and turn slide decks into images. NotebookLM tools help inside it: a prompt library, a link cleaner, a text splitter and an answer cleaner.
+> Nineteen free tools for people who work in NotebookLM (now Gemini Notebook), all running in your browser with nothing uploaded. A slide editor turns NotebookLM slide decks into editable PowerPoint files. PDF and image tools get files ready for NotebookLM: split, merge, compress, extract pages, count words against the limits, convert PDF to text, read images with OCR, and turn slide decks into images. NotebookLM tools help inside it: a prompt library, a link cleaner, a text splitter and an answer cleaner.
 
 Updated: 2026-11-22
 
@@ -20,6 +20,11 @@ Updated: 2026-11-22
 - [Extract or Remove PDF Pages](https://www.notebooktools.com/tools/extract-pdf-pages): Keep only the chapters you need, or delete pages. Click thumbnails or type ranges like 12-40, 55.
 - [Image to Text (OCR)](https://www.notebooktools.com/tools/image-to-text-ocr): Photos of whiteboards, slides, handwritten notes or screenshots to editable text. Paste or drop.
 - [PDF Slides to Images](https://www.notebooktools.com/tools/pdf-to-images): Turn a NotebookLM slide deck (or any PDF) into PNG or JPG images sized for LinkedIn and Instagram.
+- [NotebookLM to PowerPoint Converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint): Turn a NotebookLM slide deck into a PowerPoint file with real text boxes, not pictures of slides.
+- [NotebookLM to Google Slides](https://www.notebooktools.com/tools/notebooklm-to-google-slides): Get a NotebookLM deck into Google Slides with text your whole team can edit.
+- [NotebookLM to Anki Converter](https://www.notebooktools.com/tools/notebooklm-to-anki): Turn the flashcards CSV from NotebookLM into an Anki import file, with deck name and tags.
+- [NotebookLM to Quizlet Converter](https://www.notebooktools.com/tools/notebooklm-to-quizlet): Turn the flashcards CSV from NotebookLM into text that pastes straight into Quizlet's Import box.
+- [NotebookLM to Word Converter](https://www.notebooktools.com/tools/notebooklm-to-word): Paste a NotebookLM answer and download a real Word file with headings, lists and tables, minus the citation numbers.
 
 ## About
 

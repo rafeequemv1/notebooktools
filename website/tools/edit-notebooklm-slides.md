@@ -1,16 +1,16 @@
 # Edit NotebookLM Slides (PDF to PowerPoint)
 
-> NotebookLM slide decks download as pictures of slides, so you can't change a word. Open the deck PDF here: each slide is read with OCR, the original text is painted out, and real text boxes are put back in the same places, in matching fonts and colours. Pictures, icons and divider lines become separate objects you can move, resize or delete. Click to select, double-click to type, drag to move, change fonts and colours, add text, shapes and images, and present. Then download an editable PowerPoint (.pptx) that opens in PowerPoint, Keynote and Google Slides, a PDF with real text, or PNG images. Everything runs in your browser.
+> NotebookLM slide decks download as pictures of slides, so you can't change a word. Open the PDF or PowerPoint download here: each slide is read with OCR, the original text is painted out, and real text boxes are put back in the same places, in matching fonts and colours. Pictures, icons and divider lines become separate objects you can move, resize or delete. Click to select, double-click to type, drag to move, change fonts and colours, add text, shapes and images, and present. Then download an editable PowerPoint (.pptx) that opens in PowerPoint, Keynote and Google Slides, a PDF with real text, or PNG images. Everything runs in your browser.
 
 - Tool: https://www.notebooktools.com/tools/edit-notebooklm-slides
 - Price: free, no sign-up
 - Privacy: runs in your browser; nothing is uploaded
-- Updated: 2026-11-22
+- Updated: 2026-12-21
 
 ## How to use it
 
-1. In NotebookLM, open your slide deck in Studio and download it as a PDF.
-2. Drop the PDF here (or click Try with a sample set). Keep "Editable text (OCR)" on.
+1. In NotebookLM, open your slide deck in Studio and download it as a PDF or PowerPoint.
+2. Drop the file here (or click Try with a sample set). Keep "Editable text (OCR)" on.
 3. Wait a few seconds per slide while the text is read. Slides that are ready can be edited straight away.
 4. Double-click any text to change it. Drag to move, use the handles to resize, and use the panel on the right for font, size, colour and alignment.
 5. Add text, shapes or images from the toolbar, compare with the original, or press Present.
@@ -24,7 +24,7 @@ Not inside NotebookLM: its slide decks are generated as images, so the text can'
 
 ### How do I convert NotebookLM slides to PowerPoint?
 
-Download the slide deck as a PDF from NotebookLM's Studio panel, open it here and click Download PowerPoint. Each slide keeps its design as the background, and the text comes back as editable text boxes.
+Download the slide deck as a PDF or PowerPoint from NotebookLM's Studio panel, open it here and click Download PowerPoint. Each slide keeps its design as the background, and the text comes back as editable text boxes.
 
 ### Will it look exactly like the original?
 
@@ -52,7 +52,7 @@ No. pdf.js, Tesseract OCR, pdf-lib and PptxGenJS all run in your browser. The de
 
 ### How do I export NotebookLM slides to PPTX?
 
-NotebookLM only offers the deck as a PDF. Open that PDF here and click Download PowerPoint: you get a .pptx with editable text boxes, separate pictures, your speaker notes, transitions and animations.
+NotebookLM can download a deck as PDF or PowerPoint, but the slides inside are pictures, so the text can't be edited. Open either file here and click Download PowerPoint: you get a .pptx with editable text boxes, separate pictures, your speaker notes, transitions and animations.
 
 ### How do I put NotebookLM slides into Google Slides?
 

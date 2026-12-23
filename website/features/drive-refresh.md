@@ -32,7 +32,7 @@ How it works
 
 ## Sync Google Drive sources in NotebookLM when files change
 
-When you add a Google Doc, Slides deck, Sheet or Drive PDF to NotebookLM, the notebook works from the version you imported. NotebookTools checks those sources, plus web and YouTube sources, and marks the ones that changed with **Update available**, so you can re-sync them all at once.
+Google says Google Drive sources in NotebookLM now sync automatically every few minutes, but web pages and YouTube links stay as they were when you added them, and NotebookLM gives you no single view of which sources are behind. NotebookTools checks Docs, Slides, Sheets, Drive PDFs, web and YouTube sources, marks the ones that changed with **Update available**, and lets you re-sync them all at once.
 
 ### How to use it
 
@@ -44,9 +44,9 @@ When you add a Google Doc, Slides deck, Sheet or Drive PDF to NotebookLM, the no
 
 ### Why it helps
 
-NotebookLM answers from the copy it holds, so an old version of your lecture notes, spec or price sheet gives old answers. Checking each Drive source by hand is slow when a notebook holds 20 of them, and it is easy to miss one. NotebookTools shows exactly which sources are stale and refreshes them with one button. That matters most for living documents: a team handbook, a course syllabus that changes each week, or a research log you keep adding to while the notebook is in use.
+NotebookLM answers from the copy it holds, so an out-of-date source gives old answers. Drive files now sync on their own, but a web page or YouTube source does not, and when a sync lags it is hard to tell which of 20 sources is behind. Opening each one to check is slow and it is easy to miss one. NotebookTools shows exactly which sources are stale and refreshes them with one button. That matters most for living documents: a team handbook, a course syllabus that changes each week, or a research log you keep adding to while the notebook is in use.
 
-**Pro.** Drive refresh is part of the source manager in NotebookTools Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** 3 refreshes a day are free. NotebookTools Pro ($49 one-time, lifetime) refreshes in bulk with no limit. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 
@@ -58,7 +58,7 @@ NotebookLM answers from the copy it holds, so an old version of your lecture not
 
 ### Does NotebookLM update Google Docs sources automatically?
 
-No. NotebookLM keeps the version it imported until you sync the source. NotebookTools shows which Drive sources have changed and refreshes them in bulk.
+Partly. Google's help page says Google Drive sources now sync automatically every few minutes, and you can open a source and click Click to sync with Google Drive. Web pages and YouTube sources stay as they were when you added them, and there is no single view of which sources are behind. NotebookTools checks every source, marks the changed ones with Update available and refreshes them in bulk.
 
 ### Which sources can NotebookTools refresh?
 
@@ -66,4 +66,4 @@ Google Docs, Google Slides, Google Sheets and PDFs stored in Drive, plus web and
 
 ### Is Drive refresh free?
 
-No. It is part of NotebookTools Pro ($49 one-time, lifetime), together with the source manager and duplicate scan.
+Yes, for 3 refreshes a day, and the duplicate scan is free too. NotebookTools Pro ($49 one-time, lifetime) adds bulk refresh and bulk delete with no daily limit.

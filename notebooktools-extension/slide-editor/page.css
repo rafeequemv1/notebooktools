@@ -9,6 +9,9 @@ body { background: #f0f4f9; color: #1f1f1f; display: flex; flex-direction: colum
 .sep-head { align-items: center; background: #f0f4f9; border-bottom: 0; display: flex; flex: none; gap: 14px; height: 48px; padding: 0 16px; }
 .sep-brand { align-items: center; color: #1f1f1f; font-family: "Google Sans", Roboto, Arial, sans-serif; display: inline-flex; font-size: 14px; font-weight: 500; gap: 8px; text-decoration: none; }
 .sep-title { color: #5f6368; font-size: 14px; }
+.sep-head[hidden] { display: none; }
+.sep-bar-brand { align-items: center; border-right: 1px solid var(--line); color: #1f1f1f; display: inline-flex; font-family: "Google Sans", Roboto, Arial, sans-serif; font-size: 14px; font-weight: 500; gap: 8px; margin-right: 6px; padding: 0 12px 0 4px; text-decoration: none; }
+.sep-bar-brand:hover { color: var(--accent); }
 .sep-note { color: #747775; font-size: 12px; margin-left: auto; }
 .sep-main { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 0; }
 .sep-main .se-app { background: #f0f4f9; border: 0; border-radius: 0; display: flex; flex: 1; flex-direction: column; min-height: 0; }

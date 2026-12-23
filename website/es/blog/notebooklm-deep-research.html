@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Deep Research y Descubrir fuentes en NotebookLM (2026)</title>
+    <meta name="description" content="Cómo NotebookLM busca fuentes por ti: Fast Research (antes Descubrir fuentes) y Deep Research, el informe, la importación, los límites por plan y 8 prompts para copiar.">
+    <meta name="keywords" content="notebooklm deep research, notebooklm descubrir fuentes, notebooklm búsqueda web, notebooklm fast research, gemini notebook deep research">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/es/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-deep-research">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-deep-research">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-deep-research.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Deep Research y Descubrir fuentes en NotebookLM (2026)">
+    <meta property="og:description" content="Cómo NotebookLM busca fuentes por ti: Fast Research (antes Descubrir fuentes) y Deep Research, el informe, la importación, los límites por plan y 8 prompts para copiar.">
+    <meta property="og:url" content="https://www.notebooktools.com/es/blog/notebooklm-deep-research">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-deep-research.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Deep Research y Descubrir fuentes en NotebookLM (2026)">
+    <meta name="twitter:description" content="Cómo NotebookLM busca fuentes por ti: Fast Research (antes Descubrir fuentes) y Deep Research, el informe, la importación, los límites por plan y 8 prompts para copiar.">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-deep-research.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Deep Research y Descubrir fuentes en NotebookLM: cómo funciona la búsqueda web (2026)",
+          "description": "Cómo NotebookLM busca fuentes por ti: Fast Research (antes Descubrir fuentes) y Deep Research, el informe, la importación, los límites por plan y 8 prompts para copiar.",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-deep-research.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/es/blog/notebooklm-deep-research",
+          "inLanguage": "es"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Tutoriales",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Guía de Deep Research en NotebookLM",
+              "item": "https://www.notebooktools.com/es/blog/notebooklm-deep-research"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es Deep Research en NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Deep Research es un estilo de investigación del panel Fuentes. Escribes una pregunta, eliges Web y Deep Research, y NotebookLM elabora un plan de investigación, explora hasta cientos de sitios web en segundo plano y devuelve un informe escrito y una lista de fuentes citadas y no citadas que puedes importar al cuaderno."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué diferencia hay entre Fast Research y Deep Research?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Fast Research es un barrido rápido que devuelve en segundos una lista de fuentes pertinentes y puede buscar en la web o en tu Google Drive. Deep Research tarda unos minutos, busca en la web más a fondo y añade un informe de varias páginas. Google dice que Fast Research es ideal para una búsqueda rápida y Deep Research para un informe completo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Dónde está Descubrir fuentes en NotebookLM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Descubrir fuentes pasó a llamarse Fast Research en noviembre de 2025. En lugar de un botón Descubrir, usa el cuadro de búsqueda del panel Fuentes, debajo de Añadir fuentes, elige Web o Drive y deja el estilo en Fast Research."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Deep Research de NotebookLM es gratis?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí, Deep Research está disponible en el plan gratuito para mayores de 18 años, dentro de los límites de uso. Los planes de pago de Google AI dan una cuota mayor. Google ya no publica un número fijo de búsquedas por plan para las cuentas personales."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cuántas fuentes puede añadir Deep Research?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tantas como quepan en tu cuaderno. Cada página importada y el informe cuentan para el límite de fuentes: 50 por cuaderno en el plan gratuito, 100 en Google AI Plus, 300 en Pro y 500 o 600 en Ultra. Si una búsqueda superase el límite, los resultados pueden importarse solo en parte."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Deep Research de NotebookLM puede buscar en Google Drive?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La búsqueda en Drive forma parte de Fast Research: elige Drive en lugar de Web para encontrar documentos de Google Docs, Slides, Sheets y PDF a los que tienes acceso. Deep Research busca en la web."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿NotebookLM puede importar las páginas de pago que encuentra?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. En los resultados web, NotebookLM importa solo el texto de la página; las imágenes, los videos insertados y el contenido de pago no se incluyen. Sube tú el PDF si tienes acceso al artículo completo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Deep Research de NotebookLM es lo mismo que Deep Research de Gemini?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Funcionan de forma parecida, pero el resultado se usa de otra manera. Deep Research de Gemini te da un informe en la aplicación Gemini. Deep Research de NotebookLM te da un informe y las fuentes en las que se basa dentro de un cuaderno, para que puedas hacerles preguntas con citas y crear resultados de Studio a partir de ellas."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/es/" aria-label="Inicio de NotebookTools">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
+          <a href="/es/features">Funciones</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Editores<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/es/editar-diapositivas-notebooklm"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>Editor de diapositivas</strong><small>Presentaciones PDF a PowerPoint editable</small></span></a>
+              <a class="nav-menu-item" href="/es/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>Editor de infografías</strong><small>Corrige textos, mueve tarjetas e iconos y descarga PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Para quién<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/es/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Estudiantes</strong><small>Guías de estudio, tarjetas de memoria y pódcasts de repaso</small></span></a>
+              <a class="nav-menu-item" href="/es/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Docentes</strong><small>Planes de clase, cuestionarios y materiales didácticos</small></span></a>
+              <a class="nav-menu-item" href="/es/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Investigadores</strong><small>Revisiones bibliográficas y fuentes bien organizadas</small></span></a>
+              <a class="nav-menu-item" href="/es/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Creadores de contenido</strong><small>Investigación, guiones, publicaciones y carruseles</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>Abogados</strong><small>Expedientes, contratos e investigación jurídica</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>Consultores</strong><small>Investigación de clientes, entrevistas y presentaciones</small></span></a>
+            </div>
+          </div>
+          <a href="/es/#pricing">Precios</a>
+          <a href="/es/blog" aria-current="page">Blog</a>
+          <a href="/es/tools">Herramientas</a>
+          <a href="/es/support">Soporte</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ES</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-deep-research" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-deep-research" hreflang="es" lang="es" aria-current="true"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-deep-research" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-deep-research" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-deep-research" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Añadir a Chrome — gratis</a>
+            <a class="button button-ghost" href="/es/#pricing">Obtener Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Añadir a Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="Ruta de navegación" class="blog-breadcrumb">
+<a href="/es/blog">Blog</a>
+<span aria-hidden="true">/</span>
+<a href="/es/blog/category/tutorials">Tutoriales</a>
+<span aria-hidden="true">/</span>
+<span>Guía de Deep Research en NotebookLM</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">Tutoriales</span>
+<h1>Deep Research y Descubrir fuentes en NotebookLM: cómo funciona la búsqueda web (2026)</h1>
+<div class="blog-article-byline">
+<span>Actualizado el <time datetime="2026-12-17">17 de diciembre de 2026</time></span>
+<span class="blog-article-dot">·</span>
+<span>11 min de lectura</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="Deep Research y Descubrir fuentes en NotebookLM: cómo funciona la búsqueda web" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-deep-research.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">Respuesta corta</p>
+<p><strong>NotebookLM puede buscar fuentes por ti: escribe una pregunta de investigación en el cuadro de búsqueda del panel Fuentes, elige Web (o Drive) y luego Fast Research o Deep Research.</strong> Fast Research es el nuevo nombre del antiguo botón “Descubrir fuentes” (Discover sources) y devuelve en segundos una lista corta de páginas pertinentes. Deep Research explora hasta cientos de sitios web en segundo plano durante unos minutos y luego te da un informe escrito y una lista de fuentes citadas y no citadas. No se añade nada hasta que haces clic en Importar, y cada página importada cuenta para el límite de fuentes de tu cuaderno.</p>
+</div>
+<h2 id="what-is">Qué son Deep Research y Descubrir fuentes</h2>
+<p>
+            NotebookLM (ahora también llamado Gemini Notebook) puede buscar material por su cuenta en lugar de esperar a que lo subas. Google añadió esto por primera vez en abril de 2025 como <strong>Descubrir fuentes</strong>: describías un tema y te sugería hasta 10 páginas web, cada una con una nota breve sobre por qué era pertinente.
+          </p>
+<p>
+            El 13 de noviembre de 2025, Google sustituyó ese botón por un cuadro de búsqueda con dos estilos de investigación. <strong>Fast Research</strong> es la función Descubrir con otro nombre, y Google la describe como “ideal para una búsqueda rápida”. <strong>Deep Research</strong> es “ideal para un informe completo”: un agente elabora un plan de investigación, explora muchos sitios, afina sus búsquedas sobre la marcha y escribe un informe basado en fuentes. Tú eliges qué resultados llevar al cuaderno y, a partir de ahí, se comportan como cualquier otra fuente en el chat y en Studio.
+          </p>
+<p>
+            A diferencia de Deep Research en la aplicación Gemini, donde el informe es el producto final, NotebookLM te da también las páginas en las que se basa el informe, listas para hacerles preguntas, citarlas y convertirlas en Resúmenes en audio o tarjetas de estudio. Consulta <a href="/es/blog/notebooklm-vs-gemini">NotebookLM vs. Gemini</a>.
+          </p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">Importa una lista de lecturas completa de una vez</p>
+<p>NotebookTools añade enlaces, pestañas abiertas y listas de YouTube a un cuaderno de una sola vez, y muestra un medidor de fuentes para que sepas cuándo está lleno. Extensión de Chrome gratuita.</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>Añadir a Chrome, gratis</a>
+<a class="post-cta-link" href="/es/features/bulk-import">Ver la importación en bloque →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="key-facts">Datos clave</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>Dónde está</th><td>Panel Fuentes, en el cuadro de búsqueda que acompaña a Añadir fuentes (versión web; la aplicación móvil puede tener limitaciones)</td></tr>
+<tr><th>Estilos de investigación</th><td>Fast Research (antes Descubrir fuentes) y Deep Research</td></tr>
+<tr><th>Dónde busca</th><td>Fast Research: la web o tu Google Drive. Deep Research: la web</td></tr>
+<tr><th>Cuánto tarda</th><td>Fast Research: segundos. Deep Research: unos minutos, en segundo plano</td></tr>
+<tr><th>Qué obtienes</th><td>Fast Research: una lista de páginas con título, descripción breve y enlace. Deep Research: un informe de varias páginas más las fuentes citadas y no citadas</td></tr>
+<tr><th>Quién puede usar Deep Research</th><td>Usuarios mayores de 18 años, en planes gratuitos y de pago, dentro de los límites de uso</td></tr>
+<tr><th>Qué se importa</th><td>El texto de cada página web (sin imágenes, videos insertados ni páginas de pago) y, si quieres, el propio informe</td></tr>
+<tr><th>Límite de fuentes</th><td>Lo importado cuenta para el límite del cuaderno: 50 fuentes en el plan gratuito, 100 en Google AI Plus, 300 en Pro y 500 o 600 en Ultra</td></tr>
+<tr><th>Lanzamiento</th><td>Descubrir fuentes: 2 de abril de 2025. Fast Research y Deep Research: 13 de noviembre de 2025</td></tr>
+</tbody>
+</table>
+</div>
+<p>Así se ve la función dentro de un cuaderno. El ejemplo de toda la guía es un proyecto de investigación sobre los microplásticos en el agua potable, el tipo de tema en el que necesitas reunir rápido informes oficiales, revisiones y cobertura periodística.</p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-app" style="zoom:.64">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">Microplásticos en el agua potable</span><span class="nlm-spacer"></span><span class="nlm-btn">Compartir</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols" style="grid-template-columns:300px 1fr 250px">
+<div class="nlm-panel">
+<div class="nlm-panel-head">Fuentes</div>
+<div class="nlm-panel-body">
+<span class="nlm-btn block">+ Añadir fuentes</span>
+<div style="border:1px solid #c4c7c5;border-radius:16px;padding:10px 12px;background:#fff">
+<div style="font-size:13.5px;color:#5f6368;min-height:20px">Busca nuevas fuentes en la web</div>
+<div style="display:flex;align-items:center;gap:6px;margin-top:10px"><span class="nlm-chip" style="height:28px;padding:0 8px">Web ▾</span><span class="nlm-chip" style="height:28px;padding:0 8px">Fast Research ▾</span><span style="flex:1"></span><span class="nlm-round" style="width:28px;height:28px;background:#e8eaed;border-color:#e8eaed;color:#5f6368;font-size:14px">→</span></div>
+</div>
+<div class="nlm-source"><span class="nlm-sname">Seleccionar todas las fuentes</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt">R</span><span class="nlm-sname">Informe de Deep Research: tratamiento y microplásticos</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">OMS – Microplásticos en el agua potable</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Eliminación de microplásticos en el tratamiento del agua – revisión</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Agua embotellada o del grifo: qué encontraron los estudios</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">Cómo filtra el agua una planta de tratamiento</span><span class="nlm-check off"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Chat</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">¿Qué etapas del tratamiento eliminan más microplásticos?</div>
+<div class="nlm-msg ai"><p>Las fuentes señalan la coagulación y la sedimentación como el primer gran paso <span class="nlm-cite">2</span>, y la filtración con arena retiene más partículas pequeñas <span class="nlm-cite hl">3</span>. El informe de la OMS indica que los métodos de medición todavía varían de un estudio a otro <span class="nlm-cite">1</span>.</p></div>
+<div class="nlm-suggest"><span>¿En qué discrepan los estudios?</span><span>Enumera los métodos utilizados</span></div>
+<div class="nlm-input">Empieza a escribir…<span style="flex:1"></span><span class="nlm-count">4 fuentes</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>Resumen en audio</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>Resumen en video</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>Mapa mental</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>Informes</div>
+<div class="nlm-tile slides"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="4"></rect><path d="M12 17v3M8 20h8"></path></svg></span>Presentación</div>
+<div class="nlm-tile table"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M3 10h18M3 15h18M10 4v16"></path></svg></span>Tabla de datos</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">Documento informativo: métodos de tratamiento</div><div class="nlm-ometa">Informe · hace 1 h</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Ilustración: el cuadro de búsqueda está en la parte superior del panel Fuentes. Los resultados importados, incluido el informe de Deep Research, aparecen en la lista de fuentes como cualquier otra.</figcaption>
+</figure>
+<h2 id="fast-vs-deep">Fast Research o Deep Research</h2>
+<p>Los dos estilos parten del mismo cuadro de búsqueda. La diferencia está en cuánto trabajo hace NotebookLM antes de mostrarte algo.</p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th></th><th>Fast Research</th><th>Deep Research</th></tr>
+</thead>
+<tbody>
+<tr><th>Descripción de Google</th><td>“Ideal para una búsqueda rápida”</td><td>“Ideal para un informe completo”</td></tr>
+<tr><th>Dónde busca</th><td>Web o Drive</td><td>Web</td></tr>
+<tr><th>Tiempo</th><td>Segundos</td><td>Unos minutos, en segundo plano</td></tr>
+<tr><th>Cómo funciona</th><td>Hace un barrido rápido y devuelve resultados pertinentes</td><td>Elabora un plan de investigación, explora hasta cientos de sitios y afina sus búsquedas a medida que aprende</td></tr>
+<tr><th>Resultado</th><td>Lista de resultados: título, descripción breve de su relación con tu consulta y enlace</td><td>Un informe de varias páginas, más las fuentes citadas y no citadas</td></tr>
+<tr><th>Ideal para</th><td>Completar un cuaderno, encontrar un tipo de fuente que falta, buscar en tu propio Drive</td><td>Empezar un tema nuevo desde cero, informes de contexto, primera exploración de la bibliografía</td></tr>
+<tr><th>Uso</th><td>Ligero</td><td>Mayor; cuenta para tus límites de uso</td></tr>
+</tbody>
+</table>
+</div>
+<p>Regla práctica: Fast Research cuando necesitas unas cuantas páginas más, Deep Research cuando primero necesitas un mapa del tema.</p>
+<h2 id="how-to">Cómo usar Deep Research en NotebookLM, paso a paso</h2>
+<ol>
+<li><strong>Abre o crea un cuaderno.</strong> Deep Research funciona tanto en un cuaderno nuevo y vacío como en uno que ya tiene fuentes.</li>
+<li><strong>Busca el cuadro de búsqueda.</strong> Está en el panel Fuentes: en la parte superior, debajo de <strong>Añadir fuentes</strong>, o dentro del cuadro Añadir fuentes, según el diseño que tengas. La página de ayuda de Google dice que selecciones Añadir fuentes y escribas en el cuadro de búsqueda.</li>
+<li><strong>Escribe una pregunta de investigación, no una palabra clave.</strong> “¿Qué eficacia tienen las plantas de tratamiento de agua potable para eliminar microplásticos y cómo se mide?” da un plan mejor que “microplásticos agua”.</li>
+<li><strong>Elige Web y luego Deep Research.</strong> Usa los dos menús que hay debajo del cuadro. Si solo quieres completar rápido, déjalo en Fast Research.</li>
+<li><strong>Inicia la búsqueda y sigue trabajando.</strong> Deep Research tarda un par de minutos. Mientras tanto puedes chatear, leer o añadir tus propias fuentes.</li>
+<li><strong>Revisa los resultados.</strong> Haz clic en <strong>Ver</strong> para abrir el informe y la lista de fuentes. Marca o desmarca cada una.</li>
+<li><strong>Importa.</strong> Importa todo o solo los resultados que seleccionaste. Los que no importes se descartan al cerrar el panel.</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom-lg">
+<div class="nlm-panel solo" style="width:330px">
+<div class="nlm-panel-head">Fuentes</div>
+<div class="nlm-panel-body">
+<span class="nlm-btn block">+ Añadir fuentes</span>
+<div style="border:1px solid #0b57d0;border-radius:16px;padding:10px 12px;background:#fff">
+<div style="font-size:13.5px;line-height:1.45;color:#1f1f1f;min-height:40px">¿Qué eficacia tienen las plantas de tratamiento de agua para eliminar microplásticos?</div>
+<div style="display:flex;align-items:center;gap:6px;margin-top:10px"><span class="nlm-chip" style="height:28px;padding:0 8px">Web ▾</span><span class="nlm-chip on" style="height:28px;padding:0 8px">Deep Research ▾</span><span style="flex:1"></span><span class="nlm-round" style="width:28px;height:28px;background:#0b57d0;border-color:#0b57d0;color:#fff;font-size:14px">→</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-pin" style="left:317px;top:67px">1</span>
+<span class="nlm-pin" style="left:317px;top:118px">2</span>
+<span class="nlm-pin" style="left:43px;top:203px">3</span>
+<span class="nlm-pin" style="left:135px;top:203px">4</span>
+<span class="nlm-pin" style="left:305px;top:170px">5</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b><span><strong>Añadir fuentes</strong> sigue ahí para subir archivos, añadir enlaces y pegar texto.</span></li>
+<li><b>2</b><span>El cuadro de búsqueda. Escribe una pregunta de investigación completa.</span></li>
+<li><b>3</b><span>Dónde buscar: <strong>Web</strong> o <strong>Drive</strong> (solo con Fast Research).</span></li>
+<li><b>4</b><span>El estilo de investigación: <strong>Fast Research</strong> o <strong>Deep Research</strong>.</span></li>
+<li><b>5</b><span>Iniciar la búsqueda.</span></li>
+</ol>
+<figcaption>Ilustración: el cuadro de búsqueda, ampliado, preparado para una búsqueda con Deep Research.</figcaption>
+</figure>
+<h3>Los dos menús</h3>
+<p>
+            El primer menú define dónde busca NotebookLM: <strong>Web</strong> para la web pública o <strong>Drive</strong> para los archivos de Google Drive que puedes ver (la consulta de ejemplo de Google: “Documentos sobre la planificación del cuarto trimestre (Q4)”). El segundo define el estilo de investigación. Deep Research solo funciona en la web.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-panel solo" style="width:250px">
+<div class="nlm-panel-head">Buscar en</div>
+<div class="nlm-panel-body" style="gap:4px">
+<div class="nlm-output" style="background:#d3e3fd;padding:8px 10px"><span class="nlm-ticon" style="background:#fff;color:#0b57d0"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg></span><div><div class="nlm-otitle">Web</div><div class="nlm-ometa">Páginas web públicas</div></div></div>
+<div class="nlm-output" style="padding:8px 10px"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><div><div class="nlm-otitle">Drive</div><div class="nlm-ometa">Archivos a los que tienes acceso</div></div></div>
+</div>
+</div>
+<div class="nlm-panel solo" style="width:300px">
+<div class="nlm-panel-head">Estilo de investigación</div>
+<div class="nlm-panel-body" style="gap:4px">
+<div class="nlm-output" style="padding:8px 10px"><span class="nlm-ticon">⚡</span><div><div class="nlm-otitle">Fast Research</div><div class="nlm-ometa">Ideal para una búsqueda rápida</div></div></div>
+<div class="nlm-output" style="background:#d3e3fd;padding:8px 10px"><span class="nlm-ticon" style="background:#fff">🔭</span><div><div class="nlm-otitle">Deep Research</div><div class="nlm-ometa">Ideal para un informe completo</div></div></div>
+</div>
+</div>
+</div>
+<figcaption>Ilustración: las dos opciones de cada menú. Las descripciones siguen el texto de Google; el diseño y los iconos exactos de la aplicación pueden variar.</figcaption>
+</figure>
+<h2 id="results">Qué te da Deep Research</h2>
+<p>
+            Cuando Deep Research termina, puedes importar directamente o <strong>Ver</strong> antes los resultados. Míralos siempre primero: es el único momento en que puedes dejar las páginas flojas fuera de tu cuaderno.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:340px">
+<div class="nlm-panel-head">Fuentes</div>
+<div class="nlm-panel-body">
+<div style="border-radius:14px;background:#f3f6fc;padding:12px 14px">
+<div style="font:500 14px 'Google Sans',sans-serif;color:#1f1f1f">Deep Research completado</div>
+<div style="font-size:12.5px;color:#5f6368;margin:4px 0 10px">Informe y 12 fuentes encontradas</div>
+<div style="display:flex;gap:40px"><span class="nlm-btn">Ver</span><span class="nlm-btn tonal">Importar</span></div>
+</div>
+<div class="nlm-source nlm-dim"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">OMS – Microplásticos en el agua potable</span><span class="nlm-check"></span></div>
+<div class="nlm-source nlm-dim"><span class="nlm-sicon doc">D</span><span class="nlm-sname">Resumen del proyecto – reunión de laboratorio</span><span class="nlm-check"></span></div>
+</div>
+</div>
+<span class="nlm-ring" style="left:10px;top:56px;width:320px;height:125px"></span>
+<span class="nlm-pin" style="left:306px;top:44px">1</span>
+<span class="nlm-pin" style="left:99px;top:132px">2</span>
+<span class="nlm-pin" style="left:219px;top:132px">3</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b><span>La tarjeta de estado: Deep Research trabajó en segundo plano mientras tú seguías con lo tuyo.</span></li>
+<li><b>2</b><span><strong>Ver</strong> abre el informe y la lista completa de fuentes para que elijas.</span></li>
+<li><b>3</b><span><strong>Importar</strong> lo añade todo de una vez. Úsalo solo si te fías de toda la lista.</span></li>
+</ol>
+<figcaption>Ilustración: una búsqueda de Deep Research terminada en el panel Fuentes, ampliada. Tus propias fuentes siguen debajo.</figcaption>
+</figure>
+<p>
+            La vista de resultados tiene dos partes. Arriba está el <strong>informe</strong>: un documento estructurado de varias páginas que responde a tu pregunta con citas. Debajo está la <strong>lista de fuentes</strong>, dividida entre las páginas que cita el informe y las páginas pertinentes que encontró pero no citó. También puedes importar el informe como fuente, y es útil como mapa del tema, pero trátalo como un resumen escrito por IA, no como una prueba. La prueba son las páginas en las que se basa.
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+<div class="nlm-rel">
+<div class="nlm-viewer" style="width:560px">
+<div class="nlm-viewer-head">Resultados de Deep Research<span class="nlm-spacer"></span><span class="nlm-chip">12 seleccionadas</span></div>
+<div class="nlm-viewer-body" style="padding:18px 22px">
+<div class="nlm-output" style="background:#fdf4e6;padding:10px 12px"><span class="nlm-ticon" style="background:#ffdfa6">📄</span><div><div class="nlm-otitle">Microplásticos y tratamiento del agua potable: informe</div><div class="nlm-ometa">Informe · cita 9 fuentes</div></div><span class="nlm-check" style="margin-left:auto"></span></div>
+<div class="nlm-label" style="margin:14px 0 4px">Fuentes citadas</div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Microplásticos en el agua potable – OMS</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Eliminación de microplásticos en plantas de tratamiento – revisión</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Comparación de métodos de muestreo e identificación</span><span class="nlm-check"></span></div>
+<div class="nlm-label" style="margin:14px 0 4px">Otras fuentes pertinentes</div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Noticias del sector: anuncian un nuevo proyecto piloto de filtración</span><span class="nlm-check off"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Explicación: ¿qué son los nanoplásticos?</span><span class="nlm-check"></span></div>
+<div class="nlm-dialog-actions" style="margin-top:14px"><span class="nlm-btn">Cancelar</span><span class="nlm-btn primary">Importar</span></div>
+</div>
+</div>
+<span class="nlm-pin" style="left:-13px;top:86px">1</span>
+<span class="nlm-pin" style="left:-13px;top:138px">2</span>
+<span class="nlm-pin" style="left:-13px;top:282px">3</span>
+<span class="nlm-pin" style="left:486px;top:312px">4</span>
+<span class="nlm-pin" style="left:541px;top:398px">5</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b><span>El informe. Impórtalo como fuente si quieres tener la visión general en tu cuaderno.</span></li>
+<li><b>2</b><span>Fuentes que cita el informe. Compruébalas primero: las afirmaciones del informe se apoyan en ellas.</span></li>
+<li><b>3</b><span>Fuentes pertinentes que el informe encontró pero no citó.</span></li>
+<li><b>4</b><span>Desmarca lo que sea flojo, como noticias que solo repiten otra cobertura.</span></li>
+<li><b>5</b><span><strong>Importar</strong> añade los elementos marcados. Lo que dejes fuera se descarta.</span></li>
+</ol>
+<figcaption>Ilustración: revisión de los resultados de Deep Research antes de importar. Los títulos son ejemplos; las búsquedas reales suelen devolver más fuentes.</figcaption>
+</figure>
+<h2 id="file-types">Qué tipos de fuentes encuentra e importa</h2>
+<p>
+            Los resultados web entran como fuentes de página web. La página de ayuda de Google es concreta sobre lo que eso significa: solo se importa el texto de la página HTML. Las imágenes, los videos insertados y las páginas anidadas bajo el enlace quedan fuera, y las páginas de pago no son compatibles. Esto tiene algunos efectos prácticos:
+          </p>
+<ul>
+<li><strong>Los gráficos en forma de imagen se pierden.</strong> Añade tú el PDF o los datos originales.</li>
+<li><strong>Las revistas de pago no llegan.</strong> A menudo obtendrás la página del resumen o un extracto abierto en lugar del artículo. Sube el PDF desde el acceso de tu biblioteca.</li>
+<li><strong>Las páginas de video te dan el texto de la página, no el video.</strong> Añade directamente los enlaces de YouTube para obtener la transcripción (<a href="/es/blog/youtube-to-notebooklm">cómo hacerlo</a>).</li>
+<li><strong>Las búsquedas en Drive devuelven tus propios archivos.</strong> Con Fast Research en Drive, los resultados son documentos de Google Docs, Slides, Sheets y PDF que puedes abrir. Las fuentes de Drive se siguen sincronizando, así que los cambios posteriores se ven en el cuaderno.</li>
+</ul>
+<h2 id="limits">Límites por plan</h2>
+<p>
+            Se aplican dos límites distintos. El primero es el <a href="/es/blog/notebooklm-source-limits">límite de fuentes</a>: todo lo que importas, informe incluido, ocupa el lugar de una fuente. La página de ayuda de Google advierte que, si una búsqueda te haría superar el límite, los resultados pueden importarse solo en parte.
+          </p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th></th><th>Gratis</th><th>Google AI Plus</th><th>Google AI Pro</th><th>Google AI Ultra</th></tr>
+</thead>
+<tbody>
+<tr><th>Fuentes por cuaderno</th><td>50</td><td>100</td><td>300</td><td>500 o 600</td></tr>
+<tr><th>Tamaño de cada fuente</th><td colspan="4">Hasta 500.000 palabras o 200 MB</td></tr>
+<tr><th>Búsquedas de Deep Research (antiguos topes diarios, antes de sept. de 2026)</th><td>No publicada</td><td>3 al día</td><td>20 al día</td><td>75 o 200 al día</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+            El segundo es tu cuota de uso. Desde el 2 de septiembre de 2026, las cuentas personales tienen una cuota basada en la capacidad de cómputo que se renueva cada 5 horas, hasta un tope semanal, y Google ya no publica un número fijo de búsquedas de Deep Research por plan. Deep Research es una de las cosas que más consumen, así que cuenta con que gastará más cuota que una pregunta en el chat. Las cuentas de trabajo y de centros educativos pueden seguir teniendo cuotas diarias. Toda la información está en <a href="/es/blog/notebooklm-usage-limits">los límites de uso de NotebookLM</a>.
+          </p>
+<p class="post-note">Deep Research solo está disponible para mayores de 18 años, y Google advierte que la aplicación móvil puede tener limitaciones. Si no lo ves, prueba la versión web con una cuenta personal de adulto.</p>
+<h2 id="quality">Cómo comprobar la calidad de lo que encuentra</h2>
+<p>
+            Deep Research abarca mucho en poco tiempo, pero no es un revisor. Una fuente floja se convierte en una respuesta floja con una cita al lado. Haz estas comprobaciones:
+          </p>
+<ol>
+<li><strong>Lee la lista de fuentes antes que el informe.</strong> ¿Quién publicó cada página? Primero organismos públicos, universidades, revistas y organizaciones reconocidas; fuera las granjas de contenido y las páginas hechas para SEO.</li>
+<li><strong>Busca duplicados.</strong> Los sitios de noticias suelen reescribir la misma nota de prensa. Quédate con el original.</li>
+<li><strong>Comprueba las fechas.</strong> Pide en el chat: “Enumera todas las fuentes con su fecha de publicación y quién las publica”. Quita todo lo anterior a tu fecha límite.</li>
+<li><strong>Comprueba algunas citas del informe.</strong> Haz clic en tres o cuatro números de cita y confirma que la fuente dice lo que afirma el informe.</li>
+<li><strong>Rellena tú los huecos.</strong> Los artículos de pago, los PDF, los conjuntos de datos y las entrevistas rara vez llegan por una búsqueda web. Añádelos a mano.</li>
+</ol>
+<p>
+            Si te dedicas a investigar, nuestra <a href="/es/researchers">guía para investigadores</a> explica cómo mantener conjuntos de fuentes grandes y bien etiquetados en varios cuadernos.
+          </p>
+<h2 id="use-cases">Casos de uso</h2>
+<ul>
+<li><strong>Estudiantes que empiezan un ensayo.</strong> Usa Deep Research con la pregunta del ensayo para ver las posturas principales y las fuentes más citadas, y quédate solo con las que acepta tu asignatura.</li>
+<li><strong>Investigadores que preparan una revisión bibliográfica.</strong> Haz un mapa de un campo nuevo para ti y después sustituye los resúmenes web por los artículos originales.</li>
+<li><strong>Docentes que preparan una unidad.</strong> Pide a Fast Research explicaciones accesibles y orientaciones oficiales sobre el tema, y luego convierte el cuaderno en cuestionarios y una guía de estudio en Studio.</li>
+<li><strong>Consultores y analistas.</strong> Ponte al día sobre el mercado de un cliente nuevo en una tarde: Deep Research para la visión general y Fast Research en Drive para recuperar las presentaciones internas que ya tienes.</li>
+<li><strong>Abogados y equipos de políticas públicas.</strong> Reúne las directrices del regulador y los comentarios sobre un cambio normativo, y comprueba que cada página esté vigente.</li>
+</ul>
+<h2 id="prompts">Preguntas de investigación de ejemplo que puedes copiar</h2>
+<p>
+            El plan solo puede ser tan bueno como la pregunta. Indica el alcance, el periodo y los tipos de fuentes que quieres. Sustituye las palabras entre corchetes.
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Investigación</span>
+<h3 class="blog-prompt-card-title">Panorama de la evidencia</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">¿Qué dice la investigación actual sobre [tema]? Céntrate en revisiones con revisión por pares e informes de gobiernos y organismos internacionales publicados desde [año]. Señala en qué discrepan los resultados y por qué.</p>
+<p class="blog-prompt-note">Usar con: Web, Deep Research.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Estudio</span>
+<h3 class="blog-prompt-card-title">Mapa de la pregunta de un ensayo</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">[Pregunta del ensayo]. Busca los argumentos principales de cada postura, los académicos u organizaciones asociados a cada una y las pruebas más sólidas que usa cada parte. Da preferencia a fuentes universitarias, revistas y enciclopedias.</p>
+<p class="blog-prompt-note">Usar con: Web, Deep Research.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Negocios</span>
+<h3 class="blog-prompt-card-title">Informe de mercado</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Hazme un informe sobre el mercado de [sector] en [región]: empresas principales, regulación reciente y tendencias publicadas en los últimos [12] meses. Usa estadísticas oficiales, documentación presentada por las empresas y asociaciones del sector; evita el contenido patrocinado.</p>
+<p class="blog-prompt-note">Usar con: Web, Deep Research.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Hueco</span>
+<h3 class="blog-prompt-card-title">Cubrir un aspecto que falta</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Fuentes que expliquen [subtema concreto], por ejemplo [ejemplo], escritas para [principiantes / especialistas].</p>
+<p class="blog-prompt-note">Usar con: Web, Fast Research.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Drive</span>
+<h3 class="blog-prompt-card-title">Encontrar tus propios archivos</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Documentos y presentaciones sobre [nombre del proyecto] de [mes/trimestre], incluidas las notas de reuniones y la presentación final.</p>
+<p class="blog-prompt-note">Usar con: Drive, Fast Research.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Comprobación</span>
+<h3 class="blog-prompt-card-title">Auditar las fuentes importadas (chat)</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Enumera todas las fuentes de este cuaderno con quién las publica, su fecha de publicación y su tipo (estudio, revisión, informe oficial, noticia, blog). Señala las que repitan otra fuente o no tengan un autor claro.</p>
+<p class="blog-prompt-note">Usar en: el chat, después de importar.</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">Comprobación</span>
+<h3 class="blog-prompt-card-title">Poner a prueba el informe (chat)</h3>
+</div>
+<button class="blog-prompt-copy" type="button">Copiar</button>
+</div>
+<p class="blog-prompt-text">Usando solo las fuentes que no son el informe de Deep Research, comprueba las cinco afirmaciones principales del informe. Para cada una, di si las fuentes la respaldan, la contradicen o no la tratan, con citas.</p>
+<p class="blog-prompt-note">Usar en: el chat, con el informe importado.</p>
+</article>
+</div>
+<p>
+            Hay más prompts preparados para el chat y Studio en nuestra <a href="/es/tools/notebooklm-prompts">biblioteca de prompts para NotebookLM</a>, gratuita.
+          </p>
+<h2 id="bulk-import">Cuándo conviene importar tus propias fuentes</h2>
+<p>
+            Deep Research sirve para cuando aún no conoces las fuentes. Si ya las conoces, buscar es el camino lento y puede que no encuentre las páginas exactas que querías. Casos habituales:
+          </p>
+<ul>
+<li><strong>Ya tienes la lista de lecturas.</strong> Un programa de estudios, una página de bibliografía o 30 pestañas abiertas. Aquí la <a href="/es/features/bulk-import">importación en bloque</a> es más rápida y exacta: la extensión gratuita NotebookTools añade todas las pestañas abiertas en un clic, o extrae todos los enlaces de una página a una cola que puedes marcar e importar.</li>
+<li><strong>Vas leyendo sobre la marcha.</strong> Enviar cada página útil con un clic mientras lees es más preciso que buscar después. Consulta <a href="/es/features/add-webpage">añadir cualquier página web a NotebookLM</a>; también puedes añadir solo el texto que selecciones.</li>
+<li><strong>Necesitas una lista o un canal de YouTube.</strong> Deep Research no trae las transcripciones de una lista completa; la importación en bloque muestra los videos para que marques los que quieras.</li>
+</ul>
+<p>
+            En la práctica, los dos se complementan bien: Deep Research para hacer el mapa del tema y luego tu propia importación para las fuentes de las que te fías. Si quieres ver todas las formas de importar comparadas, consulta <a href="/es/blog/best-ways-import-content-notebooklm">las mejores formas de importar contenido a NotebookLM</a>.
+          </p>
+<figure class="nlm-fig">
+<img alt="Pestaña Fuentes de NotebookTools con los PDF, las páginas web y el video de YouTube de un cuaderno, con filtros, búsqueda y un botón Gestionar" decoding="async" height="1032" loading="lazy" src="/assets/app/sources.webp" style="width:100%;height:auto;border-radius:16px;border:1px solid #e3e8f0" width="1600"/>
+<figcaption>Captura de pantalla: la pestaña Fuentes de NotebookTools de un cuaderno. Filtra por tipo y usa Gestionar para quitar resultados flojos o duplicados después de importar desde Deep Research.</figcaption>
+</figure>
+<p>
+            Después de varias búsquedas de Deep Research, los cuadernos se llenan de fuentes casi duplicadas. El <a href="/es/features/manage-sources">gestor de fuentes</a> de NotebookTools busca duplicados por URL, título o contenido gratis y, con Pro ($49, pago único), elimina fuentes en bloque, lo que libera espacio dentro del límite de fuentes.
+          </p>
+<h2 id="fixes">Problemas frecuentes y soluciones</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>Problema</th><th>Causa probable</th><th>Solución</th></tr>
+</thead>
+<tbody>
+<tr><td>No aparece la opción Deep Research</td><td>Cuenta de menor de 18 años, aplicación móvil o configuración de una cuenta de trabajo o de un centro educativo</td><td>Usa la versión web con una cuenta personal de adulto o pregunta a tu administrador.</td></tr>
+<tr><td>No encuentro el botón Descubrir</td><td>Pasó a llamarse Fast Research en noviembre de 2025</td><td>Usa el cuadro de búsqueda del panel Fuentes y elige Fast Research.</td></tr>
+<tr><td>Solo se importaron algunos resultados</td><td>La importación superaría el límite de fuentes del cuaderno o se agotó el límite de uso</td><td>Quita fuentes que no necesites o importa en un cuaderno nuevo. Consulta <a href="/es/blog/notebooklm-source-limits">los límites de fuentes</a>.</td></tr>
+<tr><td>Resultados fuera de tema o de baja calidad</td><td>La consulta era una palabra clave, no una pregunta</td><td>Añade alcance, periodo y tipos de fuente (“con revisión por pares”, “oficial”) y desmarca el resto.</td></tr>
+<tr><td>Una fuente casi no tiene texto</td><td>Muro de pago, página de inicio de sesión o contenido en imágenes</td><td>Elimínala y sube el PDF o pega el texto en su lugar.</td></tr>
+<tr><td>Los resultados desaparecieron</td><td>El panel se cerró sin importar</td><td>Los resultados no importados se descartan. Repite la búsqueda.</td></tr>
+<tr><td>La búsqueda se atasca o falla</td><td>Servidores saturados o un límite de uso</td><td>Espera y vuelve a intentarlo. Consulta <a href="/es/blog/notebooklm-not-working">NotebookLM no funciona</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="chat-search">Relacionado: encontrar fuentes desde el chat</h2>
+<p>
+            Desde junio de 2026, también puedes empezar un proyecto en el chat con una pregunta aproximada y dejar que NotebookLM sugiera fuentes con la Búsqueda de Google. Se lanzó primero para Google AI Ultra y para clientes de Workspace con AI Expanded Access. Nuestra página de <a href="/es/blog/notebooklm-updates">novedades de NotebookLM</a> registra cuándo llega a otros planes.
+          </p>
+<h2 id="faq">Preguntas frecuentes</h2>
+<h3>¿Qué es Deep Research en NotebookLM?</h3>
+<p>Deep Research es un estilo de investigación del panel Fuentes. Escribes una pregunta, eliges Web y Deep Research, y NotebookLM elabora un plan de investigación, explora hasta cientos de sitios web en segundo plano y devuelve un informe escrito y una lista de fuentes citadas y no citadas que puedes importar al cuaderno.</p>
+<h3>¿Qué diferencia hay entre Fast Research y Deep Research?</h3>
+<p>Fast Research es un barrido rápido que devuelve en segundos una lista de fuentes pertinentes y puede buscar en la web o en tu Google Drive. Deep Research tarda unos minutos, busca en la web más a fondo y añade un informe de varias páginas. Google dice que Fast Research es ideal para una búsqueda rápida y Deep Research para un informe completo.</p>
+<h3>¿Dónde está Descubrir fuentes en NotebookLM?</h3>
+<p>Descubrir fuentes pasó a llamarse Fast Research en noviembre de 2025. En lugar de un botón Descubrir, usa el cuadro de búsqueda del panel Fuentes, debajo de Añadir fuentes, elige Web o Drive y deja el estilo en Fast Research.</p>
+<h3>¿Deep Research de NotebookLM es gratis?</h3>
+<p>Sí, Deep Research está disponible en el plan gratuito para mayores de 18 años, dentro de los límites de uso. Los planes de pago de Google AI dan una cuota mayor. Google ya no publica un número fijo de búsquedas por plan para las cuentas personales.</p>
+<h3>¿Cuántas fuentes puede añadir Deep Research?</h3>
+<p>Tantas como quepan en tu cuaderno. Cada página importada y el informe cuentan para el límite de fuentes: 50 por cuaderno en el plan gratuito, 100 en Google AI Plus, 300 en Pro y 500 o 600 en Ultra. Si una búsqueda superase el límite, los resultados pueden importarse solo en parte.</p>
+<h3>¿Deep Research de NotebookLM puede buscar en Google Drive?</h3>
+<p>La búsqueda en Drive forma parte de Fast Research: elige Drive en lugar de Web para encontrar documentos de Google Docs, Slides, Sheets y PDF a los que tienes acceso. Deep Research busca en la web.</p>
+<h3>¿NotebookLM puede importar las páginas de pago que encuentra?</h3>
+<p>No. En los resultados web, NotebookLM importa solo el texto de la página; las imágenes, los videos insertados y el contenido de pago no se incluyen. Sube tú el PDF si tienes acceso al artículo completo.</p>
+<h3>¿Deep Research de NotebookLM es lo mismo que Deep Research de Gemini?</h3>
+<p>Funcionan de forma parecida, pero el resultado se usa de otra manera. Deep Research de Gemini te da un informe en la aplicación Gemini. Deep Research de NotebookLM te da un informe y las fuentes en las que se basa dentro de un cuaderno, para que puedas hacerles preguntas con citas y crear resultados de Studio a partir de ellas.</p>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponible en Chrome Web Store" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            Relacionado: <a href="/es/blog/best-ways-import-content-notebooklm">Las mejores formas de importar contenido a NotebookLM</a> · <a href="/es/blog/notebooklm-source-limits">Límites de fuentes de NotebookLM</a> · <a href="/es/blog/notebooklm-usage-limits">Límites de uso de NotebookLM</a> · <a href="/es/blog/youtube-to-notebooklm">De YouTube a NotebookLM</a> · <a href="/es/blog/category/tutorials">Tutoriales</a> · <a href="/es/blog">Todas las entradas del blog</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="Instalar NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>Importa a NotebookLM en un clic</h2>
+<p>Extensión gratuita de Chrome. Importa videos de YouTube, páginas web, publicaciones de X y texto destacado a tus cuadernos.</p>
+<ul class="blog-cta-features">
+<li>Botón en la página de reproducción de YouTube</li>
+<li>Clic derecho en cualquier texto destacado</li>
+<li>Funciona con tu inicio de sesión de Google</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="Disponible en Chrome Web Store" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">Gratis · Sin cuenta adicional</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/es/" aria-label="Inicio de NotebookTools">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>La extensión de Chrome para NotebookLM. Importa más rápido, organiza cada cuaderno y saca más partido a tu investigación. Gratis para empezar, Pro de por vida.</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Añadir a Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Producto</h2>
+            <a href="/es/features">Funciones</a>
+            <a href="/es/students">Para estudiantes</a>
+            <a href="/es/teachers">Para docentes</a>
+            <a href="/es/researchers">Para investigadores</a>
+            <a href="/es/creators">Para creadores de contenido</a>
+            <a href="/es/#how-it-works">Cómo funciona</a>
+            <a href="/es/#pricing">Precios</a>
+            <a href="/es/#install">Instalar</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>Recursos</h2>
+            <a href="/es/blog">Blog</a>
+            <a href="/es/blog/what-is-notebooklm">¿Qué es NotebookLM?</a>
+            <a href="/es/blog/best-notebooklm-prompts">Prompts para NotebookLM</a>
+            <a href="/es/notebooklm-slide-styles">Estilos de presentaciones</a>
+            <a href="/es/blog/notebooklm-tutorial-beginners">Tutorial para principiantes</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>Herramientas</h2>
+            <a href="/es/editar-diapositivas-notebooklm">Editar diapositivas de NotebookLM (PPTX)</a>
+            <a href="/es/tools/split-pdf-for-notebooklm">Dividir PDF para NotebookLM</a>
+            <a href="/es/tools/merge-pdf">Unir PDF</a>
+            <a href="/es/tools/pdf-to-text">PDF a texto</a>
+            <a href="/es/tools/image-to-text-ocr">Imagen a texto (OCR)</a>
+            <a href="/es/tools/notebooklm-prompts">Biblioteca de prompts para NotebookLM</a>
+            <a href="/es/tools">Las 13 herramientas gratis →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Empresa</h2>
+            <a href="/es/support">Soporte</a>
+            <a href="/es/privacy">Política de privacidad</a>
+            <a href="/terms">Términos del servicio</a>
+            <a href="/refunds">Política de reembolso</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>Una herramienta independiente para NotebookLM. Sin afiliación con Google.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/es.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

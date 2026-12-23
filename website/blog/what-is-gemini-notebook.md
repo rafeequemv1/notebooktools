@@ -13,7 +13,7 @@ post-cta
 
 Fill your Gemini Notebook faster
 
-Imports are free. Pro ($49 one-time, lifetime) unlocks the notebooks dashboard, source manager (duplicate scan, Drive refresh), Studio files, blog and carousel makers, snapshots, a prompt library with / commands, and chat export to PDF/Word.
+Imports are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Bulk import links, tabs and YouTube playlists →](https://www.notebooktools.com/features/bulk-import)
 
@@ -71,10 +71,10 @@ Yes. The free plan works with any personal Google account. Paid Google AI plans 
 |  | Free | Google AI Plus | Google AI Pro | Google AI Ultra |
 |---|---|---|---|---|
 | Price | $0 | Paid plan | $19.99/month (US) | Paid plan |
-| Notebooks | 100 | More than Free | 500 | Highest |
+| Notebooks | 100 | 200 | 500 | 500 |
 | Sources per notebook | 50 | 100 | 300 | 500+ |
 | Size of each source | Up to 500,000 words or 200 MB on every plan |  |  |  |
-| Chat and Studio use | Limits refresh every few hours, up to a weekly cap | More | More | Most |
+| Chat and Studio use | Limits refresh every 5 hours, up to a weekly cap | More | More | Most |
 
 Google changes plans and prices from time to time. Check the plan page inside Gemini Notebook for current figures. More detail: [Is NotebookLM free?](https://www.notebooktools.com/blog/is-notebooklm-free) and [NotebookLM pricing plans](https://www.notebooktools.com/blog/notebooklm-pricing-plans).
 
@@ -110,7 +110,7 @@ Ready-made questions are in our [best NotebookLM prompts](https://www.notebookto
 
 ## Will anything else change?
 
-Google has not removed features as part of the rename. The bigger recent change was separate: since September 2026, chat and Studio use is measured with limits that refresh every few hours up to a weekly cap. We track changes like this on our [NotebookLM updates page](https://www.notebooktools.com/blog/notebooklm-updates).
+Google has not removed features as part of the rename. The bigger recent change was separate: since September 2026, chat and Studio use is measured with limits that refresh every 5 hours up to a weekly cap. We track changes like this on our [NotebookLM updates page](https://www.notebooktools.com/blog/notebooklm-updates).
 
 ## FAQ
 

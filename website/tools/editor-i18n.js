@@ -11,7 +11,7 @@
 
   const EXACT = {
     es: {
-      "Drop slide PDF or images": "Suelta el PDF o las imágenes",
+      "Drop slide PDF, PowerPoint or images": "Suelta el PDF, el PowerPoint o las imágenes",
       "or": "o",
       "Choose files": "Elegir archivos",
       "Try with a sample set": "Probar con un ejemplo",
@@ -63,7 +63,7 @@
       "Click anything on the slide to format it · double-click text to type": "Haz clic en cualquier elemento para darle formato · doble clic en el texto para escribir", "Slide picture": "Imagen de la diapositiva", "Colour": "Color", "Remove text boxes": "Quitar cuadros de texto", "Speaker notes": "Notas del orador", "Use slide picture": "Usar imagen de la diapositiva", "Use on all slides": "Usar en todas las diapositivas", "Speed": "Velocidad", "Order on this slide": "Orden en esta diapositiva", "Line up with the slide": "Alinear con la diapositiva", "Straighten": "Enderezar", "Split": "Dividir", "Merge": "Unir", "Size (cm)": "Tamaño (cm)", "Position (cm)": "Posición (cm)", "Rotation": "Rotación", "Reset shape": "Restablecer forma", "Replace": "Reemplazar", "On this slide": "En esta diapositiva", "Layer": "Capa", "Earlier": "Antes", "Later": "Después", "Insert shape": "Insertar forma", "Fill": "Relleno", "Arrange": "Organizar", "Add text": "Añadir texto",
     },
     pt: {
-      "Drop slide PDF or images": "Solte o PDF ou as imagens",
+      "Drop slide PDF, PowerPoint or images": "Solte o PDF, o PowerPoint ou as imagens",
       "or": "ou",
       "Choose files": "Escolher arquivos",
       "Try with a sample set": "Testar com um exemplo",
@@ -115,7 +115,7 @@
       "Click anything on the slide to format it · double-click text to type": "Clique em qualquer item para formatar · clique duas vezes no texto para digitar", "Slide picture": "Imagem do slide", "Colour": "Cor", "Remove text boxes": "Remover caixas de texto", "Speaker notes": "Anotações do apresentador", "Use slide picture": "Usar imagem do slide", "Use on all slides": "Usar em todos os slides", "Speed": "Velocidade", "Order on this slide": "Ordem neste slide", "Line up with the slide": "Alinhar ao slide", "Straighten": "Endireitar", "Split": "Dividir", "Merge": "Juntar", "Size (cm)": "Tamanho (cm)", "Position (cm)": "Posição (cm)", "Rotation": "Rotação", "Reset shape": "Redefinir forma", "Replace": "Substituir", "On this slide": "Neste slide", "Layer": "Camada", "Earlier": "Antes", "Later": "Depois", "Insert shape": "Inserir forma", "Fill": "Preenchimento", "Arrange": "Organizar", "Add text": "Adicionar texto",
     },
     zh: {
-      "Drop slide PDF or images": "拖放簡報 PDF 或圖片",
+      "Drop slide PDF, PowerPoint or images": "拖放簡報 PDF、PowerPoint 或圖片",
       "or": "或",
       "Choose files": "選擇檔案",
       "Try with a sample set": "用範例試試看",
@@ -167,7 +167,7 @@
       "Click anything on the slide to format it · double-click text to type": "按一下投影片上的任何項目即可設定格式 · 按兩下文字即可輸入", "Slide picture": "投影片圖片", "Colour": "顏色", "Remove text boxes": "移除文字方塊", "Speaker notes": "演講者備忘稿", "Use slide picture": "使用投影片圖片", "Use on all slides": "套用到所有投影片", "Speed": "速度", "Order on this slide": "在這張投影片上的順序", "Line up with the slide": "對齊投影片", "Straighten": "拉直", "Split": "分割", "Merge": "合併", "Size (cm)": "大小 (公分)", "Position (cm)": "位置 (公分)", "Rotation": "旋轉", "Reset shape": "重設圖形", "Replace": "取代", "On this slide": "在這張投影片", "Layer": "圖層", "Earlier": "較早", "Later": "較晚", "Insert shape": "插入圖形", "Fill": "填滿", "Arrange": "排列", "Add text": "新增文字",
     },
     "zh-hans": {
-      "Drop slide PDF or images": "拖放幻灯片 PDF 或图片",
+      "Drop slide PDF, PowerPoint or images": "拖放幻灯片 PDF、PowerPoint 或图片",
       "or": "或",
       "Choose files": "选择文件",
       "Try with a sample set": "用示例试试",
@@ -219,7 +219,7 @@
       "Click anything on the slide to format it · double-click text to type": "单击幻灯片上的任意元素即可设置格式 · 双击文字即可输入", "Slide picture": "幻灯片图片", "Colour": "颜色", "Remove text boxes": "移除文本框", "Speaker notes": "演讲者备注", "Use slide picture": "使用幻灯片图片", "Use on all slides": "应用到所有幻灯片", "Speed": "速度", "Order on this slide": "在这张幻灯片上的顺序", "Line up with the slide": "与幻灯片对齐", "Straighten": "拉直", "Split": "拆分", "Merge": "合并", "Size (cm)": "大小 (厘米)", "Position (cm)": "位置 (厘米)", "Rotation": "旋转", "Reset shape": "重置形状", "Replace": "替换", "On this slide": "在这张幻灯片", "Layer": "图层", "Earlier": "较早", "Later": "较晚", "Insert shape": "插入形状", "Fill": "填充", "Arrange": "排列", "Add text": "添加文字",
     },
     vi: {
-      "Drop slide PDF or images": "Thả tệp PDF hoặc hình ảnh trang chiếu",
+      "Drop slide PDF, PowerPoint or images": "Thả tệp PDF, PowerPoint hoặc hình ảnh trang chiếu",
       "or": "hoặc",
       "Choose files": "Chọn tệp",
       "Try with a sample set": "Thử với bộ mẫu",
@@ -271,7 +271,7 @@
       "Click anything on the slide to format it · double-click text to type": "Nhấp vào bất kỳ thứ gì trên trang chiếu để định dạng · nhấp đúp vào văn bản để nhập", "Slide picture": "Hình ảnh trang chiếu", "Colour": "Màu", "Remove text boxes": "Xóa hộp văn bản", "Speaker notes": "Ghi chú của người thuyết trình", "Use slide picture": "Dùng hình ảnh trang chiếu", "Use on all slides": "Áp dụng cho mọi trang chiếu", "Speed": "Tốc độ", "Order on this slide": "Thứ tự trên trang chiếu này", "Line up with the slide": "Căn theo trang chiếu", "Straighten": "Làm thẳng", "Split": "Tách", "Merge": "Gộp", "Size (cm)": "Kích thước (cm)", "Position (cm)": "Vị trí (cm)", "Rotation": "Xoay", "Reset shape": "Đặt lại hình dạng", "Replace": "Thay thế", "On this slide": "Trên trang chiếu này", "Layer": "Lớp", "Earlier": "Sớm hơn", "Later": "Muộn hơn", "Insert shape": "Chèn hình dạng", "Fill": "Tô màu", "Arrange": "Sắp xếp", "Add text": "Thêm văn bản",
     },
     id: {
-      "Drop slide PDF or images": "Letakkan PDF atau gambar slide",
+      "Drop slide PDF, PowerPoint or images": "Letakkan PDF, PowerPoint, atau gambar slide",
       "or": "atau",
       "Choose files": "Pilih file",
       "Try with a sample set": "Coba dengan contoh",
@@ -323,7 +323,7 @@
       "Click anything on the slide to format it · double-click text to type": "Klik apa saja di slide untuk memformatnya · klik dua kali teks untuk mengetik", "Slide picture": "Gambar slide", "Colour": "Warna", "Remove text boxes": "Hapus kotak teks", "Speaker notes": "Catatan pembicara", "Use slide picture": "Gunakan gambar slide", "Use on all slides": "Terapkan ke semua slide", "Speed": "Kecepatan", "Order on this slide": "Urutan di slide ini", "Line up with the slide": "Ratakan dengan slide", "Straighten": "Luruskan", "Split": "Pisahkan", "Merge": "Gabungkan", "Size (cm)": "Ukuran (cm)", "Position (cm)": "Posisi (cm)", "Rotation": "Rotasi", "Reset shape": "Atur ulang bentuk", "Replace": "Ganti", "On this slide": "Di slide ini", "Layer": "Lapisan", "Earlier": "Lebih awal", "Later": "Lebih akhir", "Insert shape": "Sisipkan bentuk", "Fill": "Isian", "Arrange": "Atur", "Add text": "Tambah teks",
     },
     de: {
-      "Drop slide PDF or images": "Folien-PDF oder Bilder hier ablegen",
+      "Drop slide PDF, PowerPoint or images": "Folien-PDF, PowerPoint oder Bilder hier ablegen",
       "or": "oder",
       "Choose files": "Dateien auswählen",
       "Try with a sample set": "Mit einem Beispiel testen",
@@ -375,7 +375,7 @@
       "Click anything on the slide to format it · double-click text to type": "Klicke auf ein Element der Folie, um es zu formatieren · Doppelklick auf Text zum Tippen", "Slide picture": "Folienbild", "Colour": "Farbe", "Remove text boxes": "Textfelder entfernen", "Speaker notes": "Sprechernotizen", "Use slide picture": "Folienbild verwenden", "Use on all slides": "Auf alle Folien anwenden", "Speed": "Geschwindigkeit", "Order on this slide": "Reihenfolge auf dieser Folie", "Line up with the slide": "An der Folie ausrichten", "Straighten": "Begradigen", "Split": "Teilen", "Merge": "Zusammenführen", "Size (cm)": "Größe (cm)", "Position (cm)": "Position (cm)", "Rotation": "Drehung", "Reset shape": "Form zurücksetzen", "Replace": "Ersetzen", "On this slide": "Auf dieser Folie", "Layer": "Ebene", "Earlier": "Früher", "Later": "Später", "Insert shape": "Form einfügen", "Fill": "Füllung", "Arrange": "Anordnen", "Add text": "Text hinzufügen",
     },
     fr: {
-      "Drop slide PDF or images": "Déposez le PDF ou les images des diapositives",
+      "Drop slide PDF, PowerPoint or images": "Déposez le PDF, le PowerPoint ou les images des diapositives",
       "or": "ou",
       "Choose files": "Choisir des fichiers",
       "Try with a sample set": "Essayer avec un exemple",
@@ -427,7 +427,7 @@
       "Click anything on the slide to format it · double-click text to type": "Cliquez sur un élément de la diapositive pour le mettre en forme · double-cliquez sur le texte pour écrire", "Slide picture": "Image de la diapositive", "Colour": "Couleur", "Remove text boxes": "Supprimer les zones de texte", "Speaker notes": "Notes du présentateur", "Use slide picture": "Utiliser l'image de la diapositive", "Use on all slides": "Appliquer à toutes les diapositives", "Speed": "Vitesse", "Order on this slide": "Ordre sur cette diapositive", "Line up with the slide": "Aligner sur la diapositive", "Straighten": "Redresser", "Split": "Scinder", "Merge": "Fusionner", "Size (cm)": "Taille (cm)", "Position (cm)": "Position (cm)", "Rotation": "Rotation", "Reset shape": "Réinitialiser la forme", "Replace": "Remplacer", "On this slide": "Sur cette diapositive", "Layer": "Calque", "Earlier": "Avant", "Later": "Après", "Insert shape": "Insérer une forme", "Fill": "Remplissage", "Arrange": "Organiser", "Add text": "Ajouter du texte",
     },
     ja: {
-      "Drop slide PDF or images": "スライドの PDF または画像をドロップ",
+      "Drop slide PDF, PowerPoint or images": "スライドの PDF、PowerPoint、画像をドロップ",
       "or": "または",
       "Choose files": "ファイルを選択",
       "Try with a sample set": "サンプルで試す",
@@ -479,7 +479,7 @@
       "Click anything on the slide to format it · double-click text to type": "スライド上の要素をクリックして書式設定 · テキストをダブルクリックして入力", "Slide picture": "スライド画像", "Colour": "色", "Remove text boxes": "テキストボックスを削除", "Speaker notes": "スピーカーノート", "Use slide picture": "スライド画像を使用", "Use on all slides": "すべてのスライドに適用", "Speed": "速度", "Order on this slide": "このスライドでの順序", "Line up with the slide": "スライドに揃える", "Straighten": "まっすぐにする", "Split": "分割", "Merge": "結合", "Size (cm)": "サイズ (cm)", "Position (cm)": "位置 (cm)", "Rotation": "回転", "Reset shape": "図形をリセット", "Replace": "置き換え", "On this slide": "このスライド上", "Layer": "レイヤー", "Earlier": "前へ", "Later": "後へ", "Insert shape": "図形を挿入", "Fill": "塗りつぶし", "Arrange": "配置", "Add text": "テキストを追加",
     },
     it: {
-      "Drop slide PDF or images": "Trascina qui il PDF o le immagini delle slide",
+      "Drop slide PDF, PowerPoint or images": "Trascina qui il PDF, il PowerPoint o le immagini delle slide",
       "or": "oppure",
       "Choose files": "Scegli file",
       "Try with a sample set": "Prova con un esempio",
@@ -531,7 +531,7 @@
       "Click anything on the slide to format it · double-click text to type": "Fai clic su qualsiasi elemento della slide per formattarlo · doppio clic sul testo per scrivere", "Slide picture": "Immagine della slide", "Colour": "Colore", "Remove text boxes": "Rimuovi caselle di testo", "Speaker notes": "Note del relatore", "Use slide picture": "Usa l'immagine della slide", "Use on all slides": "Applica a tutte le slide", "Speed": "Velocità", "Order on this slide": "Ordine in questa slide", "Line up with the slide": "Allinea alla slide", "Straighten": "Raddrizza", "Split": "Dividi", "Merge": "Unisci", "Size (cm)": "Dimensioni (cm)", "Position (cm)": "Posizione (cm)", "Rotation": "Rotazione", "Reset shape": "Ripristina forma", "Replace": "Sostituisci", "On this slide": "In questa slide", "Layer": "Livello", "Earlier": "Prima", "Later": "Dopo", "Insert shape": "Inserisci forma", "Fill": "Riempimento", "Arrange": "Disponi", "Add text": "Aggiungi testo",
     },
     tr: {
-      "Drop slide PDF or images": "Slayt PDF'sini veya görselleri bırakın",
+      "Drop slide PDF, PowerPoint or images": "Slayt PDF'sini, PowerPoint'i veya görselleri bırakın",
       "or": "veya",
       "Choose files": "Dosya seç",
       "Try with a sample set": "Örnekle dene",
@@ -583,7 +583,7 @@
       "Click anything on the slide to format it · double-click text to type": "Biçimlendirmek için slayttaki herhangi bir öğeye tıklayın · yazmak için metne çift tıklayın", "Slide picture": "Slayt görseli", "Colour": "Renk", "Remove text boxes": "Metin kutularını kaldır", "Speaker notes": "Konuşmacı notları", "Use slide picture": "Slayt görselini kullan", "Use on all slides": "Tüm slaytlara uygula", "Speed": "Hız", "Order on this slide": "Bu slayttaki sıra", "Line up with the slide": "Slayta hizala", "Straighten": "Düzelt", "Split": "Böl", "Merge": "Birleştir", "Size (cm)": "Boyut (cm)", "Position (cm)": "Konum (cm)", "Rotation": "Döndürme", "Reset shape": "Şekli sıfırla", "Replace": "Değiştir", "On this slide": "Bu slaytta", "Layer": "Katman", "Earlier": "Önce", "Later": "Sonra", "Insert shape": "Şekil ekle", "Fill": "Dolgu", "Arrange": "Yerleştir", "Add text": "Metin ekle",
     },
     ko: {
-      "Drop slide PDF or images": "슬라이드 PDF 또는 이미지를 끌어다 놓으세요",
+      "Drop slide PDF, PowerPoint or images": "슬라이드 PDF, PowerPoint 또는 이미지를 끌어다 놓으세요",
       "or": "또는",
       "Choose files": "파일 선택",
       "Try with a sample set": "샘플로 체험하기",

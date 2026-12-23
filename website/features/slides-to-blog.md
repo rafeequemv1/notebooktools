@@ -45,7 +45,7 @@ Slides to blog takes a slide deck made in NotebookLM Studio and turns it into a 
 
 A slide deck is good for presenting but hard to search, and it says little to readers who weren't in the room. Writing the article by hand and exporting each slide as an image is slow. The workflow does both in the notebook you already have, so the text is grounded in the same sources as the slides. Pair it with a [NotebookLM slide style](https://www.notebooktools.com/notebooklm-slide-styles) to get a deck worth publishing. The same notebook can then produce a blog post, a handout for a class and a guide for a client from one set of sources.
 
-**Pro.** The blog maker is part of NotebookTools Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** 3 blog posts or carousels a month are free. NotebookTools Pro ($49 one-time, lifetime) removes the limit. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 
@@ -64,4 +64,4 @@ HTML, CSV, DOC (which opens in Word) and PDF.
 
 ### Is slides to blog free?
 
-No. It is part of NotebookTools Pro, a one-time $49 payment for lifetime access.
+Yes, for 3 blog posts or carousels a month. NotebookTools Pro, a one-time $49 payment for lifetime access, removes the limit.

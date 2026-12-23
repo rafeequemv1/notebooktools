@@ -13,7 +13,7 @@ post-cta
 
 Saca más partido a NotebookLM sin pagar más
 
-NotebookTools importa listas de reproducción de YouTube, páginas web y pestañas abiertas a NotebookLM con un clic. Importar es gratis; Pro ($49, pago único) añade el gestor de fuentes y el panel de cuadernos.
+NotebookTools importa listas de reproducción de YouTube, páginas web y pestañas abiertas a NotebookLM con un clic. Importar es gratis. El panel de cuadernos también es gratis. Las carpetas, la exportación del chat, los prompts guardados, las instantáneas y los creadores de blogs y carruseles tienen límites gratuitos, y Pro ($49, pago único, de por vida) los elimina.
 
 [Añadir a Chrome, gratis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Gestiona fuentes en bloque →](https://www.notebooktools.com/features/manage-sources)
 
@@ -32,7 +32,7 @@ Google cambia a menudo los paquetes y los precios, así que toma las cifras en d
 | Chat y Studio (Resúmenes de audio, presentaciones, cuestionarios…) | Incluidos, con límites de uso | Límites más altos | Límites más altos | Los límites más altos |
 | Ideal para | Estudiantes, investigadores independientes y redactores | Quien a veces se queda corto con 50 fuentes | Revisiones bibliográficas grandes y uso intensivo de Studio | Proyectos enormes de una sola persona |
 
-Desde septiembre de 2026, Google mide el uso del chat y de Studio con límites que se renuevan cada pocas horas, hasta un tope semanal, en lugar de un número fijo al día. Los planes de pago tienen más margen. Las cuentas de empresa y de centros educativos acceden a NotebookLM a través de Google Workspace (lo vemos más abajo).
+Desde septiembre de 2026, Google mide el uso del chat y de Studio con límites que se renuevan cada 5 horas, hasta un tope semanal, en lugar de un número fijo al día. Los planes de pago tienen más margen. Las cuentas de empresa y de centros educativos acceden a NotebookLM a través de Google Workspace (lo vemos más abajo).
 
 ## Plan gratuito: el que usa la mayoría
 
@@ -54,7 +54,7 @@ Merece la pena pagar si casi todas las semanas necesitas **más de 50 fuentes en
 
 ## ¿Hay plan o descuento para estudiantes?
 
-Los estudiantes usan el mismo plan gratuito que todo el mundo; basta con una cuenta personal de Google. Además, Google ha lanzado en algunos países ofertas gratuitas o con descuento de Google AI Pro para estudiantes, que suben NotebookLM a los límites de Pro. Consulta la página de ofertas para estudiantes de Google para ver los requisitos actuales en tu país. Tienes más ideas en nuestra guía de [NotebookLM para estudiantes](https://www.notebooktools.com/students) (en inglés).
+Los estudiantes usan el mismo plan gratuito que todo el mundo; basta con una cuenta personal de Google. Además, Google ha lanzado en algunos países ofertas gratuitas o con descuento de Google AI Pro para estudiantes, que suben NotebookLM a los límites de Pro. Consulta la página de ofertas para estudiantes de Google para ver los requisitos actuales en tu país. Tienes más ideas en nuestra guía de [NotebookLM para estudiantes](https://www.notebooktools.com/es/students) (en inglés).
 
 ## Precios de Workspace y para empresas
 
@@ -73,9 +73,9 @@ Mucha gente usa NotebookLM gratis para trabajar con documentos y paga un único 
 
 ## NotebookTools no añade ningún coste
 
-[NotebookTools](https://www.notebooktools.com/features) es una extensión gratuita de Chrome para NotebookLM: importa con un clic desde YouTube, páginas web, publicaciones de X y texto resaltado, y muestra un medidor de fuentes en cada cuaderno. Usa tu sesión de Google de siempre. Con la [importación en bloque de NotebookTools](https://www.notebooktools.com/features/bulk-import) añades una lista de enlaces o una lista de reproducción de YouTube entera de una vez. Junto con el plan gratuito de NotebookLM, tienes un sistema de investigación sin suscripciones.
+[NotebookTools](https://www.notebooktools.com/es/features) es una extensión gratuita de Chrome para NotebookLM: importa con un clic desde YouTube, páginas web, publicaciones de X y texto resaltado, y muestra un medidor de fuentes en cada cuaderno. Usa tu sesión de Google de siempre. Con la [importación en bloque de NotebookTools](https://www.notebooktools.com/features/bulk-import) añades una lista de enlaces o una lista de reproducción de YouTube entera de una vez. Junto con el plan gratuito de NotebookLM, tienes un sistema de investigación sin suscripciones.
 
-Pro es una mejora opcional de pago único: $49 de por vida. Añade el panel de cuadernos, el gestor de fuentes (búsqueda de duplicados y actualización desde Drive), los archivos de Studio, los creadores de blog y carrusel, las instantáneas, la biblioteca de prompts con comandos / y la exportación del chat a PDF y Word.
+El panel de cuadernos también es gratis. Las carpetas, la exportación del chat, los prompts guardados, las instantáneas y los creadores de blogs y carruseles tienen límites gratuitos, y Pro ($49, pago único, de por vida) los elimina.
 
 ## ¿Qué plan te conviene? Decídelo en 4 pasos
 

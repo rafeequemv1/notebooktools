@@ -123,7 +123,7 @@
           "name": "What is the difference between Gemini and NotebookLM?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "NotebookLM (Gemini Notebook) answers only from the sources you add and cites the exact passage for each claim. The Gemini app is a general assistant that uses its training and the web, with no persistent source library."
+            "text": "NotebookLM (Gemini Notebook) answers only from the sources you add and cites the exact passage for each claim. The Gemini app is a general assistant that uses its training and the web, with no persistent source library of its own (you can attach a notebook to a chat)."
           }
         },
         {
@@ -179,6 +179,8 @@
               <a class="nav-menu-item" href="/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson plans, quizzes and class materials</small></span></a>
               <a class="nav-menu-item" href="/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>Researchers</strong><small>Literature reviews and well-managed sources</small></span></a>
               <a class="nav-menu-item" href="/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>Content creators</strong><small>Research, scripts, posts and carousels</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>Lawyers</strong><small>Case files, contracts and legal research</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>Consultants</strong><small>Client research, interviews and decks</small></span></a>
             </div>
           </div>
           <a href="/#pricing">Pricing</a>
@@ -280,7 +282,7 @@
               <tr>
                 <th scope="row">Sources</th>
                 <td>PDFs, URLs, YouTube, Drive files, audio, pasted text; 50 per notebook free, 300 on Google AI Pro</td>
-                <td>Files per conversation; no persistent source library per project</td>
+                <td>Files per conversation; no persistent source library per project unless you attach a notebook</td>
               </tr>
               <tr>
                 <th scope="row">Citations</th>
@@ -309,12 +311,12 @@
           <aside class="post-cta" aria-label="NotebookTools">
             <img class="post-cta-mark" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
             <div class="post-cta-text">
-              <p class="post-cta-title">Get more out of NotebookLM</p>
-              <p>NotebookTools is a free Chrome extension for NotebookLM (Gemini Notebook). Import YouTube, webpages and AI chats in one click, keep every notebook in one table, and save answers as clean PDF or Word files.</p>
+              <p class="post-cta-title">Edit your NotebookLM slides, free</p>
+              <p>Open a NotebookLM slide deck PDF in our free editor, change any text, then download an editable PowerPoint. It runs in your browser and nothing is uploaded. The Chrome extension adds one-click import and a notebooks table.</p>
             </div>
             <div class="post-cta-actions">
               <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome, free</a>
-              <a class="post-cta-link" href="/features">See all features →</a>
+              <a class="post-cta-link" href="/tools/edit-notebooklm-slides">Open the free slide editor →</a>
             </div>
           </aside>
           <!-- /post-cta -->
@@ -337,10 +339,12 @@
             notebook faster by importing from your browser in one click.
           </p>
           <p>
-            The Gemini app does not keep a source library in the same way. You can upload files to
-            a conversation or use web search for current events, but context does not
-            persist as an organized research project. For ongoing work (a thesis, a case, a
-            product launch) the notebook model is more natural.
+            On its own, a Gemini chat does not keep a source library: files you upload stay
+            in that conversation. Since 2026 you can attach a notebook to a Gemini chat or a Gem,
+            and notebooks appear in the Gemini menu, so the two now share sources
+            (<a href="/blog/notebooklm-gemini-app">how the Gemini app and notebooks work together</a>).
+            For ongoing work (a thesis, a case, a product launch) the notebook is still where the
+            organized source library lives.
           </p>
 
           <h2 id="citations">Citations and trust</h2>
@@ -387,7 +391,7 @@
           <h3>Is Gemini Notebook the same as NotebookLM?</h3>
           <p>Yes. Google renamed NotebookLM to Gemini Notebook in 2026. It is the same product with the same features and limits, and existing notebooks carried over.</p>
           <h3>What is the difference between Gemini and NotebookLM?</h3>
-          <p>NotebookLM (Gemini Notebook) answers only from the sources you add and cites the exact passage for each claim. The Gemini app is a general assistant that uses its training and the web, with no persistent source library.</p>
+          <p>NotebookLM (Gemini Notebook) answers only from the sources you add and cites the exact passage for each claim. The Gemini app is a general assistant that uses its training and the web, with no persistent source library of its own (you can attach a notebook to a chat).</p>
           <h3>Which is better for studying, Gemini or NotebookLM?</h3>
           <p>NotebookLM. Load your lectures, slides and readings, then generate study guides, flashcards, quizzes and Audio Overviews that stay tied to your course material. See <a href="/blog/how-to-use-notebooklm-to-study">how to use NotebookLM to study</a>.</p>
           <h3>Does NotebookLM use Gemini?</h3>
@@ -468,7 +472,7 @@
             <a href="/tools/pdf-to-text">PDF to text</a>
             <a href="/tools/image-to-text-ocr">Image to text (OCR)</a>
             <a href="/tools/notebooklm-prompts">NotebookLM prompt library</a>
-            <a href="/tools">All 13 free tools →</a>
+            <a href="/tools">All 19 free tools →</a>
           </nav>
           <nav class="footer-col" aria-label="Company">
             <h2>Company</h2>

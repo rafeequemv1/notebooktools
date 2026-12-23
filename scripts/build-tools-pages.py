@@ -25,8 +25,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "website"
 OUT = SITE / "tools"
 BASE = "https://www.notebooktools.com"
-UPDATED = "2026-11-22"
-UPDATED_LABEL = "November 22, 2026"
+UPDATED = "2026-12-21"
+UPDATED_LABEL = "December 21, 2026"
+# Prompt pages and translated editor pages: move this only when their text changes.
+PROMPTS_UPDATED = "2026-11-22"
+PROMPTS_UPDATED_LABEL = "November 22, 2026"
 CHROME_STORE = (
     "https://chromewebstore.google.com/detail/"
     "notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj"
@@ -87,7 +90,7 @@ TOOLS = [
             ("What makes a good NotebookLM prompt?", "Name the output, the audience, the length and the focus, and tell NotebookLM to stay within your sources. Specific formats (a table, 10 questions, 8 slides) work better than open questions."),
             ("Where do I paste a prompt in NotebookLM?", "Chat prompts go in the chat box at the bottom of the notebook. Studio prompts go in the Customise box of that output: click the pencil on Audio Overview, Video Overview, Slide deck, Flashcards, Quiz or Infographic, or choose Reports, then Create your own."),
             ("Do these prompts work in Gemini Notebook?", "Yes. Gemini Notebook is the new name for NotebookLM; the chat and Studio work the same way."),
-            ("Can I use these prompts inside NotebookLM without copying?", "Yes, with the free NotebookTools Chrome extension: type / in the NotebookLM chat for your prompts, and slide styles appear as cards in the slide deck dialog (Pro)."),
+            ("Can I use these prompts inside NotebookLM without copying?", "Yes, with the free NotebookTools Chrome extension: type / in the NotebookLM chat for your prompts, and slide styles appear as cards in the slide deck dialog."),
         ],
         "links": [("/blog/notebooklm-prompts-for-studying", "30 NotebookLM prompts for studying"), ("/blog/notebooklm-slide-prompts", "NotebookLM slide prompts"), ("/notebooklm-slide-styles", "Slide deck style gallery"), ("/blog/best-notebooklm-prompts", "Best NotebookLM prompts for research")],
         "cta": "<strong>Use them inside NotebookLM.</strong> With NotebookTools, prompts are one / away in the chat and slide styles appear as cards in the slide deck dialog.",
@@ -217,7 +220,7 @@ TOOLS = [
             ("Is the answer uploaded?", "No. Everything runs in your browser."),
         ],
         "links": [("/blog/export-notebooklm-to-pdf", "Export NotebookLM to PDF, Word or Markdown"), ("/features/chat-export", "Chat export for NotebookLM"), ("/blog/what-is-notebooklm", "What is NotebookLM?"), ("/blog/notebooklm-privacy", "NotebookLM privacy")],
-        "cta": "<strong>Export answers already clean.</strong> NotebookTools saves the last answer or the whole chat as PDF, Word or Markdown in one click (Pro).",
+        "cta": "<strong>Export answers already clean.</strong> NotebookTools saves the last answer or the whole chat as PDF, Word or Markdown in one click.",
     },
     # ---------------- Slide editor ----------------
     {
@@ -227,15 +230,15 @@ TOOLS = [
         "name": "NotebookLM Slide Editor (PDF to PPTX)",
         "card": "Make a NotebookLM slide deck editable: OCR turns the text into real text boxes. Edit, present, download PowerPoint.",
         "title": "Edit NotebookLM Slides & Convert to Editable PowerPoint (Free)",
-        "description": "Edit NotebookLM slides for free: drop the slide deck PDF, change any text, move pictures, then download an editable PowerPoint (PPTX) for PowerPoint or Google Slides. No upload, no sign-up.",
+        "description": "Edit NotebookLM slides for free: drop the slide deck PDF or PowerPoint, change any text, move pictures, then download an editable PowerPoint (PPTX) for PowerPoint or Google Slides. No upload, no sign-up.",
         "h1": "Edit NotebookLM Slides (PDF to PowerPoint)",
-        "answer": "NotebookLM slide decks download as pictures of slides, so you can't change a word. Open the deck PDF here: each slide is read with OCR, the original text is painted out, and real text boxes are put back in the same places, in matching fonts and colours. Pictures, icons and divider lines become separate objects you can move, resize or delete. Click to select, double-click to type, drag to move, change fonts and colours, add text, shapes and images, and present. Then download an editable PowerPoint (.pptx) that opens in PowerPoint, Keynote and Google Slides, a PDF with real text, or PNG images. Everything runs in your browser.",
+        "answer": "NotebookLM slide decks download as pictures of slides, so you can't change a word. Open the PDF or PowerPoint download here: each slide is read with OCR, the original text is painted out, and real text boxes are put back in the same places, in matching fonts and colours. Pictures, icons and divider lines become separate objects you can move, resize or delete. Click to select, double-click to type, drag to move, change fonts and colours, add text, shapes and images, and present. Then download an editable PowerPoint (.pptx) that opens in PowerPoint, Keynote and Google Slides, a PDF with real text, or PNG images. Everything runs in your browser.",
         "script": "slide-editor.js",
         "extra_scripts": ["pdf-kit.js", "slide-engine.js"],
         "raw_app": '<section class="se-app" id="seApp" aria-label="NotebookLM slide editor"><p class="tool-empty">Loading the editor…</p></section>',
         "steps": [
-            "In NotebookLM, open your slide deck in Studio and download it as a PDF.",
-            "Drop the PDF here (or click Try with a sample set). Keep \"Editable text (OCR)\" on.",
+            "In NotebookLM, open your slide deck in Studio and download it as a PDF or PowerPoint.",
+            "Drop the file here (or click Try with a sample set). Keep \"Editable text (OCR)\" on.",
             "Wait a few seconds per slide while the text is read. Slides that are ready can be edited straight away.",
             "Double-click any text to change it. Drag to move, use the handles to resize, and use the panel on the right for font, size, colour and alignment.",
             "Add text, shapes or images from the toolbar, compare with the original, or press Present.",
@@ -243,14 +246,14 @@ TOOLS = [
         ],
         "faq": [
             ("Can you edit NotebookLM slide decks?", "Not inside NotebookLM: its slide decks are generated as images, so the text can't be changed. This editor reads the text with OCR and turns it into real text boxes you can edit."),
-            ("How do I convert NotebookLM slides to PowerPoint?", "Download the slide deck as a PDF from NotebookLM's Studio panel, open it here and click Download PowerPoint. Each slide keeps its design as the background, and the text comes back as editable text boxes."),
+            ("How do I convert NotebookLM slides to PowerPoint?", "Download the slide deck as a PDF or PowerPoint from NotebookLM's Studio panel, open it here and click Download PowerPoint. Each slide keeps its design as the background, and the text comes back as editable text boxes."),
             ("Will it look exactly like the original?", "Close, not identical. Fonts are matched to the nearest common font, and the area behind the old text is filled from the surrounding colours: clean on flat or gradient backgrounds, but busy photos can show faint marks. Use Original to compare, and fix anything in the editor."),
             ("What about charts and diagrams?", "Labels on diagrams (in pills, boxes and beside drawings) are read as editable text, and the drawings become separate pictures you can move. Text inside number-heavy charts usually stays part of the image so the chart stays intact; you can add your own text boxes on top."),
             ("Can I move or delete the pictures on a slide?", "Yes, on slides with a plain background (most NotebookLM decks). Illustrations, photos and icons become separate pictures with a transparent background, and solid lines and bars become shapes, so you can drag, resize or delete them; they export to PowerPoint as separate objects. Slides with a full-bleed photo or strong gradient behind everything keep a single background picture."),
             ("Does it work in Google Slides?", "Yes. In Google Slides choose File → Import slides (or open the .pptx from Drive); the text boxes stay editable."),
             ("Can I translate NotebookLM slides into another language?", "Yes. Click Translate, pick one of 36 languages, and every text box (and the speaker notes) is translated in place, keeping its position, font and colour; longer text gets a wider box or slightly smaller type. It uses the translator built into Chrome on a computer (version 138 or newer), so nothing is uploaded. Ctrl+Z puts the original words back."),
             ("Is my deck uploaded?", "No. pdf.js, Tesseract OCR, pdf-lib and PptxGenJS all run in your browser. The deck never leaves your device."),
-            ("How do I export NotebookLM slides to PPTX?", "NotebookLM only offers the deck as a PDF. Open that PDF here and click Download PowerPoint: you get a .pptx with editable text boxes, separate pictures, your speaker notes, transitions and animations."),
+            ("How do I export NotebookLM slides to PPTX?", "NotebookLM can download a deck as PDF or PowerPoint, but the slides inside are pictures, so the text can't be edited. Open either file here and click Download PowerPoint: you get a .pptx with editable text boxes, separate pictures, your speaker notes, transitions and animations."),
             ("How do I put NotebookLM slides into Google Slides?", "Convert the deck here, then in Google Slides choose File → Import slides and pick the .pptx (or open it from Google Drive). The text stays editable in Google Slides."),
             ("Can I edit NotebookLM slides without downloading the PDF?", "Yes, with the free NotebookTools Chrome extension: it adds an Edit deck button to every slide deck in NotebookLM that opens it straight in this editor, already read, with your edits saved."),
             ("Is the NotebookLM slide editor free?", "Yes. Editing, presenting and downloading PowerPoint, PDF and PNG are free, with no sign-up and no watermark."),
@@ -583,7 +586,7 @@ TOOLS = [
             ("Are my images uploaded?", "No. OCR runs in your browser with Tesseract.js; images never leave your device."),
         ],
         "links": [("/tools/pdf-to-text", "PDF to text with OCR"), ("/features/snapshots", "Snapshots to NotebookLM"), ("/blog/how-to-use-notebooklm-to-study", "How to study with NotebookLM"), ("/tools/text-splitter", "Text splitter")],
-        "cta": "<strong>Capture screens straight into a notebook.</strong> NotebookTools Snapshots grabs any part of a page and sends it to NotebookLM, or writes a step-by-step guide from your screenshots (Pro).",
+        "cta": "<strong>Capture screens straight into a notebook.</strong> NotebookTools Snapshots grabs any part of a page and sends it to NotebookLM, or writes a step-by-step guide from your screenshots.",
     },
     {
         "slug": "pdf-to-images",
@@ -626,19 +629,25 @@ TOOLS = [
             ("Is my deck uploaded?", "No. Pages are rendered in your browser with pdf.js."),
         ],
         "links": [("/notebooklm-slide-styles", "NotebookLM slide deck styles"), ("/blog/notebooklm-slide-prompts", "NotebookLM slide prompts"), ("/tools/notebooklm-prompts", "NotebookLM prompt library"), ("/tools/merge-pdf", "Merge PDFs")],
-        "cta": "<strong>Make a LinkedIn or Instagram carousel from a deck.</strong> NotebookTools turns any NotebookLM slide deck into a carousel with your handle, page numbers and a swipe hint, right inside NotebookLM (Pro).",
+        "cta": "<strong>Make a LinkedIn or Instagram carousel from a deck.</strong> NotebookTools turns any NotebookLM slide deck into a carousel with your handle, page numbers and a swipe hint, right inside NotebookLM.",
     },
 ]
 
 
+sys.path.insert(0, str(ROOT / "scripts"))
+from converter_pages import CONVERTERS  # noqa: E402  (NotebookLM → PowerPoint, Google Slides, Anki, Quizlet, Word)
+
+TOOLS += CONVERTERS
+
 HUB = {
     "title": "Free NotebookLM & PDF Tools: Slide Editor, Split, Merge, OCR",
-    "description": "13 free browser tools for NotebookLM users: edit NotebookLM slides and export PowerPoint, split, merge, compress and count PDFs, PDF to text, OCR, slides to images, a prompt library, link cleaner, text splitter and answer cleaner. Nothing is uploaded.",
+    "description": "19 free browser tools for NotebookLM users: edit NotebookLM slides and export PowerPoint, split, merge, compress and count PDFs, PDF to text, OCR, slides to images, a prompt library, link cleaner, text splitter and answer cleaner. Nothing is uploaded.",
     "h1": "Free tools for NotebookLM",
-    "answer": "Thirteen free tools for people who work in NotebookLM (now Gemini Notebook), all running in your browser with nothing uploaded. A slide editor turns NotebookLM slide decks into editable PowerPoint files. PDF and image tools get files ready for NotebookLM: split, merge, compress, extract pages, count words against the limits, convert PDF to text, read images with OCR, and turn slide decks into images. NotebookLM tools help inside it: a prompt library, a link cleaner, a text splitter and an answer cleaner.",
+    "answer": "Nineteen free tools for people who work in NotebookLM (now Gemini Notebook), all running in your browser with nothing uploaded. A slide editor turns NotebookLM slide decks into editable PowerPoint files. PDF and image tools get files ready for NotebookLM: split, merge, compress, extract pages, count words against the limits, convert PDF to text, read images with OCR, and turn slide decks into images. NotebookLM tools help inside it: a prompt library, a link cleaner, a text splitter and an answer cleaner.",
 }
 
 GROUPS = [
+    ("convert", "NotebookLM converters", "Take what NotebookLM made into the app you use: PowerPoint, Google Slides, Word, Anki or Quizlet."),
     ("pdf", "PDF & image tools", "Get files ready for NotebookLM: under 200 MB and 500,000 words per source, 50 sources per notebook."),
     ("notebooklm", "NotebookLM tools", "Prompts, links and answers for working inside NotebookLM."),
 ]
@@ -756,7 +765,7 @@ def tool_page(t: dict) -> str:
     steps = "".join(f"<li>{E(s)}</li>" for s in t["steps"])
     faq = "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in t["faq"])
     links = "".join(f'<li><a href="{h}">{E(l)}</a></li>' for h, l in t["links"])
-    wide = t["slug"] in ("edit-notebooklm-slides", "edit-notebooklm-infographic")
+    wide = t["slug"] in ("edit-notebooklm-slides", "edit-notebooklm-infographic") or t.get("wide", False)
     main_open, main_close = wide_main(app_html) if wide else ('<main class="tools-main">', "</main>")
     return f"""{head(t['title'], t['description'], path, schema, alternates=alternates)}
   <body>
@@ -778,6 +787,7 @@ def tool_page(t: dict) -> str:
       <article class="tools-copy">
         <h2 id="how-to">How to use it</h2>
         <ol>{steps}</ol>
+        {t.get("body", "")}
         <h2 id="faq">FAQ</h2>
         {faq}
         <h2 id="related">Related guides</h2>
@@ -826,7 +836,7 @@ def editor_locale_page(t: dict, loc: dict) -> str:
         {"@type": "WebApplication", "name": loc["name"], "url": f"{BASE}{path}", "description": loc["description"], "inLanguage": loc["lang"],
          "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)",
          "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-         "dateModified": UPDATED, "publisher": {"@type": "Organization", "name": "NotebookTools", "url": BASE}},
+         "dateModified": PROMPTS_UPDATED, "publisher": {"@type": "Organization", "name": "NotebookTools", "url": BASE}},
         {"@type": "HowTo", "name": L["howto_name"], "step": [
             {"@type": "HowToStep", "position": i + 1, "text": st} for i, st in enumerate(loc["steps"])]},
         faq_schema(loc["faq"]),
@@ -840,7 +850,7 @@ def editor_locale_page(t: dict, loc: dict) -> str:
     badges = f"""<div class="tools-badges">
           <span class="tools-badge">{CHECK}{E(L['free'])}</span>
           <span class="tools-badge">{LOCK}{E(L['private'])}</span>
-          <span class="tools-badge">{E(L['updated'])} <time datetime="{UPDATED}">{E(L['updated_label'])}</time></span>
+          <span class="tools-badge">{E(L['updated'])} <time datetime="{PROMPTS_UPDATED}">{E(L['updated_label'])}</time></span>
         </div>"""
     app_html = t["raw_app"].replace("Loading the editor…", E(L["loading"])).replace('aria-label="NotebookLM slide editor"', f'aria-label="{E(loc["name"])}"')
     main_open, main_close = wide_main(app_html)
@@ -889,10 +899,10 @@ def editor_locale_page(t: dict, loc: dict) -> str:
 def hub_page() -> str:
     path = "/tools"
     faq = [
-        ("Are these NotebookLM tools free?", "Yes. All thirteen are free with no sign-up, and they run in your browser, so nothing you paste or open is uploaded."),
+        ("Are these NotebookLM tools free?", "Yes. All nineteen are free with no sign-up, and they run in your browser, so nothing you paste or open is uploaded."),
         ("Are my PDFs uploaded to a server?", "No. The PDF tools use pdf-lib, pdf.js and Tesseract.js running in your browser tab. Files never leave your device, which also makes them fast for large files."),
         ("Are these tools made by Google?", "No. NotebookTools is independent and not affiliated with Google. The tools work with NotebookLM (now Gemini Notebook) as it is today."),
-        ("What is the NotebookTools extension?", "A Chrome extension for NotebookLM: one-click imports from YouTube, web pages, X and AI chats are free; Pro ($49 once) adds a notebooks dashboard, source manager, slide style cards, chat export and more."),
+        ("What is the NotebookTools extension?", "A Chrome extension for NotebookLM: one-click imports from YouTube, web pages, X and AI chats are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them."),
     ]
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": HUB["h1"], "url": f"{BASE}{path}", "description": HUB["description"], "dateModified": UPDATED},
@@ -946,8 +956,21 @@ def hub_page() -> str:
 """
 
 
+def body_md(body: str) -> str:
+    """Extra page sections as Markdown, with the site's own HTML → Markdown converter."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("page_markdown", ROOT / "scripts" / "build-page-markdown.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    out: list[str] = []
+    mod.block(mod.BeautifulSoup(body, "html.parser"), out)
+    return re.sub(r"\n{3,}", "\n\n", "\n\n".join(out)).strip()
+
+
 def tool_md(t: dict) -> str:
     steps = "\n".join(f"{i + 1}. {s}" for i, s in enumerate(t["steps"]))
+    if t.get("body"):
+        steps += "\n\n" + body_md(t["body"])
     faq = "\n\n".join(f"### {q}\n\n{a}" for q, a in t["faq"])
     links = "\n".join(f"- [{l}]({BASE}{h})" for h, l in t["links"])
     cta_text = html.unescape(t["cta"].replace("<strong>", "**").replace("</strong>", "**"))
@@ -986,7 +1009,7 @@ def hub_md() -> str:
 
 > {HUB['answer']}
 
-Updated: {UPDATED}
+Updated: {PROMPTS_UPDATED}
 
 ## Tools
 
@@ -1041,7 +1064,7 @@ PP_EN = {
     "copy_prompt": "Copy prompt", "fill_in_library": "Fill the blanks in the library",
     "cta": "<strong>Skip the copy-paste.</strong> With NotebookTools, your prompts are one / away in the NotebookLM chat. Free Chrome extension.",
     "cta_button": "Add to Chrome, free", "cta_label": "NotebookTools Chrome extension",
-    "badge_free": "Free, no sign-up", "badge_private": "Runs in your browser. Nothing is uploaded.", "badge_updated": "Updated", "updated_label": UPDATED_LABEL,
+    "badge_free": "Free, no sign-up", "badge_private": "Runs in your browser. Nothing is uploaded.", "badge_updated": "Updated", "updated_label": PROMPTS_UPDATED_LABEL,
     "h_where": "Where to paste it", "h_when": "When to use it", "tip": "Tip.", "h_example": "Example, filled in", "h_faq": "FAQ", "h_more": "More prompts",
     "all_prompts": "All {n} prompts in the library", "markdown": "Also available as <a href=\"{md}\">Markdown</a>.",
 }
@@ -1071,7 +1094,7 @@ def prompt_page(p: dict, data: dict, loc: dict | None = None) -> str:
     related = [q for q in data["prompts"] if q["dest"] == p["dest"] and q["id"] != p["id"]][:3]
     related += [q for q in data["prompts"] if q["dest"] != p["dest"] and set(q["jobs"]) & set(p["jobs"])][: 4 - len(related) if len(related) < 4 else 0]
     work = {"@type": "CreativeWork", "name": title, "headline": title, "description": description, "text": blank_text(p),
-            "url": f"{BASE}{path}", "dateModified": UPDATED, "isAccessibleForFree": True,
+            "url": f"{BASE}{path}", "dateModified": PROMPTS_UPDATED, "isAccessibleForFree": True,
             "publisher": {"@type": "Organization", "name": "NotebookTools", "url": BASE}}
     if loc:
         work["inLanguage"] = loc["lang"]
@@ -1087,7 +1110,7 @@ def prompt_page(p: dict, data: dict, loc: dict | None = None) -> str:
     badges = f"""<div class="tools-badges">
           <span class="tools-badge">{CHECK}{E(S["badge_free"])}</span>
           <span class="tools-badge">{LOCK}{E(S["badge_private"])}</span>
-          <span class="tools-badge">{E(S["badge_updated"])} <time datetime="{UPDATED}">{E(S["updated_label"])}</time></span>
+          <span class="tools-badge">{E(S["badge_updated"])} <time datetime="{PROMPTS_UPDATED}">{E(S["updated_label"])}</time></span>
         </div>"""
     cta_html = f"""<aside class="tool-cta" aria-label="{E(S["cta_label"])}">
         <p>{S["cta"]}</p>
@@ -1155,7 +1178,7 @@ def prompt_md(p: dict, data: dict) -> str:
 - Page: {BASE}/tools/notebooklm-prompts/{p['id']}
 - Fill the blanks interactively: {BASE}/tools/notebooklm-prompts#{p['id']}
 - Jobs: {", ".join(p['jobs'])}
-- Updated: {UPDATED}
+- Updated: {PROMPTS_UPDATED}
 
 ## The prompt
 

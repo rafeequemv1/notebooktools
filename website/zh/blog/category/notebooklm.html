@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 技巧与工作流程 | NotebookTools 博客</title>
+    <meta name="description" content="搭建研究笔记本的 NotebookLM 技巧：导入来源、总结内容，并跨视频、文章和划线内容提问。">
+    <meta name="keywords" content="NotebookLM 技巧, NotebookLM 工作流程, 研究笔记本, NotebookLM 指南, NotebookTools">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.notebooktools.com/zh/blog/category/notebooklm">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/category/notebooklm">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/category/notebooklm">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/category/notebooklm">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/category/notebooklm">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/category/notebooklm">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/category/notebooklm">
+    <link rel="alternate" type="text/markdown" href="/blog/category/notebooklm.md">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="NotebookLM 技巧与工作流程">
+    <meta property="og:description" content="面向研究人员、学生和作者的实用 NotebookLM 工作流程。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh/blog/category/notebooklm">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 技巧与工作流程">
+    <meta name="twitter:description" content="在 Google NotebookLM 中搭建更好的研究笔记本。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/og-image.png">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "NotebookLM 技巧与工作流程",
+      "description": "把 Google NotebookLM 用作研究中心的实用指南。",
+      "url": "https://www.notebooktools.com/zh/blog/category/notebooklm",
+      "isPartOf": {
+        "@type": "Blog",
+        "name": "NotebookTools 博客",
+        "url": "https://www.notebooktools.com/blog",
+        "inLanguage": "zh-Hans"
+      },
+      "inLanguage": "zh-Hans"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.notebooktools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://www.notebooktools.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NotebookLM 技巧",
+          "item": "https://www.notebooktools.com/zh/blog/category/notebooklm"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="blog-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/zh/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">编辑器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>幻灯片编辑器</strong><small>将 PDF 幻灯片转为可编辑的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>信息图编辑器</strong><small>修改文字、移动卡片和图标、下载 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">适用人群<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>学生</strong><small>学习指南、抽认卡和复习播客</small></span></a>
+              <a class="nav-menu-item" href="/zh/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教师</strong><small>教案、测验和课堂材料</small></span></a>
+              <a class="nav-menu-item" href="/zh/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人员</strong><small>文献综述与井然有序的来源管理</small></span></a>
+              <a class="nav-menu-item" href="/zh/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>内容创作者</strong><small>调研、脚本、帖子和轮播图</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律师</strong><small>案卷、合同与法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>咨询顾问</strong><small>客户调研、访谈与演示文稿</small></span></a>
+            </div>
+          </div>
+          <a href="/zh/#pricing">价格</a>
+          <a href="/zh/blog" aria-current="page">博客</a>
+          <a href="/zh/tools">免费工具</a>
+          <a href="/zh/support">支持</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>ZH</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/category/notebooklm" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/category/notebooklm" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/category/notebooklm" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/category/notebooklm" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/category/notebooklm" hreflang="zh-Hant" lang="zh-Hant"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>添加到 Chrome — 免费</a>
+            <a class="button button-ghost" href="/zh/#pricing">获取 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-hub">
+      <nav class="blog-breadcrumb" aria-label="面包屑导航">
+        <a href="/zh/blog">博客</a>
+        <span aria-hidden="true">/</span>
+        <span>NotebookLM 技巧</span>
+      </nav>
+
+      <header class="blog-hub-head">
+        <p class="eyebrow">NotebookLM 技巧</p>
+        <h1>节省时间的 NotebookLM 工作流程</h1>
+        <p class="blog-hub-lead">
+          当你的来源都放在同一个笔记本里时，Google NotebookLM 最能发挥作用：视频、文章、PDF 和划线摘录都可以一起提问。最难的是快速把资料导入进去。这些文章介绍了经过验证的工作流程：总结长视频、把网页与讲义结合起来，以及搭建一个真正能提问的研究资料库。搭配 NotebookTools，无需复制粘贴即可从 YouTube、X 和整个网络导入内容。
+        </p>
+      </header>
+
+      <div class="blog-layout">
+        <aside class="blog-sidebar" aria-label="分类">
+          <p class="blog-sidebar-label">分类</p>
+          <nav class="blog-categories">
+            <a class="blog-category-link" href="/zh/blog">全部文章</a>
+            <a class="blog-category-link" href="/zh/blog/category/tutorials">教程</a>
+            <a class="blog-category-link" href="/zh/blog/category/youtube">YouTube 指南</a>
+            <a class="blog-category-link is-active" href="/zh/blog/category/notebooklm" aria-current="page">NotebookLM 技巧</a>
+            <a class="blog-category-link" href="/zh/blog/category/prompts">提示词库</a>
+            <a class="blog-category-link" href="/zh/blog/category/comparisons">对比</a>
+            <a class="blog-category-link" href="/zh/blog/category/students">学生</a>
+            <a class="blog-category-link" href="/zh/blog/category/product">产品</a>
+          </nav>
+          <p class="blog-sidebar-note">有疑问？请查看 <a href="/zh/support">支持页面</a> 或我们的 <a href="/zh/privacy">隐私政策</a>.</p>
+        </aside>
+
+        <div class="blog-cards">
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-source-types">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-source-types.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 支持的文件类型与来源：完整列表（2026）</h2>
+              <p>NotebookLM（Gemini Notebook）2026 年支持的全部来源类型：PDF、Word、EPUB、Google 文档、幻灯片、表格、网…</p>
+              <div class="blog-card-item-meta"><time datetime="2026-12-17">2026 年 12 月 17 日</time><span>·</span><span>16 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-mobile-app">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-mobile-app.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 移动应用：在 Android 和 iOS 上能做什么（2026）</h2>
+              <p>适用于 Android 和 iOS 的 NotebookLM (Gemini Notebook) 应用：如何安装、与网页版的功能差异、从分享菜单添加来…</p>
+              <div class="blog-card-item-meta"><time datetime="2026-12-17">2026 年 12 月 17 日</time><span>·</span><span>15 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-usage-limits">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-usage-limits.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 使用限额详解（2026）</h2>
+              <p>NotebookLM（Gemini Notebook）使用限额：对话和 Studio 共用一份额度，每 5 小时刷新一次，并设有每周上限。Plus 为…</p>
+              <div class="blog-card-item-meta"><time datetime="2026-12-17">2026 年 12 月 17 日</time><span>·</span><span>9 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-plus-vs-pro">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-plus-vs-pro.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM Plus 与 Pro 对比：该选哪个套餐？（2026）</h2>
+              <p>NotebookLM Plus 与 Pro 的区别：Google AI Plus（$4.99）提供 100 个来源和 2 倍用量，Pro（$19.99…</p>
+              <div class="blog-card-item-meta"><time datetime="2026-12-17">2026 年 12 月 17 日</time><span>·</span><span>10 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-audio-overview">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-audio-overview.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 音频概览：重度用户播客指南（2026）</h2>
+              <p>如何制作更好的 NotebookLM 播客：深入探讨、简要和全新的沉浸式格式，时长与 80 多种语言，自定义指令、互动模式、下载、使用限额和问题修复。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-12-17">2026 年 12 月 17 日</time><span>·</span><span>10 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-not-working">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-not-working.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 用不了？9 个常见错误及解决方法</h2>
+              <p>NotebookLM 用不了？先查看 Google Workspace 状态信息中心是否有服务中断，再排查来源导入、来源数量限制、用量限制和账号…</p>
+              <div class="blog-card-item-meta"><time datetime="2026-11-19">2026年11月19日</time><span>·</span><span>5 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/what-is-gemini-notebook">
+              <img class="blog-card-thumb" src="/assets/blog/what-is-gemini-notebook.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>Gemini Notebook 是什么？详解 NotebookLM 的新名字</h2>
+              <p>Gemini Notebook 是 NotebookLM 在 2026 年启用的新名字：产品不变，笔记本全部保留，免费版可建 100 个笔记本，每个 50 个来源。…</p>
+              <div class="blog-card-item-meta"><time datetime="2026-11-19">2026年11月19日</time><span>·</span><span>4 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-updates">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-updates.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 更新：最新变化（2026 年 11 月）</h2>
+              <p>NotebookLM 2026 年 11 月更新：更名为 Gemini Notebook、自 2026 年 9 月起的滚动用量限制、当前各方案限制，以及按日期整理的…</p>
+              <div class="blog-card-item-meta"><time datetime="2026-11-19">2026年11月19日</time><span>·</span><span>4 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-privacy">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-privacy.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 隐私：Google 会用你的数据训练模型吗？</h2>
+              <p>模型训练、用户反馈例外、Workspace 规则和机密研究。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-08-23">2026年8月23日</time><span>·</span><span>7 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/what-is-notebooklm">
+              <img class="blog-card-thumb" src="/assets/blog/what-is-notebooklm.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 是什么？通俗易懂的入门指南</h2>
+              <p>它能做什么、适合谁，以及如何上手。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-23">2026年6月23日</time><span>·</span><span>10 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/is-notebooklm-free">
+              <img class="blog-card-thumb" src="/assets/blog/is-notebooklm-free.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 免费吗？</h2>
+              <p>免费版、Plus 升级，以及你实际能得到什么。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-23">2026年6月23日</time><span>·</span><span>8 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-tutorial-beginners">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-tutorial-beginners.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 新手教程</h2>
+              <p>从零开始，一步步完成设置并开始第一次对话。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-23">2026年6月23日</time><span>·</span><span>9 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-pricing-plans">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-pricing-plans.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 价格方案详解</h2>
+              <p>对比免费版、Plus 和 Workspace 方案。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-24">2026年6月24日</time><span>·</span><span>9 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-review-2026">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-review-2026.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 评测（2026）</h2>
+              <p>客观的优缺点，以及适合哪些人使用。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-24">2026年6月24日</time><span>·</span><span>8 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-vs-gemini">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-vs-gemini.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">对比</span>
+              <h2>NotebookLM 与 Gemini</h2>
+              <p>在研究、来源和引用方面，哪款 Google AI 工具更胜一筹。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-22">2026年6月22日</time><span>·</span><span>10 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-vs-chatgpt">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-vs-chatgpt.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">对比</span>
+              <h2>NotebookLM 与 ChatGPT</h2>
+              <p>基于来源的笔记本与通用 AI 聊天对比。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-22">2026年6月22日</time><span>·</span><span>10 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/best-notebooklm-alternatives">
+              <img class="blog-card-thumb" src="/assets/blog/best-notebooklm-alternatives.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>7 个最佳 NotebookLM 替代工具</h2>
+              <p>Perplexity、Mem.ai、Notion AI 等：什么时候该换用。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-22">2026年6月22日</time><span>·</span><span>8 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/how-to-use-notebooklm-to-study">
+              <img class="blog-card-thumb" src="/assets/blog/how-to-use-notebooklm-to-study.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>用 NotebookLM 学习的 7 种方法</h2>
+              <p>针对讲座、笔记和备考的学生工作流程。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-22">2026年6月22日</time><span>·</span><span>8 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/notebooklm-source-limits">
+              <img class="blog-card-thumb" src="/assets/blog/notebooklm-source-limits.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookLM 来源数量限制详解</h2>
+              <p>每个笔记本 50 个来源、文件大小上限及应对方法。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-22">2026年6月22日</time><span>·</span><span>7 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/best-ways-import-content-notebooklm">
+              <img class="blog-card-thumb" src="/assets/blog/best-ways-import-content-notebooklm.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>6 种最佳导入方法</h2>
+              <p>所有导入方法逐一排名（包括 NotebookTools）。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-22">2026年6月22日</time><span>·</span><span>8 分钟</span></div>
+            </a>
+          </article>
+
+          <article class="blog-card-item">
+            <a class="blog-card-item-link" href="/zh/blog/what-is-notebooktools">
+              <img class="blog-card-thumb" src="/assets/blog/what-is-notebooktools.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="blog-card-tag">NotebookLM 技巧</span>
+              <h2>NotebookTools 能做什么</h2>
+              <p>让 NotebookLM 导入更快的免费 Chrome 扩展。</p>
+              <div class="blog-card-item-meta"><time datetime="2026-06-16">2026年6月16日</time><span>·</span><span>6 分钟</span></div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh/" aria-label="NotebookTools 首页">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>专为 NotebookLM 打造的 Chrome 扩展程序。更快导入，整理每个笔记本，让你的研究事半功倍。免费开始，Pro 终身可用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>添加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>产品</h2>
+            <a href="/zh/features">功能</a>
+            <a href="/zh/students">学生版</a>
+            <a href="/zh/teachers">教师版</a>
+            <a href="/zh/researchers">研究人员版</a>
+            <a href="/zh/creators">内容创作者版</a>
+            <a href="/zh/#how-it-works">使用方法</a>
+            <a href="/zh/#pricing">价格</a>
+            <a href="/zh/#install">安装</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>资源</h2>
+            <a href="/zh/blog">博客</a>
+            <a href="/zh/blog/what-is-notebooklm">什么是 NotebookLM？</a>
+            <a href="/zh/blog/best-notebooklm-prompts">NotebookLM 提示词</a>
+            <a href="/zh/notebooklm-slide-styles">幻灯片风格</a>
+            <a href="/zh/blog/notebooklm-tutorial-beginners">新手教程</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免费工具</h2>
+            <a href="/zh/edit-notebooklm-slides">编辑 NotebookLM 幻灯片 (PPTX)</a>
+            <a href="/zh/tools/split-pdf-for-notebooklm">为 NotebookLM 拆分 PDF</a>
+            <a href="/zh/tools/merge-pdf">合并 PDF</a>
+            <a href="/zh/tools/pdf-to-text">PDF 转文本</a>
+            <a href="/zh/tools/image-to-text-ocr">图片转文字 (OCR)</a>
+            <a href="/zh/tools/notebooklm-prompts">NotebookLM 提示词库</a>
+            <a href="/zh/tools">全部 13 款免费工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh/support">支持</a>
+            <a href="/zh/privacy">隐私政策</a>
+            <a href="/terms">服务条款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的独立工具，与 Google 无关联。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

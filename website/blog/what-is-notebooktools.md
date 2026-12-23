@@ -3,7 +3,7 @@
 > NotebookTools is a free Chrome extension that imports YouTube, X posts, webpages, and highlights into Google NotebookLM in one click.
 > Source: https://www.notebooktools.com/blog/what-is-notebooktools
 
-**NotebookTools is a free Chrome extension that imports content into Google NotebookLM** — YouTube videos, X posts and articles, any webpage URL, and text you highlight on the web. It uses your existing Google sign-in. Every import option is free with no extra account; Pro ($49 once, for life) adds the notebooks dashboard, source tools, makers and prompt library.
+**NotebookTools is a free Chrome extension that imports content into Google NotebookLM** — YouTube videos, X posts and articles, any webpage URL, and text you highlight on the web. It uses your existing Google sign-in. Every import option is free with no extra account. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 If you use NotebookLM, you already know the feeling: you find a great video or a long article — and then you pause. Getting that material *into* your notebook still takes steps. Open another tab. Paste a link. Or manually copy quotes you want to keep.
 

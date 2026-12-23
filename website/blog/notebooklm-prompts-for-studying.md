@@ -13,7 +13,7 @@ post-cta
 
 Keep these prompts one keystroke away
 
-Imports with NotebookTools are free: add lecture videos, playlists and web pages in one click. Pro ($49 one-time, lifetime) adds a prompt library with / commands in the NotebookLM chat, plus the notebooks dashboard, source manager (duplicate scan, Drive refresh), Studio files, blog and carousel makers, snapshots, and chat export to PDF or Word.
+Imports with NotebookTools are free: add lecture videos, playlists and web pages in one click. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [NotebookLM prompt library →](https://www.notebooktools.com/features/prompts)
 
@@ -40,7 +40,7 @@ NotebookLM (now Gemini Notebook) answers from the sources you give it, which mak
 | Write better answers | #13 Grade my answer, #30 Essay argument | Report |
 | Plan revision | #15 Revision plan, #5 What matters most | Study guide |
 
-Studio outputs and chat use count toward usage limits that refresh every few hours, up to a weekly cap. Paid Google AI plans get more.
+Studio outputs and chat use count toward usage limits that refresh every 5 hours, up to a weekly cap. Paid Google AI plans get more.
 
 ## General study prompts (1–10)
 
@@ -252,7 +252,7 @@ Help me plan an essay on: [QUESTION]. Give a thesis, three arguments with eviden
 - **Select fewer sources.** Untick sources in the panel to focus a prompt on one lecture.
 - **Ask for a format.** Tables, numbered steps and word limits make answers easier to revise from.
 - **Follow up.** “Go deeper on point 3” usually beats starting over.
-- **Keep prompts handy.** The [NotebookLM prompt library](https://www.notebooktools.com/features/prompts) in NotebookTools Pro lets you insert saved prompts by typing / in the chat. More study tools are on our [page for students](https://www.notebooktools.com/students).
+- **Keep prompts handy.** The [NotebookLM prompt library](https://www.notebooktools.com/features/prompts) in NotebookTools lets you insert saved prompts by typing / in the chat. More study tools are on our [page for students](https://www.notebooktools.com/students).
 
 ## FAQ
 

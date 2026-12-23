@@ -1,6 +1,6 @@
-# Add YouTube Videos & Playlists to NotebookLM | NotebookTools
+# YouTube to NotebookLM: Add Videos & Whole Playlists in 1 Click
 
-> Import a YouTube video, a whole playlist or a channel into NotebookLM (Gemini Notebook) with one click from the watch page. Free Chrome extension.
+> Add a YouTube video, a whole playlist or a channel to NotebookLM (Gemini Notebook) straight from the watch page, no copying links. Free Chrome extension; works with public videos that have captions.
 > Source: https://www.notebooktools.com/features/add-youtube
 
 Feature
@@ -66,4 +66,4 @@ Open the playlist page and click the NotebookTools icon in the toolbar. The popu
 
 ### Is the YouTube to NotebookLM import free?
 
-Yes. Single videos, playlists and channels all import on the free plan. Pro ($49 once) is only needed for tools such as the notebooks dashboard, Studio files and chat export.
+Yes. Single videos, playlists and channels all import on the free plan. Pro ($49 once) is only needed to create Studio outputs as you import and to remove the limits on tools such as folders and chat export.

@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2BJP0Q9LL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K2BJP0Q9LL');
+    </script>
+    <script defer data-site="bqtzsbfj" data-domain="notebooktools.com" src="https://piqo.app/piqo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotebookLM 筆記：儲存到筆記、轉換為來源與匯出（2026）</title>
+    <meta name="description" content="NotebookLM (Gemini Notebook) 筆記的用法：儲存到筆記與引用、新增筆記、筆記現在的位置、轉換為來源、合併筆記、匯出到文件和 PDF，以及提示詞。">
+    <meta name="keywords" content="notebooklm 筆記, notebooklm 儲存到筆記, notebooklm 筆記轉換為來源, notebooklm 匯出筆記, gemini notebook 筆記">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="en" href="https://www.notebooktools.com/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="es" href="https://www.notebooktools.com/es/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.notebooktools.com/pt/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.notebooktools.com/zh/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.notebooktools.com/zh-tw/blog/notebooklm-notes">
+    <link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/blog/notebooklm-notes">
+    <link rel="alternate" type="text/markdown" href="/blog/notebooklm-notes.md">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NotebookTools">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="NotebookLM 筆記：儲存到筆記、轉換為來源與匯出（2026）">
+    <meta property="og:description" content="NotebookLM (Gemini Notebook) 筆記的用法：儲存到筆記與引用、新增筆記、筆記現在的位置、轉換為來源、合併筆記、匯出到文件和 PDF，以及提示詞。">
+    <meta property="og:url" content="https://www.notebooktools.com/zh-tw/blog/notebooklm-notes">
+    <meta property="og:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-notes.jpg">
+    <meta property="article:published_time" content="2026-12-17">
+    <meta property="article:modified_time" content="2026-12-17">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NotebookLM 筆記：儲存到筆記、轉換為來源與匯出（2026）">
+    <meta name="twitter:description" content="NotebookLM (Gemini Notebook) 筆記的用法：儲存到筆記與引用、新增筆記、筆記現在的位置、轉換為來源、合併筆記、匯出到文件和 PDF，以及提示詞。">
+    <meta name="twitter:image" content="https://www.notebooktools.com/assets/blog/og/notebooklm-notes.jpg">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/assets/nlm-ui.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "NotebookLM 筆記：儲存回答、轉換為來源和匯出（2026）",
+          "description": "NotebookLM (Gemini Notebook) 筆記的用法：儲存到筆記與引用、新增筆記、筆記現在的位置、轉換為來源、合併筆記、匯出到文件和 PDF，以及提示詞。",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@type": "Organization",
+            "name": "NotebookTools"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "NotebookTools",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.notebooktools.com/assets/logo-mark.png"
+            }
+          },
+          "image": "https://www.notebooktools.com/assets/blog/og/notebooklm-notes.jpg",
+          "mainEntityOfPage": "https://www.notebooktools.com/zh-tw/blog/notebooklm-notes",
+          "inLanguage": "zh-Hant"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://www.notebooktools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "部落格",
+              "item": "https://www.notebooktools.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "教學",
+              "item": "https://www.notebooktools.com/blog/category/tutorials"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "NotebookLM 筆記",
+              "item": "https://www.notebooktools.com/zh-tw/blog/notebooklm-notes"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "如何把 NotebookLM 的對話回答儲存到筆記？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "等回答完成後，點選下方的「儲存到筆記」。回答會儲存為筆記，保留格式和文內引用，並出現在來源面板中，帶有筆記圖示。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 的筆記現在在哪裡？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在目前的 Gemini Notebook 版面中，筆記出現在來源面板中，與其他來源並列，每則都有核取方塊。在舊版面中建立的筆記會留在 Studio 面板中，直到你轉換它們。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何在 NotebookLM 中把筆記轉換為來源？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在 Studio 面板中開啟舊筆記，點選「轉換」。要一次轉換所有筆記，請在 Studio 任意筆記上開啟「更多」選單，選擇「將所有筆記轉換為來源」。轉換後的筆記會出現在來源面板中。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "為什麼我無法編輯 NotebookLM 中儲存的筆記？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "從對話回答儲存的筆記會保留引用，Google 表示只有移除引用後才能編輯。此外，行動應用程式中也無法編輯筆記。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "NotebookLM 回答時會使用我的筆記嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "會，前提是筆記位於來源面板中並已勾選。未勾選的筆記，以及 Studio 面板中尚未轉換的舊筆記，不會用於對話回答或 Studio 內容。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何匯出 NotebookLM 筆記？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "將滑鼠游標移到筆記上，開啟「更多」選單，選擇「匯出到文件」。它會作為新的 Google 文件開啟，你可以將其下載為 PDF 或 Word。文件中的修改不會同步回筆記。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "可以在 NotebookLM 中合併筆記嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "沒有合併按鈕，但你可以只勾選想要的筆記，要求對話把它們合併成一份總結，再把該回答儲存為新筆記。也可以用「新增筆記」，把它們的文字複製到一則筆記中。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "複製筆記本時，筆記會一起複製嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不會。Google 幫助內容表示，複製筆記本會複製來源和 Studio 內容，但不會複製對話記錄或筆記。在依賴副本之前，請先匯出需要的筆記。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="blog-page blog-article-page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">NotebookTools</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主選單">
+          <a href="/zh-tw/features">功能</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">編輯器<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/edit-notebooklm-slides"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/></svg></span><span class="nav-menu-text"><strong>簡報編輯器</strong><small>將 PDF 簡報轉為可編輯的 PowerPoint</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/tools/edit-notebooklm-infographic"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10.5h5"/><rect x="8" y="13.5" width="3" height="4" rx="0.5"/><rect x="13" y="13.5" width="3" height="4" rx="0.5"/></svg></span><span class="nav-menu-text"><strong>資訊圖表編輯器</strong><small>修改文字、移動卡片和圖示、下載 PNG</small></span></a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">適用對象<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/zh-tw/students"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>學生</strong><small>學習指南、字卡和複習 Podcast</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/teachers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>教師</strong><small>教案、測驗和課堂教材</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/researchers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span class="nav-menu-text"><strong>研究人員</strong><small>文獻回顧與井然有序的資料來源</small></span></a>
+              <a class="nav-menu-item" href="/zh-tw/creators"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="nav-menu-text"><strong>內容創作者</strong><small>研究、腳本、貼文和輪播圖</small></span></a>
+              <a class="nav-menu-item" href="/lawyers"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/></svg></span><span class="nav-menu-text"><strong>律師</strong><small>案卷、合約與法律研究</small></span></a>
+              <a class="nav-menu-item" href="/consultants"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span class="nav-menu-text"><strong>顧問</strong><small>客戶研究、訪談與簡報</small></span></a>
+            </div>
+          </div>
+          <a href="/zh-tw/#pricing">價格</a>
+          <a href="/zh-tw/blog" aria-current="page">部落格</a>
+          <a href="/zh-tw/tools">免費工具</a>
+          <a href="/zh-tw/support">支援</a>
+          <div class="nav-menu nav-lang">
+            <button type="button" class="nav-menu-btn nav-lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="語言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>TW</span><svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel nav-lang-panel">
+              <a class="nav-menu-item nav-lang-item" href="/blog/notebooklm-notes" hreflang="en" lang="en"><span class="nav-menu-text"><strong>English</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/es/blog/notebooklm-notes" hreflang="es" lang="es"><span class="nav-menu-text"><strong>Español</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/pt/blog/notebooklm-notes" hreflang="pt-BR" lang="pt-BR"><span class="nav-menu-text"><strong>Português</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh/blog/notebooklm-notes" hreflang="zh-Hans" lang="zh-Hans"><span class="nav-menu-text"><strong>简体中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/zh-tw/blog/notebooklm-notes" hreflang="zh-Hant" lang="zh-Hant" aria-current="true"><span class="nav-menu-text"><strong>繁體中文</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/vi/" hreflang="vi" lang="vi"><span class="nav-menu-text"><strong>Tiếng Việt</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/id/" hreflang="id" lang="id"><span class="nav-menu-text"><strong>Bahasa Indonesia</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/de/" hreflang="de" lang="de"><span class="nav-menu-text"><strong>Deutsch</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/fr/" hreflang="fr" lang="fr"><span class="nav-menu-text"><strong>Français</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ja/" hreflang="ja" lang="ja"><span class="nav-menu-text"><strong>日本語</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/it/" hreflang="it" lang="it"><span class="nav-menu-text"><strong>Italiano</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/tr/" hreflang="tr" lang="tr"><span class="nav-menu-text"><strong>Türkçe</strong></span></a>
+              <a class="nav-menu-item nav-lang-item" href="/ko/" hreflang="ko" lang="ko"><span class="nav-menu-text"><strong>한국어</strong></span></a>
+            </div>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>加到 Chrome — 免費</a>
+            <a class="button button-ghost" href="/zh-tw/#pricing">取得 Pro — $49</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="blog-article-wrap">
+<div class="blog-article-layout">
+<div class="blog-article">
+<nav aria-label="導覽路徑" class="blog-breadcrumb">
+<a href="/zh-tw/blog">部落格</a>
+<span aria-hidden="true">/</span>
+<a href="/zh-tw/blog/category/tutorials">教學</a>
+<span aria-hidden="true">/</span>
+<span>NotebookLM 筆記</span>
+</nav>
+<article>
+<header class="blog-article-header">
+<span class="blog-card-tag">教學</span>
+<h1>NotebookLM 筆記：儲存回答、轉換為來源和匯出（2026）</h1>
+<div class="blog-article-byline">
+<span>更新於 <time datetime="2026-12-17">2026 年 12 月 17 日</time></span>
+<span class="blog-article-dot">·</span>
+<span>閱讀約 12 分鐘</span>
+</div>
+</header>
+<figure class="blog-article-hero"><img alt="NotebookLM 筆記：儲存回答、轉換為來源和匯出" decoding="async" fetchpriority="high" height="630" src="/assets/blog/notebooklm-notes.webp" width="1200"/></figure>
+<div class="blog-article-body">
+<div class="post-answer">
+<p class="post-answer-label">簡短回答</p>
+<p><strong>要保留 NotebookLM 的回答，點選回答下方的「儲存到筆記」；要自己寫筆記，點選來源面板中的「新增筆記」。</strong>在目前的 Gemini Notebook 版面中，筆記作為附核取方塊的「筆記來源」位於來源面板，因此對話和 Studio 都可以使用和引用它們。以前在 Studio 面板中建立的舊筆記會留在原處，直到你點選<strong>轉換</strong>（或<strong>將所有筆記轉換為來源</strong>）。要匯出筆記，請使用筆記選單中的<strong>匯出到文件</strong>，再從 Google 文件下載為 PDF 或 Word。</p>
+</div>
+<h2 id="key-facts">NotebookLM 筆記要點</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<tbody>
+<tr><th>誰可以使用筆記</th><td>任何擁有 NotebookLM (Gemini Notebook) 帳戶的人，包括免費版使用者。共用筆記本的編輯者可以新增和移除筆記；檢視者只能閱讀。</td></tr>
+<tr><th>筆記現在的位置</th><td>在<strong>來源</strong>面板中，帶有筆記圖示和核取方塊。在舊版面中建立的筆記會列在 <strong>Studio</strong> 面板中，直到你轉換它們。</td></tr>
+<tr><th>建立方式</th><td>對話回答下方的<strong>儲存到筆記</strong>、來源面板中的<strong>新增筆記</strong>，或<strong>加入來源 → 複製的文字</strong>（會把貼上的文字儲存為筆記）。</td></tr>
+<tr><th>引用</th><td>儲存的回答會保留格式和文內引用。只有移除引用後才能編輯。</td></tr>
+<tr><th>是否供對話和 Studio 使用</th><td>是，僅限勾選的筆記來源。未勾選的筆記不會用於回答和 Studio 內容。</td></tr>
+<tr><th>匯出</th><td>筆記選單中的<strong>匯出到文件</strong>會把它作為新的 Google 文件開啟。在文件中可下載 PDF、Word (.docx) 和其他格式。</td></tr>
+<tr><th>行動應用程式</th><td>可以查看和選擇筆記，並在對話中使用。行動版不支援編輯筆記。</td></tr>
+<tr><th>筆記本的副本</th><td>Google 表示，複製筆記本時，來源和 Studio 內容會一併複製，但對話記錄和筆記不會。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="post-note">依據 Google 關於 Gemini Notebook 的「建立和新增筆記」（Create &amp; add notes）說明頁面，核對於 2026 年 12 月。不同應用程式版本的按鈕名稱可能略有差異。</p>
+<!-- post-cta -->
+<aside aria-label="NotebookTools" class="post-cta">
+<img alt="" class="post-cta-mark" height="32" src="/assets/logo-mark-32.png" width="32"/>
+<div class="post-cta-text">
+<p class="post-cta-title">把回答儲存為整潔的 PDF 或 Word 檔案</p>
+<p>NotebookTools 可以把 NotebookLM 的回答儲存為整潔的 PDF 或 Word 檔案，或把整個對話匯出為 Markdown、HTML、CSV 或 PDF。免費的 Chrome 擴充功能。</p>
+</div>
+<div class="post-cta-actions">
+<a class="button button-primary" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="chrome-icon" height="16" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" fill="#fff" r="11"></circle><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"></path><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"></path><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"></path><circle cx="12" cy="12" fill="#4285F4" r="4.4" stroke="#fff" stroke-width="1.6"></circle></svg>免費加到 Chrome</a>
+<a class="post-cta-link" href="/zh-tw/features/chat-export">查看對話匯出 →</a>
+</div>
+</aside>
+<!-- /post-cta -->
+<h2 id="what-are-notes">NotebookLM 中的筆記是什麼，現在在哪裡</h2>
+<p>
+            筆記是儲存在筆記本中的一段文字：你想留下的對話回答、自己寫的總結、訪談整理，或一份待解問題清單。來源是 NotebookLM 閱讀的內容；筆記則是你和 NotebookLM 在過程中寫下的內容。
+          </p>
+<p>
+            筆記的位置變了。它們以前位於 Studio 面板的「筆記」部分，除非你進行轉換，否則對話不會使用它們。在目前版面中，新筆記會出現在來源面板中，與你的 PDF 和連結並列，帶有自己的核取方塊，NotebookLM 會立即把它用於回答和 Studio 內容。
+          </p>
+<p>
+            這是最需要理解的變化：筆記現在是 NotebookLM 閱讀內容的一部分。儲存為筆記的粗略草稿或不成熟的想法會影響之後的回答，除非你取消勾選。如果你在這次變化之前就開始使用 NotebookLM，舊筆記仍在 Studio 中，需要先轉換才能供對話使用（參見<a href="#convert">將筆記轉換為來源</a>）。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+<div class="nlm-app" style="zoom:.64">
+<div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">城市熱島：畢業論文</span><span class="nlm-spacer"></span><span class="nlm-btn">分享</span><span class="nlm-avatar">M</span></div>
+<div class="nlm-cols">
+<div class="nlm-panel">
+<div class="nlm-panel-head">來源</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ 加入來源</span><span class="nlm-btn">新增筆記</span></div>
+<div class="nlm-source"><span class="nlm-sname">選擇所有來源</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">熱島資料彙編.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">冷屋頂實地研究.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">2025 年城市樹冠報告</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">講座：城市氣候</span><span class="nlm-check off"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">訪談 – 都市規劃師</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">降溫措施比較</span><span class="nlm-check"></span></div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">對話</div>
+<div class="nlm-panel-body">
+<div class="nlm-chat">
+<div class="nlm-msg user">在這些來源中，哪些降溫措施效果最大？</div>
+<div class="nlm-msg ai"><p>行道樹使地表溫度下降最多<span class="nlm-cite">1</span> <span class="nlm-cite">3</span>。冷屋頂大幅降低了屋頂溫度，但對街道層面的影響較小<span class="nlm-cite">2</span>。規劃師表示，決定建哪一種的是預算，而不是證據<span class="nlm-cite">5</span>。</p>
+<div class="nlm-msg-actions"><span class="nlm-chip"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4Z"></path></svg> 儲存到筆記</span></div>
+</div>
+<div class="nlm-input">開始輸入…<span style="flex:1"></span><span class="nlm-count">6 個來源</span><span class="nlm-send">➤</span></div>
+</div>
+</div>
+</div>
+<div class="nlm-panel">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio">
+<div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"></path></svg></span>語音摘要</div>
+<div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor"></path></svg></span>影片摘要</div>
+<div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"></path></svg></span>心智圖</div>
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>報告</div>
+<div class="nlm-tile flash"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="12" rx="2" width="14" x="3" y="7"></rect><path d="M7 7V5h12a2 2 0 0 1 2 2v10h-4"></path></svg></span>字卡</div>
+<div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"></path></svg></span>測驗</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">文獻回顧簡報</div><div class="nlm-ometa">報告 · 6 個來源</div></div><span class="nlm-more">⋮</span></div>
+<div class="nlm-output"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><div><div class="nlm-otitle">閱讀清單</div><div class="nlm-ometa">筆記 · 較舊</div></div><span class="nlm-more">⋮</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>示意圖：一個筆記本，來源面板中有兩個筆記來源，一則對話回答帶有「儲存到筆記」，還有一則舊筆記仍在 Studio 中。圖為簡化繪製，並非截圖。</figcaption>
+</figure>
+<h2 id="save-to-note">如何把對話回答儲存到筆記</h2>
+<ol>
+<li>在對話中<strong>提出問題</strong>，等待回答完成。</li>
+<li>點選回答下方的<strong>儲存到筆記</strong>。回答會儲存為一則新筆記，保留格式（標題、清單、表格）和文內引用。</li>
+<li>在來源面板中<strong>找到筆記</strong>。點選即可閱讀。引用編號仍然連結到來源中的相應段落。</li>
+<li>如有需要，<strong>重新命名或整理筆記</strong>。儲存的回答只有在移除引用後才能編輯，所以先想好你要的是連結，還是改寫的自由。</li>
+<li><strong>勾選或取消勾選。</strong>如果之後的回答要以它為基礎，就保持勾選；如果只是留作記錄，就取消勾選。</li>
+</ol>
+<figure class="nlm-fig">
+<div class="nlm-stage center" style="justify-content:safe center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:440px">
+<div class="nlm-panel-body">
+<div class="nlm-msg ai" style="max-width:100%"><p>行道樹使地表溫度下降最多<span class="nlm-cite">1</span> <span class="nlm-cite">3</span>。冷屋頂大幅降低了屋頂溫度，但對街道層面的影響較小<span class="nlm-cite" data-t="f2cite">2</span>。</p>
+<div class="nlm-msg-actions"><span class="nlm-chip" data-t="f2save"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4Z"></path></svg> 儲存到筆記</span></div>
+</div>
+</div>
+</div>
+<span class="nlm-ring" style="left:11px;top:84px;width:132px;height:42px"></span>
+<span class="nlm-pin" style="left:132px;top:72px">1</span>
+<span class="nlm-ring" style="left:193px;top:56px;width:28px;height:28px;border-radius:14px"></span>
+<span class="nlm-pin" style="left:242px;top:57px">2</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>每則完成的回答下方都有「儲存到筆記」。點一下，即可把整則回答儲存為筆記。</li>
+<li><b>2</b>引用編號會一起儲存，並繼續指向所依據的段落。</li>
+</ol>
+<figcaption>示意圖：一則對話回答和「儲存到筆記」按鈕（放大顯示）。</figcaption>
+</figure>
+<h3>引用會怎樣</h3>
+<p>
+            儲存的回答是當時回覆的快照，包括引用在內，因此始終可以核實：點選編號即可查看它出自哪個段落。代價是，只要引用還在，你就不能在裡面輸入文字。移除引用後，筆記會變成普通的可編輯文字，通往段落的連結也隨之消失。
+          </p>
+<p>
+            一個實用原則：記錄日後可能需要證明的事實時，保留引用；打算用自己的話改寫時，移除引用。如果兩者都想要，就把回答儲存兩次，或先匯出附引用的版本（參見<a href="#export">匯出筆記</a>）。
+          </p>
+<h2 id="create-note">如何自己寫筆記</h2>
+<ol>
+<li>在<strong>來源</strong>面板中，點選<strong>新增筆記</strong>。</li>
+<li>取一個標題，然後輸入或貼上文字。精簡、有條理的筆記效果最好：一個標題、若干要點，以及你所評論的來源名稱。</li>
+<li>關閉筆記。它會出現在來源面板中，帶有筆記圖示並已勾選，對話現在就可以使用它。</li>
+</ol>
+<p>
+            較長的文字還有另一種方式：<strong>加入來源 → 複製的文字</strong>。Google 說明頁面表示，以這種方式新增的貼上文字也會儲存為筆記。它適合訪談逐字稿、會議記錄，或你想讓 NotebookLM 閱讀的電子郵件往來。如果想從網頁摘取一段文字而不必複製貼上，免費的 <a href="/zh-tw/features/highlights">NotebookTools 劃線</a>功能可以透過右鍵選單把選取的文字新增到筆記本，成為以網頁名稱命名的文字來源。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center" style="justify-content:safe center">
+<div class="nlm-rel nlm-zoom">
+<div class="nlm-panel solo" style="width:330px">
+<div class="nlm-panel-head">來源</div>
+<div class="nlm-panel-body">
+<div class="nlm-chips"><span class="nlm-btn">+ 加入來源</span><span class="nlm-btn" data-t="f3create">新增筆記</span></div>
+<div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">冷屋頂實地研究.pdf</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">訪談 – 都市規劃師</span><span data-t="f3more" style="color:#5f6368;font-size:18px;flex:none">⋮</span><span class="nlm-check"></span></div>
+<div class="nlm-source"><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">降溫措施比較</span><span class="nlm-check off" data-t="f3check"></span></div>
+<div style="height:70px"></div>
+</div>
+</div>
+<div data-t="f3menu" style="position:absolute;left:118px;top:190px;width:172px;background:#fff;border-radius:10px;padding:6px 0;box-shadow:0 2px 10px rgba(30,40,70,.28);font-size:13.5px">
+<div style="padding:9px 14px;background:#eef3fd">匯出到文件</div>
+<div style="padding:9px 14px"><span class="nlm-line" style="width:70%;margin:3px 0"></span></div>
+</div>
+<span class="nlm-ring" style="left:145px;top:57px;width:120px;height:46px"></span>
+<span class="nlm-pin" style="left:254px;top:44px">1</span>
+<span class="nlm-ring" style="left:263px;top:155px;width:28px;height:34px;border-radius:10px"></span>
+<span class="nlm-pin" style="left:234px;top:160px">2</span>
+<span class="nlm-pin" style="left:258px;top:202px">3</span>
+<span class="nlm-ring" style="left:292px;top:205px;width:26px;height:26px;border-radius:6px"></span>
+<span class="nlm-pin" style="left:292px;top:236px">4</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>「新增筆記」會在來源面板中建立一則空白筆記。</li>
+<li><b>2</b>筆記帶有筆記圖示。將滑鼠游標移到筆記上，開啟它的「更多」選單。</li>
+<li><b>3</b>「匯出到文件」會在新分頁中把筆記作為新的 Google 文件開啟。</li>
+<li><b>4</b>核取方塊決定對話和 Studio 是否使用該筆記。未勾選的筆記會被忽略。</li>
+</ol>
+<figcaption>示意圖：來源面板中的筆記和筆記的「更多」選單（放大顯示）。其他選單項因情況而異，因此留空。</figcaption>
+</figure>
+<h2 id="convert">將筆記轉換為來源</h2>
+<p>
+            如果你有版面變化之前的筆記，它們會列在 Studio 面板中。在這種狀態下，NotebookLM 不會把它們用於對話、Studio 內容或引用。轉換後，它們就會變成筆記來源：
+          </p>
+<ol>
+<li><strong>單則筆記：</strong>在 Studio 面板中開啟筆記，點選<strong>轉換</strong>。</li>
+<li><strong>一次轉換所有筆記：</strong>在 Studio 中任意一則筆記上開啟「更多」選單，選擇<strong>將所有筆記轉換為來源</strong>。</li>
+<li>查看來源面板。每則轉換後的筆記現在都帶有筆記圖示和核取方塊。</li>
+</ol>
+<p>
+            在全部轉換之前，先通讀一遍舊筆記。任何錯誤、過時或推測性的內容，從此都會影響回答。請先刪除或取消勾選這些筆記。即使你接近方案的來源上限（免費版每個筆記本 50 個；參見 <a href="/zh-tw/blog/notebooklm-source-limits">NotebookLM 來源限制</a>），轉換也不會有問題：Google 對筆記單獨計數，免費版、Plus 和 Pro 每個筆記本最多 500 則。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center" style="justify-content:safe center">
+<div class="nlm-rel nlm-zoom">
+<div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<div class="nlm-panel solo" style="width:300px">
+<div class="nlm-panel-head">Studio</div>
+<div class="nlm-panel-body">
+<div class="nlm-studio nlm-dim">
+<div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>報告</div>
+<div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"></path></svg></span>測驗</div>
+</div>
+<div class="nlm-divider"></div>
+<div class="nlm-output"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><div><div class="nlm-otitle">閱讀清單</div><div class="nlm-ometa">筆記</div></div><span class="nlm-more">⋮</span></div>
+<div class="nlm-output"><span class="nlm-ticon"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><div><div class="nlm-otitle">章節大綱草稿</div><div class="nlm-ometa">筆記</div></div><span class="nlm-more" data-t="f4more">⋮</span></div>
+<div style="height:40px"></div>
+</div>
+</div>
+<div class="nlm-viewer" style="min-width:0;width:330px">
+<div class="nlm-viewer-head">閱讀清單<span class="nlm-spacer"></span><span class="nlm-btn tonal" data-t="f4convert">轉換</span></div>
+<div class="nlm-doc" style="padding:18px 22px">
+<span class="nlm-h" style="margin-top:0">接下來要讀</span>
+<ul><li>冷路面試驗，第 4 章</li><li>樹冠與高溫相關疾病</li><li>規劃師訪談後續問題</li></ul>
+<span class="nlm-line" style="width:80%"></span><span class="nlm-line" style="width:60%"></span>
+</div>
+</div>
+</div>
+<div data-t="f4menu" style="position:absolute;left:70px;top:256px;width:200px;background:#fff;border-radius:10px;padding:6px 0;box-shadow:0 2px 10px rgba(30,40,70,.28);font-size:13px">
+<div style="padding:9px 14px;background:#eef3fd">將所有筆記轉換為來源</div>
+</div>
+<span class="nlm-ring" style="left:222px;top:351px;width:97px;height:46px"></span>
+<span class="nlm-pin" style="left:300px;top:336px">1</span>
+<span class="nlm-ring" style="left:257px;top:226px;width:28px;height:28px;border-radius:14px"></span>
+<span class="nlm-pin" style="left:286px;top:206px">2</span>
+</div>
+</div>
+<ol class="nlm-legend">
+<li><b>1</b>從 Studio 開啟一則舊筆記，點選「轉換」，只把這則筆記變成來源。</li>
+<li><b>2</b>或者在 Studio 任意筆記的「更多」選單中，選擇「將所有筆記轉換為來源」。</li>
+</ol>
+<figcaption>示意圖：Studio 面板中的舊筆記，以及兩種轉換方式（放大顯示）。</figcaption>
+</figure>
+<h2 id="combine">合併筆記</h2>
+<p>
+            從目前的說明頁面來看，NotebookLM 沒有「合併筆記」按鈕，但有兩種可靠的方法可以合併筆記：
+          </p>
+<ul>
+<li><strong>讓對話來合併。</strong>在來源面板中，只勾選想合併的筆記，取消勾選其他所有內容。要求對話把它們合併（提示詞見下文），檢查結果，然後點選<strong>儲存到筆記</strong>。取消勾選或刪除舊筆記，以免它們在之後的回答中重複出現。</li>
+<li><strong>手動合併。</strong>用<strong>新增筆記</strong>建立一則新筆記，把每則筆記的文字複製進去。這樣可以保留你的原話，但引用不會隨複製的文字一起帶過來。</li>
+</ul>
+<p>
+            十則內容重疊的筆記會把回答拉向不同方向；一則清晰的總結筆記則能讓對話對你的結論有統一的認識。
+          </p>
+<h2 id="export">匯出筆記：Google 文件、PDF、Word 或複製</h2>
+<p>
+            NotebookLM 本身只提供一種筆記匯出方式，此外還可以複製貼上：
+          </p>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>你想要</th><th>操作方法</th><th>注意事項</th></tr>
+</thead>
+<tbody>
+<tr><td>Google 文件</td><td>將滑鼠游標移到「來源」中的筆記上，開啟「更多」，選擇<strong>匯出到文件</strong></td><td>會在新分頁中作為新文件開啟。文件中的修改不會同步回來，筆記本的分享設定也不會沿用。</td></tr>
+<tr><td>PDF 或 Word</td><td>匯出到文件，然後在 Google 文件中選擇<em>檔案 → 下載</em></td><td>選擇「PDF 文件」或「Microsoft Word (.docx)」。</td></tr>
+<tr><td>在其他應用程式中使用純文字</td><td>複製回答或筆記的文字並貼上</td><td>引用編號會變成單獨的數字。免費的 <a href="/zh-tw/tools/notebooklm-answer-cleaner">NotebookLM 回答清理工具</a>可以去掉它們，同時保留標題和粗體。</td></tr>
+<tr><td>多則筆記或整個對話</td><td>NotebookTools <a href="/zh-tw/features/chat-export">對話匯出</a>（每天免費 5 次）</td><td>見下文。</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+            如果你儲存筆記主要是為了以後匯出，用擴充功能會更省事。NotebookTools 會在筆記本頂部的工具列中加入<strong>匯出</strong>按鈕，提供三種選擇：把<strong>最後一則回答</strong>匯出為可直接列印的 PDF、Word 檔案或 Markdown（或使用<strong>複製並保留引用</strong>，貼上時會帶上回答的引用編號，以及對應來源的編號清單）；把<strong>整個對話</strong>匯出為 Markdown、純文字、JSON、CSV、HTML 或 PDF；或把<strong>整個筆記本</strong>，即每個來源的文字和每則筆記，匯出為 ZIP。每天可免費匯出 5 次對話，每月可免費匯出 1 次整個筆記本的 ZIP；NotebookTools Pro（一次性 $49）可解除這兩項限制。我們的<a href="/zh-tw/blog/export-notebooklm-to-pdf">將 NotebookLM 匯出為 PDF</a> 指南逐步比較了所有方式。
+          </p>
+<figure class="nlm-fig">
+<div class="nlm-stage center" style="justify-content:safe center">
+<div class="nlm-panel solo" style="width:380px">
+<div class="nlm-panel-head">對話</div>
+<div class="nlm-panel-body">
+<div class="nlm-msg user">規劃師對資金是怎麼說的？</div>
+<div class="nlm-msg ai"><p>降溫專案與道路維修爭奪同一筆預算，所以便宜的措施會先獲選<span class="nlm-cite hl">5</span>。</p></div>
+<div class="nlm-source" style="border:1px solid #e8eaed;border-radius:10px;padding:6px 10px"><span class="nlm-cite hl">5</span><span class="nlm-sicon txt"><svg class="nlm-ico" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Z"></path><path d="M15 3v4h4"></path></svg></span><span class="nlm-sname">訪談 – 都市規劃師</span></div>
+</div>
+</div>
+<div class="nlm-viewer" style="min-width:0;width:400px">
+<div class="nlm-viewer-head">Google 文件 · 新分頁<span class="nlm-spacer"></span><span class="nlm-btn">檔案</span></div>
+<div class="nlm-doc">
+<h6>降溫措施比較</h6>
+<div class="nlm-docmeta">從筆記匯出</div>
+<span class="nlm-h">行道樹</span>
+<p>地表溫度降幅最大；成形較慢。</p>
+<span class="nlm-h">冷屋頂</span>
+<p>對屋頂效果明顯，對街道層面影響較小。</p>
+<span class="nlm-line" style="width:85%"></span><span class="nlm-line" style="width:55%"></span>
+</div>
+</div>
+</div>
+<figcaption>示意圖：一則引用筆記來源的回答，以及一則匯出到 Google 文件的筆記，可透過「檔案 → 下載」儲存為 PDF 或 Word。</figcaption>
+</figure>
+<h2 id="limits">需要了解的限制和特點</h2>
+<ul>
+<li><strong>附引用的回答是鎖定的。</strong>只有移除引用後，才能編輯儲存的回答。</li>
+<li><strong>行動版不能編輯。</strong>行動應用程式可以查看和選擇筆記，並在對話中使用，但不能編輯。</li>
+<li><strong>匯出是單向的。</strong>在匯出的 Google 文件中所做的修改不會同步回筆記。</li>
+<li><strong>副本不包含筆記。</strong>複製筆記本會複製來源和 Studio 內容，但不會複製對話記錄或筆記。請先匯出需要的內容。</li>
+<li><strong>使用量。</strong>儲存和撰寫筆記不會產生任何內容，但為了產生或合併筆記而在對話中提出的每個問題，都會消耗對話和 Studio 共用的額度，該額度每 5 小時重設一次，並設有每週上限。參見 <a href="/zh-tw/blog/notebooklm-usage-limits">NotebookLM 用量上限</a>。</li>
+</ul>
+<h2 id="workflow">一個簡單的筆記流程</h2>
+<p>對於上面畢業論文例子那樣的研究筆記本，我們會這樣做：</p>
+<ol>
+<li><strong>收集來源。</strong>新增論文、報告和影片。如果有許多連結或一個 YouTube 播放清單，NotebookTools 批次匯入可以節省時間。</li>
+<li><strong>提問，然後只儲存值得留下的。</strong>不是每則回答都值得做成筆記。儲存你會引用或繼續展開的回答，並保留引用。</li>
+<li><strong>寫一則「思考」筆記。</strong>記錄你自己的看法、待解的問題和接下來要讀的內容。內容還粗糙時，保持不勾選。</li>
+<li><strong>每週合併。</strong>把本週儲存的回答合併成一則總結筆記，然後取消勾選或刪除零散的筆記。</li>
+<li><strong>用好的筆記來產生。</strong>勾選總結筆記後，報告、<a href="/zh-tw/blog/notebooklm-mind-map">心智圖</a>或語音摘要反映的就是你目前的結論，而不只是原始來源。</li>
+<li><strong>在重要節點匯出。</strong>在分享、複製或清理之前，把總結匯出到文件（或匯出整個筆記本）。</li>
+</ol>
+<h2 id="use-cases">使用場景</h2>
+<ul>
+<li><strong>複習中的學生。</strong>把每個主題最清楚的解釋儲存為附引用的筆記，合併成一份複習資料，再用它產生閃卡。更多內容見<a href="/zh-tw/blog/how-to-use-notebooklm-to-study">如何用 NotebookLM 學習</a>和我們的<a href="/zh-tw/students">學生頁面</a>。</li>
+<li><strong>撰寫畢業論文和學位論文的人。</strong>為每個研究問題保留一則附引用的筆記，讓草稿中的每個主張都能追溯到具體頁碼。</li>
+<li><strong>做文獻回顧的研究人員。</strong>把跨論文的比較表儲存為筆記；表格會保留版面格式。另見我們的<a href="/zh-tw/researchers">研究人員頁面</a>。</li>
+<li><strong>教師。</strong>把課程大綱或測驗答案儲存為筆記，匯出到文件，再根據班級情況調整。</li>
+<li><strong>律師和分析師。</strong>為關鍵條款或發現保留附引用的筆記，讓指向確切段落的出處一直保留到歸檔記錄中。</li>
+<li><strong>顧問和產品團隊。</strong>把訪談逐字稿以「複製的文字」貼上為筆記，然後要求對話歸納其中的共同主題。</li>
+</ul>
+<h2 id="prompts">筆記範例提示詞</h2>
+<p>
+            這些提示詞可以在對話輸入框中使用。請替換方括號中的文字。如果提示詞提到「我的筆記」，請先取消勾選其他來源，讓回答只依據筆記。
+          </p>
+<div class="blog-prompt-grid">
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">儲存</span>
+<h3 class="blog-prompt-card-title">可直接存為筆記的回答</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">請這樣回答，方便我儲存為筆記：[問題]。開頭寫一行標題，然後列 5 個要點，每個不超過 20 個字，最後附一個精簡的「待解問題」清單。每個要點都要引用一個來源。</p>
+<p class="blog-prompt-note">然後點選「儲存到筆記」。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">合併</span>
+<h3 class="blog-prompt-card-title">合併我的筆記</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">把選取的筆記合併成一則總結筆記。去掉重複內容，保留每個不同的事實和資料，把各要點歸入清晰的標題下，並在最後列出筆記之間不一致的地方。</p>
+<p class="blog-prompt-note">只勾選你想合併的筆記。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">檢查</span>
+<h3 class="blog-prompt-card-title">對照來源檢查我的筆記</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">把我的筆記「[筆記標題]」與其他來源比較。列出筆記中的每個主張，並說明來源是支持、反駁還是沒有涉及它。每一條都引用相關段落。</p>
+<p class="blog-prompt-note">適合在轉換舊筆記之前使用。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">讀書</span>
+<h3 class="blog-prompt-card-title">用筆記製作複習資料</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">只使用我的筆記，製作一份關於[主題]的一頁複習資料：8 個要點、一個精簡的術語表，以及 5 道可能的考題，每題附兩句話的參考答案。</p>
+<p class="blog-prompt-note">把結果儲存為新筆記。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">研究</span>
+<h3 class="blog-prompt-card-title">我的筆記缺了什麼</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">閱讀我的筆記和來源。來源中有哪些重要內容是我的筆記沒有的？列出 5 個最大的缺口，每個註明來源並用一行概括。</p>
+<p class="blog-prompt-note">保持來源和筆記都處於勾選狀態。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">訪談</span>
+<h3 class="blog-prompt-card-title">訪談筆記中的共同主題</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">在各份訪談筆記中找出反覆出現的主題。為每個主題給出名稱、有多少次訪談提到它，以及一句精簡的原話。然後列出只有一個人提出的觀點。</p>
+<p class="blog-prompt-note">與貼上的逐字稿搭配效果很好。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">寫作</span>
+<h3 class="blog-prompt-card-title">把筆記變成大綱</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">把我的筆記變成一份[文章 / 報告 / 章節]的大綱，論證[論點]。給出各節標題、每節的要點，以及支持它的筆記或來源。</p>
+<p class="blog-prompt-note">把大綱匯出到文件，開始寫作。</p>
+</article>
+<article class="blog-prompt-card">
+<div class="blog-prompt-card-head">
+<div>
+<span class="blog-prompt-badge">整理</span>
+<h3 class="blog-prompt-card-title">整理粗略的筆記</h3>
+</div>
+<button class="blog-prompt-copy" type="button">複製</button>
+</div>
+<p class="blog-prompt-text">把我的筆記「[筆記標題]」改寫成清晰完整的句子，並分標題排列。盡可能保留我的意思和措辭，修正錯別字，不清楚的地方標上 [核對]。</p>
+<p class="blog-prompt-note">儲存整理好的版本，然後刪除粗略的那則。</p>
+</article>
+</div>
+<p>
+            更多內容請瀏覽免費的 <a href="/zh-tw/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>。如果你經常重複使用這類提示詞，NotebookTools 可以儲存它們，並在對話輸入框中用 <strong>/</strong> 插入。
+          </p>
+<h2 id="fixes">常見問題與解決辦法</h2>
+<div class="post-table-wrap">
+<table class="post-table">
+<thead>
+<tr><th>問題</th><th>可能原因</th><th>解決方法</th></tr>
+</thead>
+<tbody>
+<tr><td>無法在儲存的回答中輸入文字</td><td>附引用的已儲存回答不可編輯</td><td>移除引用後再編輯，或新增一則筆記並把文字貼上進去。</td></tr>
+<tr><td>對話忽略了我的筆記</td><td>筆記未勾選，或是 Studio 中的舊筆記</td><td>在「來源」中勾選它，或在 Studio 中開啟並點選「轉換」。</td></tr>
+<tr><td>回答重複舊錯誤</td><td>勾選了內容有誤的筆記</td><td>取消勾選或刪除它，然後重新提問。</td></tr>
+<tr><td>手機上沒有「新增筆記」或編輯選項</td><td>行動版不支援編輯筆記</td><td>在網頁版 notebooklm.google.com 中編輯。</td></tr>
+<tr><td>複製的筆記本裡缺少筆記</td><td>副本不包含筆記或對話</td><td>把筆記匯出到文件，再把這些文件作為來源新增到副本中。</td></tr>
+<tr><td>Google 文件中的修改沒有出現在筆記裡</td><td>匯出到文件是單向的</td><td>把修改後的文件重新新增為來源，或把文字貼上到新筆記中。</td></tr>
+<tr><td>貼上的筆記裡滿是零散的數字</td><td>引用編號被複製成了普通數字</td><td>用<a href="/zh-tw/tools/notebooklm-answer-cleaner">回答清理工具</a>處理一下。</td></tr>
+<tr><td>有內容完全無法載入</td><td>服務或瀏覽器問題</td><td>重新整理頁面、檢查網路連線，或換一個瀏覽器試試。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="faq">常見問題</h2>
+<h3>如何把 NotebookLM 的對話回答儲存到筆記？</h3>
+<p>等回答完成後，點選下方的「儲存到筆記」。回答會儲存為筆記，保留格式和文內引用，並出現在來源面板中，帶有筆記圖示。</p>
+<h3>NotebookLM 的筆記現在在哪裡？</h3>
+<p>在目前的 Gemini Notebook 版面中，筆記出現在來源面板中，與其他來源並列，每則都有核取方塊。在舊版面中建立的筆記會留在 Studio 面板中，直到你轉換它們。</p>
+<h3>如何在 NotebookLM 中把筆記轉換為來源？</h3>
+<p>在 Studio 面板中開啟舊筆記，點選「轉換」。要一次轉換所有筆記，請在 Studio 任意筆記上開啟「更多」選單，選擇「將所有筆記轉換為來源」。轉換後的筆記會出現在來源面板中。</p>
+<h3>為什麼我無法編輯 NotebookLM 中儲存的筆記？</h3>
+<p>從對話回答儲存的筆記會保留引用，Google 表示只有移除引用後才能編輯。此外，行動應用程式中也無法編輯筆記。</p>
+<h3>NotebookLM 回答時會使用我的筆記嗎？</h3>
+<p>會，前提是筆記位於來源面板中並已勾選。未勾選的筆記，以及 Studio 面板中尚未轉換的舊筆記，不會用於對話回答或 Studio 內容。</p>
+<h3>如何匯出 NotebookLM 筆記？</h3>
+<p>將滑鼠游標移到筆記上，開啟「更多」選單，選擇「匯出到文件」。它會作為新的 Google 文件開啟，你可以將其下載為 PDF 或 Word。文件中的修改不會同步回筆記。</p>
+<h3>可以在 NotebookLM 中合併筆記嗎？</h3>
+<p>沒有合併按鈕，但你可以只勾選想要的筆記，要求對話把它們合併成一份總結，再把該回答儲存為新筆記。也可以用「新增筆記」，把它們的文字複製到一則筆記中。</p>
+<h3>複製筆記本時，筆記會一起複製嗎？</h3>
+<p>不會。Google 幫助內容表示，複製筆記本會複製來源和 Studio 內容，但不會複製對話記錄或筆記。在依賴副本之前，請先匯出需要的筆記。</p>
+<h2 id="related">相關文章</h2>
+<ul>
+<li><a href="/zh-tw/blog/export-notebooklm-to-pdf">將 NotebookLM 匯出為 PDF：儲存對話的 3 種方法</a></li>
+<li><a href="/zh-tw/blog/notebooklm-source-limits">各方案的 NotebookLM 來源限制</a></li>
+<li><a href="/zh-tw/blog/how-to-use-notebooklm-to-study">如何用 NotebookLM 學習</a></li>
+<li><a href="/zh-tw/blog/notebooklm-tutorial-beginners">NotebookLM 新手教學</a></li>
+</ul>
+</div>
+<footer class="blog-article-footer">
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="可在 Chrome Web Store 取得" class="chrome-store-badge" height="60" src="/assets/chrome-web-store-badge.png" width="248"/>
+</a>
+<p class="blog-article-footer-note">
+            更多：<a href="/zh-tw/blog/export-notebooklm-to-pdf">將 NotebookLM 匯出為 PDF</a> · <a href="/zh-tw/features/chat-export">對話匯出</a> · <a href="/zh-tw/tools/notebooklm-answer-cleaner">回答清理工具</a> · <a href="/zh-tw/blog/notebooklm-mind-map">心智圖</a> · <a href="/zh-tw/blog/category/tutorials">教學</a> · <a href="/zh-tw/blog">全部部落格文章</a>
+</p>
+</footer>
+</article>
+</div>
+<aside aria-label="安裝 NotebookTools" class="blog-cta-sidebar">
+<div class="blog-cta-card">
+<img alt="NotebookTools" class="blog-cta-logo" height="20" src="/assets/logo-wordmark-sm.png" width="140"/>
+<h2>一鍵匯入 NotebookLM</h2>
+<p>免費的 Chrome 擴充功能。把 YouTube、網頁、X 貼文和畫線重點匯入你的筆記本。</p>
+<ul class="blog-cta-features">
+<li>YouTube 觀看頁按鈕</li>
+<li>右鍵點選任何畫線重點</li>
+<li>使用你的 Google 登入</li>
+</ul>
+<a class="chrome-store-link" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" rel="noopener noreferrer" target="_blank">
+<img alt="可在 Chrome Web Store 取得" class="chrome-store-badge" height="54" src="/assets/chrome-web-store-badge.png" width="206"/>
+</a>
+<p class="blog-cta-note">免費 · 不需額外帳號</p>
+</div>
+</aside>
+</div>
+</main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/zh-tw/" aria-label="NotebookTools 首頁">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">NotebookTools</span>
+            </a>
+            <p>專為 NotebookLM 打造的 Chrome 擴充功能。更快匯入、整理每本筆記本，讓你的研究事半功倍。免費開始，Pro 終身使用。</p>
+            <a class="header-chrome footer-chrome" href="https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj" target="_blank" rel="noopener noreferrer"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>加到 Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>產品</h2>
+            <a href="/zh-tw/features">功能</a>
+            <a href="/zh-tw/students">給學生</a>
+            <a href="/zh-tw/teachers">給教師</a>
+            <a href="/zh-tw/researchers">給研究人員</a>
+            <a href="/zh-tw/creators">給內容創作者</a>
+            <a href="/zh-tw/#how-it-works">運作方式</a>
+            <a href="/zh-tw/#pricing">價格</a>
+            <a href="/zh-tw/#install">安裝</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <h2>資源</h2>
+            <a href="/zh-tw/blog">部落格</a>
+            <a href="/zh-tw/blog/what-is-notebooklm">什麼是 NotebookLM？</a>
+            <a href="/zh-tw/blog/best-notebooklm-prompts">NotebookLM 提示詞</a>
+            <a href="/zh-tw/notebooklm-slide-styles">簡報風格</a>
+            <a href="/zh-tw/blog/notebooklm-tutorial-beginners">新手教學</a>
+          </nav>
+          <nav class="footer-col" aria-label="Free tools">
+            <h2>免費工具</h2>
+            <a href="/zh-tw/edit-notebooklm-slides">編輯 NotebookLM 簡報 (PPTX)</a>
+            <a href="/zh-tw/tools/split-pdf-for-notebooklm">為 NotebookLM 分割 PDF</a>
+            <a href="/zh-tw/tools/merge-pdf">合併 PDF</a>
+            <a href="/zh-tw/tools/pdf-to-text">PDF 轉文字</a>
+            <a href="/zh-tw/tools/image-to-text-ocr">圖片轉文字 (OCR)</a>
+            <a href="/zh-tw/tools/notebooklm-prompts">NotebookLM 提示詞庫</a>
+            <a href="/zh-tw/tools">全部 13 款免費工具 →</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>公司</h2>
+            <a href="/zh-tw/support">支援</a>
+            <a href="/zh-tw/privacy">隱私權政策</a>
+            <a href="/terms">服務條款</a>
+            <a href="/refunds">退款政策</a>
+            <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 NotebookTools</p>
+          <p>NotebookLM 的獨立工具，與 Google 無任何關聯。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/i18n/zh-tw.js"></script>
+    <script src="/i18n/ui.js"></script>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

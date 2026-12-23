@@ -60,7 +60,7 @@ NotebookTools adds a prompt library to NotebookLM. Save the prompts you use ofte
 
 Good NotebookLM output depends on a precise prompt: the audience, the format, the length and what to cite. Retyping a long study-guide or slide prompt in every notebook is slow, and the wording that worked gets lost. Saved prompts keep the wording that worked one keystroke away, in every notebook, and tags keep a growing collection easy to find. The slide templates and style cards give you deck styles to start from instead of a blank box.
 
-**Pro.** The prompt library and / commands are part of NotebookTools Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** 10 saved prompts and a queue of 3 are free. NotebookTools Pro ($49 one-time, lifetime) gives you unlimited prompts and a queue of 25. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 
@@ -84,4 +84,4 @@ Yes, with the prompt queue. Add up to 25 prompts and press Start: each one is se
 
 ### Is the prompt library free?
 
-The library and the prompt queue are part of NotebookTools Pro ($49 one-time). Our blog also has free prompt lists you can copy by hand.
+Yes, for up to 10 saved prompts and a queue of 3. NotebookTools Pro ($49 one-time) gives you unlimited prompts and a queue of 25. Our blog also has free prompt lists you can copy by hand.

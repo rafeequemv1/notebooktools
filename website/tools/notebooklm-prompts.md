@@ -5,7 +5,7 @@
 - Tool: https://www.notebooktools.com/tools/notebooklm-prompts
 - Price: free, no sign-up
 - Privacy: runs in your browser; nothing is uploaded
-- Updated: 2026-11-22
+- Updated: 2026-12-21
 
 ## How to use it
 
@@ -31,7 +31,7 @@ Yes. Gemini Notebook is the new name for NotebookLM; the chat and Studio work th
 
 ### Can I use these prompts inside NotebookLM without copying?
 
-Yes, with the free NotebookTools Chrome extension: type / in the NotebookLM chat for your prompts, and slide styles appear as cards in the slide deck dialog (Pro).
+Yes, with the free NotebookTools Chrome extension: type / in the NotebookLM chat for your prompts, and slide styles appear as cards in the slide deck dialog.
 
 ## Related guides
 

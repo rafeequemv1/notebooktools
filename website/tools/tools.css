@@ -1641,3 +1641,14 @@
 @keyframes se-install-pulse { 50% { box-shadow: 0 0 0 6px rgba(11, 87, 208, 0.18); } }
 .se-install-points { color: #444746; display: grid; font-size: 13px; gap: 3px; line-height: 1.4; margin: 0; padding-left: 18px; }
 .se-install-points b { color: #1f1f1f; font-weight: 500; }
+
+/* Converters: flashcards to Anki / Quizlet, answers to Word */
+.fc-preview { max-height: 380px; overflow: auto; }
+.tool-app .fc-table { min-width: 0; }
+.aw-preview { background: #fff; border: 1px solid var(--line, rgba(31, 31, 31, 0.14)); border-radius: 12px; font-size: 14px; line-height: 1.5; max-height: 380px; min-height: 300px; overflow: auto; padding: 14px 18px; }
+.aw-preview .post-table { min-width: 0; }
+.tools-copy .post-table-wrap { margin: 14px 0 20px; }
+.tools-copy figure { margin: 18px 0 24px; }
+.tools-copy figure img { border: 1px solid rgba(31, 31, 31, 0.1); border-radius: 14px; display: block; height: auto; width: 100%; }
+.tools-copy figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.tools-article pre, .tool-guide pre, main pre { background: #f3f6fc; border-radius: 12px; font: inherit; overflow-wrap: anywhere; padding: 14px 18px; white-space: pre-wrap; }

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NotebookLM UI kit for blog figures</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../website/styles.css">
+<link rel="stylesheet" href="../website/assets/nlm-ui.css">
+<style>body{max-width:1000px;margin:30px auto;padding:0 20px} h2{margin-top:50px}</style>
+</head>
+<body>
+<!--
+HOW TO USE (blog articles)
+- Add <link rel="stylesheet" href="/assets/nlm-ui.css"> after /theme.css in the post's <head>.
+- Each figure: <figure class="nlm-fig"><div class="nlm-stage">…UI…</div><figcaption>…</figcaption></figure>
+- Every figure is an illustration: caption must make clear it's a simplified drawing ("Illustration: …").
+- Use .nlm-zoom / .nlm-zoom-lg on a wrapper inside .nlm-stage to show a close-up crop.
+- Use .nlm-rel on a wrapper, then .nlm-pin (numbered) and .nlm-ring (absolute, set top/left/width/height inline) for annotations, and explain the numbers in an <ol class="nlm-legend"> below the stage, inside the figure.
+- Icons: copy the inline SVGs below (24x24 viewBox, currentColor).
+- Keep text in the UI realistic and short. No Google logos; .nlm-logo is a neutral mark.
+-->
+
+<h2>Icons (copy)</h2>
+<p>
+<!-- audio --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
+<!-- video --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg>
+<!-- mind map --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"/></svg>
+<!-- report --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+<!-- flashcards --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 7V5h12a2 2 0 0 1 2 2v10h-4"/></svg>
+<!-- quiz --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
+<!-- infographic --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17v-3M12 17V9M16 17v-5"/></svg>
+<!-- slides --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></svg>
+<!-- comic --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="18" height="8" rx="1.5"/></svg>
+<!-- data table --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>
+<!-- add --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+<!-- discover / search --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+<!-- share --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+<!-- note --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5Z"/><path d="M15 3v4h4"/></svg>
+<!-- pin/save --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10v18l-5-4-5 4Z"/></svg>
+<!-- globe/site --><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+</p>
+
+<h2>1. Full notebook (three panels)</h2>
+<figure class="nlm-fig">
+<div class="nlm-stage">
+  <div class="nlm-app">
+    <div class="nlm-topbar"><span class="nlm-logo"></span><span class="nlm-title">Cell biology — Unit 3</span><span class="nlm-spacer"></span><span class="nlm-btn">Share</span><span class="nlm-avatar">R</span></div>
+    <div class="nlm-cols">
+      <div class="nlm-panel">
+        <div class="nlm-panel-head">Sources</div>
+        <div class="nlm-panel-body">
+          <div class="nlm-chips"><span class="nlm-btn">+ Add</span><span class="nlm-btn">Discover</span></div>
+          <div class="nlm-source"><span class="nlm-sname">Select all sources</span><span class="nlm-check"></span></div>
+          <div class="nlm-source"><span class="nlm-sicon pdf">PDF</span><span class="nlm-sname">Lecture 7 – Photosynthesis.pdf</span><span class="nlm-check"></span></div>
+          <div class="nlm-source"><span class="nlm-sicon yt">▶</span><span class="nlm-sname">Light reactions explained</span><span class="nlm-check"></span></div>
+          <div class="nlm-source"><span class="nlm-sicon web">W</span><span class="nlm-sname">Calvin cycle – Khan Academy</span><span class="nlm-check off"></span></div>
+          <div class="nlm-source"><span class="nlm-sicon doc">D</span><span class="nlm-sname">My revision notes</span><span class="nlm-check"></span></div>
+        </div>
+      </div>
+      <div class="nlm-panel">
+        <div class="nlm-panel-head">Chat</div>
+        <div class="nlm-panel-body">
+          <div class="nlm-chat">
+            <div class="nlm-msg user">What limits the rate of photosynthesis?</div>
+            <div class="nlm-msg ai"><p>Three factors limit it: light intensity <span class="nlm-cite">1</span>, carbon dioxide concentration <span class="nlm-cite">2</span> and temperature, because the Calvin cycle relies on enzymes <span class="nlm-cite hl">3</span>.</p></div>
+            <div class="nlm-suggest"><span>Compare light and dark reactions</span><span>Make a 10-question quiz</span></div>
+            <div class="nlm-input">Start typing…<span class="nlm-spacer" style="flex:1"></span><span class="nlm-count">4 sources</span><span class="nlm-send">➤</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="nlm-panel">
+        <div class="nlm-panel-head">Studio</div>
+        <div class="nlm-panel-body">
+          <div class="nlm-studio">
+            <div class="nlm-tile audio"><span class="nlm-ticon"><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>Audio Overview</div>
+            <div class="nlm-tile video"><span class="nlm-ticon"><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg></span>Video Overview</div>
+            <div class="nlm-tile mindmap"><span class="nlm-ticon"><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 12h9M7 11l9.5-5M7 13l9.5 5"/></svg></span>Mind Map</div>
+            <div class="nlm-tile report"><span class="nlm-ticon"><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Reports</div>
+            <div class="nlm-tile flash focus"><span class="nlm-ticon"><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 7V5h12a2 2 0 0 1 2 2v10h-4"/></svg></span>Flashcards<span class="nlm-pen">✎</span></div>
+            <div class="nlm-tile quiz"><span class="nlm-ticon"><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/></svg></span>Quiz</div>
+            <div class="nlm-tile infographic"><span class="nlm-ticon"><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17v-3M12 17V9M16 17v-5"/></svg></span>Infographic</div>
+            <div class="nlm-tile slides"><span class="nlm-ticon"><svg class="nlm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></svg></span>Slide Deck</div>
+          </div>
+          <div class="nlm-divider"></div>
+          <div class="nlm-output busy"><span class="nlm-ticon">🃏</span><div><div class="nlm-otitle">Photosynthesis flashcards</div><div class="nlm-ometa">4 sources</div></div></div>
+          <div class="nlm-output"><span class="nlm-ticon">📄</span><div><div class="nlm-otitle">Study guide: Unit 3</div><div class="nlm-ometa">Report · 2h ago</div></div><span class="nlm-more">⋮</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption>Illustration: a notebook with sources on the left, chat in the middle and the Studio panel on the right.</figcaption>
+</figure>
+
+<h2>2. Zoomed Studio panel with annotations</h2>
+<figure class="nlm-fig">
+<div class="nlm-stage center">
+  <div class="nlm-rel nlm-zoom">
+    <div class="nlm-panel solo" style="width:300px">
+      <div class="nlm-panel-head">Studio</div>
+      <div class="nlm-panel-body">
+        <div class="nlm-studio">
+          <div class="nlm-tile flash"><span class="nlm-ticon">▭</span>Flashcards<span class="nlm-pen">✎</span></div>
+          <div class="nlm-tile quiz"><span class="nlm-ticon">?</span>Quiz<span class="nlm-pen">✎</span></div>
+        </div>
+      </div>
+    </div>
+    <span class="nlm-ring" style="left:6px;top:56px;width:146px;height:60px"></span>
+    <span class="nlm-pin" style="left:136px;top:44px">1</span>
+    <span class="nlm-pin" style="left:126px;top:96px">2</span>
+  </div>
+</div>
+<ol class="nlm-legend"><li><b>1</b>Click the tile to generate with default settings.</li><li><b>2</b>Click the pencil to customise first.</li></ol>
+<figcaption>Illustration: the Flashcards and Quiz tiles, zoomed in.</figcaption>
+</figure>
+
+<h2>3. Customise dialog</h2>
+<figure class="nlm-fig"><div class="nlm-stage center">
+  <div class="nlm-dialog">
+    <h5>Customize flashcards</h5><p class="nlm-sub">Based on 4 sources</p>
+    <div class="nlm-field"><span class="nlm-label">Number of cards</span><div class="nlm-seg"><span>Fewer</span><span class="on">Standard</span><span>More</span></div></div>
+    <div class="nlm-field"><span class="nlm-label">Difficulty</span><div class="nlm-seg"><span>Easy</span><span class="on">Medium</span><span>Hard</span></div></div>
+    <div class="nlm-field"><span class="nlm-label">What should the topic be?</span><div class="nlm-textarea">Only the Calvin cycle and limiting factors. Use exam-style wording.</div></div>
+    <div class="nlm-dialog-actions"><span class="nlm-btn">Cancel</span><span class="nlm-btn primary">Generate</span></div>
+  </div>
+</div><figcaption>Illustration: options before generating.</figcaption></figure>
+
+<h2>4. Flashcard + quiz + report viewer</h2>
+<figure class="nlm-fig"><div class="nlm-stage center">
+  <div><div class="nlm-card">What are the three limiting factors of photosynthesis?<div class="nlm-card-foot">Tap to see answer</div></div><div class="nlm-cardnav"><span class="nlm-round">‹</span>3 / 24<span class="nlm-round">›</span></div></div>
+  <div><div class="nlm-card back">Light intensity, carbon dioxide concentration and temperature.<div class="nlm-card-foot">Explain · Source 1</div></div></div>
+</div><figcaption>Illustration: front and back of a card.</figcaption></figure>
+
+<figure class="nlm-fig"><div class="nlm-stage center">
+  <div class="nlm-viewer" style="width:600px"><div class="nlm-viewer-head">Photosynthesis quiz<span class="nlm-spacer"></span><span class="nlm-chip">4 / 10</span></div>
+  <div class="nlm-viewer-body"><div class="nlm-progress"><i style="width:40%"></i></div>
+  <div class="nlm-quiz"><p class="nlm-q">Which stage of photosynthesis produces glucose?</p>
+  <div class="nlm-opt"><b>A</b>Light-dependent reactions</div><div class="nlm-opt right"><b>B</b>The Calvin cycle</div><div class="nlm-opt wrong"><b>C</b>Photolysis of water</div><div class="nlm-opt"><b>D</b>Chemiosmosis</div>
+  <div class="nlm-explain"><b>Right answer: B.</b> The Calvin cycle uses ATP and NADPH to fix carbon dioxide into glucose <span class="nlm-cite">1</span>.</div></div></div></div>
+</div><figcaption>Illustration: a quiz question after answering.</figcaption></figure>
+
+<figure class="nlm-fig"><div class="nlm-stage center">
+  <div class="nlm-viewer" style="width:620px"><div class="nlm-viewer-head">Study guide<span class="nlm-spacer"></span><span class="nlm-btn">Convert to source</span></div>
+  <div class="nlm-doc"><h6>Study guide: Photosynthesis</h6><div class="nlm-docmeta">Based on 4 sources</div><span class="nlm-h">Short-answer quiz</span><ul><li>Where in the chloroplast do the light reactions happen?</li><li>What is the role of RuBisCO?</li></ul><span class="nlm-h">Glossary</span><span class="nlm-line dark" style="width:40%"></span><span class="nlm-line" style="width:90%"></span><span class="nlm-line" style="width:76%"></span></div></div>
+</div><figcaption>Illustration: a report opened in the viewer.</figcaption></figure>
+
+<h2>5. Share dialog, phone</h2>
+<figure class="nlm-fig"><div class="nlm-stage center">
+  <div class="nlm-dialog"><h5>Share “Cell biology — Unit 3”</h5><p class="nlm-sub">Add people and groups</p>
+  <div class="nlm-person"><span class="nlm-avatar">R</span>You<span class="nlm-role">Owner</span></div>
+  <div class="nlm-person"><span class="nlm-avatar" style="background:#0b8043">A</span>alex@school.edu<span class="nlm-role">Viewer ▾</span></div>
+  <div class="nlm-field" style="margin-top:12px"><span class="nlm-label">Notebook access</span><div class="nlm-select">Anyone with the link <span>▾</span></div></div>
+  <div class="nlm-dialog-actions"><span class="nlm-btn">Copy link</span><span class="nlm-btn primary">Done</span></div></div>
+  <div class="nlm-phone"><div class="nlm-phone-screen"><div class="nlm-phone-bar"><span>9:41</span><span>● ● ●</span></div><div style="padding:16px"><div class="nlm-nbhead"><h4>Cell biology</h4><p>4 sources</p></div><div class="nlm-output" style="background:#fff;margin-top:14px;padding:10px"><span class="nlm-ticon">🎧</span><div><div class="nlm-otitle">Deep Dive</div><div class="nlm-ometa">14 min</div></div></div></div><div class="nlm-tabs"><span>Sources</span><span>Chat</span><span class="on">Studio</span></div></div></div>
+</div><figcaption>Illustration: sharing and the mobile app.</figcaption></figure>
+</body>
+</html>

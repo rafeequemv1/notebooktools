@@ -54,6 +54,8 @@ EN = {
     "teachers": "Teachers", "teachers_d": "Lesson plans, quizzes and class materials",
     "researchers": "Researchers", "researchers_d": "Literature reviews and well-managed sources",
     "creators": "Content creators", "creators_d": "Research, scripts, posts and carousels",
+    "lawyers": "Lawyers", "lawyers_d": "Case files, contracts and legal research",
+    "consultants": "Consultants", "consultants_d": "Client research, interviews and decks",
     "slide_editor": "Slide editor", "slide_editor_d": "Slide deck PDF to editable PowerPoint",
     "ig_editor": "Infographic editor", "ig_editor_d": "Fix text, move cards and icons, download PNG",
     "add_chrome_free": "Add to Chrome — free", "get_pro": "Get Pro — $49", "add_chrome": "Add to Chrome",
@@ -64,8 +66,8 @@ EN = {
     "what_is": "What is NotebookLM?", "prompts": "NotebookLM prompts", "styles": "Slide deck styles",
     "tutorial": "Beginner tutorial", "t_edit": "Edit NotebookLM slides (PPTX)", "t_split": "Split PDF for NotebookLM",
     "t_merge": "Merge PDFs", "t_pdftext": "PDF to text", "t_ocr": "Image to text (OCR)",
-    "t_prompts": "NotebookLM prompt library", "t_all": "All 13 free tools →", "company": "Company",
-    "privacy": "Privacy policy", "independent": "An independent tool for NotebookLM. Not affiliated with Google.",
+    "t_prompts": "NotebookLM prompt library", "t_all": "All 19 free tools →", "company": "Company",
+    "privacy": "Privacy policy", "terms": "Terms of service", "refunds": "Refund policy", "independent": "An independent tool for NotebookLM. Not affiliated with Google.",
 }
 _I18N_FILE = Path(__file__).resolve().parent / "i18n-chrome.json"
 I18N = json.loads(_I18N_FILE.read_text(encoding="utf-8")) if _I18N_FILE.exists() else {}
@@ -80,6 +82,8 @@ AUDIENCES = [
     ("/teachers", "teachers", "teachers", '<rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/>'),
     ("/researchers", "researchers", "researchers", '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>'),
     ("/creators", "creators", "creators", '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+    ("/lawyers", "lawyers", "lawyers", '<path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0Z"/><path d="m18 7-3 7a3 3 0 0 0 6 0Z"/>'),
+    ("/consultants", "consultants", "consultants", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>'),
 ]
 
 EDITORS = [
@@ -96,7 +100,8 @@ LANGS = [
 LANG_DIRS = [d for d, _c, _n in LANGS if d]
 SHORT = {"zh-tw": "TW"}
 # Pages translated under the same path in each language folder (es/students.html ...)
-MIRRORED = ["index.html", "features/index.html", "students.html", "teachers.html", "researchers.html", "creators.html"]
+MIRRORED = ["index.html", "features/index.html", "students.html", "teachers.html", "researchers.html", "creators.html",
+            "privacy.html", "support.html", "account.html", "notebooklm-slide-styles.html"]
 # The slide editor has its own translated slugs (scripts/editor_locales.py, built by build-tools-pages.py)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from editor_locales import EDITOR_LOCALES  # noqa: E402
@@ -104,7 +109,20 @@ EDIT_GROUP = {"": "tools/edit-notebooklm-slides.html"}
 for _loc in EDITOR_LOCALES:
     _rel = _loc["path"].lstrip("/") + ".html"
     EDIT_GROUP[_rel.split("/")[0]] = _rel
+# "Is NotebookLM free?": in these languages the older dedicated page is the one that ranks,
+# so the translated blog copy was merged into it (redirects in vercel.json).
+FREE_GROUP = {d: (f"{d}/" if d else "") + "blog/is-notebooklm-free.html" for d, _c, _n in LANGS}
+FREE_GROUP.update({
+    "es": "es/es-notebooklm-gratis.html", "de": "de/ist-notebooklm-kostenlos.html", "fr": "fr/notebooklm-gratuit.html",
+    "it": "it/notebooklm-gratis.html", "pt": "pt/notebooklm-gratis.html",
+})
+FREE_NL = "nl/notebooklm-gratis.html"  # Dutch has no other pages, so it is not in LANGS
 BASE = "https://www.notebooktools.com"
+# Translated pages still being reviewed: they keep the site chrome, but no other page
+# links to them (no hreflang, language menu or localized links) until they are
+# removed from this list.
+_UNPUB_FILE = Path(__file__).resolve().parent / "i18n-unpublished.txt"
+UNPUBLISHED = set(_UNPUB_FILE.read_text().split()) if _UNPUB_FILE.exists() else set()
 
 
 def url_of(rel: str) -> str:
@@ -139,12 +157,14 @@ def equivalents(rel: str) -> dict[str, str]:
     """The same page in every language that has it: {dir: rel}."""
     if rel in EDIT_GROUP.values():
         group = dict(EDIT_GROUP)
+    elif rel in FREE_GROUP.values() or rel == FREE_NL:
+        group = dict(FREE_GROUP)
     elif has_twin(rel):
         base = split_lang(rel)[1]
         group = {d: (f"{d}/" if d else "") + base for d, _c, _n in LANGS}
     else:
         return {}
-    return {d: r for d, r in group.items() if (SITE / r).exists()}
+    return {d: r for d, r in group.items() if (SITE / r).exists() and r not in UNPUBLISHED}
 
 
 _URLMAP: dict[str, dict[str, str]] = {}
@@ -157,10 +177,12 @@ def url_map(lang: str) -> dict[str, str]:
         if lang and (SITE / lang).is_dir():
             for f in (SITE / lang).rglob("*.html"):
                 rel = f.relative_to(SITE).as_posix()
-                if has_twin(rel):
+                if has_twin(rel) and rel not in UNPUBLISHED:
                     m[url_of(split_lang(rel)[1])] = url_of(rel)
         if lang in EDIT_GROUP and (SITE / EDIT_GROUP[lang]).exists():
             m[url_of(EDIT_GROUP[""])] = url_of(EDIT_GROUP[lang])
+        if lang in FREE_GROUP and (SITE / FREE_GROUP[lang]).exists():
+            m[url_of(FREE_GROUP[""])] = url_of(FREE_GROUP[lang])
         _URLMAP[lang] = m
     return _URLMAP[lang]
 
@@ -171,7 +193,11 @@ HREF_RE = re.compile(r'href="(/[^"#?]*)([#?][^"]*)?"')
 
 def localize_links(html: str, lang: str) -> str:
     """On a page in another language, point links at that language's version where one exists."""
-    m = url_map(lang)
+    m = dict(url_map(lang)) if lang else {}
+    # Links that point at an unpublished translation go back to the English page
+    for rel in UNPUBLISHED:
+        if split_lang(rel)[0] == lang:
+            m[url_of(rel)] = url_of(split_lang(rel)[1])
     if not lang or not m:
         return html
 
@@ -193,7 +219,8 @@ HREFLANG_LINE_RE = re.compile(r'[ \t]*<link rel="alternate" hreflang="[^"]*" hre
 def set_hreflang(html: str, rel: str) -> str:
     """Translated pages list every language version (and English as x-default)."""
     eq = equivalents(rel)
-    if not has_twin(rel) or len(eq) < 2:
+    in_free = rel in FREE_GROUP.values() or rel == FREE_NL
+    if not eq or not (has_twin(rel) or in_free):
         return html
     lines = [f'    <link rel="alternate" hreflang="{c}" href="{BASE}{url_of(eq[d])}">' for d, c, _n in LANGS if d in eq]
     lines.append(f'    <link rel="alternate" hreflang="x-default" href="{BASE}{url_of(eq[""])}">' if "" in eq else "")
@@ -255,7 +282,7 @@ def section_of(rel: str) -> str | None:
         return "tools"
     if rel == "support.html":
         return "support"
-    if rel in ("researchers.html", "creators.html", "teachers.html", "students.html"):
+    if rel in ("researchers.html", "creators.html", "teachers.html", "students.html", "lawyers.html", "consultants.html"):
         return rel[:-5]
     return None
 
@@ -353,6 +380,8 @@ def footer_html(lang: str) -> str:
             <h2>{t('company')}</h2>
             <a href="/support">{t('support')}</a>
             <a href="/privacy">{t('privacy')}</a>
+            <a href="/terms">{t('terms')}</a>
+            <a href="/refunds">{t('refunds')}</a>
             <a href="https://github.com/rafeequemv1/notebooktools" target="_blank" rel="noreferrer">GitHub</a>
             <a href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">NotebookLM ↗</a>
           </nav>
@@ -420,7 +449,7 @@ def sync(path: Path) -> bool:
     if is_legacy(rel):
         changed = add_lang_menu(path, rel)
         src = path.read_text(encoding="utf-8")
-        out = ui_scripts(localize_links(src, lang), lang)
+        out = ui_scripts(localize_links(set_hreflang(src, rel), lang), lang)
         if out != src:
             path.write_text(out, encoding="utf-8")
             return True

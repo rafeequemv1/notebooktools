@@ -47,10 +47,11 @@ The NotebookTools notebooks hub opens every NotebookLM notebook in one table, in
 
 A free Google account can hold 100 notebooks and Google AI Pro 500, so classes, client projects and side research soon blur together in a grid of cards. Folders and tags give each notebook a place, and the sources column shows at a glance which notebooks are close to their limit. Bulk delete clears out test notebooks in seconds instead of one menu at a time.
 
-**Pro.** The notebooks hub, folders, tags, favorites, compare and merge, and source notes are part of NotebookTools Pro: $49 once, for life. [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** The hub, search, pins, favorites, 3 folders and 5 tags are free. NotebookTools Pro adds unlimited folders and tags, bulk actions, and compare and merge: $49 once, for life. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 
+- [How to organise NotebookLM notebooks](https://www.notebooktools.com/organize-notebooklm-notebooks)
 - [What NotebookTools adds to NotebookLM](https://www.notebooktools.com/blog/what-is-notebooktools)
 - [Setting up NotebookLM notebooks for studying](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study)
 - [Notebook limits on each NotebookLM plan](https://www.notebooktools.com/blog/notebooklm-pricing-plans)
@@ -71,4 +72,4 @@ Yes. In the hub, click Select, tick the notebooks and delete them in one step. T
 
 ### Is the notebooks hub free?
 
-No. The hub is part of NotebookTools Pro, a one-time $49 payment for lifetime access. Every import option stays free.
+Yes, with search, pins, favorites, 3 folders and 5 tags. NotebookTools Pro, a one-time $49 payment for lifetime access, adds unlimited folders and tags, bulk actions, and compare and merge. Every import option stays free.

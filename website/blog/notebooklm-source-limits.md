@@ -1,19 +1,19 @@
-# NotebookLM Source Limits (2026): 50 Free, 300 on Pro
+# NotebookLM Source Limits by Plan: Free 50, Pro 300 (2026)
 
-> How many sources can you add to NotebookLM? 50 per notebook and 100 notebooks free; 100 on Google AI Plus, 300 on Pro. File size cap: 500,000 words or 200 MB.
+> Free NotebookLM takes 50 sources per notebook, Plus 100, Pro 300 and Ultra 500 to 600. Notes have a separate cap. See what counts and 5 ways past a full notebook.
 > Source: https://www.notebooktools.com/blog/notebooklm-source-limits
 
 ![NotebookLM source limits explained (2026)](https://www.notebooktools.com/assets/blog/notebooklm-source-limits.webp)
 
 Short answer
 
-**On the free plan you can add up to 50 sources to each notebook and create up to 100 notebooks.** Each source can be up to **500,000 words or 200 MB**. Paid Google AI plans raise the per-notebook limit: **100 sources** on Google AI Plus, **300** on Google AI Pro and **500+** on Google AI Ultra. The same limits apply under the new Gemini Notebook name.
+**NotebookLM allows 50 sources per notebook on the free plan, 100 on Google AI Plus, 300 on Pro, and 500 or 600 on Ultra.** Each source can hold up to 500,000 words, or 200 MB for an uploaded file, on every plan. Notes don't use these slots: they have a separate cap of 500 per notebook. Notebook full? Five ways to make room.
 
 post-cta
 
 Make the free plan go further
 
-NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. Pro ($49 once) finds duplicate sources and cleans up notebooks in bulk.
+NotebookTools imports links, open tabs and YouTube playlists in one run and shows a source meter on every notebook, free. It also finds duplicate sources. Pro ($49 once) cleans up notebooks in bulk.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Manage sources in bulk →](https://www.notebooktools.com/features/manage-sources)
 
@@ -23,21 +23,23 @@ NotebookTools imports links, open tabs and YouTube playlists in one run and show
 
 |  | Free | Google AI Plus | Google AI Pro | Google AI Ultra |
 |---|---|---|---|---|
-| Sources per notebook | **50** | 100 | 300 | 500+ |
-| Notebooks | 100 | More than Free | 500 | Highest |
+| Sources per notebook | **50** | 100 | 300 | 500 (20 TB plan) or 600 (30 TB plan) |
+| Notes used as sources | 500 | 500 | 500 | 600 |
+| Notebooks | 100 | 200 | 500 | 500 |
 | Size of each source | Up to 500,000 words or 200 MB on every plan |  |  |  |
-| Chat and Studio use | Usage limits that refresh every few hours, up to a weekly cap | Higher | Higher | Highest |
+| Chat and Studio use | Usage limits that refresh every 5 hours, up to a weekly cap | Higher | Higher | Highest |
 
-Google changes these numbers from time to time. Check the plan page inside Gemini Notebook for the current figures. Prices are in our [NotebookLM pricing guide](https://www.notebooktools.com/blog/notebooklm-pricing-plans).
+Checked on December 21, 2026 against [Google's plan table](https://support.google.com/notebooklm/answer/16213268), which marks these limits as subject to change. Sharing a notebook doesn't raise the limit for anyone. Prices are in our [NotebookLM pricing guide](https://www.notebooktools.com/blog/notebooklm-pricing-plans).
 
 ## “This notebook has reached its source limit. Upgrade.” What to do
 
-You see this message when a notebook already holds the maximum number of sources for your plan (50 on Free). NotebookLM will not accept new sources until you free a slot. You have four options:
+You see this message when a notebook already holds the maximum number of sources for your plan (50 on Free). NotebookLM will not accept new sources until you free a slot. You have five options:
 
 1. **Delete sources you no longer need.** Removing a source frees its slot immediately. Duplicates are the usual culprit: the same PDF or URL added twice uses two slots.
-2. **Merge small sources.** Paste ten short articles or notes into one Google Doc and add that instead. It counts as one source.
-3. **Split the project.** Move part of the material into a second notebook with a narrower topic. You have 100 notebooks on the free plan.
-4. **Upgrade.** Google AI Plus raises the cap to 100 sources per notebook, Google AI Pro to 300.
+2. **Merge small sources.** Paste ten short articles or notes into one Google Doc and add that instead. It counts as one source. For PDFs, use the free [PDF merger](https://www.notebooktools.com/tools/merge-pdf).
+3. **Keep short material as notes.** Notes have their own cap of 500 per notebook, so a page of your own points doesn't need a source slot. See [how notes work](https://www.notebooktools.com/blog/notebooklm-notes).
+4. **Split the project.** Move part of the material into a second notebook with a narrower topic. You have 100 notebooks on the free plan.
+5. **Upgrade.** Google AI Plus raises the cap to 100 sources per notebook, Pro to 300, and Ultra to 500 or 600.
 
 The free [NotebookTools extension](https://www.notebooktools.com/features/manage-sources) shows a source meter on each notebook so you see the limit coming, and its duplicate scan finds repeated sources in one click.
 
@@ -52,7 +54,7 @@ Each of these is **one source**:
 - One block of pasted text
 - One audio file
 
-A 300-page PDF uploaded as one file counts as *one* source, as long as it stays under 500,000 words and 200 MB. Ten short article URLs count as ten sources. Your chat messages, saved notes and Studio outputs (Audio Overviews, reports, slide decks) do not count toward the limit; only items in the Sources panel do.
+A 300-page PDF uploaded as one file counts as *one* source, as long as it stays under 500,000 words and 200 MB. Ten short article URLs count as ten sources. Your chat messages and Studio outputs (Audio Overviews, reports, slide decks) do not count toward the limit. Notes appear in the Sources panel but use their own allowance of 500 per notebook. A Google Drive file you can no longer open still takes a slot until you remove it.
 
 ## How many files can you upload at once?
 
@@ -80,11 +82,15 @@ If a project has a clear boundary (a semester, a product launch, a legal matter)
 
 ### How many sources can I add to NotebookLM?
 
-Up to 50 sources per notebook on the free plan, across all file types and links. Google AI Plus allows 100, Google AI Pro 300 and Google AI Ultra 500+.
+Up to 50 sources per notebook on the free plan, across all file types and links. Google AI Plus allows 100, Google AI Pro 300, and Google AI Ultra 500 or 600 depending on the plan.
 
 ### Does NotebookLM have a limit on notebooks?
 
-Yes. The free plan allows up to 100 notebooks. Google AI Pro raises that to 500.
+Yes. The free plan allows up to 100 notebooks, Google AI Plus 200, and Google AI Pro and Ultra 500.
+
+### Do notes count toward the NotebookLM source limit?
+
+No. Google lists notes separately, with a cap of 500 per notebook on Free, Plus and Pro, and 600 on Ultra.
 
 ### What is the NotebookLM file size limit?
 
@@ -96,7 +102,7 @@ The notebook already holds the maximum number of sources for your plan (50 on Fr
 
 ### Is the Gemini Notebook source limit different?
 
-No. Gemini Notebook is the new name for NotebookLM, and the limits are the same: 50 sources per notebook on Free, 100 on Google AI Plus, 300 on Pro and 500+ on Ultra.
+No. Gemini Notebook is the new name for NotebookLM, and the limits are the same: 50 sources per notebook on Free, 100 on Google AI Plus, 300 on Pro, and 500 or 600 on Ultra.
 
 ### Why did my upload fail?
 

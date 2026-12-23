@@ -5,7 +5,7 @@
 - Tool: https://www.notebooktools.com/tools/notebooklm-answer-cleaner
 - Price: free, no sign-up
 - Privacy: runs in your browser; nothing is uploaded
-- Updated: 2026-11-22
+- Updated: 2026-12-21
 
 ## How to use it
 
@@ -41,6 +41,6 @@ No. Everything runs in your browser.
 
 ## Do it inside NotebookLM
 
-**Export answers already clean.** NotebookTools saves the last answer or the whole chat as PDF, Word or Markdown in one click (Pro). Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
+**Export answers already clean.** NotebookTools saves the last answer or the whole chat as PDF, Word or Markdown in one click. Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
 
 NotebookTools is independent and not affiliated with Google.

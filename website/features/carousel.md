@@ -46,7 +46,7 @@ The carousel maker turns a slide deck from NotebookLM's Studio into a post-ready
 
 Slide decks are already made of short, visual points, which is exactly what performs as a carousel. Re-making them in a design tool takes an hour; the carousel maker does it in a few seconds and keeps the slides sharp.
 
-**Pro.** The carousel maker is part of Pro ($49 one-time, lifetime). [See plans](https://www.notebooktools.com/#pricing)
+**Free with limits.** 3 carousels or blog posts a month are free. Pro ($49 one-time, lifetime) removes the limit and the watermark. [See plans](https://www.notebooktools.com/#pricing)
 
 ### Related guides
 
@@ -66,4 +66,4 @@ Yes. Edit the deck in the slide editor, then make the carousel from it.
 
 ### Is the carousel maker free?
 
-No, it is part of Pro, a one-time $49 for life.
+Yes, for 3 carousels or blog posts a month. Pro, a one-time $49 for life, removes the limit and the watermark.

@@ -22,11 +22,11 @@ The "notebooklm vs chatgpt" comparison comes up whenever someone wants AI help w
 
 post-cta
 
-Get more out of NotebookLM
+Edit your NotebookLM slides, free
 
-NotebookTools is a free Chrome extension for NotebookLM (Gemini Notebook). Import YouTube, webpages and AI chats in one click, keep every notebook in one table, and save answers as clean PDF or Word files.
+Open a NotebookLM slide deck PDF in our free editor, change any text, then download an editable PowerPoint. It runs in your browser and nothing is uploaded. The Chrome extension adds one-click import and a notebooks table.
 
-[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [See all features →](https://www.notebooktools.com/features)
+[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Open the free slide editor →](https://www.notebooktools.com/tools/edit-notebooklm-slides)
 
 /post-cta
 

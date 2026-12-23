@@ -5,7 +5,7 @@
 - Tool: https://www.notebooktools.com/tools/pdf-page-word-counter
 - Price: free, no sign-up
 - Privacy: runs in your browser; nothing is uploaded
-- Updated: 2026-11-22
+- Updated: 2026-12-21
 
 ## How to use it
 

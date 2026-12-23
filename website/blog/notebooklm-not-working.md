@@ -13,7 +13,7 @@ post-cta
 
 Fewer failed imports, fewer full notebooks
 
-Imports are free. Pro ($49 one-time, lifetime) unlocks the notebooks dashboard, source manager (duplicate scan, Drive refresh), Studio files, blog and carousel makers, snapshots, a prompt library with / commands, and chat export to PDF/Word.
+Imports are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Find duplicate sources and track the source limit →](https://www.notebooktools.com/features/manage-sources)
 
@@ -80,7 +80,7 @@ The notebook holds the maximum number of sources for your plan: **50 on Free**, 
 
 ## 7. Usage limit reached
 
-Since September 2026, chat and Studio use (Audio Overviews, Video Overviews, slide decks and other outputs) is measured with limits that **refresh every few hours, up to a weekly cap**. Paid Google AI plans get more. If you hit the limit:
+Since September 2026, chat and Studio use (Audio Overviews, Video Overviews, slide decks and other outputs) is measured with limits that **refresh every 5 hours, up to a weekly cap**. Paid Google AI plans get more. If you hit the limit:
 
 - Wait a few hours for the rolling limit to refresh.
 - If you have reached the weekly cap, it resets later in the week.
@@ -125,7 +125,7 @@ Delete or merge sources, move some into a new notebook, or upgrade. The limit is
 
 ### How long until the NotebookLM usage limit resets?
 
-Since September 2026, chat and Studio limits refresh every few hours, up to a weekly cap. If you hit the weekly cap, you wait until it resets later in the week. Paid plans get more use.
+Since September 2026, chat and Studio limits refresh every 5 hours, up to a weekly cap. If you hit the weekly cap, you wait until it resets later in the week. Paid plans get more use.
 
 ### Why can't I use NotebookLM with my school account?
 

@@ -7,11 +7,43 @@ Categories
 
 Prompt cluster
 
-[Main guide **12 Best NotebookLM Prompts for Research & Study** Start with the core library, then open a focused list. More prompt posts will join this cluster.](https://www.notebooktools.com/blog/best-notebooklm-prompts)
+[NotebookLM tips **12 Best NotebookLM Prompts for Research & Study** Start with the core library, then open a focused list. More prompt posts will join this cluster.](https://www.notebooktools.com/blog/best-notebooklm-prompts)
 
 - [20 prompts to learn faster](https://www.notebooktools.com/blog/20-notebooklm-prompts)
 - [Slide deck style prompts](https://www.notebooktools.com/blog/notebooklm-slide-prompts)
 - [All prompt guides](https://www.notebooktools.com/blog/category/prompts)
+
+[NotebookLM tips NotebookLM supported file types and sources: the full list (2026) Every file type and source NotebookLM can read in one table, from PDFs and Google Sheets to YouTube, audio, images, free textbooks and Play Books… December 17, 2026 · 16 min read](https://www.notebooktools.com/blog/notebooklm-source-types)
+
+[Tutorials How to share a NotebookLM notebook: roles, public links and limits (2026) Every part of the NotebookLM Share dialog, explained with illustrations: Viewer vs Editor, chat view, public links, sharing one Audio Overview,… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-sharing)
+
+[Tutorials NotebookLM Reports: Briefing Docs, Study Guides, Blog Posts and custom reports (2026) Every NotebookLM report format explained, from Briefing Docs and Study Guides to Create Your Own, with eight prompts to copy and how to export,… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-reports)
+
+[Tutorials NotebookLM notes: save answers, convert to sources and export (2026) Save chat answers to notes, write your own, convert old Studio notes to sources and export notes to Docs, PDF or Word, with eight prompts to copy. December 17, 2026 · 14 min read](https://www.notebooktools.com/blog/notebooklm-notes)
+
+[NotebookLM tips The NotebookLM mobile app: what it does on Android and iOS (2026) What the NotebookLM (Gemini Notebook) app can and can't do on Android and iOS: share-sheet sources, offline Audio Overviews, lecture recording,… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-mobile-app)
+
+[Tutorials NotebookLM interactive sites: how to make, share and prompt one (2026) Type "make me a site" in Gemini Notebook chat and your sources become a clickable explainer, dashboard or tracker. How it works, how sharing… December 17, 2026 · 16 min read](https://www.notebooktools.com/blog/notebooklm-interactive-sites)
+
+[Tutorials NotebookLM in Gemini: how to use your notebooks in the Gemini app and Google Docs Your notebooks now live inside Gemini too. How to attach a notebook to a Gemini chat or Gem, manage notebooks with @Gemini Notebook, use study… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-gemini-app)
+
+[Tutorials NotebookLM flashcards and quizzes: how to make, study and export them (2026) Where the Flashcards and Quiz tiles are, what Fewer/Standard/More and Easy/Medium/Hard do, how Explain, Got it/Missed it and the new stopwatch… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-flashcards-quizzes)
+
+[Tutorials NotebookLM Deep Research and Discover sources: how web search works (2026) How NotebookLM's web search works: Fast Research vs Deep Research, what the report and source list contain, limits, quality checks, and when to… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-deep-research)
+
+[Tutorials NotebookLM comics: how to make a comic in Gemini Notebook (2026) Gemini Notebook can now turn your sources into a multi-panel comic. Where the Comic button is, the four options, who has access, prompts to copy,… December 17, 2026 · 15 min read](https://www.notebooktools.com/blog/notebooklm-comic)
+
+[NotebookLM tips NotebookLM usage limits explained (2026) Every NotebookLM limit beyond sources: the 5-hour and weekly usage limits, Audio and Video Overview caps, sharing and file size limits, and what… December 17, 2026 · 9 min read](https://www.notebooktools.com/blog/notebooklm-usage-limits)
+
+[Tutorials The complete guide to NotebookLM slide decks (2026) Every slide deck option in NotebookLM Studio, how to write a prompt that sets the style, and how to turn the image-only slides into an editable… December 17, 2026 · 10 min read](https://www.notebooktools.com/blog/notebooklm-slide-deck-guide)
+
+[NotebookLM tips NotebookLM Plus vs Pro: which plan should you get? (2026) NotebookLM Plus, NotebookLM Pro, Google AI Plus, Pro or Ultra? The naming untangled, what each plan raises for heavy users, and how to tell… December 17, 2026 · 10 min read](https://www.notebooktools.com/blog/notebooklm-plus-vs-pro)
+
+[Tutorials NotebookLM infographics: how to make, prompt and edit one (2026) Make a NotebookLM infographic step by step: every option in Studio, six prompts to copy, and how to fix typos in the finished image for free. December 17, 2026 · 11 min read](https://www.notebooktools.com/blog/notebooklm-infographic-guide)
+
+[NotebookLM tips NotebookLM Audio Overviews: the heavy-user podcast guide (2026) Everything heavy users need to know about NotebookLM's podcast generator: Deep Dive, Brief and the new Immersive beta, length, 80+ languages,… December 17, 2026 · 10 min read](https://www.notebooktools.com/blog/notebooklm-audio-overview)
+
+[Tutorials Is there a NotebookLM API? Official options, notebooklm-py and CLI tools Google now has an official Gemini Notebook API in preview, but it only adds notebooks and sources. Here is how it compares with the Enterprise… December 17, 2026 · 10 min read](https://www.notebooktools.com/blog/notebooklm-api)
 
 [YouTube guides YouTube to NotebookLM: how to add videos and playlists (2026) To add a YouTube video to NotebookLM, paste its link as a source. It must be public with captions. How to add playlists, summarize videos and fix… November 19, 2026 · 6 min read](https://www.notebooktools.com/blog/youtube-to-notebooklm)
 
@@ -25,7 +57,7 @@ Prompt cluster
 
 [Tutorials NotebookLM Video Overviews: how to make and customize one (2026) NotebookLM Video Overviews turn your sources into narrated videos. Make one in the Studio panel, then pick a format, visual style, language and… November 19, 2026 · 4 min read](https://www.notebooktools.com/blog/notebooklm-video-overview)
 
-[Tutorials NotebookLM MCP server and API: what works in 2026 There is no official consumer NotebookLM API or MCP server. Google offers an API only for NotebookLM Enterprise; community MCP servers are… November 19, 2026 · 4 min read](https://www.notebooktools.com/blog/notebooklm-mcp)
+[Tutorials NotebookLM MCP server and API: what works in 2026 Google now has an official Gemini Notebook API and MCP server in Public Preview for personal accounts. What they can do, and the risks of community… November 19, 2026 · 4 min read](https://www.notebooktools.com/blog/notebooklm-mcp)
 
 [NotebookLM tips NotebookLM not working? 9 common errors and how to fix them NotebookLM not working? Check the Google Workspace Status Dashboard for outages, then fix source imports, source limits, usage limits and account… November 19, 2026 · 5 min read](https://www.notebooktools.com/blog/notebooklm-not-working)
 
@@ -59,7 +91,7 @@ Prompt cluster
 
 [NotebookLM tips 7 ways to use NotebookLM to study smarter Proven student workflows: lecture videos, textbook chapters, practice questions, and revision. June 22, 2026 · 8 min read](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study)
 
-[NotebookLM tips NotebookLM source limits explained How many sources per notebook, file size caps, and tips to work within NotebookLM limits. June 22, 2026 · 7 min read](https://www.notebooktools.com/blog/notebooklm-source-limits)
+[NotebookLM tips NotebookLM source limits by plan Free 50, Plus 100, Pro 300, Ultra 500 to 600. What counts, and five ways to make room in a full notebook. June 22, 2026 · 7 min read](https://www.notebooktools.com/blog/notebooklm-source-limits)
 
 [NotebookLM tips 6 best ways to import content into NotebookLM From manual URL paste to the NotebookTools Chrome extension — every import method ranked. June 22, 2026 · 8 min read](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm)
 

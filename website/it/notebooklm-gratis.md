@@ -13,7 +13,7 @@ post-cta
 
 Sfrutta di più il piano gratuito
 
-NotebookTools importa link, schede aperte e playlist di YouTube in un solo passaggio e mostra un contatore delle fonti su ogni notebook, gratis. Pro (pagamento unico di $49) trova le fonti duplicate e riordina i notebook in blocco.
+NotebookTools importa link, schede aperte e playlist di YouTube in un solo passaggio e mostra un contatore delle fonti su ogni notebook, gratis. Trova anche le fonti duplicate. Pro ($49 una tantum) riordina i notebook in blocco.
 
 [Aggiungi a Chrome, gratis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Gestisci le fonti in blocco →](https://www.notebooktools.com/features/manage-sources)
 
@@ -48,7 +48,7 @@ Importa playlist di YouTube, pagine web e schede in NotebookLM con un clic. Grat
 | Dimensione di ogni fonte | Fino a 500.000 parole o 200 MB con qualsiasi piano |  |  |  |
 | Chat e Studio (Audio Overview, presentazioni, quiz…) | Inclusi, con limiti di utilizzo | Limiti più alti | Limiti più alti | Limiti massimi |
 
-Da settembre 2026 Google misura l'uso di chat e Studio con limiti che si ricaricano ogni poche ore, fino a un tetto settimanale, invece di un numero fisso al giorno. I piani a pagamento ne hanno di più. Google cambia spesso questi numeri e i prezzi, che variano anche da paese a paese: controlla la pagina dei piani all'interno di Gemini Notebook prima di pagare.
+Da settembre 2026 Google misura l'uso di chat e Studio con limiti che si ricaricano ogni 5 ore, fino a un tetto settimanale, invece di un numero fisso al giorno. I piani a pagamento ne hanno di più. Google cambia spesso questi numeri e i prezzi, che variano anche da paese a paese: controlla la pagina dei piani all'interno di Gemini Notebook prima di pagare.
 
 ## Cosa include la versione gratuita
 
@@ -57,7 +57,7 @@ Da settembre 2026 Google misura l'uso di chat e Studio con limiti che si ricaric
 - **Studio.** Audio Overview (riepiloghi in stile podcast), Video Overview, presentazioni, mappe mentali, report e guide di studio, flashcard e quiz, tutto a partire dalle tue fonti.
 - **Condivisione.** Condividi un notebook con un gruppo di studio o un team, così tutti lavorano sulle stesse fonti.
 
-Per tutte le regole su dimensioni e quantità, consulta la nostra [guida ai limiti delle fonti di NotebookLM](https://www.notebooktools.com/blog/notebooklm-source-limits) (in inglese).
+Per tutte le regole su dimensioni e quantità, consulta la nostra [guida ai limiti delle fonti di NotebookLM](https://www.notebooktools.com/it/blog/notebooklm-source-limits) (in inglese).
 
 ## Quando conviene un piano a pagamento
 
@@ -65,7 +65,7 @@ Per tutte le regole su dimensioni e quantità, consulta la nostra [guida ai limi
 - Raggiungi il **limite di utilizzo** della chat o degli Audio Overview quasi ogni settimana.
 - Paghi già Google AI Pro per Gemini o per lo spazio di archiviazione: in quel caso i limiti più alti di NotebookLM sono già inclusi.
 
-Studenti, docenti e la maggior parte dei ricercatori che lavorano da soli si trovano bene con il piano gratuito. Per un confronto dettagliato di tutti i livelli, leggi [i piani e i prezzi di NotebookLM](https://www.notebooktools.com/blog/notebooklm-pricing-plans) (in inglese).
+Studenti, docenti e la maggior parte dei ricercatori che lavorano da soli si trovano bene con il piano gratuito. Per un confronto dettagliato di tutti i livelli, leggi [i piani e i prezzi di NotebookLM](https://www.notebooktools.com/it/blog/notebooklm-pricing-plans) (in inglese).
 
 ## Come sfruttare al meglio il piano gratuito
 
@@ -74,11 +74,11 @@ Studenti, docenti e la maggior parte dei ricercatori che lavorano da soli si tro
 3. **Unisci le fonti brevi.** Dieci articoli brevi incollati in un unico documento Google contano come una sola fonte.
 4. **Importa in blocco, non uno alla volta.** Non risparmi posti, ma risparmi tempo.
 
-L'[estensione gratuita NotebookTools](https://www.notebooktools.com/features) ti aiuta in ognuno di questi passaggi. Mostra un contatore delle fonti su ogni notebook, trova le fonti duplicate (Pro) e importa link, schede aperte e playlist di YouTube in un solo passaggio. La sua [tabella dei notebook](https://www.notebooktools.com/features/notebooks-hub) tiene inoltre in ordine 100 notebook con cartelle e tag.
+L'[estensione gratuita NotebookTools](https://www.notebooktools.com/it/features) ti aiuta in ognuno di questi passaggi. Mostra un contatore delle fonti su ogni notebook, trova le fonti duplicate e importa link, schede aperte e playlist di YouTube in un solo passaggio. La sua [tabella dei notebook](https://www.notebooktools.com/features/notebooks-hub) tiene inoltre in ordine 100 notebook con cartelle e tag.
 
 ## Il confronto con gli strumenti di IA a pagamento
 
-ChatGPT Plus, Claude Pro e Perplexity Pro costano circa $20 al mese ciascuno e sono assistenti generici. NotebookLM è diverso: risponde solo in base al materiale che gli fornisci, con una citazione per ogni affermazione, e la parte essenziale è gratuita. Molte persone pagano un assistente generico e usano NotebookLM gratis accanto. Vedi [NotebookLM vs ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) e [NotebookLM vs Gemini](https://www.notebooktools.com/blog/notebooklm-vs-gemini) (in inglese).
+ChatGPT Plus, Claude Pro e Perplexity Pro costano circa $20 al mese ciascuno e sono assistenti generici. NotebookLM è diverso: risponde solo in base al materiale che gli fornisci, con una citazione per ogni affermazione, e la parte essenziale è gratuita. Molte persone pagano un assistente generico e usano NotebookLM gratis accanto. Vedi [NotebookLM vs ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) e [NotebookLM vs Gemini](https://www.notebooktools.com/it/blog/notebooklm-vs-gemini) (in inglese).
 
 ## Come iniziare gratis
 
@@ -86,7 +86,7 @@ ChatGPT Plus, Claude Pro e Perplexity Pro costano circa $20 al mese ciascuno e s
 2. Crea un notebook e aggiungi un PDF, un link o un video di YouTube.
 3. Fai una domanda, oppure apri Studio e crea un Audio Overview.
 
-Sei alle prime armi? Il nostro [tutorial per principianti](https://www.notebooktools.com/blog/notebooklm-tutorial-beginners) (in inglese) ti guida passo dopo passo nel tuo primo notebook.
+Sei alle prime armi? Il nostro [tutorial per principianti](https://www.notebooktools.com/it/blog/notebooklm-tutorial-beginners) (in inglese) ti guida passo dopo passo nel tuo primo notebook.
 
 ## Domande frequenti
 
@@ -96,7 +96,7 @@ Sì. NotebookLM, che ora si chiama Gemini Notebook, è gratuito con qualsiasi ac
 
 ### NotebookLM è gratuito per gli studenti?
 
-Sì. Il piano gratuito funziona con qualsiasi account Google, quindi gli studenti possono usarlo senza pagare nulla. In alcuni paesi Google ha inoltre proposto offerte gratuite di Google AI Pro riservate agli studenti: controlla la pagina di Google dedicata agli studenti per verificare i requisiti attuali.
+Sì. Il piano gratuito funziona con qualsiasi account Google, quindi gli studenti possono usarlo senza pagare nulla. In Italia Google offre ora agli studenti universitari idonei dai 18 anni in su [un anno gratis di Google AI Plus](https://gemini.google/it/students/) (100 fonti per notebook), da richiedere entro il 31 dicembre 2026. Serve un metodo di pagamento e, senza disdetta, si rinnova a 4,99 € al mese.
 
 ### Quante fonti posso aggiungere con il piano gratuito?
 
@@ -116,7 +116,7 @@ Sì. Nel 2026 Google ha rinominato NotebookLM in Gemini Notebook. È lo stesso p
 
 ### NotebookTools è gratuito?
 
-Sì, per le importazioni. NotebookTools è gratuito per ogni modalità di importazione (YouTube, pagine web, X, testo evidenziato, elenchi di link). Pro è un pagamento unico di $49, a vita, che sblocca la dashboard dei notebook, gli strumenti per le fonti, i creatori di blog e caroselli e la libreria di prompt.
+Sì, per le importazioni. NotebookTools è gratuito per ogni modalità di importazione (YouTube, pagine web, X, testo evidenziato, elenchi di link). Anche la dashboard dei notebook è gratuita. Cartelle, esportazione della chat, prompt salvati, snapshot e generatori di blog e caroselli hanno limiti gratuiti, che Pro ($49 una tantum, a vita) elimina.
 
 Questo articolo è disponibile anche in inglese: [Is NotebookLM Free?](https://www.notebooktools.com/blog/is-notebooklm-free)
 

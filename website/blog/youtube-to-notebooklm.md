@@ -1,6 +1,6 @@
-# YouTube to NotebookLM: Add Videos & Playlists (2026)
+# How to Add YouTube Videos to NotebookLM (+ Playlists, 2026)
 
-> To add a YouTube video to NotebookLM, paste its link as a source. It must be public with captions. How to add playlists, summarize videos and fix errors.
+> Paste a public YouTube link with captions as a source and NotebookLM reads its transcript, so you can summarize and quiz yourself on it. How to add whole playlists and fix videos that won't import.
 > Source: https://www.notebooktools.com/blog/youtube-to-notebooklm
 
 ![YouTube to NotebookLM: how to add videos and playlists (2026)](https://www.notebooktools.com/assets/blog/youtube-to-notebooklm.webp)
@@ -13,7 +13,7 @@ post-cta
 
 Add a whole playlist in one click
 
-NotebookTools puts a NotebookLM button on every YouTube video, playlist and channel page. All imports are free. Pro ($49 one-time, lifetime) adds the notebooks dashboard, source manager with duplicate scan and Drive refresh, Studio files, blog and carousel makers, snapshots, a prompt library with / commands, and chat export to PDF or Word.
+NotebookTools puts a NotebookLM button on every YouTube video, playlist and channel page. All imports are free. The notebooks dashboard is free too. Folders, chat export, saved prompts, snapshots and the blog and carousel makers have free limits, and Pro ($49 once, for life) removes them.
 
 [Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [See YouTube import →](https://www.notebooktools.com/features/add-youtube)
 
