@@ -232,7 +232,7 @@ No limits on anything, now and as new tools arrive.
 - Unlimited chat export: PDF, Word, Markdown, with citations
 - Unlimited saved prompts, prompt queue of 25
 - Source manager: bulk delete and Drive refresh
-- Unlimited snapshots, blog posts and carousels, no watermark
+- Unlimited snapshots, blog posts and carousels
 - Whole-notebook export, compare and merge
 - Studio outputs created as you import
 - Every future Pro feature, no subscription
@@ -250,7 +250,7 @@ No limits on anything, now and as new tools arrive.
 | Prompt queue | 3 prompts a run | 25 prompts a run |
 | Source manager: duplicates and Drive refresh | Scan + 3 refreshes a day | Bulk delete and refresh |
 | Snapshots | 5 a day | Unlimited |
-| Blog maker and carousel maker | 3 a month | Unlimited, no watermark |
+| Blog maker and carousel maker | 3 a month | Unlimited |
 | Whole-notebook ZIP export | 1 a month | Unlimited |
 | Compare and merge notebooks, Studio outputs on import | — | ✓ |
 | Future Pro features | — | Included for life |
