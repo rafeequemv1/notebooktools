@@ -22,9 +22,9 @@ CHROME_STORE = (
     "https://chromewebstore.google.com/detail/"
     "notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj"
 )
-# Pro checkout. Points to the pricing section until the Dodo product for
-# NotebookTools Pro exists in the Scidart business; then set the checkout URL.
-BUY = "/#pricing"
+# The pricing page is English only: translated pages link to their homepage's pricing section.
+def pricing_url(lang: str) -> str:
+    return "/#pricing" if lang else "/pricing"
 
 FONTS = (
     '<link href="https://fonts.googleapis.com/css2?'
@@ -259,7 +259,7 @@ NAV = [
     ("/features", "features", "features"),
     ("@editors", "editors", None),
     ("@audiences", "whofor", None),
-    ("/#pricing", "pricing", None),
+    ("/pricing", "pricing", "pricing"),
     ("/blog", "blog", "blog"),
     ("/tools", "tools", "tools"),
     ("/support", "support", "support"),
@@ -282,6 +282,8 @@ def section_of(rel: str) -> str | None:
         return "tools"
     if rel == "support.html":
         return "support"
+    if rel == "pricing.html":
+        return "pricing"
     if rel in ("researchers.html", "creators.html", "teachers.html", "students.html", "lawyers.html", "consultants.html"):
         return rel[:-5]
     return None
@@ -308,6 +310,8 @@ def header_html(rel: str) -> str:
           </div>""")
             continue
         attr = ' aria-current="page"' if key and key == current else ""
+        if href == "/pricing":
+            href = pricing_url(lang)
         links.append(f'          <a href="{href}"{attr}>{T(lang, label)}</a>')
     links.append(lang_menu(rel))
     nav = "\n".join(links)
@@ -321,7 +325,7 @@ def header_html(rel: str) -> str:
 {nav}
           <div class="site-nav-actions">
             <a class="button button-primary" href="{CHROME_STORE}" target="_blank" rel="noopener noreferrer">{CHROME_ICON}{T(lang, "add_chrome_free")}</a>
-            <a class="button button-ghost" href="{BUY}">{T(lang, "get_pro")}</a>
+            <a class="button button-ghost" href="{pricing_url(lang)}">{T(lang, "get_pro")}</a>
           </div>
         </nav>
         <div class="header-actions">
@@ -355,7 +359,7 @@ def footer_html(lang: str) -> str:
             <a href="/researchers">{t('f_researchers')}</a>
             <a href="/creators">{t('f_creators')}</a>
             <a href="/#how-it-works">{t('how')}</a>
-            <a href="/#pricing">{t('pricing')}</a>
+            <a href="{pricing_url(lang)}">{t('pricing')}</a>
             <a href="/#install">{t('install')}</a>
           </nav>
           <nav class="footer-col" aria-label="Resources">

@@ -238,6 +238,39 @@
   function tieLinks(s) {
     document.querySelectorAll('a[href*="checkout.dodopayments.com/buy/"]').forEach(function (a) { a.href = tieCheckout(a.href, s); });
   }
+  // "Get Pro" opens an express checkout (Apple Pay and Google Pay first), made by the
+  // create-checkout function. If that fails or is slow, the link's own Dodo page opens.
+  var opening = false;
+  function expressCheckout(s) {
+    var headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
+    if (s && s.accessToken) headers.Authorization = "Bearer " + s.accessToken;
+    var ctl = "AbortController" in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 5000);
+    return fetch(SUPABASE_URL + "/functions/v1/create-checkout", { method: "POST", headers: headers, body: "{}", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("checkout " + r.status); return r.json(); })
+      .then(function (d) { if (!/^https:\/\/([a-z0-9-]+\.)*dodopayments\.com\//.test(d.url || "")) throw new Error("checkout url"); return d.url; })
+      .finally(function () { clearTimeout(timer); });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="checkout.dodopayments.com/buy/"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (opening) return;
+    opening = true;
+    a.setAttribute("aria-busy", "true");
+    a.style.opacity = ".6";
+    var fallback = a.href;
+    var kind = "standard";
+    getSession().catch(function () { return null; })
+      .then(function (s) { fallback = tieCheckout(a.href, s); return expressCheckout(s); })
+      .then(function (url) { kind = "express"; return url; }, function () { return fallback; })
+      .then(function (url) { track("Checkout opened", { kind: kind, page: location.pathname }); location.href = url; });
+  });
+  // Coming back from checkout with the Back button: the page may be restored as it was
+  window.addEventListener("pageshow", function () {
+    opening = false;
+    document.querySelectorAll('a[aria-busy="true"]').forEach(function (a) { a.removeAttribute("aria-busy"); a.style.opacity = ""; });
+  });
   function refreshPage(s) { renderHeader(s); tieLinks(s); }
   onChange(refreshPage);
   getSession().then(refreshPage);

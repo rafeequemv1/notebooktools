@@ -1414,7 +1414,7 @@
     try { pro = (await window.NTAuth?.getProfile())?.plan === "pro"; } catch (_e) { pro = false; }
     if (!pro) {
       closePop();
-      statusWithButton("Saving your brand kit, applying it to any deck, and covering the NotebookLM mark are part of Pro: $49 once, for life.", "Get Pro", () => { location.href = "/account"; });
+      statusWithButton("Saving your brand kit, applying it to any deck, and covering the NotebookLM mark are part of Pro: $49 once, for life.", "Get Pro", () => { location.href = "/pricing"; });
       track("Brand kit upgrade shown", {});
     }
     return pro;

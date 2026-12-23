@@ -74,6 +74,7 @@ NotebookTools is a free Chrome extension for Google NotebookLM: bulk import (You
 - Support: https://www.notebooktools.com/support
 - Privacy: https://www.notebooktools.com/privacy
 - Terms of service: https://www.notebooktools.com/terms
+- Pricing (Free and Pro compared): https://www.notebooktools.com/pricing
 - Refund policy: https://www.notebooktools.com/refunds
 
 ### Use cases (step-by-step, with prompts)

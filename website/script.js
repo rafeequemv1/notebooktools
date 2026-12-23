@@ -222,6 +222,11 @@ function initCheckoutSuccessBanner() {
   if (params.get(CHECKOUT_SUCCESS_PARAM) !== CHECKOUT_SUCCESS_VALUE) {
     return;
   }
+  // Dodo comes back here after a failed payment too, and says which in ?status=
+  const status = params.get("status");
+  if (status && status !== "succeeded") {
+    return;
+  }
 
   const banner = document.getElementById("checkout-success");
   if (!banner) {
