@@ -58,7 +58,43 @@
         "price": "49",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
-        "url": "https://www.notebooktools.com/pricing"
+        "url": "https://www.notebooktools.com/pricing",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": ["US", "CA", "GB", "IE", "AU", "NZ", "IN", "SG", "MY", "PH", "ID", "VN", "TH", "JP", "KR", "TW", "HK", "DE", "AT", "CH", "FR", "BE", "NL", "LU", "IT", "ES", "PT", "BR", "MX", "AR", "CL", "CO", "PE", "PL", "CZ", "SK", "HU", "RO", "BG", "GR", "SE", "NO", "DK", "FI", "EE", "TR", "IL", "AE", "SA", "ZA"],
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 14,
+          "returnFees": "https://schema.org/FreeReturn",
+          "refundType": "https://schema.org/FullRefund",
+          "merchantReturnLink": "https://www.notebooktools.com/refunds"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": 0,
+            "currency": "USD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": ["US", "CA", "GB", "IE", "AU", "NZ", "IN", "SG", "MY", "PH", "ID", "VN", "TH", "JP", "KR", "TW", "HK", "DE", "AT", "CH", "FR", "BE", "NL", "LU", "IT", "ES", "PT", "BR", "MX", "AR", "CL", "CO", "PE", "PL", "CZ", "SK", "HU", "RO", "BG", "GR", "SE", "NO", "DK", "FI", "EE", "TR", "IL", "AE", "SA", "ZA"]
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            }
+          }
+        }
       }
     },
     {
