@@ -123,14 +123,22 @@
       if (!s) return null;
       var cached = store.get(PROFILE_KEY);
       if (!force && cached && cached.id === s.user.id && Date.now() - cached.checkedAt < 5 * 60000) return cached;
-      return request("/rest/v1/profiles?select=plan,email,pro_since&id=eq." + encodeURIComponent(s.user.id), { token: s.accessToken })
+      return request("/rest/v1/profiles?select=plan,email,pro_since,is_admin&id=eq." + encodeURIComponent(s.user.id), { token: s.accessToken })
         .then(function (rows) {
           var p = rows && rows[0] || { plan: "free", email: s.user.email, pro_since: null };
-          var out = { id: s.user.id, plan: p.plan === "pro" ? "pro" : "free", proSince: p.pro_since || null, checkedAt: Date.now() };
+          var out = { id: s.user.id, plan: p.plan === "pro" ? "pro" : "free", proSince: p.pro_since || null, isAdmin: p.is_admin === true, checkedAt: Date.now() };
           store.set(PROFILE_KEY, out);
           return out;
         })
         .catch(function () { return cached || { id: s.user.id, plan: "free", proSince: null }; });
+    });
+  }
+
+  /** Admin only: one page of users (public.admin_users refuses everyone else). */
+  function adminUsers(args) {
+    return getSession().then(function (s) {
+      if (!s) { var e = new Error("Sign in first."); e.status = 401; throw e; }
+      return request("/rest/v1/rpc/admin_users", { method: "POST", token: s.accessToken, body: args || {} });
     });
   }
 
@@ -195,7 +203,7 @@
   function onChange(fn) { listeners.push(fn); }
   function notify() { getSession().then(function (s) { listeners.forEach(function (fn) { try { fn(s); } catch (e) { /* one listener failing doesn't stop the others */ } }); }); }
 
-  window.NTAuth = { getSession: getSession, fromRedirect: fromRedirect, signInWithGoogle: signInWithGoogle, signInWithPassword: signInWithPassword, signUp: signUp, sendReset: sendReset, signOut: signOut, getProfile: getProfile, tieCheckout: tieCheckout, oneTap: oneTap, onChange: onChange, track: track, friendly: friendly };
+  window.NTAuth = { getSession: getSession, fromRedirect: fromRedirect, signInWithGoogle: signInWithGoogle, signInWithPassword: signInWithPassword, signUp: signUp, sendReset: sendReset, signOut: signOut, getProfile: getProfile, adminUsers: adminUsers, tieCheckout: tieCheckout, oneTap: oneTap, onChange: onChange, track: track, friendly: friendly };
 
   // ---- Every page: the header shows "Sign in" or the account ----
   var lang = (document.documentElement.lang || "en").slice(0, 2);

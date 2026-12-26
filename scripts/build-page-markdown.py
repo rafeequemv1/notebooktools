@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 SITE = Path(__file__).resolve().parent.parent / "website"
 ORIGIN = "https://www.notebooktools.com"
 SKIP_DIRS = {"tools", "assets"}
-SKIP_FILES = {"account.html", "reset-password.html"}
+SKIP_FILES = {"account.html", "admin.html", "reset-password.html"}
 DROP = {"script", "style", "noscript", "svg", "nav", "header", "footer", "button", "form", "input", "select", "textarea", "iframe", "template"}
 
 

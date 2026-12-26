@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Users — NotebookTools admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <!-- No analytics on this page: it shows customer details. -->
+    <style>
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { background: #f3f6fc; color: #1f1f1f; font: 15px/1.5 "Google Sans", Roboto, Arial, sans-serif; margin: 0; }
+      a { color: #0b57d0; }
+      .top { align-items: center; background: #fff; border-bottom: 1px solid #e1e7f2; display: flex; gap: 20px; justify-content: space-between; padding: 12px 24px; }
+      .brand { align-items: center; color: #1f1f1f; display: flex; font-size: 17px; font-weight: 600; gap: 10px; text-decoration: none; }
+      .top-links { display: flex; font-size: 14px; gap: 18px; }
+      main { margin: 0 auto; max-width: 1160px; padding: 28px 24px 60px; }
+      h1 { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 0 0 18px; }
+      .stats { background: #fff; border: 1px solid #e1e7f2; border-radius: 16px; display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 20px; }
+      .stats div { padding: 16px 20px; }
+      .stats div + div { border-left: 1px solid #e8ecf4; }
+      .stats strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1.2; }
+      .stats span { color: #5f6368; font-size: 13.5px; }
+      .note { background: #fef7e0; border-radius: 12px; font-size: 14px; margin-bottom: 20px; overflow-wrap: anywhere; padding: 12px 16px; }
+      .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+      .tools input, .tools select { background: #fff; border: 1px solid #c9d1de; border-radius: 10px; color: inherit; font: inherit; height: 42px; padding: 0 12px; }
+      .tools input { flex: 1 1 240px; min-width: 0; }
+      input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
+      table { background: #fff; border: 1px solid #e1e7f2; border-collapse: separate; border-radius: 16px; border-spacing: 0; overflow: hidden; width: 100%; }
+      th { background: #f7f9fd; color: #5f6368; font-size: 13px; font-weight: 500; text-align: left; }
+      th, td { padding: 12px 16px; vertical-align: middle; }
+      td { border-top: 1px solid #e8ecf4; font-size: 14px; }
+      .who { font-weight: 500; overflow-wrap: anywhere; }
+      small { color: #5f6368; display: block; font-size: 13px; font-weight: 400; overflow-wrap: anywhere; }
+      .date { white-space: nowrap; }
+      .badge { background: #eef1f6; border-radius: 999px; display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 10px; }
+      .badge.pro { background: #e6f4ea; color: #137333; }
+      .badge.admin { background: #e8f0fe; color: #0b57d0; margin-left: 4px; }
+      .pager { align-items: center; color: #5f6368; display: flex; font-size: 14px; gap: 10px; justify-content: space-between; margin-top: 14px; }
+      .pager div { display: flex; gap: 8px; }
+      .btn { background: #fff; border: 1px solid #c9d1de; border-radius: 999px; color: #1f1f1f; cursor: pointer; display: inline-block; font: inherit; font-weight: 500; padding: 8px 18px; text-decoration: none; }
+      .btn:disabled { cursor: default; opacity: .45; }
+      .btn.dark { background: #1f1f1f; border-color: #1f1f1f; color: #fff; }
+      .gate { background: #fff; border: 1px solid #e1e7f2; border-radius: 18px; margin: 40px auto; max-width: 460px; padding: 28px; }
+      .gate h1 { font-size: 22px; margin-bottom: 8px; }
+      .busy { opacity: .55; }
+      @media (max-width: 760px) {
+        .top { padding: 12px 16px; }
+        main { padding: 20px 16px 48px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stats div:nth-child(3) { border-left: 0; }
+        .stats div:nth-child(n+3) { border-top: 1px solid #e8ecf4; }
+        .tools select { flex: 1 1 130px; min-width: 0; }
+        thead { display: none; }
+        table, tbody, tr, td { display: block; }
+        tr { padding: 12px 16px; }
+        tr + tr { border-top: 1px solid #e8ecf4; }
+        td { border: 0; display: grid; gap: 12px; grid-template-columns: 92px 1fr; padding: 3px 0; }
+        td::before { color: #5f6368; content: attr(data-l); }
+        td.who { display: block; font-size: 15px; padding-bottom: 6px; }
+        td.who::before { content: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/"><img src="/assets/logo-mark.png" width="30" height="30" alt="">NotebookTools</a>
+      <nav class="top-links"><a href="/account">Your account</a></nav>
+    </header>
+    <main id="main"><p id="status" role="status">Loading…</p></main>
+    <noscript><p>Turn on JavaScript to see this page.</p></noscript>
+
+    <template id="view">
+      <h1>Users</h1>
+      <div class="stats" id="stats"></div>
+      <p class="note" id="waiting" hidden></p>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off">
+        <select id="plan" aria-label="Account type"><option value="">All account types</option><option value="pro">Pro</option><option value="free">Free</option></select>
+        <select id="sort" aria-label="Sort"><option value="newest">Newest first</option><option value="active">Last active</option><option value="email">Email A to Z</option></select>
+      </div>
+      <table>
+        <thead><tr><th scope="col">User</th><th scope="col">Account type</th><th scope="col">Signs in with</th><th scope="col">Joined</th><th scope="col">Last active</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="pager"><span id="range" role="status"></span><div><button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button></div></div>
+    </template>
+
+    <script src="/auth.js"></script>
+    <script>
+      (function () {
+        var auth = window.NTAuth, main = document.getElementById("main");
+        var SIZE = 50, off = 0, turn = 0, ready = false;
+        var $ = function (id) { return document.getElementById(id); };
+        function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+        function date(d) { return d ? new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "Never"; }
+        function money(a, c) {
+          try { var f = new Intl.NumberFormat("en-US", { style: "currency", currency: c }); return f.format(a / Math.pow(10, f.resolvedOptions().maximumFractionDigits)); } catch (e) { return ""; }
+        }
+        function gate(title, text, href, label) {
+          ready = false;
+          main.innerHTML = '<div class="gate"><h1>' + title + '</h1><p>' + text + '</p><a class="btn dark" href="' + href + '">' + label + '</a></div>';
+        }
+        function type(u) {
+          var note = "";
+          if (u.order_status === "refunded") note = "Refunded";
+          else if (u.plan === "pro") note = /^manual-/.test(u.payment_id || "") ? "Given by you" : u.payment_id ? "Paid " + money(u.amount, u.currency) : "";
+          if (note && u.ordered_at) note += ", " + date(u.ordered_at);
+          return '<div><span class="badge' + (u.plan === "pro" ? " pro" : "") + '">' + (u.plan === "pro" ? "Pro" : "Free") + '</span>' + (u.is_admin ? '<span class="badge admin">Admin</span>' : '') + (note ? '<small>' + esc(note) + '</small>' : '') + '</div>';
+        }
+        function row(u) {
+          var how = (u.providers || []).map(function (p) { return p === "google" ? "Google" : p === "email" ? "Email" : p; }).join(", ");
+          return '<tr><td class="who">' + esc(u.name || u.email) + (u.name ? '<small>' + esc(u.email) + '</small>' : '') + '</td>' +
+            '<td data-l="Type">' + type(u) + '</td>' +
+            '<td data-l="Signs in with"><div>' + esc(how) + (u.confirmed ? '' : '<small>Email not confirmed</small>') + '</div></td>' +
+            '<td class="date" data-l="Joined">' + date(u.created_at) + '</td><td class="date" data-l="Last active">' + date(u.last_active) + '</td></tr>';
+        }
+        function draw(d) {
+          $("stats").innerHTML = [[d.total, "Users"], [d.pro, "Pro accounts"], [d.new_7d, "Joined in 7 days"], [d.active_7d, "Active in 7 days"]]
+            .map(function (s) { return '<div><strong>' + Number(s[0]).toLocaleString("en-US") + '</strong><span>' + s[1] + '</span></div>'; }).join("");
+          $("waiting").hidden = !d.waiting.length;
+          $("waiting").innerHTML = '<strong>Paid, but no account yet:</strong> ' + d.waiting.map(function (w) { return esc(w.email) + ' (' + esc(money(w.amount, w.currency)) + ', ' + date(w.created_at) + ')'; }).join("; ");
+          $("rows").innerHTML = d.users.map(row).join("") || '<tr><td class="who" colspan="5">No users match.</td></tr>';
+          $("range").textContent = d.matched ? (off + 1) + "–" + (off + d.users.length) + " of " + d.matched : "0 users";
+          $("prev").disabled = off === 0;
+          $("next").disabled = off + d.users.length >= d.matched;
+        }
+        function build() {
+          main.replaceChildren($("view").content.cloneNode(true));
+          var timer;
+          $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { off = 0; load(); }, 250); });
+          ["plan", "sort"].forEach(function (id) { $(id).addEventListener("change", function () { off = 0; load(); }); });
+          $("prev").addEventListener("click", function () { off = Math.max(0, off - SIZE); load(); scrollTo(0, 0); });
+          $("next").addEventListener("click", function () { off += SIZE; load(); scrollTo(0, 0); });
+          ready = true;
+        }
+        function load() {
+          var mine = ++turn;
+          if (ready) $("rows").classList.add("busy");
+          return auth.adminUsers({ q: ready ? $("q").value : "", plan_filter: ready ? $("plan").value : "", sort_by: ready ? $("sort").value : "newest", lim: SIZE, off: off })
+            .then(function (d) { if (mine !== turn) return; if (!ready) build(); $("rows").classList.remove("busy"); draw(d); })
+            .catch(function (e) {
+              if (mine !== turn) return;
+              if (e.status === 401) gate("Sign in", "Sign in with your admin account to see your users.", "/account?next=/admin", "Sign in");
+              else if (e.status === 403) gate("Admins only", "This account can’t see the user list. Sign out and use your admin account.", "/account", "Go to your account");
+              else gate("Couldn’t load users", esc(e.message), "/admin", "Try again");
+            });
+        }
+        load();
+      })();
+    </script>
+  </body>
+</html>

@@ -267,6 +267,7 @@
               '</div>' +
               '<div class="acct-ext"><p><strong>Use it in the extension:</strong> open the NotebookTools side panel and sign in with the same ' + (s.user.avatar ? 'Google account' : 'email') + '. Your plan follows you.</p>' +
               '<a class="button button-ghost" href="' + STORE + '" target="_blank" rel="noopener noreferrer">Get the extension</a></div>' +
+              (p && p.isAdmin ? '<div class="acct-ext"><p><strong>Admin:</strong> see every account, its plan and its last visit.</p><a class="button button-primary" href="/admin">Open user list</a></div>' : '') +
               '<p class="acct-foot"><button type="button" class="acct-link" id="signOut">Sign out</button></p>');
             document.getElementById("signOut").addEventListener("click", function () { auth.signOut(); signedOut(); });
             var gp = document.getElementById("getPro");
