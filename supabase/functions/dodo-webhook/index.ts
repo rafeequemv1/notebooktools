@@ -9,8 +9,8 @@
 // After a new purchase it emails the buyer a "Pro is active" confirmation
 // through Resend (skipped when RESEND_API_KEY is not set; never blocks the webhook).
 //
-// Secrets: DODO_WEBHOOK_SECRET (from the Dodo webhook endpoint, "whsec_..."),
-// RESEND_API_KEY, optional RESEND_FROM (default "NotebookTools <noreply@notebooktools.com>";
+// Secrets: DODO_API_KEY (reads the signing secret of this function's own Dodo webhook;
+// DODO_WEBHOOK_SECRET, "whsec_...", overrides it when set), RESEND_API_KEY, optional RESEND_FROM (default "NotebookTools <noreply@notebooktools.com>";
 // must be on a domain verified in Resend).
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
@@ -43,17 +43,41 @@ function timingSafeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+const WEBHOOK_URL = `${Deno.env.get("SUPABASE_URL")}/functions/v1/dodo-webhook`;
+let cachedSecret = "";
+
+// The signing secret: the env secret when set, otherwise read from Dodo and kept in memory.
+async function signingSecret(): Promise<string> {
+  const fixed = Deno.env.get("DODO_WEBHOOK_SECRET");
+  if (fixed) return fixed;
+  if (cachedSecret) return cachedSecret;
+  const get = async (path: string) => {
+    const response = await fetch(`https://live.dodopayments.com${path}`, {
+      headers: { Authorization: `Bearer ${Deno.env.get("DODO_API_KEY") ?? ""}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error(`Dodo ${path.split("/")[1]} ${response.status}`);
+    return await response.json();
+  };
+  const hooks = await get("/webhooks?limit=100");
+  const hook = (hooks.data ?? []).find((w: any) => w.url === WEBHOOK_URL && !w.disabled);
+  if (!hook) throw new Error("No Dodo webhook points here");
+  cachedSecret = (await get(`/webhooks/${hook.id}/secret`)).secret ?? "";
+  return cachedSecret;
+}
+
 // Standard Webhooks signature: base64(HMAC-SHA256(secret, `${id}.${timestamp}.${body}`)).
 async function verify(req: Request, body: string): Promise<boolean> {
-  const secret = Deno.env.get("DODO_WEBHOOK_SECRET");
   const id = req.headers.get("webhook-id");
   const timestamp = req.headers.get("webhook-timestamp");
   const signatures = req.headers.get("webhook-signature");
-  if (!secret || !id || !timestamp || !signatures) return false;
+  if (!id || !timestamp || !signatures) return false;
 
   const now = Math.floor(Date.now() / 1000);
   if (Math.abs(now - Number(timestamp)) > TOLERANCE_SECONDS) return false;
 
+  const secret = await signingSecret();
+  if (!secret) return false;
   const key = await crypto.subtle.importKey(
     "raw",
     base64ToBytes(secret.replace(/^whsec_/, "")),
@@ -188,7 +212,13 @@ async function onRefundSucceeded(data: any) {
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json(405, { error: "Method not allowed" });
   const body = await req.text();
-  if (!(await verify(req, body))) return json(401, { error: "Invalid signature" });
+  try {
+    if (!(await verify(req, body))) return json(401, { error: "Invalid signature" });
+  } catch (err) {
+    console.error("dodo-webhook secret", err);
+    // 500 makes Dodo retry the delivery.
+    return json(500, { error: "Could not verify" });
+  }
 
   let event: any;
   try {
