@@ -2831,3 +2831,9 @@ a {
   .site-header .logo-text { font-size: 16px; }
   .header-account:not(.is-signed-in) { padding: 0 11px; }
 }
+
+/* Launch price: the later price crossed out beside today's */
+.plan-price s, .hero-fine s, h1 s { font-weight: 400; opacity: .62; text-decoration-thickness: .06em; }
+.plan-price span { letter-spacing: 0; }
+.plan-price s { font-size: .58em; letter-spacing: -.01em; margin-right: 4px; }
+.plan-launch { font-size: 14px; line-height: 1.45; margin: -4px 0 14px; opacity: .85; }

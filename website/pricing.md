@@ -5,7 +5,7 @@
 
 Pricing
 
-# Start free. Go unlimited for $49, once.
+# Start free. Go unlimited for ~~$119~~ $49, once.
 
 No subscription. Pay once, keep Pro for life, and get your money back within 14 days if it isn't for you.
 
@@ -36,7 +36,9 @@ Lifetime
 
 Pro
 
-$49 one-time
+~~$119~~ $49 one-time
+
+Launch price. It goes up to $119 after the launch.
 
 No limits on anything, now and as new tools arrive.
 
