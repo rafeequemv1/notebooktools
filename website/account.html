@@ -268,10 +268,12 @@
               '<div class="acct-ext"><p><strong>Use it in the extension:</strong> open the NotebookTools side panel and sign in with the same ' + (s.user.avatar ? 'Google account' : 'email') + '. Your plan follows you.</p>' +
               '<a class="button button-ghost" href="' + STORE + '" target="_blank" rel="noopener noreferrer">Get the extension</a></div>' +
               (p && p.isAdmin ? '<div class="acct-ext"><p><strong>Admin:</strong> see every account, its plan and its last visit.</p><a class="button button-primary" href="/admin">Open user list</a></div>' : '') +
-              '<p class="acct-foot"><button type="button" class="acct-link" id="signOut">Sign out</button></p>');
+              '<p class="acct-foot"><button type="button" class="acct-link" id="tour">Take the tour</button> · <button type="button" class="acct-link" id="signOut">Sign out</button></p>');
             document.getElementById("signOut").addEventListener("click", function () { auth.signOut(); signedOut(); });
             var gp = document.getElementById("getPro");
             if (gp) gp.addEventListener("click", function () { auth.track("Website get pro", { signed_in: true }); });
+            document.getElementById("tour").addEventListener("click", function () { auth.tour(true); });
+            auth.tour();
           });
         }
 
@@ -315,7 +317,7 @@
           auth = window.NTAuth;
           auth.onChange(function (s) { if (s) { if (next && /^\/[^/]/.test(next)) { location.href = next; return; } signedIn(s); } });
           auth.fromRedirect(hash).then(function (s) { return s || auth.getSession(); }).then(function (s) {
-            if (s) { if (next && /^\/[^/]/.test(next)) { location.href = next; return; } signedIn(s); } else signedOut();
+            if (s) { if (next && /^\/[^/]/.test(next)) { location.href = next; return; } signedIn(s); } else signedOut(query.get("mode") === "signup" ? "signup" : "signin");
           }).catch(function (e) { show('<h1>Sign-in didn\'t finish</h1><p>' + esc(e.message) + '</p><p><a href="/account">Try again</a></p>'); });
         }
         // auth.js is loaded by site.js; wait for it

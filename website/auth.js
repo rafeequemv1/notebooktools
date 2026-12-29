@@ -142,6 +142,11 @@
     });
   }
 
+  /** Admin only: [[day, signups], ...] in the given time zone. */
+  function adminSignups(tz) {
+    return getSession().then(function (s) { return s ? request("/rest/v1/rpc/admin_signups", { method: "POST", token: s.accessToken, body: { tz: tz } }) : []; });
+  }
+
   /** Adds the signed-in account to a Dodo checkout link, so Pro lands on it. */
   function tieCheckout(href, s) {
     try {
@@ -203,11 +208,33 @@
   function onChange(fn) { listeners.push(fn); }
   function notify() { getSession().then(function (s) { listeners.forEach(function (fn) { try { fn(s); } catch (e) { /* one listener failing doesn't stop the others */ } }); }); }
 
-  window.NTAuth = { getSession: getSession, fromRedirect: fromRedirect, signInWithGoogle: signInWithGoogle, signInWithPassword: signInWithPassword, signUp: signUp, sendReset: sendReset, signOut: signOut, getProfile: getProfile, adminUsers: adminUsers, tieCheckout: tieCheckout, oneTap: oneTap, onChange: onChange, track: track, friendly: friendly };
+  window.NTAuth = { getSession: getSession, fromRedirect: fromRedirect, signInWithGoogle: signInWithGoogle, signInWithPassword: signInWithPassword, signUp: signUp, sendReset: sendReset, signOut: signOut, getProfile: getProfile, adminUsers: adminUsers, adminSignups: adminSignups, tieCheckout: tieCheckout, oneTap: oneTap, onChange: onChange, track: track, friendly: friendly };
 
   // ---- Every page: the header shows "Sign in" or the account ----
-  var lang = (document.documentElement.lang || "en").slice(0, 2);
-  var SIGN_IN = { en: "Sign in", es: "Iniciar sesión", pt: "Entrar", fr: "Se connecter", de: "Anmelden", it: "Accedi" }[lang] || "Sign in";
+  var lang = (document.documentElement.lang || "en").toLowerCase();
+  lang = lang === "zh-hant" ? "zh-hant" : lang.slice(0, 2);
+  var WORDS = { // [sign in, sign up, your account]
+    en: ["Sign in", "Sign up", "Your account"], es: ["Iniciar sesión", "Crear cuenta", "Tu cuenta"], pt: ["Entrar", "Criar conta", "Sua conta"],
+    fr: ["Se connecter", "S'inscrire", "Votre compte"], de: ["Anmelden", "Registrieren", "Dein Konto"], it: ["Accedi", "Registrati", "Il tuo account"],
+    zh: ["登录", "注册", "你的账号"], "zh-hant": ["登入", "註冊", "你的帳號"], ja: ["ログイン", "新規登録", "アカウント"], ko: ["로그인", "회원가입", "내 계정"],
+    vi: ["Đăng nhập", "Đăng ký", "Tài khoản của bạn"], id: ["Masuk", "Daftar", "Akun Anda"], tr: ["Giriş yap", "Kaydol", "Hesabınız"]
+  };
+  var W = WORDS[lang] || WORDS.en;
+  var SIGN_IN = W[0];
+  function link(cls, href, text) { var a = document.createElement("a"); a.className = cls; a.href = href; a.textContent = text; return a; }
+  /** "Sign up" beside "Sign in", and both at the top of the phone menu. */
+  function renderSignUp(signedIn) {
+    document.querySelectorAll(".header-signup, .nav-account").forEach(function (el) { el.remove(); });
+    var el = document.querySelector(".site-header .header-actions .header-account");
+    if (el && !signedIn) el.insertAdjacentElement("afterend", link("header-signup", "/account?mode=signup", W[1]));
+    var nav = document.querySelector(".site-header .site-nav");
+    if (!nav) return;
+    var box = document.createElement("div");
+    box.className = "nav-account";
+    if (signedIn) box.appendChild(link("button button-ghost", "/account", W[2]));
+    else { box.appendChild(link("button nav-signup", "/account?mode=signup", W[1])); box.appendChild(link("button button-ghost", "/account", W[0])); }
+    nav.insertBefore(box, nav.firstChild);
+  }
   function renderHeader(s) {
     var actions = document.querySelector(".site-header .header-actions");
     if (!actions) return;
@@ -241,6 +268,7 @@
       el.removeAttribute("aria-label");
       el.textContent = SIGN_IN;
     }
+    renderSignUp(!!(s && s.user));
   }
   // Checkout links carry the account, so Pro switches on for the right person
   function tieLinks(s) {
@@ -283,6 +311,25 @@
   onChange(refreshPage);
   getSession().then(refreshPage);
 
+  /** The welcome tour (onboarding.js). Opens once per account in this browser, or any time with force. */
+  function tour(force) {
+    if (lang !== "en" && !force) return;
+    getSession().then(function (s) {
+      if (!s && !force) return;
+      var key = "ntTourSeen:" + (s ? s.user.id : "guest");
+      if (!force && store.get(key)) return;
+      getProfile().then(function (p) {
+        var go = function () { window.NTTour.open({ pro: !!(p && p.plan === "pro"), onOpen: function () { store.set(key, 1); } }); };
+        if (window.NTTour) return go();
+        var el = document.createElement("script");
+        el.src = "/onboarding.js";
+        el.onload = go;
+        document.head.appendChild(el);
+      });
+    });
+  }
+  window.NTAuth.tour = tour;
+
   // On the homepage, One Tap offers itself once the pricing section is in view
   var pricing = document.getElementById("pricing");
   if (pricing && "IntersectionObserver" in window) {
@@ -291,7 +338,7 @@
       if (seen || !entries.some(function (e) { return e.isIntersecting; })) return;
       seen = true;
       io.disconnect();
-      oneTap();
+      oneTap(function (err) { if (!err) tour(); });
     }, { threshold: 0.25 });
     io.observe(pricing);
   }

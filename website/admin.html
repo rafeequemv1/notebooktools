@@ -25,6 +25,24 @@
       .stats div + div { border-left: 1px solid #e8ecf4; }
       .stats strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1.2; }
       .stats span { color: #5f6368; font-size: 13.5px; }
+      .chart { background: #fff; border: 1px solid #e1e7f2; border-radius: 16px; margin-bottom: 20px; padding: 18px 20px 14px; position: relative; }
+      .chart-head { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 14px; }
+      .chart h2 { font-size: 16px; font-weight: 600; margin: 0; }
+      .chart select { background: #fff; border: 1px solid #c9d1de; border-radius: 10px; font: inherit; font-size: 14px; height: 36px; padding: 0 10px; }
+      .plot { height: 200px; margin: 44px 0 24px 30px; position: relative; }
+      .grid { border-top: 1px solid #e8ecf4; left: 0; position: absolute; right: 0; }
+      .grid span { color: #5f6368; font-size: 12px; font-variant-numeric: tabular-nums; left: -30px; position: absolute; text-align: right; top: -9px; width: 22px; }
+      .bars { align-items: stretch; display: flex; inset: 0; position: absolute; }
+      .bar { align-items: flex-end; background: none; border: 0; display: flex; flex: 1; font: inherit; justify-content: center; min-width: 0; padding: 0 1px; position: relative; }
+      .bar i { background: #0b57d0; border-radius: 4px 4px 0 0; display: block; max-width: 24px; width: 100%; }
+      .bar:hover i, .bar:focus-visible i { background: #0842a0; }
+      .bar b { bottom: -24px; color: #5f6368; font-size: 12px; font-weight: 400; position: absolute; white-space: nowrap; }
+      .tip { background: #1f1f1f; border-radius: 8px; color: #fff; font-size: 13px; line-height: 1.4; padding: 7px 11px; pointer-events: none; position: absolute; transform: translate(-50%, -100%); white-space: nowrap; z-index: 2; }
+      .tip strong { display: block; font-size: 14px; font-weight: 600; }
+      .chart details { font-size: 14px; }
+      .chart summary { color: #0b57d0; cursor: pointer; }
+      .day-list { columns: 5 150px; list-style: none; margin: 10px 0 4px; padding: 0; }
+      .day-list li { break-inside: avoid; display: flex; font-variant-numeric: tabular-nums; justify-content: space-between; padding: 3px 14px 3px 0; }
       .note { background: #fef7e0; border-radius: 12px; font-size: 14px; margin-bottom: 20px; overflow-wrap: anywhere; padding: 12px 16px; }
       .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
       .tools input, .tools select { background: #fff; border: 1px solid #c9d1de; border-radius: 10px; color: inherit; font: inherit; height: 42px; padding: 0 12px; }
@@ -77,6 +95,12 @@
     <template id="view">
       <h1>Users</h1>
       <div class="stats" id="stats"></div>
+      <section class="chart" id="chart" aria-labelledby="chartTitle" hidden>
+        <div class="chart-head"><h2 id="chartTitle">Signups</h2>
+          <select id="span" aria-label="Chart period"><option value="30">By day, last 30 days</option><option value="week">By week, last 26 weeks</option></select></div>
+        <div class="plot" id="plot"></div>
+        <details><summary>Show as a list</summary><ul class="day-list" id="dayList"></ul></details>
+      </section>
       <p class="note" id="waiting" hidden></p>
       <div class="tools">
         <input id="q" type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off">
@@ -129,6 +153,54 @@
           $("prev").disabled = off === 0;
           $("next").disabled = off + d.users.length >= d.matched;
         }
+        // Signups chart. days: [["2026-12-28", 20], ...], every day since the first account
+        var days = null;
+        function label(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+        function drawChart() {
+          if (!days || !days.length || !ready) return;
+          var weekly = $("span").value === "week", data;
+          if (weekly) {
+            var map = {}, order = [];
+            days.forEach(function (d) {
+              var t = new Date(d[0] + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7);
+              var k = t.toISOString().slice(0, 10);
+              if (!(k in map)) { map[k] = 0; order.push(k); }
+              map[k] += d[1];
+            });
+            data = order.slice(-26).map(function (k) { return [k, map[k]]; });
+          } else data = days.slice(-30);
+          var max = Math.max.apply(null, data.map(function (d) { return d[1]; }).concat(1));
+          var step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].filter(function (n) { return max / n <= 4; })[0] || Math.ceil(max / 4);
+          var top = Math.ceil(max / step) * step, html = "";
+          for (var v = 0; v <= top; v += step) html += '<div class="grid" style="top:' + (100 - v / top * 100) + '%"><span>' + v + '</span></div>';
+          var every = Math.ceil(data.length / (innerWidth < 760 ? 4 : 8));
+          html += '<div class="bars">' + data.map(function (d, i) {
+            var last = i === data.length - 1, name = (weekly ? "Week of " : "") + label(d[0]) + (last ? (weekly ? " (this week so far)" : " (today so far)") : "");
+            var text = d[1] + (d[1] === 1 ? " signup" : " signups");
+            return '<button type="button" class="bar" data-name="' + name + '" data-text="' + text + '" aria-label="' + name + ': ' + text + '"><i style="height:' + d[1] / top * 100 + '%"></i>' + ((data.length - 1 - i) % every === 0 ? '<b>' + label(d[0]) + '</b>' : '') + '</button>';
+          }).join("") + '</div><div class="tip" id="tip" hidden></div>';
+          var plot = $("plot");
+          plot.innerHTML = html;
+          var tip = $("tip");
+          plot.querySelectorAll(".bar").forEach(function (b) {
+            function on() {
+              tip.innerHTML = '<strong>' + b.dataset.text + '</strong>' + b.dataset.name;
+              tip.hidden = false;
+              var half = tip.offsetWidth / 2, x = b.offsetLeft + b.offsetWidth / 2;
+              tip.style.left = Math.min(Math.max(x, half - 30), plot.offsetWidth - half) + "px";
+              tip.style.top = Math.max(b.offsetHeight - b.firstChild.offsetHeight - 6, 0) + "px";
+            }
+            function out() { tip.hidden = true; }
+            b.addEventListener("mouseenter", on); b.addEventListener("focus", on); b.addEventListener("click", on);
+            b.addEventListener("mouseleave", out); b.addEventListener("blur", out);
+          });
+          $("dayList").innerHTML = data.slice().reverse().map(function (d) { return '<li><span>' + label(d[0]) + '</span><strong>' + d[1] + '</strong></li>'; }).join("");
+          $("chart").hidden = false;
+        }
+        function loadChart() {
+          var tz = "UTC"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { /* keep UTC */ }
+          auth.adminSignups(tz).then(function (d) { days = d; drawChart(); }).catch(function () { /* the list still works without the chart */ });
+        }
         function build() {
           main.replaceChildren($("view").content.cloneNode(true));
           var timer;
@@ -136,7 +208,9 @@
           ["plan", "sort"].forEach(function (id) { $(id).addEventListener("change", function () { off = 0; load(); }); });
           $("prev").addEventListener("click", function () { off = Math.max(0, off - SIZE); load(); scrollTo(0, 0); });
           $("next").addEventListener("click", function () { off += SIZE; load(); scrollTo(0, 0); });
+          $("span").addEventListener("change", drawChart);
           ready = true;
+          loadChart();
         }
         function load() {
           var mine = ++turn;
