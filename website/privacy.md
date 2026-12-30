@@ -1,6 +1,6 @@
 # Privacy Policy
 
-> NotebookTools privacy policy: no data sales. Imports use your NotebookLM session in Chrome; optional accounts store only your email, plan and purchase record.
+> NotebookTools privacy policy: no data sales. Imports use your NotebookLM session in Chrome; optional accounts store only your email, plan, purchases and the emails we send.
 > Source: https://www.notebooktools.com/privacy
 
 Last updated: December 2026 · NotebookTools extension version 0.18.2
@@ -10,7 +10,7 @@ NotebookTools is an independent Chrome extension that helps you import content i
 ## Summary
 
 - Your NotebookLM content never passes through NotebookTools servers.
-- An account is optional. If you create one, we store only your email, your plan (Free or Pro) and your purchase record.
+- An account is optional. If you create one, we store only your email, your plan (Free or Pro), your purchase record and a record of the emails we send you.
 - No sale of your personal data.
 - Imports happen only when **you** click import or use the right-click menu.
 - Data is sent from your browser to NotebookLM using your existing Google sign-in.
@@ -31,6 +31,7 @@ Signing in is optional; every Free feature works without an account. You can sig
 - Your email address, and either a securely hashed password or, if you sign in with Google, the name and profile picture Google shares (handled by our authentication provider, Supabase). We ask Google only for your email, name and profile picture.
 - Your plan (Free or Pro) and when Pro started.
 - For Pro purchases: the payment ID, amount, currency and the email used at checkout, so Pro can be matched to your account.
+- Emails we send you: when each was sent and delivered, and whether it was opened or its links were clicked. We send a welcome email with tips and our Pro offer, and a confirmation if you buy. Every email with tips or offers has an Unsubscribe button. [Resend](https://resend.com/legal/privacy-policy) delivers them for us.
 
 This data is stored with [Supabase](https://supabase.com/privacy) in the EU (Ireland). Payments are processed by [Dodo Payments](https://dodopayments.com/privacy-policy), our merchant of record; we never see or store your card details. The extension keeps your sign-in session locally in Chrome, and the website keeps it in your browser's local storage, on your device. To delete your account and its data, contact us via the [support page](https://www.notebooktools.com/support).
 
@@ -49,12 +50,12 @@ When you click import, the extension sends the relevant source data to NotebookL
 
 ## What we do not do
 
-- We do not sell your data, and we share it only with the providers that run accounts and payments (Supabase and Dodo Payments).
-- We do not use your data for advertising or unrelated purposes.
+- We do not sell your data, and we share it only with the providers that run accounts, payments and email (Supabase, Dodo Payments and Resend).
+- We do not use your data for third-party advertising or unrelated purposes.
 - We do not receive your Google password.
 - We do not upload content unless you explicitly trigger an import.
 - We do not log your browsing history.
-- We do not track clicks, scroll position, or keystrokes.
+- The extension does not track clicks, scroll position, or keystrokes.
 - We do not use remote code — all extension code is included in the package you install from the Chrome Web Store.
 
 ## Chrome Web Store disclosures
@@ -63,7 +64,7 @@ For transparency on the Chrome Web Store, NotebookTools may process **website co
 
 ## Third-party services
 
-YouTube, X (Twitter), and NotebookLM are operated by their respective providers. Accounts are hosted by Supabase and payments are processed by Dodo Payments. Your use of those services is subject to their terms and privacy policies. NotebookTools is not affiliated with, endorsed by, or sponsored by Google, YouTube, X, or NotebookLM.
+YouTube, X (Twitter), and NotebookLM are operated by their respective providers. Accounts are hosted by Supabase, payments are processed by Dodo Payments, and emails are delivered by Resend. Your use of those services is subject to their terms and privacy policies. NotebookTools is not affiliated with, endorsed by, or sponsored by Google, YouTube, X, or NotebookLM.
 
 ## Children
 

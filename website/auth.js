@@ -147,6 +147,14 @@
     return getSession().then(function (s) { return s ? request("/rest/v1/rpc/admin_signups", { method: "POST", token: s.accessToken, body: { tz: tz } }) : []; });
   }
 
+  /** Admin only: what happened to the emails we sent in the last `days` days (0 = all). */
+  function adminEmails(tz, days) {
+    return getSession().then(function (s) {
+      if (!s) throw new Error("Sign in first.");
+      return request("/rest/v1/rpc/admin_emails", { method: "POST", token: s.accessToken, body: { tz: tz, days: days } });
+    });
+  }
+
   /** Adds the signed-in account to a Dodo checkout link, so Pro lands on it. */
   function tieCheckout(href, s) {
     try {
@@ -208,7 +216,7 @@
   function onChange(fn) { listeners.push(fn); }
   function notify() { getSession().then(function (s) { listeners.forEach(function (fn) { try { fn(s); } catch (e) { /* one listener failing doesn't stop the others */ } }); }); }
 
-  window.NTAuth = { getSession: getSession, fromRedirect: fromRedirect, signInWithGoogle: signInWithGoogle, signInWithPassword: signInWithPassword, signUp: signUp, sendReset: sendReset, signOut: signOut, getProfile: getProfile, adminUsers: adminUsers, adminSignups: adminSignups, tieCheckout: tieCheckout, oneTap: oneTap, onChange: onChange, track: track, friendly: friendly };
+  window.NTAuth = { getSession: getSession, fromRedirect: fromRedirect, signInWithGoogle: signInWithGoogle, signInWithPassword: signInWithPassword, signUp: signUp, sendReset: sendReset, signOut: signOut, getProfile: getProfile, adminUsers: adminUsers, adminSignups: adminSignups, adminEmails: adminEmails, tieCheckout: tieCheckout, oneTap: oneTap, onChange: onChange, track: track, friendly: friendly };
 
   // ---- Every page: the header shows "Sign in" or the account ----
   var lang = (document.documentElement.lang || "en").toLowerCase();

@@ -1,7 +1,7 @@
 // The email a buyer gets after paying for NotebookTools Pro. Tables and inline
 // styles only, so it holds up in Gmail, Outlook and Apple Mail.
 
-export type Order = { email: string; hasAccount: boolean; amount?: number | null; currency?: string | null; paymentId?: string | null; date?: string | null };
+export type Order = { email: string; hasAccount: boolean; amount?: number | null; currency?: string | null; paymentId?: string | null; date?: string | null; logId?: string };
 
 const SITE = "https://www.notebooktools.com";
 const STORE = "https://chromewebstore.google.com/detail/fhjgbniefbimnklnnomlhkkiekcjddmj";
@@ -55,7 +55,9 @@ export function proEmail(o: Order): { subject: string; html: string; text: strin
     ? "Thank you for buying NotebookTools Pro. The free limits are gone, and every future Pro feature is yours too."
     : "Thank you for buying NotebookTools Pro. Create your account with the email you paid with, and Pro switches on.";
   const pre = o.hasAccount ? "The free limits are gone. Here's what you can do now." : "Create your account with this email and Pro switches on.";
-  const cta = o.hasAccount ? ["Open NotebookLM", "https://notebooklm.google.com/"] : ["Create my account", `${SITE}/account`];
+  // Counted on /admin (see the emails function). Without a log id the links go straight there.
+  const tracked = (key: string, url: string) => o.logId ? `${SITE}/e/c/${o.logId}/${key}` : url;
+  const cta = o.hasAccount ? ["Open NotebookLM", tracked("pro-open", "https://notebooklm.google.com/")] : ["Create my account", tracked("pro-account", `${SITE}/account`)];
   const list = o.hasAccount ? PERKS.map(([t, d]) => row("&#10003;", t, d)) : STEPS(email).map(([t, d], i) => row(String(i + 1), t, d));
   const facts: [string, string][] = [["Account", email], ["Plan", "Pro, lifetime"]];
   if (paid) facts.push(["Paid", paid]);
@@ -85,7 +87,7 @@ export function proEmail(o: Order): { subject: string; html: string; text: strin
 <p style="${FONT}margin:22px 0 0;font-size:13px;line-height:1.6;color:#5f6368;">${o.hasAccount ? `Still seeing Free? Sign out of the NotebookTools side panel and back in. Not installed yet? <a href="${STORE}" style="color:#0b57d0;text-decoration:none;">Add it to Chrome</a>. ` : ""}If Pro isn&rsquo;t right for you, ask within 14 days for a <a href="${SITE}/refunds" style="color:#0b57d0;text-decoration:none;">full refund</a>. Your receipt comes separately from Dodo Payments.</p>
 </td></tr>
 </table></td></tr>
-<tr><td align="center" style="${FONT}padding:26px 20px 0;font-size:12px;line-height:1.7;color:#6b7280;"><a href="${SITE}/support" style="color:#444746;text-decoration:none;font-weight:600;">Get help</a> &nbsp;&middot;&nbsp; <a href="${SITE}/account" style="color:#444746;text-decoration:none;font-weight:600;">Your account</a> &nbsp;&middot;&nbsp; <a href="${SITE}" style="color:#444746;text-decoration:none;font-weight:600;">notebooktools.com</a><br>An independent tool for NotebookLM. Not affiliated with Google.</td></tr>
+<tr><td align="center" style="${FONT}padding:26px 20px 0;font-size:12px;line-height:1.7;color:#6b7280;"><a href="${SITE}/support" style="color:#444746;text-decoration:none;font-weight:600;">Get help</a> &nbsp;&middot;&nbsp; <a href="${SITE}/account" style="color:#444746;text-decoration:none;font-weight:600;">Your account</a> &nbsp;&middot;&nbsp; <a href="${SITE}" style="color:#444746;text-decoration:none;font-weight:600;">notebooktools.com</a><br>An independent tool for NotebookLM. Not affiliated with Google.${o.logId ? `<img src="${SITE}/e/o/${o.logId}.gif" width="1" height="1" alt="" style="display:block;border:0;">` : ""}</td></tr>
 </table></td></tr></table></body></html>`;
 
   const plain = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_m, n) => String.fromCharCode(+n)).replace(/&rsquo;/g, "'");

@@ -4,6 +4,9 @@
   "outputDirectory": "website",
   "trailingSlash": false,
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/e/:path*", "destination": "https://vgqfjwwnezwhzwfhpmkz.supabase.co/functions/v1/emails/:path*" }
+  ],
   "redirects": [
     {
       "source": "/:path*",

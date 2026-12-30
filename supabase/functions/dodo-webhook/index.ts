@@ -106,9 +106,30 @@ async function findUserId(metadataUserId: unknown, email: string): Promise<strin
   return (data as string | null) ?? null;
 }
 
-async function sendProEmail(order: Order) {
+// Keeps the send in email_log for the Emails tab on /admin. Never stops the email itself.
+async function logEmail(order: Order, userId: string | null): Promise<string | undefined> {
+  try {
+    const { data, error } = await supabase.from("email_log").insert({ type: "pro", user_id: userId, email: order.email }).select("id").single();
+    if (error) console.error("email_log", error.message);
+    return data?.id;
+  } catch (err) {
+    console.error("email_log", err);
+  }
+}
+async function logResult(id: string | undefined, fields: Record<string, unknown>) {
+  if (!id) return;
+  try {
+    const { error } = await supabase.from("email_log").update({ ...fields, updated_at: new Date().toISOString() }).eq("id", id);
+    if (error) console.error("email_log", error.message);
+  } catch (err) {
+    console.error("email_log", err);
+  }
+}
+
+async function sendProEmail(order: Order, userId: string | null) {
   const apiKey = Deno.env.get("RESEND_API_KEY");
   if (!apiKey) return "skipped: RESEND_API_KEY not set";
+  const logId = await logEmail(order, userId);
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -116,16 +137,20 @@ async function sendProEmail(order: Order) {
       body: JSON.stringify({
         from: Deno.env.get("RESEND_FROM") || "NotebookTools <noreply@notebooktools.com>",
         to: [order.email],
-        ...proEmail(order),
+        ...proEmail({ ...order, logId }),
       }),
     });
     if (!response.ok) {
       console.error("resend error", response.status, await response.text());
+      await logResult(logId, { status: "failed", error: String(response.status) });
       return `failed: ${response.status}`;
     }
+    const sent = await response.json().catch(() => ({}));
+    await logResult(logId, { status: "sent", resend_id: sent.id ?? null, sent_at: new Date().toISOString() });
     return "sent";
   } catch (err) {
     console.error("resend error", err);
+    await logResult(logId, { status: "failed", error: "network" });
     return "failed";
   }
 }
@@ -177,7 +202,7 @@ async function onPaymentSucceeded(data: any) {
       currency: data.currency,
       paymentId: data.payment_id,
       date: data.created_at,
-    })
+    }, userId)
     : "skipped: already processed";
   if (!userId) return { recorded: true, pending: "no account yet for this email", emailed };
   return { recorded: true, plan, emailed };

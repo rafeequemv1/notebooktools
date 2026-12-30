@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Users — NotebookTools admin</title>
+    <title>NotebookTools admin</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="/assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +20,14 @@
       .top-links { display: flex; font-size: 14px; gap: 18px; }
       main { margin: 0 auto; max-width: 1160px; padding: 28px 24px 60px; }
       h1 { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 0 0 18px; }
+      .tabs { border-bottom: 1px solid #dbe2ee; display: flex; gap: 24px; margin-bottom: 20px; }
+      .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: #5f6368; cursor: pointer; font: inherit; font-weight: 500; padding: 8px 2px 10px; }
+      .tabs button[aria-selected="true"] { border-color: #0b57d0; color: #0b57d0; }
+      .sending { margin: 0 0 20px; }
+      .sending b { font-weight: 600; }
+      h2.sub { font-size: 16px; font-weight: 600; margin: 28px 0 12px; }
+      td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
+      .badge.bad { background: #fce8e6; color: #b3261e; }
       .stats { background: #fff; border: 1px solid #e1e7f2; border-radius: 16px; display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 20px; }
       .stats div { padding: 16px 20px; }
       .stats div + div { border-left: 1px solid #e8ecf4; }
@@ -30,6 +38,7 @@
       .chart h2 { font-size: 16px; font-weight: 600; margin: 0; }
       .chart select { background: #fff; border: 1px solid #c9d1de; border-radius: 10px; font: inherit; font-size: 14px; height: 36px; padding: 0 10px; }
       .plot { height: 200px; margin: 44px 0 24px 30px; position: relative; }
+      .empty .plot { height: auto; margin: 0 0 6px; }
       .grid { border-top: 1px solid #e8ecf4; left: 0; position: absolute; right: 0; }
       .grid span { color: #5f6368; font-size: 12px; font-variant-numeric: tabular-nums; left: -30px; position: absolute; text-align: right; top: -9px; width: 22px; }
       .bars { align-items: stretch; display: flex; inset: 0; position: absolute; }
@@ -81,6 +90,7 @@
         td::before { color: #5f6368; content: attr(data-l); }
         td.who { display: block; font-size: 15px; padding-bottom: 6px; }
         td.who::before { content: none; }
+        td.num { text-align: left; }
       }
     </style>
   </head>
@@ -93,7 +103,9 @@
     <noscript><p>Turn on JavaScript to see this page.</p></noscript>
 
     <template id="view">
-      <h1>Users</h1>
+      <h1>Admin</h1>
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tabUsers" aria-controls="usersPane" aria-selected="true">Users</button><button type="button" role="tab" id="tabEmails" aria-controls="emailsPane" aria-selected="false">Emails</button></div>
+      <div id="usersPane" role="tabpanel" aria-labelledby="tabUsers">
       <div class="stats" id="stats"></div>
       <section class="chart" id="chart" aria-labelledby="chartTitle" hidden>
         <div class="chart-head"><h2 id="chartTitle">Signups</h2>
@@ -112,6 +124,25 @@
         <tbody id="rows"></tbody>
       </table>
       <div class="pager"><span id="range" role="status"></span><div><button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button></div></div>
+      </div>
+      <div id="emailsPane" role="tabpanel" aria-labelledby="tabEmails" hidden>
+        <p class="sending" id="sending"></p>
+        <div class="stats" id="mailStats"></div>
+        <section class="chart" id="mailChart" aria-labelledby="mailTitle">
+          <div class="chart-head"><h2 id="mailTitle">Emails sent</h2>
+            <select id="mailSpan" aria-label="Period for all email numbers"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="0">All time</option></select></div>
+          <div class="plot" id="mailPlot"></div>
+        </section>
+        <table>
+          <thead><tr><th scope="col">Type</th><th scope="col" class="num">Sent</th><th scope="col" class="num">Delivered</th><th scope="col" class="num">Opened</th><th scope="col" class="num">Clicked</th><th scope="col" class="num">Bought Pro</th><th scope="col" class="num">Unsubscribed</th><th scope="col" class="num">Problems</th></tr></thead>
+          <tbody id="mailTypes"></tbody>
+        </table>
+        <p><small id="mailHelp"></small></p>
+        <h2 class="sub">Links clicked</h2>
+        <table><thead><tr><th scope="col">Link</th><th scope="col">Email</th><th scope="col" class="num">Clicks</th></tr></thead><tbody id="mailLinks"></tbody></table>
+        <h2 class="sub">Latest 100 emails</h2>
+        <table><thead><tr><th scope="col">To</th><th scope="col">Type</th><th scope="col">Sent</th><th scope="col">What happened</th></tr></thead><tbody id="mailRows"></tbody></table>
+      </div>
     </template>
 
     <script src="/auth.js"></script>
@@ -156,6 +187,32 @@
         // Signups chart. days: [["2026-12-28", 20], ...], every day since the first account
         var days = null;
         function label(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+        function bars(plot, data, noun, weekly) {
+          var max = Math.max.apply(null, data.map(function (d) { return d[1]; }).concat(1));
+          var step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].filter(function (n) { return max / n <= 4; })[0] || Math.ceil(max / 4);
+          var top = Math.ceil(max / step) * step, html = "";
+          for (var v = 0; v <= top; v += step) html += '<div class="grid" style="top:' + (100 - v / top * 100) + '%"><span>' + v + '</span></div>';
+          var every = Math.ceil(data.length / (innerWidth < 760 ? 4 : 8));
+          html += '<div class="bars">' + data.map(function (d, i) {
+            var last = i === data.length - 1, name = (weekly ? "Week of " : "") + label(d[0]) + (last ? (weekly ? " (this week so far)" : " (today so far)") : "");
+            var text = d[1] + " " + noun + (d[1] === 1 ? "" : "s");
+            return '<button type="button" class="bar" data-name="' + name + '" data-text="' + text + '" aria-label="' + name + ': ' + text + '"><i style="height:' + d[1] / top * 100 + '%"></i>' + ((data.length - 1 - i) % every === 0 ? '<b>' + label(d[0]) + '</b>' : '') + '</button>';
+          }).join("") + '</div><div class="tip" hidden></div>';
+          plot.innerHTML = html;
+          var tip = plot.querySelector(".tip");
+          plot.querySelectorAll(".bar").forEach(function (b) {
+            function on() {
+              tip.innerHTML = '<strong>' + b.dataset.text + '</strong>' + b.dataset.name;
+              tip.hidden = false;
+              var half = tip.offsetWidth / 2, x = b.offsetLeft + b.offsetWidth / 2;
+              tip.style.left = Math.min(Math.max(x, half - 30), plot.offsetWidth - half) + "px";
+              tip.style.top = Math.max(b.offsetHeight - b.firstChild.offsetHeight - 6, 0) + "px";
+            }
+            function out() { tip.hidden = true; }
+            b.addEventListener("mouseenter", on); b.addEventListener("focus", on); b.addEventListener("click", on);
+            b.addEventListener("mouseleave", out); b.addEventListener("blur", out);
+          });
+        }
         function drawChart() {
           if (!days || !days.length || !ready) return;
           var weekly = $("span").value === "week", data;
@@ -169,37 +226,63 @@
             });
             data = order.slice(-26).map(function (k) { return [k, map[k]]; });
           } else data = days.slice(-30);
-          var max = Math.max.apply(null, data.map(function (d) { return d[1]; }).concat(1));
-          var step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].filter(function (n) { return max / n <= 4; })[0] || Math.ceil(max / 4);
-          var top = Math.ceil(max / step) * step, html = "";
-          for (var v = 0; v <= top; v += step) html += '<div class="grid" style="top:' + (100 - v / top * 100) + '%"><span>' + v + '</span></div>';
-          var every = Math.ceil(data.length / (innerWidth < 760 ? 4 : 8));
-          html += '<div class="bars">' + data.map(function (d, i) {
-            var last = i === data.length - 1, name = (weekly ? "Week of " : "") + label(d[0]) + (last ? (weekly ? " (this week so far)" : " (today so far)") : "");
-            var text = d[1] + (d[1] === 1 ? " signup" : " signups");
-            return '<button type="button" class="bar" data-name="' + name + '" data-text="' + text + '" aria-label="' + name + ': ' + text + '"><i style="height:' + d[1] / top * 100 + '%"></i>' + ((data.length - 1 - i) % every === 0 ? '<b>' + label(d[0]) + '</b>' : '') + '</button>';
-          }).join("") + '</div><div class="tip" id="tip" hidden></div>';
-          var plot = $("plot");
-          plot.innerHTML = html;
-          var tip = $("tip");
-          plot.querySelectorAll(".bar").forEach(function (b) {
-            function on() {
-              tip.innerHTML = '<strong>' + b.dataset.text + '</strong>' + b.dataset.name;
-              tip.hidden = false;
-              var half = tip.offsetWidth / 2, x = b.offsetLeft + b.offsetWidth / 2;
-              tip.style.left = Math.min(Math.max(x, half - 30), plot.offsetWidth - half) + "px";
-              tip.style.top = Math.max(b.offsetHeight - b.firstChild.offsetHeight - 6, 0) + "px";
-            }
-            function out() { tip.hidden = true; }
-            b.addEventListener("mouseenter", on); b.addEventListener("focus", on); b.addEventListener("click", on);
-            b.addEventListener("mouseleave", out); b.addEventListener("blur", out);
-          });
+          bars($("plot"), data, "signup", weekly);
           $("dayList").innerHTML = data.slice().reverse().map(function (d) { return '<li><span>' + label(d[0]) + '</span><strong>' + d[1] + '</strong></li>'; }).join("");
           $("chart").hidden = false;
         }
         function loadChart() {
-          var tz = "UTC"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { /* keep UTC */ }
-          auth.adminSignups(tz).then(function (d) { days = d; drawChart(); }).catch(function () { /* the list still works without the chart */ });
+          auth.adminSignups(zone()).then(function (d) { days = d; drawChart(); }).catch(function () { /* the list still works without the chart */ });
+        }
+        // ---- Emails tab ----
+        var TYPES = { welcome: "Welcome, new signups", invite: "Welcome, existing users", pro: "Pro is active" };
+        var LINKS = { chrome: "Add to Chrome", "import": "Send anything to NotebookLM", organize: "Find any notebook", slides: "Fix your slides", pricing: "Get Pro", support: "Get help", "pro-open": "Open NotebookLM", "pro-account": "Create my account" };
+        var mailTurn = 0;
+        function zone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { return "UTC"; } }
+        function share(n, of) { return n + (of ? '<small>' + Math.round(n / of * 100) + '%</small>' : ''); }
+        function happened(m) {
+          var list = [];
+          if (m.status === "failed") return '<span class="badge bad">Not sent</span>';
+          if (m.status === "queued") return "Waiting to send";
+          if (m.bounced_at) list.push('<span class="badge bad">Bounced</span>');
+          if (m.complained_at) list.push('<span class="badge bad">Marked as spam</span>');
+          if (m.upgraded) list.push('<span class="badge pro">Bought Pro</span>');
+          if (m.unsubscribed_at) list.push('<span class="badge">Unsubscribed</span>');
+          if (!m.bounced_at) list.push(m.clicked_at ? "Clicked" : m.opened_at ? "Opened" : m.delivered_at ? "Delivered" : "Sent");
+          return list.join(" ");
+        }
+        function drawEmails(d) {
+          var s = d.settings, all = { sent: 0, opened: 0, clicked: 0, upgraded: 0 };
+          Object.keys(d.types).forEach(function (t) { Object.keys(all).forEach(function (k) { all[k] += d.types[t][k]; }); });
+          $("sending").innerHTML = 'Welcome email to new signups: <b>' + (s.welcome_on ? "on" : "off") + '</b>. To existing users: <b>' +
+            (s.halted ? "stopped, too many bounces or spam reports" : s.invite_on ? (s.left ? "on, up to " + s.invite_per_day + " a day" : "finished") : "off") + '</b>' + (s.left ? ', ' + s.left + ' still to send' : '') + '.';
+          $("mailStats").innerHTML = [[all.sent, "Emails sent"], [all.opened, "Opened"], [all.clicked, "Clicked"], [all.upgraded, "Bought Pro after a welcome email"]]
+            .map(function (x) { return '<div><strong>' + Number(x[0]).toLocaleString("en-US") + '</strong><span>' + x[1] + '</span></div>'; }).join("");
+          $("mailTypes").innerHTML = Object.keys(TYPES).map(function (t) {
+            var r = d.types[t] || { sent: 0, failed: 0, delivered: 0, opened: 0, clicked: 0, upgraded: 0, unsubscribed: 0, bounced: 0, complained: 0 };
+            var bad = [[r.failed, "not sent"], [r.bounced, "bounced"], [r.complained, "spam"]].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + " " + x[1]; }).join(", ");
+            function cell(name, html) { return '<td class="num" data-l="' + name + '"><div>' + html + '</div></td>'; }
+            return '<tr><td class="who">' + TYPES[t] + '</td>' + cell("Sent", r.sent) + cell("Delivered", share(r.delivered, r.sent)) + cell("Opened", share(r.opened, r.sent)) + cell("Clicked", share(r.clicked, r.sent)) +
+              cell("Bought Pro", t === "pro" ? "–" : share(r.upgraded, r.sent)) + cell("Unsubscribed", t === "pro" ? "–" : share(r.unsubscribed, r.sent)) + cell("Problems", bad || "None") + '</tr>';
+          }).join("");
+          $("mailHelp").textContent = "Percentages are of emails sent. Bought Pro counts purchases within 30 days of the email. Opens are approximate: some mail apps hide them and Apple Mail can open emails by itself. " +
+            (d.reports ? "" : "Until delivery reports from Resend are connected, Delivered only counts opened emails, and bounces and spam reports aren’t counted. ") +
+            "Unsubscribed in total: " + d.unsubscribed_total + ".";
+          $("mailLinks").innerHTML = d.links.map(function (l) { return '<tr><td class="who">' + esc(LINKS[l[1]] || l[1]) + '</td><td data-l="Email">' + TYPES[l[0]] + '</td><td class="num" data-l="Clicks">' + l[2] + '</td></tr>'; }).join("") || '<tr><td class="who" colspan="3">No clicks yet.</td></tr>';
+          $("mailRows").innerHTML = d.recent.map(function (m) { return '<tr><td class="who">' + esc(m.email) + '</td><td data-l="Type">' + TYPES[m.type] + '</td><td class="date" data-l="Sent">' + date(m.created_at) + '</td><td data-l="Status"><div>' + happened(m) + '</div></td></tr>'; }).join("") || '<tr><td class="who" colspan="4">No emails in this period.</td></tr>';
+          $("mailChart").classList.toggle("empty", !d.days.length);
+          if (d.days.length) bars($("mailPlot"), d.days.slice(-90), "email"); else $("mailPlot").textContent = "No emails in this period.";
+        }
+        function loadEmails() {
+          var mine = ++mailTurn;
+          $("emailsPane").classList.add("busy");
+          auth.adminEmails(zone(), Number($("mailSpan").value)).then(function (d) { if (mine === mailTurn) { drawEmails(d); $("emailsPane").classList.remove("busy"); } })
+            .catch(function (e) { if (mine === mailTurn) { $("emailsPane").classList.remove("busy"); $("sending").textContent = "Couldn’t load emails: " + e.message; } });
+        }
+        function tab(emails) {
+          $("usersPane").hidden = emails; $("emailsPane").hidden = !emails;
+          $("tabUsers").setAttribute("aria-selected", String(!emails)); $("tabEmails").setAttribute("aria-selected", String(emails));
+          history.replaceState(null, "", emails ? "#emails" : location.pathname);
+          if (emails) loadEmails(); else drawChart();
         }
         function build() {
           main.replaceChildren($("view").content.cloneNode(true));
@@ -209,8 +292,12 @@
           $("prev").addEventListener("click", function () { off = Math.max(0, off - SIZE); load(); scrollTo(0, 0); });
           $("next").addEventListener("click", function () { off += SIZE; load(); scrollTo(0, 0); });
           $("span").addEventListener("change", drawChart);
+          $("mailSpan").addEventListener("change", loadEmails);
+          $("tabUsers").addEventListener("click", function () { tab(false); });
+          $("tabEmails").addEventListener("click", function () { tab(true); });
           ready = true;
           loadChart();
+          if (location.hash === "#emails") tab(true);
         }
         function load() {
           var mine = ++turn;
