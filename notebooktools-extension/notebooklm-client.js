@@ -86,6 +86,14 @@ const NOTEBOOKLM_RPC_TEMPLATE_BLOCK = [
   [1, null, null, null, null, null, null, null, null, null, [1]]
 ];
 
+/* What Gemini Notebook's own "Add sources" dialog sends (captured December 2026). */
+const NOTEBOOKLM_ADD_SOURCES_BLOCK = [
+  2,
+  null,
+  [1],
+  [1, null, null, null, null, null, null, null, null, null, [1, 3]]
+];
+
 const NOTEBOOKLM_LABEL_OPTS = [2, null, null, [1, null, null, null, null, null, null, null, null, null, [1]]];
 
 const LIST_NOTEBOOKS_PARAMS_RECENT = [null, 500];
@@ -300,6 +308,27 @@ function parseBatchExecuteResponse(rawText) {
   return rows;
 }
 
+/** The code of an "er" frame (the whole request was refused), or 0 if there is none. */
+function findBatchExecuteErrorCode(rawText) {
+  for (const line of String(rawText || "").split(/\r?\n/)) {
+    if (!line.trim().startsWith("[[")) {
+      continue;
+    }
+
+    try {
+      const errorFrame = JSON.parse(line).find((item) => item?.[0] === "er");
+
+      if (errorFrame) {
+        return Number(errorFrame[5]) || -1;
+      }
+    } catch (_error) {
+      // Not a JSON frame. Ignore it.
+    }
+  }
+
+  return 0;
+}
+
 async function getNotebookLmTokens(options = {}) {
   const authUser = normalizeNotebookLmAuthUser(options.authUser) ?? await detectNotebookLmAuthUser();
   const cacheKey = authUser || "default";
@@ -455,14 +484,26 @@ async function callNotebookLmRpc(rpcId, args, tokens, options = {}) {
 
   const rawText = await response.text();
 
-  if (/source limit|SOURCE_LIMIT_REACHED/i.test(rawText)) {
+  const rows = parseBatchExecuteResponse(rawText);
+  const row = rows.find((item) => item.rpcId === rpcId);
+
+  // Only when nothing came back: a page or notebook title may contain these words.
+  if (!row?.data && /source limit|SOURCE_LIMIT_REACHED/i.test(rawText)) {
     throw new Error("This notebook appears to be at the NotebookLM source limit.");
   }
 
-  return {
-    rawText,
-    rows: parseBatchExecuteResponse(rawText)
-  };
+  // Google answers HTTP 200 even when the call failed; the error is in the body.
+  const errorCode = row?.statusCode || findBatchExecuteErrorCode(rawText);
+
+  if (errorCode) {
+    throw buildRpcError(errorCode, rpcId, { operation: options.operation });
+  }
+
+  if (options.requireData && !row?.data) {
+    throw new Error("NotebookLM sent back an empty answer. Refresh notebook.google.com and try again.");
+  }
+
+  return { rawText, rows };
 }
 
 function extractSourceCountFromNotebookRecord(record) {
@@ -561,7 +602,21 @@ function getRpcRow(rows, rpcId) {
 }
 
 function buildRpcError(code, rpcId, context = {}) {
+  const error = describeRpcError(code, rpcId, context);
+  error.rpcCode = code;
+  return error;
+}
+
+function describeRpcError(code, rpcId, context = {}) {
   const operation = context.operation || "";
+
+  if (operation === "addSource" && code === 5) {
+    return new Error("NotebookLM couldn't find this notebook. Refresh the notebook list and try again.");
+  }
+
+  if (operation === "addSource" && code === 9) {
+    return new Error(SOURCE_IMPORT_FAILED_MESSAGE);
+  }
 
   if (code === 8) {
     return new Error("NotebookLM daily limit reached. Try again tomorrow.");
@@ -588,8 +643,73 @@ function buildRpcError(code, rpcId, context = {}) {
   return new Error(`NotebookLM returned error code ${code} for ${rpcId || "RPC"}.`);
 }
 
-function buildAddSourcesRpcPayload(sourceSpecs, notebookId) {
-  return [sourceSpecs, String(notebookId || "").trim(), NOTEBOOKLM_RPC_TEMPLATE_BLOCK];
+const SOURCE_IMPORT_FAILED_MESSAGE =
+  "Google couldn't import this source. The page or video may be private, paywalled or blocked.";
+
+function buildAddSourcesRpcPayload(sourceSpec, notebookId) {
+  return [[sourceSpec], String(notebookId || "").trim(), NOTEBOOKLM_ADD_SOURCES_BLOCK];
+}
+
+/** The format used up to v0.18.2: one more level of nesting and the older options. */
+function buildLegacyAddSourcesRpcPayload(sourceSpec, notebookId) {
+  return [[[sourceSpec]], String(notebookId || "").trim(), NOTEBOOKLM_RPC_TEMPLATE_BLOCK];
+}
+
+/** Add one source, then check that it is really in the notebook. Throws if it isn't. */
+async function addSourceToNotebookLm(notebookId, sourceSpec, tokens, options = {}) {
+  const send = (payload) => callNotebookLmRpc(NOTEBOOKLM_RPC_IDS.addSources, payload, tokens, {
+    sourcePath: `/notebook/${notebookId}`,
+    operation: "addSource",
+    requireData: true
+  });
+  let response;
+
+  try {
+    response = await send(buildAddSourcesRpcPayload(sourceSpec, notebookId));
+  } catch (error) {
+    // Code 3: Google refused the format and added nothing, so trying the older
+    // format is safe. After any other error a retry could add the source twice.
+    if (error.rpcCode !== 3) {
+      throw error;
+    }
+
+    response = await send(buildLegacyAddSourcesRpcPayload(sourceSpec, notebookId));
+  }
+
+  const row = getRpcRow(response.rows, NOTEBOOKLM_RPC_IDS.addSources);
+  await confirmNotebookLmSourceAdded(notebookId, findUuidDeep(row?.data), {
+    ...options,
+    authUser: tokens.authUser
+  });
+}
+
+async function confirmNotebookLmSourceAdded(notebookId, sourceId, options = {}) {
+  const delays = [0, 1000, 2000, 3000, 4000];
+
+  for (const delay of sourceId ? delays : []) {
+    if (delay) {
+      await sleepMs(delay);
+    }
+
+    let source = null;
+
+    try {
+      const sources = await listNotebookLmSources(notebookId, options);
+      source = sources.find((item) => item.id === sourceId);
+    } catch (_error) {
+      // The notebook couldn't be read this time. Try again.
+    }
+
+    if (source?.failed) {
+      throw new Error(SOURCE_IMPORT_FAILED_MESSAGE);
+    }
+
+    if (source) {
+      return;
+    }
+  }
+
+  throw new Error("The source didn't show up in the notebook. Open the notebook to check before trying again.");
 }
 
 function buildCreateNotebookAttempts(title, discoveryParent) {
@@ -748,13 +868,25 @@ async function listNotebookLmNotebooks(options = {}) {
     LIST_NOTEBOOKS_PARAMS
   ];
   let notebooks = [];
+  let lastError = null;
+  let answered = false;
 
   for (const params of listParamsVariants) {
-    const response = await callNotebookLmRpc(
-      NOTEBOOKLM_RPC_IDS.listNotebooks,
-      params,
-      tokens
-    );
+    let response;
+
+    try {
+      response = await callNotebookLmRpc(NOTEBOOKLM_RPC_IDS.listNotebooks, params, tokens);
+      answered = true;
+    } catch (error) {
+      // Google may refuse one of these variants. Only fail if it refuses them all.
+      if (!error.rpcCode) {
+        throw error;
+      }
+
+      lastError = error;
+      continue;
+    }
+
     const parsed = parseNotebookListResponse(response).map(mapNotebookRecord).filter(Boolean);
 
     if (parsed.length > notebooks.length) {
@@ -764,6 +896,10 @@ async function listNotebookLmNotebooks(options = {}) {
     if (notebooks.length >= 500) {
       break;
     }
+  }
+
+  if (!answered) {
+    throw lastError;
   }
 
   return notebooks;
@@ -907,7 +1043,8 @@ function mapSourceRecord(src) {
     type: SOURCE_TYPE_LABELS[typeCode] || "Other",
     url,
     createdAt,
-    youtubeVideoId: youtubeVideoId || null
+    youtubeVideoId: youtubeVideoId || null,
+    failed: src[3]?.[1] === 3 // shown in red in the notebook: Google couldn't read it
   };
 }
 
@@ -1247,14 +1384,9 @@ async function createNotebookLmNotebook(title, options = {}) {
 
   for (const attempt of attempts) {
     try {
-      const response = await callNotebookLmRpc(attempt.rpcId, attempt.payload, tokens);
-      const row = getRpcRow(response.rows, attempt.rpcId);
-      const statusCode = Number(row?.statusCode) || 0;
-
-      if (statusCode) {
-        lastError = buildRpcError(statusCode, attempt.rpcId, { operation: "create" });
-        continue;
-      }
+      const response = await callNotebookLmRpc(attempt.rpcId, attempt.payload, tokens, {
+        operation: "create"
+      });
 
       notebookId = extractCreatedNotebookId(response, attempt.rpcId);
 
@@ -1316,14 +1448,12 @@ async function addYoutubeToNotebookLm(notebookId, youtubeUrl, options = {}) {
     throw new Error("Choose a YouTube video first.");
   }
 
-  const payload = buildAddSourcesRpcPayload(
-    [[[null, null, null, null, null, null, null, [url], null, null, 1]]],
-    targetNotebookId
+  await addSourceToNotebookLm(
+    targetNotebookId,
+    [null, null, null, null, null, null, null, [url], null, null, 1],
+    tokens,
+    options
   );
-
-  await callNotebookLmRpc(NOTEBOOKLM_RPC_IDS.addSources, payload, tokens, {
-    sourcePath: `/notebook/${targetNotebookId}`
-  });
 
   return true;
 }
@@ -1341,14 +1471,12 @@ async function addWebpageToNotebookLm(notebookId, pageUrl, options = {}) {
     throw new Error("Open a webpage first.");
   }
 
-  const payload = buildAddSourcesRpcPayload(
-    [[[null, null, [url], null, null, null, null, null, null, null, 1]]],
-    targetNotebookId
+  await addSourceToNotebookLm(
+    targetNotebookId,
+    [null, null, [url], null, null, null, null, null, null, null, 1],
+    tokens,
+    options
   );
-
-  await callNotebookLmRpc(NOTEBOOKLM_RPC_IDS.addSources, payload, tokens, {
-    sourcePath: `/notebook/${targetNotebookId}`
-  });
 
   return true;
 }
@@ -1367,14 +1495,12 @@ async function addTextToNotebookLm(notebookId, title, content, options = {}) {
     throw new Error("No text was selected.");
   }
 
-  const payload = buildAddSourcesRpcPayload(
-    [[[null, [sourceTitle, bodyContent], null, 2, null, null, null, null, null, null, 1]]],
-    targetNotebookId
+  await addSourceToNotebookLm(
+    targetNotebookId,
+    [null, [sourceTitle, bodyContent], null, 2, null, null, null, null, null, null, 1],
+    tokens,
+    options
   );
-
-  await callNotebookLmRpc(NOTEBOOKLM_RPC_IDS.addSources, payload, tokens, {
-    sourcePath: `/notebook/${targetNotebookId}`
-  });
 
   return true;
 }
