@@ -14,7 +14,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Your Account — NotebookTools</title>
-    <meta name="description" content="Sign in to your NotebookTools account: your plan, Pro and the extension.">
+    <meta name="description" content="Sign in to your NotebookTools account: set up the add-on, see your plan and open your tools.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="/assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,17 +42,77 @@
       .acct-switch { font-size: 14px; margin: 14px 0 0; }
       .acct-link { background: none; border: 0; color: #0b57d0; cursor: pointer; font: inherit; padding: 0; }
       .acct-link:hover { text-decoration: underline; }
-      .acct-who { align-items: center; display: flex; gap: 12px; margin-bottom: 18px; }
-      .acct-avatar { align-items: center; background: #e8f0fe; border-radius: 50%; color: #0b57d0; display: inline-flex; flex: none; font-weight: 600; height: 44px; justify-content: center; width: 44px; }
-      .acct-name { display: grid; font-size: 17px; font-weight: 500; }
-      .acct-name small { color: #5f6368; font-size: 13.5px; font-weight: 400; }
-      .acct-plan { background: #f8fafd; border-radius: 14px; padding: 16px; }
-      .acct-plan.is-pro { background: #e6f4ea; }
-      .acct-plan p { margin: 8px 0 12px; }
-      .acct-badge { background: #1f1f1f; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 4px 10px; text-transform: uppercase; }
-      .acct-plan.is-pro .acct-badge { background: #137333; }
-      .acct-ext { border-top: 1px solid #e3e8f0; margin-top: 18px; padding-top: 14px; }
-      .acct-foot { margin: 16px 0 0; }
+      .acct-avatar { align-items: center; background: #e8f0fe; border-radius: 50%; color: #0b57d0; display: inline-flex; flex: none; font-size: 20px; font-weight: 600; height: 52px; justify-content: center; width: 52px; }
+      /* Signed in: the dashboard */
+      .account-page.is-dashboard { max-width: 1120px; padding-top: 32px; }
+      .is-dashboard .account-card { background: none; border: 0; border-radius: 0; margin: 8px 0 48px; padding: 0; }
+      .is-dashboard h1 { font-size: 30px; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 2px; }
+      .is-dashboard h2 { font-size: 19px; font-weight: 600; line-height: 1.3; margin: 0; padding: 0; }
+      .is-dashboard h3 { font-size: 16px; font-weight: 600; line-height: 1.4; margin: 0; }
+      .is-dashboard p { font-size: 15px; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+      .is-dashboard ul, .is-dashboard ol { list-style: none; margin: 0; padding: 0; }
+      .is-dashboard li { margin: 0; }
+      .is-dashboard small { color: #5f6368; display: block; font-size: 13.5px; line-height: 1.4; }
+      .is-dashboard .button { align-items: center; box-sizing: border-box; display: inline-flex; flex: none; font-size: 14.5px; justify-content: center; line-height: 20px; margin: 0; min-height: 44px; padding: 10px 20px; }
+      .is-dashboard :focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
+      .db-top, .db-who, .db-row, .db-head { align-items: center; display: flex; gap: 12px; }
+      .db-top { flex-wrap: wrap; justify-content: space-between; margin-bottom: 24px; }
+      .db-who { min-width: 0; }
+      .db-who img { border-radius: 50%; }
+      .db-row { flex-wrap: wrap; }
+      .db-badge { background: #e3e8f0; border-radius: 999px; color: #1f1f1f; display: inline-block; font-size: 13px; font-weight: 600; margin-left: 4px; padding: 1px 10px; }
+      .db-badge.is-pro { background: #ceead6; color: #0d652d; }
+      .db-head { justify-content: space-between; margin-bottom: 14px; }
+      .db-head span { color: #5f6368; font-size: 14px; }
+      .db-head a { font-size: 14px; white-space: nowrap; }
+      .db-card { background: #fff; border: 1px solid #dfe5ef; border-radius: 20px; padding: 24px; }
+      .db-main { align-items: start; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr) 340px; margin-bottom: 36px; }
+      .db-left { display: grid; gap: 32px; }
+      .db-steps li { align-items: center; border-top: 1px solid #e8ecf4; display: grid; gap: 4px 16px; grid-template-columns: 36px minmax(0, 1fr) auto; padding: 18px 0; }
+      .db-steps li:last-child { padding-bottom: 0; }
+      .db-tick { align-items: center; background: #fff; border: 2px solid #c4ccd9; border-radius: 50%; color: #444746; cursor: pointer; display: flex; font: inherit; font-size: 15px; font-weight: 600; height: 36px; justify-content: center; padding: 0; width: 36px; }
+      .db-tick:hover { border-color: #137333; color: #137333; }
+      .is-now .db-tick { border-color: #0b57d0; color: #0b57d0; }
+      .is-done .db-tick { background: #137333; border-color: #137333; color: #fff; }
+      .is-done h3 { color: #5f6368; }
+      .db-ready { align-items: center; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+      .db-tools { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+      .is-dashboard .db-tools a { align-items: center; background: #fff; border: 1px solid #dfe5ef; border-radius: 14px; color: #1f1f1f; display: flex; gap: 14px; height: 100%; padding: 14px 16px; text-decoration: none; }
+      .is-dashboard .db-tools a:hover { background: #f5f8fe; border-color: #a8c7fa; }
+      .db-tools svg { color: #0b57d0; flex: none; }
+      .db-tools strong, .db-addon strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; }
+      .db-plan { background: #eaf1fe; border-color: #d3e1fb; }
+      .db-plan.is-pro { background: #e9f6ed; border-color: #cbe8d3; }
+      .db-plan .db-price { align-items: baseline; display: flex; gap: 10px; margin: 10px 0 4px; }
+      .db-price s { color: #5f6368; font-size: 20px; }
+      .db-price strong { color: #1f1f1f; font-size: 42px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+      .db-limits { border-collapse: collapse; font-size: 14px; margin: 16px 0 18px; width: 100%; }
+      .db-limits th, .db-limits td { border-top: 1px solid #cfdcf5; padding: 8px 0; text-align: left; }
+      .db-limits thead th { border: 0; font-weight: 600; padding-top: 0; }
+      .db-limits tbody th { font-weight: 400; }
+      .db-limits td:last-child { font-weight: 600; }
+      .is-dashboard .db-buy, .is-dashboard .db-buy:hover { background: #0b57d0; color: #fff; display: flex; font-size: 16px; min-height: 50px; text-decoration: none; width: 100%; }
+      .is-dashboard .db-buy:hover { background: #0842a0; }
+      .is-dashboard .db-fine { color: #444746; font-size: 13.5px; margin-top: 10px; text-align: center; }
+      .db-plan.is-pro > p { margin-top: 6px; }
+      .db-pro li { border-top: 1px solid #cbe8d3; padding: 11px 0; }
+      .db-pro { padding-top: 14px !important; }
+      .db-pro li:last-child { padding-bottom: 0; }
+      .is-dashboard .db-pro a { color: #0d652d; font-weight: 600; }
+      .db-addon { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+      .is-dashboard .db-addon a { color: #1f1f1f; display: block; text-decoration: none; }
+      .is-dashboard .db-addon a:hover strong { color: #0b57d0; }
+      .db-addon img { border: 1px solid #dfe5ef; border-radius: 14px; display: block; height: auto; margin-bottom: 12px; width: 100%; }
+      .db-help { align-items: center; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; margin-top: 36px; }
+      .db-help p { margin-top: 4px; }
+      @media (max-width: 900px) { .db-main { grid-template-columns: minmax(0, 1fr); } }
+      @media (max-width: 620px) {
+        .is-dashboard h1 { font-size: 25px; }
+        .db-card { padding: 20px 18px; }
+        .db-steps li { align-items: start; grid-template-columns: 36px minmax(0, 1fr); }
+        .db-steps .button { grid-column: 2; justify-self: start; margin-top: 8px !important; }
+        .db-tools, .db-addon { grid-template-columns: minmax(0, 1fr); }
+      }
       .account-card .button-primary, .account-card .button-primary:hover { color: #fff; text-decoration: none; }
       .account-card .button-ghost { color: #1f1f1f; text-decoration: none; }
     </style>
@@ -186,6 +246,7 @@
     <script src="/script.js"></script>
     <script src="/site.js" defer></script>
     <script src="/auth.js" defer></script>
+    <script src="/dashboard.js" defer></script>
 
     <script>
       (function () {
@@ -193,6 +254,7 @@
         // Publishable key: safe in the browser (access is enforced by row-level security).
         var SUPABASE_KEY = "sb_publishable_B5AIRo0MVD0lbE4JP_GLpQ_pT5t6KKh";
         var card = document.getElementById("accountCard");
+        var page = card.parentNode;
         var hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
         var query = new URLSearchParams(window.location.search);
         // Remove tokens from the address bar right away.
@@ -250,35 +312,20 @@
         var next = query.get("next");
         var fresh = type === "signup" || type === "email_change" || query.get("confirmed") === "1";
         var GOOGLE_SVG = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
-        var CHECKOUT = "https://checkout.dodopayments.com/buy/pdt_0NqwhiU4r4xHT1O5izA99?quantity=1&metadata_app=notebooktools&singlePage=true&redirect_url=" + encodeURIComponent("https://www.notebooktools.com/?checkout=success#pricing");
-        var STORE = "https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj";
 
         function signedIn(s) {
           show('<p class="account-status">Loading your account…</p>');
           auth.getProfile(true).then(function (p) {
-            var pro = p && p.plan === "pro";
-            var since = pro && p.proSince ? new Date(p.proSince).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
-            var who = s.user.name ? esc(s.user.name) + '<small>' + esc(s.user.email) + '</small>' : esc(s.user.email);
-            show((fresh ? '<p class="account-msg is-ok">Email confirmed. Your account is ready.</p>' : '') +
-              '<div class="acct-who"><span class="acct-avatar">' + esc((s.user.name || s.user.email || "?").charAt(0).toUpperCase()) + '</span><span class="acct-name">' + who + '</span></div>' +
-              '<div class="acct-plan' + (pro ? ' is-pro' : '') + '"><span class="acct-badge">' + (pro ? 'Pro' : 'Free') + '</span>' +
-              (pro ? '<p>Pro for life' + (since ? ', since ' + esc(since) : '') + '. Every feature is unlocked in the extension.</p>'
-                   : '<p>Free covers every import, the slide editor, flashcard export and the notebooks dashboard, plus folders, chat export, prompts and snapshots with daily limits. Pro removes every limit and adds bulk actions, whole-notebook export and merge, once, for life.</p><a class="button button-primary" id="getPro" href="' + esc(auth.tieCheckout(CHECKOUT, s)) + '" target="_blank" rel="noopener noreferrer">Get Pro, $49 once</a>') +
-              '</div>' +
-              '<div class="acct-ext"><p><strong>Use it in the extension:</strong> open the NotebookTools side panel and sign in with the same ' + (s.user.avatar ? 'Google account' : 'email') + '. Your plan follows you.</p>' +
-              '<a class="button button-ghost" href="' + STORE + '" target="_blank" rel="noopener noreferrer">Get the extension</a></div>' +
-              (p && p.isAdmin ? '<div class="acct-ext"><p><strong>Admin:</strong> see every account, its plan and its last visit.</p><a class="button button-primary" href="/admin">Open user list</a></div>' : '') +
-              '<p class="acct-foot"><button type="button" class="acct-link" id="tour">Take the tour</button> · <button type="button" class="acct-link" id="signOut">Sign out</button></p>');
-            document.getElementById("signOut").addEventListener("click", function () { auth.signOut(); signedOut(); });
-            var gp = document.getElementById("getPro");
-            if (gp) gp.addEventListener("click", function () { auth.track("Website get pro", { signed_in: true }); });
-            document.getElementById("tour").addEventListener("click", function () { auth.tour(true); });
+            page.classList.add("is-dashboard");
+            window.NTDashboard(card, s, p, { fresh: fresh, signOut: function () { auth.signOut(); signedOut(); } });
             auth.tour();
           });
         }
 
         function signedOut(mode) {
           mode = mode || "signin";
+          page.classList.remove("is-dashboard");
+          card.onclick = null;
           var titles = { signin: "Sign in to NotebookTools", signup: "Create your NotebookTools account", reset: "Reset your password" };
           show('<h1>' + titles[mode] + '</h1>' +
             '<p>' + (mode === "reset" ? "We'll email you a link to set a new password." : "One account for the website and the extension. Pro follows you everywhere you sign in.") + '</p>' +
@@ -321,7 +368,7 @@
           }).catch(function (e) { show('<h1>Sign-in didn\'t finish</h1><p>' + esc(e.message) + '</p><p><a href="/account">Try again</a></p>'); });
         }
         // auth.js is loaded by site.js; wait for it
-        (function wait(n) { if (window.NTAuth) start(); else if (n < 100) setTimeout(function () { wait(n + 1); }, 50); else show('<h1>Something went wrong</h1><p>Reload the page to try again.</p>'); })(0);
+        (function wait(n) { if (window.NTAuth && window.NTDashboard) start(); else if (n < 100) setTimeout(function () { wait(n + 1); }, 50); else show('<h1>Something went wrong</h1><p>Reload the page to try again.</p>'); })(0);
       })();
     </script>
   </body>
