@@ -2224,6 +2224,7 @@
     const btn = event.target.closest("[data-act]");
     if (btn && actions[btn.dataset.act]) {
       if (btn.disabled) return;
+      if (/^add-/.test(btn.dataset.act) && !deck?.slides?.[cur]) return; // the deck is still opening
       if (btn.dataset.act !== "menu") $("#seMenu").hidden = true;
       if (!btn.closest("#sePop") || btn.closest(".se-shape-grid") || /^(front|back|forward|backward)$/.test(btn.dataset.act)) closePop();
       return actions[btn.dataset.act](btn);

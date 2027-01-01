@@ -91,6 +91,8 @@ const NotebookToolsSourceLimits = (() => {
   }
 
   async function resolveSourceCount({ notebookId, isNewNotebook = false, cachedSourceCount = null }) {
+    await NotebookToolsNotebookLM.loadNotebookLmSourceLimit?.();
+
     if (isNewNotebook) {
       return 0;
     }

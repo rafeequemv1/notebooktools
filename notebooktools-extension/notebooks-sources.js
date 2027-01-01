@@ -959,15 +959,16 @@ const NotebookToolsSourcesPanel = (() => {
     closeEditModal();
 
     await runAction("Saving source...", async () => {
-      await NotebookToolsNotebookLM.deleteNotebookLmSource(
-        activeNotebook.id,
-        source.id,
-        authOptions
-      );
+      // Add the new version first: if that fails, the original is still there
       await NotebookToolsNotebookLM.addTextToNotebookLm(
         activeNotebook.id,
         nextTitle,
         nextText,
+        authOptions
+      );
+      await NotebookToolsNotebookLM.deleteNotebookLmSource(
+        activeNotebook.id,
+        source.id,
         authOptions
       );
     });

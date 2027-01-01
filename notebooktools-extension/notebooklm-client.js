@@ -123,9 +123,15 @@ const SOURCE_TYPE_LABELS = {
   17: "EPUB"
 };
 
-const NOTEBOOK_SOURCE_LIMIT = 50;
+// Sources per notebook. Google's free plan allows 50 and paid plans more, so the
+// account's own number replaces this once it has been read (loadNotebookLmSourceLimit).
+const DEFAULT_NOTEBOOK_SOURCE_LIMIT = 50;
+const SOURCE_LIMIT_CACHE_TTL_MS = 10 * 60 * 1000;
+const sourceLimitCache = new Map();
+let notebookSourceLimit = DEFAULT_NOTEBOOK_SOURCE_LIMIT;
 
-const REFRESHABLE_SOURCE_TYPE_CODES = new Set([1, 2, 3, 5, 9, 14]);
+// Google Docs, Slides and Sheets. Google refuses to re-sync every other type.
+const REFRESHABLE_SOURCE_TYPE_CODES = new Set([1, 2, 14]);
 
 const NOTEBOOKLM_TOKEN_CACHE_TTL_MS = 2 * 60 * 1000;
 const notebookLmTokenCache = new Map();
@@ -799,6 +805,31 @@ async function getNotebookLmAccountLimits(tokens, options = {}) {
   return { notebookLimit, sourceLimit };
 }
 
+/** Reads how many sources a notebook may hold on this account. Keeps the last known number if Google doesn't say. */
+async function loadNotebookLmSourceLimit(options = {}) {
+  try {
+    const tokens = await getNotebookLmTokens(options);
+    const key = String(tokens.authUser ?? "");
+    const cached = sourceLimitCache.get(key);
+
+    if (cached && Date.now() - cached.at < SOURCE_LIMIT_CACHE_TTL_MS) {
+      notebookSourceLimit = cached.limit;
+      return notebookSourceLimit;
+    }
+
+    const { sourceLimit } = await getNotebookLmAccountLimits(tokens);
+    notebookSourceLimit = sourceLimit || DEFAULT_NOTEBOOK_SOURCE_LIMIT;
+
+    if (sourceLimit) {
+      sourceLimitCache.set(key, { limit: sourceLimit, at: Date.now() });
+    }
+  } catch (_error) {
+    // The import itself reports what's wrong; the limit is only a guide.
+  }
+
+  return notebookSourceLimit;
+}
+
 async function buildCreateNotebookFailureError(lastError, listOptions, tokens) {
   if (
     lastError?.message === "NotebookLM_CREATE_REJECTED" ||
@@ -862,6 +893,7 @@ function parseNotebookListResponse(response, rpcId = NOTEBOOKLM_RPC_IDS.listNote
 
 async function listNotebookLmNotebooks(options = {}) {
   const tokens = await getNotebookLmTokens(options);
+  const sourceLimitLoaded = loadNotebookLmSourceLimit(options); // lists show "12/50 sources"
   const listParamsVariants = [
     LIST_NOTEBOOKS_PARAMS_RECENT,
     LIST_NOTEBOOKS_PARAMS_EXTENDED,
@@ -902,6 +934,7 @@ async function listNotebookLmNotebooks(options = {}) {
     throw lastError;
   }
 
+  await sourceLimitLoaded;
   return notebooks;
 }
 
@@ -1044,6 +1077,7 @@ function mapSourceRecord(src) {
     url,
     createdAt,
     youtubeVideoId: youtubeVideoId || null,
+    ready: src[3]?.[1] === 2,
     failed: src[3]?.[1] === 3 // shown in red in the notebook: Google couldn't read it
   };
 }
@@ -1632,7 +1666,7 @@ async function startNotebookLmResumableUpload({
   });
 
   if (!response.ok) {
-    throw new Error(`Could not start PDF upload (${response.status}).`);
+    throw new Error(`Could not start the file upload (${response.status}).`);
   }
 
   const sessionUrl = response.headers.get("x-goog-upload-url");
@@ -1664,7 +1698,24 @@ async function uploadNotebookLmFileBytes(uploadUrl, bytes, tokens) {
   });
 
   if (!response.ok) {
-    throw new Error(`Could not upload PDF bytes (${response.status}).`);
+    throw new Error(`Could not upload the file (${response.status}).`);
+  }
+}
+
+/** Waits (up to 20 seconds) until Google has finished reading an uploaded file. */
+async function waitForUploadedSourceRead(notebookId, sourceId, options = {}) {
+  for (let attempt = 0; attempt < 14; attempt += 1) {
+    await sleepMs(1400);
+
+    try {
+      const source = (await listNotebookLmSources(notebookId, options)).find((item) => item.id === sourceId);
+
+      if (source?.ready || source?.failed) {
+        return;
+      }
+    } catch (_error) {
+      // Try again; the file itself is already uploaded.
+    }
   }
 }
 
@@ -1701,6 +1752,8 @@ async function addFileBytesToNotebookLm(notebookId, filename, fileBytes, options
   await uploadNotebookLmFileBytes(sessionUrl, bytes, tokens);
 
   if (displayTitle && displayTitle !== safeFilename.replace(/\.[^.]+$/, "")) {
+    // Google puts the file name back once it has read the file, so rename after that.
+    await waitForUploadedSourceRead(targetNotebookId, sourceId, options);
     await renameNotebookLmSource(targetNotebookId, sourceId, displayTitle, options);
   }
 
@@ -1746,6 +1799,18 @@ const ARTIFACT_TYPE_NAMES = {
   8: "Slide deck",
   9: "Data table"
 };
+
+// Type 4 covers three kinds of Studio file; the kind is in the file's settings.
+const INTERACTIVE_ARTIFACT_NAMES = {
+  1: "Flashcards",
+  2: "Quiz",
+  4: "Mind map"
+};
+
+function artifactTypeName(record) {
+  const typeCode = record[2];
+  return (typeCode === 4 && INTERACTIVE_ARTIFACT_NAMES[record[9]?.[1]?.[0]]) || ARTIFACT_TYPE_NAMES[typeCode] || "Artifact";
+}
 
 function tripleSourceIds(sourceIds) {
   return sourceIds.map((id) => [[id]]);
@@ -1951,7 +2016,8 @@ function extractArtifactDownloadUrl(record, typeCode) {
 }
 
 function mapArtifactStatus(record, statusCode) {
-  if (statusCode === 1) {
+  // 1 and 2 both mean Google is still making it (new files start at 2)
+  if (statusCode === 1 || statusCode === 2) {
     return "generating";
   }
 
@@ -1959,7 +2025,7 @@ function mapArtifactStatus(record, statusCode) {
     return "ready";
   }
 
-  if (statusCode === 2) {
+  if (statusCode === 4) {
     return "failed";
   }
 
@@ -1977,16 +2043,14 @@ function extractArtifactDuration(record, typeCode) {
     return null;
   }
 
-  const block = typeCode === 1 ? record[6] : typeCode === 3 ? record[8] : null;
+  // [seconds, nanoseconds]
+  const length = typeCode === 1 ? record[6]?.[6] : typeCode === 3 ? record[8]?.[5] : null;
 
-  if (!Array.isArray(block) || !Array.isArray(block[6])) {
+  if (!Array.isArray(length)) {
     return null;
   }
 
-  const seconds = Number(block[6][0]) || 0;
-  const nanos = Number(block[6][1]) || 0;
-
-  return seconds + nanos / 1e9;
+  return (Number(length[0]) || 0) + (Number(length[1]) || 0) / 1e9 || null;
 }
 
 function mapArtifactRecord(record) {
@@ -2001,7 +2065,7 @@ function mapArtifactRecord(record) {
     id: String(record[0] || ""),
     title: cleanText(record[1]) || "Untitled",
     typeCode,
-    type: ARTIFACT_TYPE_NAMES[typeCode] || "Artifact",
+    type: artifactTypeName(record),
     status: mapArtifactStatus(record, statusCode),
     mediaUrl: extractArtifactMediaUrl(record, typeCode),
     downloadUrl: extractArtifactDownloadUrl(record, typeCode),
@@ -2681,7 +2745,7 @@ async function waitForNotebookLmArtifactReady(notebookId, artifactId, options = 
     }
 
     if (artifact?.status === "failed") {
-      throw new Error("Mind map generation failed.");
+      throw new Error(`NotebookLM couldn't make this: ${artifact.type}. Try again from the notebook's Studio panel.`);
     }
 
     if (typeof options.onProgress === "function") {
@@ -2695,7 +2759,7 @@ async function waitForNotebookLmArtifactReady(notebookId, artifactId, options = 
     await sleepMs(intervalMs);
   }
 
-  throw new Error("Mind map is still generating. Open the notebook to check progress.");
+  throw new Error("Still generating in NotebookLM. Open the notebook to check progress.");
 }
 
 if (typeof window !== "undefined") {
@@ -2703,7 +2767,10 @@ if (typeof window !== "undefined") {
     getOrigin: () => notebookLmOrigin,
     currentPageAuthUser,
     isNotebookLmHost,
-    NOTEBOOK_SOURCE_LIMIT,
+    get NOTEBOOK_SOURCE_LIMIT() {
+      return notebookSourceLimit;
+    },
+    loadNotebookLmSourceLimit,
     REFRESHABLE_SOURCE_TYPE_CODES,
     addPdfBytesToNotebookLm,
     addFileBytesToNotebookLm,

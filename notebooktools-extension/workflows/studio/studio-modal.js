@@ -52,6 +52,15 @@
     return String(status);
   }
 
+  function duration(seconds) {
+    const total = Math.floor(Number(seconds) || 0);
+    if (!total) return "";
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = String(total % 60).padStart(2, "0");
+    return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
+  }
+
   function visible() {
     const q = state.query.trim().toLowerCase();
     return state.items.filter((a) => {
@@ -117,7 +126,7 @@
               ${typeIcon(a.type)}
               <span class="nts-text">
                 <span class="nts-title" title="${esc(a.title)}">${esc(a.title)}</span>
-                <span class="nts-meta">${[a.type, a.duration, status].filter(Boolean).map(esc).join(" · ")}</span>
+                <span class="nts-meta">${[a.type, duration(a.duration), status].filter(Boolean).map(esc).join(" · ")}</span>
               </span>
               ${(a.type === "Slide deck" || a.type === "Infographic") && (!a.status || a.status === "ready") ? `<button type="button" class="nts-link nts-edit" data-edit="${esc(a.id)}" data-stop title="${a.type === "Infographic" ? "Open in the NotebookTools infographic editor: editable text, movable cards and icons, export PNG" : "Open in the NotebookTools slide editor: editable text, export PowerPoint"}">Edit</button>` : ""}
               ${link ? `<a class="nts-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-stop>${a.downloadUrl ? "Download" : "Open"}</a>` : ""}
