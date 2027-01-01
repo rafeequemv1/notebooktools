@@ -205,6 +205,8 @@ Create a marking rubric for [assignment] for [class/grade] based on the requirem
 
 [Notebooks table](https://www.notebooktools.com/features/notebooks-hub)[Prompt library](https://www.notebooktools.com/features/prompts)
 
+NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
+
 The workflow
 
 ## From your material to a printed page
@@ -242,4 +244,4 @@ Free Chrome extension for Gemini Notebook. Free imports, Pro $49 lifetime.
 
 [Add to Chrome — free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj)
 
-[For students Turn your notes into exam-ready revision. →](https://www.notebooktools.com/students)[For researchers Do a week of reading in an afternoon. →](https://www.notebooktools.com/researchers)[For content creators Research once, publish everywhere. →](https://www.notebooktools.com/creators)
+[For students Turn your notes into exam-ready revision. →](https://www.notebooktools.com/students)[For researchers Do a week of reading in an afternoon. →](https://www.notebooktools.com/researchers)[For content creators Research once, publish everywhere. →](https://www.notebooktools.com/creators)[For lawyers Case files, contracts and research, with citations. →](https://www.notebooktools.com/lawyers)[For consultants From client research to the final deck. →](https://www.notebooktools.com/consultants)

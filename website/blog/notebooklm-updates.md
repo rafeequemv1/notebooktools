@@ -102,7 +102,7 @@ Everything below is available in NotebookLM now, though some features are limite
 - **Sources:** PDFs, Google Docs, Slides and Sheets, web URLs, YouTube videos, audio files, EPUB ebooks, pasted text, Play Books ebooks you own and (US and India) open textbooks.
 - **Chat with citations** that link to the passages used, with saved chat history and an option to turn off web search.
 - **Audio Overviews** (Deep Dive, Brief and the Immersive beta) and **Video Overviews** (Explainer, Short and Cinematic). See our [Video Overview guide](https://www.notebooktools.com/blog/notebooklm-video-overview).
-- **Slide decks** you can revise slide by slide and export as PDF or PPTX. See the [slide deck guide](https://www.notebooktools.com/blog/notebooklm-slide-deck-guide), our [slide styles gallery](https://www.notebooktools.com/notebooklm-slide-styles), and edit a finished deck with the [free slide editor](https://www.notebooktools.com/tools/edit-notebooklm-slides).
+- **Slide decks** you can revise slide by slide and export as PDF or PPTX. See the [slide deck guide](https://www.notebooktools.com/blog/notebooklm-slide-deck-guide), our [slide styles gallery](https://www.notebooktools.com/notebooklm-slide-styles), edit a finished deck with the [free slide editor](https://www.notebooktools.com/tools/edit-notebooklm-slides), or convert it with the free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint).
 - **Mind maps** of the topics in a notebook (web only). See our [mind map guide](https://www.notebooktools.com/blog/notebooklm-mind-map).
 - **Reports, study guides, infographics, comics and interactive sites.**
 - **Flashcards and quizzes** with saved progress.

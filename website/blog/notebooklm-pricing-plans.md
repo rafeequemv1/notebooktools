@@ -1,9 +1,9 @@
-# NotebookLM Pricing 2026: Free vs Google AI Plus, Pro, Ultra
+# NotebookLM Pricing 2027: Free, Plus, Pro and Ultra Compared
 
 > NotebookLM (Gemini Notebook) costs $0: 100 notebooks, 50 sources each. Google AI Plus gives 100 sources, Pro ($19.99/mo) 300, Ultra 500+. Compare every plan.
 > Source: https://www.notebooktools.com/blog/notebooklm-pricing-plans
 
-![NotebookLM pricing plans explained (2026)](https://www.notebooktools.com/assets/blog/notebooklm-pricing-plans.webp)
+![NotebookLM pricing plans explained (2027)](https://www.notebooktools.com/assets/blog/notebooklm-pricing-plans.webp)
 
 Short answer
 

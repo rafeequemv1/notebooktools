@@ -1,13 +1,13 @@
-# Best NotebookLM Chrome Extensions in 2026, Compared
+# Best NotebookLM Extensions and Add-ons (2027), Compared
 
-> The best NotebookLM Chrome extensions add one-click import, YouTube playlists and bulk links. We compare the main options, ours included, and what to check.
+> 8 NotebookLM (Gemini Notebook) browser add-ons compared for 2027: import, folders, export, mind maps and slides, with store ratings, users and free limits.
 > Source: https://www.notebooktools.com/blog/notebooklm-chrome-extensions
 
-![Best NotebookLM Chrome extensions in 2026, compared](https://www.notebooktools.com/assets/blog/notebooklm-chrome-extensions.webp)
+![Best NotebookLM extensions and add-ons in 2027, compared](https://www.notebooktools.com/assets/blog/notebooklm-chrome-extensions.webp)
 
 Short answer
 
-**NotebookLM has no official Chrome extension, so every NotebookLM extension or plugin is a third-party tool.** The useful ones add a one-click import button to web pages and YouTube, and import whole playlists, open tabs or lists of links in one run, which NotebookLM cannot do on its own. Good options include **NotebookTools** (ours) and **NotebookLM Web Importer**. Pick one that supports the sources you use and asks only for the permissions it needs.
+**NotebookLM has no official Chrome extension, so every NotebookLM extension or plugin is a third-party tool.** The useful ones add a one-click import button to web pages and YouTube, and import whole playlists, open tabs or lists of links in one run, which NotebookLM cannot do on its own. For plain importing, try NotebookLM Web Importer; for many notebooks, NotebookLM Tools; for exports, NotebookLM Ultra Exporter; for editing slide decks and YouTube imports, NotebookTools (ours).
 
 post-cta
 
@@ -38,45 +38,90 @@ Start here: you may not need an extension at all.
 
 If you add a few PDFs a week, built-in import is enough. If you research from the web, collect YouTube lectures, or move dozens of links at a time, an extension saves real time. Our guide to [the best ways to import content into NotebookLM](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm) covers every method in detail.
 
-## The best NotebookLM Chrome extensions
+## The 8 best NotebookLM add-ons for 2027
+
+Each add-on below does a different job best, so pick by what you need rather than by rank. Facts come from the public Chrome Web Store listings, read on January 1, 2027. We make NotebookTools, and it has no store reviews yet, so weigh that too.
 
 ### 1. NotebookTools
 
-*We make NotebookTools.*
+We make this one. It adds an Edit deck button to NotebookLM slide decks and turns them into editable PowerPoint, imports YouTube videos, playlists, channels, web pages, AI chats and open tabs, and lists your notebooks in a table with folders and tags. It also exports chats and flashcards.
 
-NotebookTools is a free Chrome extension for importing into NotebookLM and managing notebooks. It adds a NotebookLM button to YouTube watch, playlist and channel pages; imports web pages, X posts and right-clicked highlights; and has a [bulk import queue](https://www.notebooktools.com/features/bulk-import) for open tabs, pasted links and playlists that tracks the notebook's source limit. All imports are free.
-
-It has more tools on top of import: a dashboard of all your notebooks, a source manager with duplicate scan and Drive refresh, Studio files, blog and carousel makers, snapshots, a prompt library you open by typing / in the chat, and chat export to PDF or Word. You can use all of them free, some with limits that a one-time Pro upgrade ($49, lifetime) removes. The full list is on our [features page](https://www.notebooktools.com/features).
-
-- **Best for:** students and researchers who import from YouTube and the web every day, and people who want notebook management too.
-- **Limits:** Built for Chrome. It works through your signed-in NotebookLM session, so you must be signed in to NotebookLM in the same browser profile.
+- **Best for:** Editing slide decks and importing YouTube
+- **Price:** Every import, the slide editor and flashcard export are free. Folders, chat export and saved prompts have free daily limits; Pro is $49 once.
+- [Store listing](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj)
 
 ### 2. NotebookLM Web Importer
 
-NotebookLM Web Importer is an independent extension by the developer wong2, available for Chrome and as a Firefox add-on. Its store listing describes saving web pages, YouTube videos, links, browser tabs and RSS feeds to NotebookLM, choosing the target notebook from the extension icon, and a bulk link import option. Its listing also states that it is not affiliated with Google.
+The most installed add-on on this list. Its listing covers one-click web page import, YouTube videos and playlists, lists of links, open tabs and RSS feeds, plus Audio Overview management with a podcast feed.
 
-- **Best for:** people who want a simple importer, and Firefox users.
-- **Check first:** several unrelated extensions use the same or similar names in the Chrome Web Store. Confirm the developer before you install.
+- **Best for:** Simple importing
+- **Price:** Not stated on the store listing.
+- [Store listing](https://chromewebstore.google.com/detail/notebooklm-web-importer/ijdefdijdmghafocfmmdojfghnpelnfn)
 
-### 3. YouTube-only importers
+### 3. NotebookLM Tools
 
-Several small extensions focus on one job: sending a YouTube video or playlist to NotebookLM. Many are named some version of “YouTube to NotebookLM” and come from different developers, with different features and quotas. They suit people who only ever import from YouTube. Because the names overlap, read the listing carefully: check whether it handles playlists and channels, whether it has a free quota, and what permissions it requests. Our [YouTube to NotebookLM guide](https://www.notebooktools.com/blog/youtube-to-notebooklm) explains what any of them can and cannot import.
+Collections, folders, tags, a duplicate finder, compare and merge sources, bulk sync, and bulk import of links, playlists, RSS and tabs. It can also create Studio items and export sources and chats.
+
+- **Best for:** Managing many notebooks
+- **Price:** Free, with some advanced features in Pro. Price not stated on the listing.
+- [Store listing](https://chromewebstore.google.com/detail/notebooklm-tools/hiibkpjljigehlnnecbgehkhfibmahjn)
+
+### 4. NotebookLM Ultra Exporter
+
+Exports notes, chats, quizzes, mind maps and data tables to PDF, Word, Markdown, PowerPoint or Anki, and backs up whole notebooks, including to Obsidian.
+
+- **Best for:** Exporting everything
+- **Price:** Basic text exports are unlimited; 10 document or media exports a day and one full-notebook ZIP a month. Pro is yearly or one-time; price not stated.
+- [Store listing](https://chromewebstore.google.com/detail/afchokljnhhggkhedfbmkcmdagjmjchj)
+
+### 5. Bookshelf
+
+Folders and subfolders with drag and drop, search, sorting, sync through your Chrome account and a JSON backup. It does one job and keeps it simple.
+
+- **Best for:** Just folders
+- **Price:** No price stated on the listing.
+- [Store listing](https://chromewebstore.google.com/detail/bookshelf-folder-manager/ibjbgddbhlcookmdhehgljaneccjidik)
+
+### 6. NotebookLM MindMap Exporter
+
+Made by Xmind. Copy All opens every branch and copies the mind map as Markdown, and Edit in Xmind opens it in an online editor.
+
+- **Best for:** Mind maps
+- **Price:** Not stated on the listing.
+- [Store listing](https://chromewebstore.google.com/detail/notebooklm-mindmap-export/jeaclciaoglkeohcfeobijdojpclkmkb)
+
+### 7. Superpower for NotebookLM
+
+Shows a usage counter for the 5-hour and weekly limits, and adds a prompt library, prompt chains, folders, source search and export. New, with few reviews so far.
+
+- **Best for:** Prompts and usage limits
+- **Price:** Free with in-app purchases; price not stated.
+- [Store listing](https://chromewebstore.google.com/detail/superpower-for-notebooklm/pghbifgajgeohldkdnlpedhcicccokla)
+
+### 8. Stacks
+
+Nested colored folders, tags and a search by meaning that runs on your computer with Chrome's built-in AI. Small and new.
+
+- **Best for:** AI search across notebooks
+- **Price:** Unlimited folders free, with a monthly allowance of AI features. Pro is $3 a month or one lifetime payment.
+- [Store listing](https://chromewebstore.google.com/detail/stacks-for-notebooklm-fol/ghkkbnkgjncnjlhlohhhkonbhhnkclim)
 
 ## Comparison table
 
-| Feature | NotebookTools | NotebookLM Web Importer | YouTube-only importers | No extension |
-|---|---|---|---|---|
-| One-click web page import | Yes | Yes (per listing) | No | Paste link |
-| YouTube video button | Yes | Yes (per listing) | Yes | Paste link |
-| Playlist import | Yes, free | Premium | Varies | No |
-| Channel import | Yes, free | Check listing | Varies | No |
-| Open tabs / pasted link list | Yes | Yes (per listing) | No | No |
-| RSS feeds | No | Yes (per listing) | No | No |
-| Highlights and X posts | Yes | Check listing | No | Paste text |
-| Notebook dashboard, duplicate scan, prompt library, chat export | Free with limits; Pro ($49 once) removes them | Not listed | No | No |
-| Browsers | Chrome | Chrome, Firefox | Mostly Chrome | Any |
+| Add-on | Best for | Users | Store rating |
+|---|---|---|---|
+| NotebookTools | Editing slide decks and importing YouTube | 444 | No ratings yet |
+| NotebookLM Web Importer | Simple importing | 200,000 | 4.4 (259) |
+| NotebookLM Tools | Managing many notebooks | 90,000 | 4.6 (119) |
+| NotebookLM Ultra Exporter | Exporting everything | 60,000 | 4.1 (67) |
+| Bookshelf | Just folders | 30,000 | 4.3 (49) |
+| NotebookLM MindMap Exporter | Mind maps | 10,000 | 3.4 (14) |
+| Superpower for NotebookLM | Prompts and usage limits | 1,000 | 5.0 (3) |
+| Stacks | AI search across notebooks | 393 | 5.0 (5) |
 
-“Per listing” means we took the feature from the extension's public store description and did not test it ourselves. Extensions change often; check the current listing before you decide.
+Users and ratings are as shown in the Chrome Web Store on January 1, 2027. We did not test the other add-ons side by side, and listings change, so check the current page before you install.
+
+Only need to change the words on a slide deck? You don't have to install anything: open the file in the free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint). For more detail on three of these tools, see [NotebookTools vs Web Importer](https://www.notebooktools.com/compare/notebooktools-vs-notebooklm-web-importer), [vs ExtendLM](https://www.notebooktools.com/compare/notebooktools-vs-extendlm) and [vs Kortex](https://www.notebooktools.com/compare/notebooktools-vs-kortex).
 
 ## What to look for in a NotebookLM extension
 
@@ -111,7 +156,7 @@ No. Google has not released an official NotebookLM extension. All NotebookLM ext
 
 ### What is the best NotebookLM Chrome extension?
 
-It depends on what you import. For YouTube playlists, channels, web pages and open tabs with notebook management, NotebookTools (which we make) covers the most. NotebookLM Web Importer is a simpler option that also runs on Firefox.
+It depends on what you import. For YouTube playlists, channels, web pages and open tabs with notebook management, try NotebookTools (which we make) or NotebookLM Tools. NotebookLM Web Importer is a simpler option that also runs on Firefox.
 
 ### Is there a NotebookLM plugin for Firefox?
 

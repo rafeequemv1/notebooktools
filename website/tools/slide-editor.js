@@ -264,6 +264,50 @@
     a.addEventListener("click", () => track("Editor install prompt", { action: "sidebar" }));
     after.after(a);
   })();
+  // After the first download of a visit: Pro, for people who make decks under their own brand.
+  // Later downloads get the extension prompt below. Pro users only ever see that one.
+  const BUY_URL = "https://checkout.dodopayments.com/buy/pdt_0NqwhiU4r4xHT1O5izA99?quantity=1&metadata_app=notebooktools&singlePage=true&redirect_url=https%3A%2F%2Fwww.notebooktools.com%2F%3Fcheckout%3Dsuccess%23pricing";
+  async function afterDownload(kind) {
+    if (!onWeb || document.querySelector(".se-install")) return;
+    let pro = false, seen = false;
+    try { pro = (await window.NTAuth?.getProfile())?.plan === "pro"; } catch (_e) { /* signed out */ }
+    try { seen = localStorage.getItem("ntEditorProHidden") === "1" || sessionStorage.getItem("ntEditorProShown") === "1"; } catch (_e) { /* storage blocked */ }
+    if (pro || seen || IG) return installPrompt(kind);
+    try { sessionStorage.setItem("ntEditorProShown", "1"); } catch (_e) { /* ignore */ }
+    const browser = document.documentElement.getAttribute("data-browser") || "chrome";
+    const addon = browser !== "mobile" && browser !== "other";
+    const card = document.createElement("aside");
+    card.className = "se-install se-pro";
+    card.setAttribute("role", "status");
+    card.innerHTML = `
+      <div class="se-install-text">
+        <p class="se-install-kicker">${kind === "pptx" ? "Your PowerPoint is downloading." : "Your download has started."}</p>
+        <p class="se-install-title">Want your logo and colors on every deck?</p>
+        <ul class="se-install-points">
+          <li>Save your logo, colors and fonts as a brand kit</li>
+          <li>Apply it to any deck in one click</li>
+          <li>Pay once, no subscription. Full refund within 14 days</li>
+        </ul>
+        ${addon ? "" : '<p class="se-pro-note">The other Pro tools need Chrome, Edge or Brave on a computer.</p>'}
+        <div class="se-install-actions">
+          <a class="se-btn is-primary" href="${BUY_URL}" data-pro="buy">Get Pro for $49</a>
+          <button type="button" class="se-btn" data-pro="try">Try it on this deck</button>
+          <button type="button" class="se-install-never" data-pro="later">Not now</button>
+        </div>
+        ${addon ? `<a class="se-pro-addon" href="${STORE_URL}" target="_blank" rel="noopener noreferrer" data-pro="addon">Or get the free Chrome add-on</a>` : ""}
+      </div>`;
+    card.addEventListener("click", (event) => {
+      const act = event.target.closest("[data-pro]")?.dataset.pro;
+      if (!act) return;
+      track("Editor Pro offer", { label: act, action: act, format: kind });
+      if (act === "buy") return; // auth.js opens the checkout
+      if (act === "later") { try { localStorage.setItem("ntEditorProHidden", "1"); } catch (_e) { /* ignore */ } }
+      card.remove();
+      if (act === "try") setTimeout(() => reopenRestyle(false), 0); // after this click, which would close it
+    });
+    (document.querySelector(".se-app") || document.body).append(card);
+    track("Editor Pro offer", { label: "shown", action: "shown", format: kind });
+  }
   // After a download on the website: the extension puts this editor inside NotebookLM
   function installPrompt(kind) {
     if (!onWeb || document.querySelector(".se-install")) return;
@@ -287,7 +331,7 @@
           <span class="se-install-edit">${ico("text", 14)} Edit deck</span>
         </div>
         <ul class="se-install-points">
-          <li>An <b>Edit deck</b> button on every NotebookLM slide deck</li>
+          <li>An Edit deck button on every NotebookLM slide deck</li>
           <li>Opens here already read, with your edits saved</li>
           <li>Free · no account needed</li>
         </ul>
@@ -493,11 +537,25 @@
     return true;
   }
 
-  // Read the text of these slides, one after another
+  // Run read(slide) for every slide: two at a time where the computer has the cores,
+  // and the slide being looked at before the others.
+  function readInLanes(list, read) {
+    const left = list.slice();
+    const lane = async () => {
+      while (left.length) {
+        const on = left.indexOf(deck.slides[cur]);
+        const [s] = left.splice(Math.max(0, on), 1);
+        if (deck.slides.includes(s)) await read(s, left.length);
+      }
+    };
+    queue = queue.then(() => Promise.all(Array.from({ length: P.LANES || 1 }, lane)));
+    return queue;
+  }
+
+  // Read the text of these slides
   function readSlides(list, objectsOn) {
-    list.forEach((s) => {
-      queue = queue.then(async () => {
-        if (!deck.slides.includes(s)) return;
+    let open = list.length;
+    readInLanes(list, async (s) => {
         const i = deck.slides.indexOf(s);
         showProgress(`Reading text: slide ${i + 1} of ${deck.slides.length}`);
         s.status = "working";
@@ -511,9 +569,9 @@
         renderThumb(deck.slides.indexOf(s));
         markScanning();
         if (deck.slides[cur] === s) { renderStage(); if (!selected) renderPanels(); }
-        if (s === list[list.length - 1]) showProgress("");
+        open -= 1;
+        if (!open) showProgress("");
         scheduleSave(400);
-      });
     });
   }
 
@@ -521,7 +579,7 @@
   buildGhost();
   P.dropZone($("#seDrop"), IG
     ? { label: "Drop a NotebookLM infographic (PNG, JPG or PDF)", hint: "or", multiple: false, accept: ".pdf,application/pdf,image/png,image/jpeg,image/webp", sample: "infographic" }
-    : { label: "Drop slide PDF, PowerPoint or images", hint: "or", multiple: true, accept: ".pdf,application/pdf,.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/png,image/jpeg,image/webp", sample: "deck" }, openFiles);
+    : { label: "Drop slide PDF, PowerPoint or images", hint: "or", multiple: true, accept: ".pdf,application/pdf,.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation,.zip,application/zip,image/*", sample: "deck" }, openFiles);
 
   /* ---------- Import progress: frames fill in slide by slide ---------- */
   const loader = {
@@ -586,6 +644,74 @@
     if (/\.(docx?|txt|md|html?)$/i.test(name)) return { text: `“${name}” is a document, not a slide deck. Open a NotebookLM slide deck PDF, or slide images (PNG, JPG, WebP). ${NLM_HOWTO}` };
     return { text: `That file type isn't supported. Open a NotebookLM slide deck PDF, or slide images (PNG, JPG, WebP). ${NLM_HOWTO}` };
   }
+  // What a file really is, from its first bytes: downloads can lose their extension
+  // ("deck", "deck.pdf.download"), and slide images often arrive as a ZIP.
+  async function sniff(file) {
+    const head = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
+    const text = String.fromCharCode(...head);
+    if (text.includes("%PDF-")) return "pdf";
+    if (text.startsWith("PK\u0003\u0004")) return "zip";
+    if (text.startsWith("\u0089PNG")) return "png";
+    if (text.startsWith("\u00ff\u00d8\u00ff")) return "jpeg";
+    if (text.startsWith("GIF8")) return "gif";
+    if (text.startsWith("RIFF") && text.slice(8, 12) === "WEBP") return "webp";
+    if (text.startsWith("\u00d0\u00cf\u0011\u00e0")) return "ole"; // old Office file, or one locked with a password
+    if (/^\s*<(!doctype html|html|head)/i.test(text)) return "webpage";
+    return head.length ? "" : "nothing";
+  }
+  const byName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
+  async function realFiles(files) {
+    const out = [];
+    for (const f of files) {
+      const kind = await sniff(f).catch(() => "");
+      const as = (type, ext) => out.push(new RegExp(`\\.${ext}$`, "i").test(f.name) && f.type ? f : new File([f], `${P.baseName(f.name.replace(/\.(download|crdownload|part)$/i, ""))}.${ext.replace("jpe?g", "jpg")}`, { type }));
+      if (kind === "webpage" || kind === "nothing" || (kind === "ole" && !/\.(ppt|docx?)$/i.test(f.name))) throw Object.assign(new Error(kind), { kind });
+      if (kind === "pdf") as("application/pdf", "pdf");
+      else if (/^(png|gif|webp)$/.test(kind)) as(`image/${kind}`, kind);
+      else if (kind === "jpeg") as("image/jpeg", "jpe?g");
+      else if (kind === "zip" && !/\.docx$/i.test(f.name) && f.size <= 300 * 1024 * 1024) {
+        const zip = await S.openZip(await P.bytesOf(f)).catch(() => null);
+        const names = zip ? Object.keys(zip.files).filter((n) => !zip.files[n].dir && !/(^|\/)(\.|__MACOSX)/.test(n)) : [];
+        if (!zip || names.includes("ppt/presentation.xml")) { as("application/vnd.openxmlformats-officedocument.presentationml.presentation", "pptx"); continue; }
+        const inside = [];
+        for (const n of names) {
+          const ext = (n.match(/\.(pdf|pptx|png|jpe?g|webp|gif)$/i) || [])[1]?.toLowerCase();
+          if (!ext || inside.length >= 150) continue;
+          const type = ext === "pdf" ? "application/pdf" : ext === "pptx" ? "application/vnd.openxmlformats-officedocument.presentationml.presentation" : `image/${ext === "jpg" ? "jpeg" : ext}`;
+          inside.push(new File([await zip.files[n].async("arraybuffer")], n.split("/").pop(), { type }));
+        }
+        out.push(...(inside.length ? inside.sort(byName) : [f]));
+      } else out.push(f);
+    }
+    return out;
+  }
+  // Ask for a PDF's password. Resolves to null when the person gives up.
+  function askPassword(name, wrong) {
+    return new Promise((resolve) => {
+      const d = document.createElement("dialog");
+      d.className = "se-ask";
+      d.innerHTML = `<form method="dialog"><h2>This PDF has a password</h2><p></p><label for="sePdfPassword">Password</label><input type="password" id="sePdfPassword" autocomplete="off" required><p class="se-ask-wrong"${wrong ? "" : " hidden"}>That password didn't work. Try again.</p><div><button type="button" class="se-btn" data-no>Cancel</button><button type="submit" class="se-btn is-primary">Open</button></div></form>`;
+      d.querySelector("p").textContent = name;
+      let value = null;
+      d.querySelector("form").addEventListener("submit", () => { value = d.querySelector("input").value; });
+      d.querySelector("[data-no]").addEventListener("click", () => d.close());
+      d.addEventListener("close", () => { d.remove(); resolve(value); });
+      document.body.append(d);
+      d.showModal();
+    });
+  }
+  async function openPdf(file) {
+    const bytes = await P.bytesOf(file);
+    let password, wrong = false;
+    for (;;) {
+      try { return await S.loadPdf(bytes, password); } catch (error) {
+        const kind = pdfErrorKind(error);
+        if (kind === "password") password = await askPassword(file.name, wrong);
+        if (kind !== "password" || password === null) throw Object.assign(error, { kind });
+        wrong = true;
+      }
+    }
+  }
   function pdfErrorKind(error) {
     const n = `${error?.name || ""} ${error?.message || ""}`;
     if (/password/i.test(n)) return "password";
@@ -595,13 +721,16 @@
   }
   function openErrorReason(error) {
     switch (error?.kind) {
-      case "password": return { text: "This PDF is password-protected. Open it, print or save it as a new PDF without a password, then try again." };
+      case "password": return { text: "This PDF needs its password to open. Open it again and type the password, or save a copy without one." };
       case "invalid-pdf": return { text: `This file isn't a readable PDF: it may be damaged or didn't finish downloading. Download it again, then try again. ${NLM_HOWTO}` };
       case "too-large": return { text: "This deck is too large for the browser to open in one go. Split it into smaller parts, then open each part.", link: [SPLIT_URL, "Split the PDF free"] };
       case "too-many-pages": return { text: `This PDF has ${error.pages} pages. The editor opens decks of up to 150 slides; split it into parts, then open each part.`, link: [SPLIT_URL, "Split the PDF free"] };
       case "bad-image": return { text: `“${error.file}” couldn't be read as an image. Save it as PNG or JPG, then try again.` };
-      case "pptx-editable": return { text: "This PowerPoint already has real text or shapes, so you can edit it in PowerPoint or Google Slides. To edit it here instead, save it as a PDF and open that." };
+      case "pptx-editable": return { text: "This PowerPoint already has real text, tables or charts, so you can edit it in PowerPoint or Google Slides. To edit it here instead, save it as a PDF and open that." };
       case "invalid-pptx": return { text: `This PowerPoint file couldn't be read: it may be damaged, password-protected or not fully downloaded. Download it again, or download the deck as a PDF and open that.` };
+      case "webpage": return { text: `This file is a saved web page, not the deck. ${NLM_HOWTO}` };
+      case "nothing": return { text: `This file is empty: the download didn't finish. ${NLM_HOWTO}` };
+      case "ole": return { text: "This PowerPoint is locked with a password. Open it in PowerPoint, remove the password (File → Info → Protect Presentation), save it, then open it here." };
       case "empty": return { text: "No slides were found in that file." };
       default: return { text: `That file couldn't be opened${error?.message ? ` (${error.message})` : ""}. Try downloading the deck again, or open slide images instead.` };
     }
@@ -624,10 +753,11 @@
     status("");
     startError(reason);
     const f = files && files[0];
-    track("Slide deck open failed", { kind, type: f ? ((f.name.includes(".") ? f.name.split(".").pop() : f.type) || "").toLowerCase().slice(0, 20) : "", mb: f ? Math.round(f.size / 1048576) : 0, error: String(error?.message || "").slice(0, 80) });
+    track("Slide deck open failed", { label: kind, kind, type: f ? ((f.name.includes(".") ? f.name.split(".").pop() : f.type) || "").toLowerCase().slice(0, 20) : "", mb: f ? Math.round(f.size / 1048576) : 0, error: String(error?.message || "").slice(0, 80) });
   }
 
-  async function openFiles(files, options = {}) {
+  async function openFiles(dropped, options = {}) {
+    let files = dropped;
     const ocr = $("#seOcr").checked;
     const objectsOn = $("#seObjects").checked;
     deck.slides = [];
@@ -639,23 +769,30 @@
     $("#seEditor").hidden = false;
     status("Opening…");
     startError("");
+    if (!loader.isOpen()) loader.show("Opening your deck");
+    if (ocr) P.warmOcr?.();
+    try { files = await realFiles(dropped); } catch (error) { loader.hide(); return openFailed(openErrorReason(error), error?.kind || "unknown", dropped, error); }
+    let unopened = 0; // pages that couldn't be drawn
     const isPptx = (f) => /presentationml\.presentation/i.test(f.type) || /\.pptx$/i.test(f.name);
     const pdfs = files.filter((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name));
     const decks = files.filter(isPptx);
     const images = files.filter((f) => /^image\/(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.type) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name));
-    if (!pdfs.length && !decks.length && !images.length) return openFailed(unsupportedReason(files), "unsupported", files);
-    if (!loader.isOpen()) loader.show("Opening your deck");
+    if (!pdfs.length && !decks.length && !images.length) { loader.hide(); return openFailed(unsupportedReason(files), "unsupported", files); }
     try {
       newDeck(options.title || P.baseName((pdfs[0] || decks[0] || images[0] || { name: "slides" }).name), options.source);
       for (const f of pdfs) {
         if (f.size > 300 * 1024 * 1024) throw Object.assign(new Error("big"), { kind: "too-large" });
-        let opened;
-        try { opened = await S.loadPdf(await P.bytesOf(f)); } catch (error) { throw Object.assign(error, { kind: pdfErrorKind(error) }); }
-        const { pdf, pageCount } = opened;
+        const { pdf, pageCount } = await openPdf(f);
         if (pageCount > 150) throw Object.assign(new Error("pages"), { kind: "too-many-pages", pages: pageCount });
         for (let i = 1; i <= pageCount; i += 1) {
           status(`Opening slide ${i} of ${pageCount}…`);
-          const page = await S.renderOriginal(pdf, i);
+          let page;
+          // One damaged page shouldn't cost the whole deck
+          try { page = await S.renderOriginal(pdf, i); } catch (error) {
+            unopened += 1;
+            if (i === pageCount && !deck.slides.length) throw Object.assign(error, { kind: pdfErrorKind(error) });
+            continue;
+          }
           deck.slides.push(S.newSlide(page));
           loader.frame(i - 1, pageCount, page);
           if (deck.slides.length === 1) renderAll();
@@ -667,9 +804,10 @@
         if (pptx.pageCount > 150) throw Object.assign(new Error("pages"), { kind: "too-many-pages", pages: pptx.pageCount });
         for (let i = 0; i < pptx.pageCount; i += 1) {
           status(`Opening slide ${i + 1} of ${pptx.pageCount}…`);
-          const { canvas, notes } = await pptx.render(i);
+          const { canvas, notes, elements } = await pptx.render(i);
           const slide = S.newSlide(canvas);
           slide.notes = notes;
+          slide.elements = elements;
           deck.slides.push(slide);
           loader.frame(i, pptx.pageCount, canvas);
           if (deck.slides.length === 1) renderAll();
@@ -697,41 +835,42 @@
     scheduleSave(200);
     status(ocr ? "Reading the text on each slide. A slide is ready to edit as soon as its spinner goes; the rest follow in order." : "Opened. Text stays part of the slide image.");
     const reading = ocr ? startReading(deck.slides.length) : null;
-    deck.slides.forEach((s, i) => {
-      queue = queue.then(async () => {
-        if (!deck.slides.includes(s)) return;
-        if (!ocr) {
-          S.skipAnalysis(s);
-        } else {
-          reading?.update(i, 0);
-          s.status = "working";
-          markScanning();
-          try {
-            await S.analyze(s, (p) => reading?.update(i, p), readOpts(objectsOn));
-          } catch (_error) {
-            S.skipAnalysis(s);
-            s.status = "error";
-          }
-        }
-        renderThumb(deck.slides.indexOf(s));
+    const all = deck.slides.slice();
+    let open = all.length;
+    readInLanes(all, async (s) => {
+      if (!ocr) {
+        S.skipAnalysis(s);
+      } else {
+        reading?.update(s, 0);
+        s.status = "working";
         markScanning();
-        scheduleSave(400);
-        if (deck.slides[cur] === s) {
-          renderStage();
-          if (!selected) renderPanels();
+        try {
+          await S.analyze(s, (p) => reading?.update(s, p), readOpts(objectsOn));
+        } catch (_error) {
+          S.skipAnalysis(s);
+          s.status = "error";
         }
-        if (i === deck.slides.length - 1) {
-          showProgress("");
-          reading?.finish();
-          const failed = deck.slides.filter((x) => x.status === "error").length;
-          if (ocr) track("Slide deck read", { slides: deck.slides.length, failed, seconds: Math.round((Date.now() - readStart) / 1000) });
-          const textCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.type === "text").length, 0);
-          const objCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected && e.type === "image").length, 0);
-          const shapeCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected && e.type !== "image").length, 0);
-          const found = [`${textCount} text boxes`, objCount && `${objCount} picture${objCount === 1 ? "" : "s"}`, shapeCount && `${shapeCount} shape${shapeCount === 1 ? "" : "s"}`].filter(Boolean);
-          status(ocr ? `Ready. ${found.length > 1 ? `${found.slice(0, -1).join(", ")} and ${found[found.length - 1]}` : found[0]} found${failed ? `; ${failed} slide${failed === 1 ? "" : "s"} couldn't be read` : ""}. Double-click any text to edit it; drag pictures to move them.` : "Ready.", "ok");
-        }
-      });
+        reading?.update(s, 1);
+      }
+      open -= 1;
+      renderThumb(deck.slides.indexOf(s));
+      markScanning();
+      scheduleSave(400);
+      if (deck.slides[cur] === s) {
+        renderStage();
+        if (!selected) renderPanels();
+      }
+      if (open) return;
+      showProgress("");
+      reading?.finish();
+      const failed = deck.slides.filter((x) => x.status === "error").length;
+      if (ocr) track("Slide deck read", { slides: deck.slides.length, failed, seconds: Math.round((Date.now() - readStart) / 1000) });
+      const textCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.type === "text").length, 0);
+      const objCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected && e.type === "image").length, 0);
+      const shapeCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected && e.type !== "image").length, 0);
+      const found = [`${textCount} text boxes`, objCount && `${objCount} picture${objCount === 1 ? "" : "s"}`, shapeCount && `${shapeCount} shape${shapeCount === 1 ? "" : "s"}`].filter(Boolean);
+      const missing = unopened ? ` ${unopened} damaged page${unopened === 1 ? " was" : "s were"} left out.` : "";
+      status(ocr ? `Ready. ${found.length > 1 ? `${found.slice(0, -1).join(", ")} and ${found[found.length - 1]}` : found[0]} found${failed ? `; ${failed} slide${failed === 1 ? "" : "s"} couldn't be read` : ""}. Double-click any text to edit it; drag pictures to move them.${missing}` : `Ready.${missing}`, "ok");
     });
   }
 
@@ -773,18 +912,22 @@
     activeReading?.finish(true);
     const bar = $("#seReadBar");
     const started = Date.now();
-    let done = 0, last = 0, left = false, finished = false;
+    const parts = new Map(); // slide → how much of it is read, 0 to 1
+    let last = 0, finished = false;
+    const ready = () => [...parts.values()].filter((p) => p >= 1).length;
+    // Leaving the page, not just looking at another tab while it works
     const onHide = () => {
-      if (document.visibilityState !== "hidden" || left || finished) return;
-      left = true;
-      track("Slide deck read abandoned", { slides: total, ready: done, percent: Math.round(last * 100), seconds: Math.round((Date.now() - started) / 1000) });
+      if (finished) return;
+      track("Slide deck read abandoned", { label: `${Math.round(last * 4) * 25}% read`, slides: total, ready: ready(), percent: Math.round(last * 100), seconds: Math.round((Date.now() - started) / 1000) });
     };
-    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onHide);
+    const pageTitle = document.title;
+    const back = () => { if (document.visibilityState === "visible") { document.title = pageTitle; document.removeEventListener("visibilitychange", back); } };
     bar.hidden = false;
     const r = {
-      update(i, p) {
-        done = i;
-        const overall = Math.min(1, (i + Math.max(0, Math.min(1, p))) / total);
+      update(slideRead, p) {
+        if (slideRead) parts.set(slideRead, Math.max(parts.get(slideRead) || 0, Math.min(1, p)));
+        const overall = Math.min(1, [...parts.values()].reduce((a, b) => a + b, 0) / total);
         last = overall;
         bar.firstElementChild.style.width = `${Math.max(2, overall * 100)}%`;
         bar.setAttribute("aria-valuenow", String(Math.round(overall * 100)));
@@ -794,12 +937,17 @@
           const rem = Math.round((secs / overall) * (1 - overall));
           eta = rem < 5 ? " · almost done" : rem < 60 ? ` · about ${Math.ceil(rem / 5) * 5}s left` : ` · about ${Math.round(rem / 60)} min left`;
         }
-        const ready = i > 0 ? ` · ${i} ready to edit` : "";
-        showProgress(`Reading text ${Math.round(overall * 100)}%${eta}${ready}`);
+        const n = ready();
+        showProgress(`Reading text ${Math.round(overall * 100)}%${eta}${n ? ` · ${n} ready to edit` : ""}`);
+        if (onWeb) document.title = document.visibilityState === "hidden" ? `${Math.round(overall * 100)}% · ${pageTitle}` : pageTitle;
       },
       finish(silent) {
         finished = true;
-        document.removeEventListener("visibilitychange", onHide);
+        window.removeEventListener("pagehide", onHide);
+        if (onWeb && !silent && document.visibilityState === "hidden") {
+          document.title = `✓ ${pageTitle}`; // seen from another tab
+          document.addEventListener("visibilitychange", back);
+        } else if (onWeb) document.title = pageTitle;
         bar.hidden = true;
         bar.firstElementChild.style.width = "0";
         if (activeReading === r) activeReading = null;
@@ -807,7 +955,7 @@
       }
     };
     activeReading = r;
-    r.update(0, 0);
+    r.update(null, 0);
     return r;
   }
 
@@ -2224,6 +2372,7 @@
     const btn = event.target.closest("[data-act]");
     if (btn && actions[btn.dataset.act]) {
       if (btn.disabled) return;
+      if (/^add-/.test(btn.dataset.act) && !deck?.slides?.[cur]) return; // the deck is still opening
       if (btn.dataset.act !== "menu") $("#seMenu").hidden = true;
       if (!btn.closest("#sePop") || btn.closest(".se-shape-grid") || /^(front|back|forward|backward)$/.test(btn.dataset.act)) closePop();
       return actions[btn.dataset.act](btn);
@@ -2831,7 +2980,7 @@
       const motion = deck.slides.some((x) => (x.transition && x.transition.type !== "none") || animsOf(x).length);
       const note = skipped ? ` ${skipped} slide${skipped === 1 ? " was" : "s were"} still being read, so ${skipped === 1 ? "it has" : "they have"} no text boxes yet; download again when reading is done to get them.` : "";
       status(kind === "pptx" ? `PowerPoint downloaded${motion ? ", with your transitions and animations" : ""}. Opens in PowerPoint, Keynote or Google Slides (File → Import).${note}` : `Downloaded.${note}`, "ok");
-      setTimeout(() => installPrompt(kind), 1200);
+      setTimeout(() => afterDownload(kind), 1200);
     } catch (error) {
       status(error.message || "Export failed.", "error");
       track("Slide deck export failed", { format: kind, slides: deck.slides.length, error: String(error?.message || "unknown").slice(0, 80) });

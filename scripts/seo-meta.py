@@ -54,8 +54,8 @@ META = {
         "Send the page you're reading to NotebookLM (Gemini Notebook) as a clean source in one click, or add just the text you highlight. Free Chrome extension.",
     ),
     "features/add-youtube.html": (
-        "YouTube to NotebookLM: Add Videos & Whole Playlists in 1 Click",
-        "Add a YouTube video, a whole playlist or a channel to NotebookLM (Gemini Notebook) straight from the watch page, no copying links. Free Chrome extension; works with public videos that have captions.",
+        "YouTube to NotebookLM: Add Videos and Playlists in 1 Click",
+        "Add a YouTube video, a whole playlist or a channel to NotebookLM from the watch page, with no links to copy. Free Chrome extension for videos with captions.",
     ),
     "features/bulk-import.html": (
         "Bulk Import Links, Tabs & Playlists into NotebookLM | NotebookTools",
@@ -102,12 +102,12 @@ META = {
         "Add an X (Twitter) post or a whole thread to NotebookLM (Gemini Notebook) as a clean source in one click. Free Chrome extension.",
     ),
     "blog/is-notebooklm-free.html": (
-        "Is NotebookLM Free? Yes: Limits and What Costs Extra (2026)",
-        "NotebookLM is free: 100 notebooks, 50 sources each, no card or trial. See what happens at the limits, what paid plans add, and which students get a free year.",
+        "Is NotebookLM Free? Yes: What You Get and the Limits (2027)",
+        "Yes, NotebookLM is free: 100 notebooks, 50 sources each, no card and no trial. What happens at the limits, what paid plans add, and what students get.",
     ),
     "blog/what-is-notebooklm.html": (
-        "What Is NotebookLM (“Notebook LLM”)? Google's AI Notebook Explained",
-        "NotebookLM, often searched as “Notebook LLM” and now called Gemini Notebook, is Google's free AI notebook: add PDFs, links and videos, then get cited answers, study guides and Audio Overviews.",
+        "What Is NotebookLM? Google's Free AI Notebook, Explained",
+        "NotebookLM (also searched as “Notebook LLM”, now Gemini Notebook) is Google's free AI notebook. Add PDFs, links and videos, and get answers that cite them.",
     ),
     "blog/notebooklm-source-limits.html": (
         "NotebookLM Source Limits by Plan: Free 50, Pro 300 (2026)",
@@ -118,8 +118,8 @@ META = {
         "Paste a public YouTube link with captions as a source and NotebookLM reads its transcript, so you can summarize and quiz yourself on it. How to add whole playlists and fix videos that won't import.",
     ),
     "es/es-notebooklm-gratis.html": (
-        "NotebookLM gratis: límites, estudiantes y cómo entrar (2026)",
-        "NotebookLM es gratis: 100 cuadernos y 50 fuentes en cada uno, sin tarjeta ni prueba. Cómo entrar, qué pasa al llegar al límite y qué estudiantes tienen un año gratis.",
+        "NotebookLM gratis: qué incluye, límites y cómo entrar (2027)",
+        "Sí, NotebookLM es gratis: 100 cuadernos y 50 fuentes en cada uno, sin tarjeta. Cómo entrar paso a paso, qué pasa al llegar al límite y qué hay para estudiantes.",
     ),
 }
 

@@ -101,7 +101,7 @@ Ja. Sie brauchen nur ein privates Google-Konto, zum Beispiel Ihre Gmail-Adresse.
 
 ### Ist NotebookLM für Studenten kostenlos?
 
-Ja. Der Gratisplan funktioniert mit jedem Google-Konto, auch für Studierende. In Deutschland gibt Google berechtigten Studierenden und Azubis ab 18 Jahren derzeit [ein Jahr Google AI Plus kostenlos](https://gemini.google/de/students/) (100 Quellen pro Notebook), einlösbar bis zum 31. Dezember 2026. Eine Zahlungsmethode ist nötig, und ohne Kündigung wird das Abo später kostenpflichtig.
+Ja. Der Gratisplan funktioniert mit jedem Google-Konto, auch für Studierende. Googles Angebot für ein kostenloses Jahr Google AI Plus für Studierende endete am 31. Dezember 2026. Ob es ein neues gibt, steht auf [Googles Seite für Studierende](https://gemini.google/de/students/).
 
 ### Wie viele Quellen kann ich im Gratisplan hinzufügen?
 

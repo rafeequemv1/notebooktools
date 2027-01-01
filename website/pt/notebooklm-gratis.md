@@ -15,7 +15,7 @@ Aproveite mais a versão gratuita
 
 O NotebookTools importa links, abas abertas e playlists do YouTube de uma só vez e mostra um medidor de fontes em cada notebook, de graça. Também encontra fontes duplicadas. O Pro ($49, pagamento único) organiza notebooks em massa.
 
-[Adicionar ao Chrome, grátis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Gerencie fontes em massa →](https://www.notebooktools.com/features/manage-sources)
+[Adicionar ao Chrome, grátis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Gerencie fontes em massa →](https://www.notebooktools.com/pt/features/manage-sources)
 
 /post-cta
 
@@ -75,11 +75,11 @@ Estudantes, professores e a maioria dos pesquisadores que trabalham sozinhos fic
 3. **Junte fontes pequenas.** Dez artigos curtos colados em um único Documento Google contam como uma fonte.
 4. **Importe em massa, não uma por uma.** Você economiza tempo, ainda que não economize vagas.
 
-A [extensão gratuita NotebookTools](https://www.notebooktools.com/pt/features) ajuda em cada um desses pontos. Ela mostra um medidor de fontes em cada notebook, encontra fontes duplicadas e importa links, abas abertas e playlists do YouTube de uma só vez. A [tabela de notebooks](https://www.notebooktools.com/features/notebooks-hub) também mantém seus 100 notebooks organizados com pastas e tags.
+A [extensão gratuita NotebookTools](https://www.notebooktools.com/pt/features) ajuda em cada um desses pontos. Ela mostra um medidor de fontes em cada notebook, encontra fontes duplicadas e importa links, abas abertas e playlists do YouTube de uma só vez. A [tabela de notebooks](https://www.notebooktools.com/pt/features/notebooks-hub) também mantém seus 100 notebooks organizados com pastas e tags.
 
 ## Como ele se compara às ferramentas de IA pagas
 
-ChatGPT Plus, Claude Pro e Perplexity Pro custam cerca de $20 por mês cada e são assistentes gerais. O NotebookLM é diferente: ele responde apenas com base no material que você fornece, com uma citação para cada afirmação, e o essencial disso é grátis. Muita gente paga por um assistente geral e usa o NotebookLM grátis ao lado dele. Veja [NotebookLM vs ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) e [NotebookLM vs Gemini](https://www.notebooktools.com/pt/blog/notebooklm-vs-gemini).
+ChatGPT Plus, Claude Pro e Perplexity Pro custam cerca de $20 por mês cada e são assistentes gerais. O NotebookLM é diferente: ele responde apenas com base no material que você fornece, com uma citação para cada afirmação, e o essencial disso é grátis. Muita gente paga por um assistente geral e usa o NotebookLM grátis ao lado dele. Veja [NotebookLM vs ChatGPT](https://www.notebooktools.com/pt/blog/notebooklm-vs-chatgpt) e [NotebookLM vs Gemini](https://www.notebooktools.com/pt/blog/notebooklm-vs-gemini).
 
 ## Como começar de graça
 
@@ -109,7 +109,7 @@ Limites maiores. O Google AI Pro, por exemplo, aumenta para 500 notebooks e 300 
 
 ### O NotebookLM é grátis para estudantes?
 
-Sim. A versão gratuita funciona com qualquer conta do Google, então estudantes podem usar sem pagar nada. No Brasil, o Google oferece agora a universitários com 18 anos ou mais [um ano grátis do Google AI Plus](https://gemini.google/br/students/) (100 fontes por caderno). O resgate vai até 31 de dezembro de 2026, exige uma forma de pagamento e, sem cancelamento, passa a custar R$ 24,99 por mês.
+Sim. A versão gratuita funciona com qualquer conta do Google, então estudantes podem usar sem pagar nada. A oferta do Google de um ano grátis do Google AI Plus para universitários terminou em 31 de dezembro de 2026. Se abrir outra, ela aparece na [página do Google para estudantes](https://gemini.google/students/).
 
 ### Preciso baixar o NotebookLM no computador?
 

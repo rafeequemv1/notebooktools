@@ -20,8 +20,8 @@ window.NTSlides = (() => {
   }
 
   /* ---------- Load ---------- */
-  async function loadPdf(bytes) {
-    const pdf = await P.openPdfjs(bytes);
+  async function loadPdf(bytes, password) {
+    const pdf = await P.openPdfjs(bytes, password);
     const first = (await pdf.getPage(1)).getViewport({ scale: 1 });
     return { pdf, pageCount: pdf.numPages, aspect: first.height / first.width };
   }
@@ -33,8 +33,15 @@ window.NTSlides = (() => {
   }
 
   /* NotebookLM's PowerPoint download holds one flat picture per slide. Read
-     those pictures (in slide order, with speaker notes). A PowerPoint with real
-     text or shapes is refused: opening only its pictures would lose content. */
+     those pictures (in slide order, with speaker notes). Text boxes and simple
+     shapes on top of a slide picture (a deck already converted here, or a caption
+     added in PowerPoint) come in as editable items. A PowerPoint without slide
+     pictures, or with tables, charts or groups, is refused: opening it would lose
+     content. */
+  async function openZip(bytes) {
+    await pptxLib();
+    return window.JSZip.loadAsync(bytes);
+  }
   async function loadPptx(bytes) {
     const fail = (kind, message) => Object.assign(new Error(message), { kind });
     await pptxLib();
@@ -67,14 +74,60 @@ window.NTSlides = (() => {
     const cy = Number(size.getAttribute("cy"));
     if (!(cx > 0 && cy > 0)) throw fail("invalid-pptx", "no slide size");
     const presRels = await relsOf(main);
+    // A text box or simple shape as an editor element; null when it can't be kept as it is
+    const k = W / cx;
+    const colorIn = (node) => {
+      const fill = node && [...node.children].find((c) => c.localName === "solidFill");
+      const v = all(fill, "srgbClr")[0]?.getAttribute("val");
+      return fill ? (v ? `#${v}` : null) : undefined; // undefined: no fill, null: a theme colour
+    };
+    const shapeItem = (sp) => {
+      const pr = [...sp.children].find((c) => c.localName === "spPr");
+      const xfrm = all(pr, "xfrm")[0];
+      const off = all(xfrm, "off")[0], ext = all(xfrm, "ext")[0];
+      if (!off || !ext) return null;
+      const n = (node, name) => Number(node.getAttribute(name) || 0);
+      const alpha = all([...pr.children].find((c) => c.localName === "solidFill"), "alpha")[0];
+      const base = {
+        id: id(), x: n(off, "x") * k, y: n(off, "y") * k, w: Math.max(1, n(ext, "cx") * k), h: Math.max(1, n(ext, "cy") * k),
+        opacity: alpha ? n(alpha, "val") / 100000 : 1, ...(n(xfrm, "rot") ? { rotate: Math.round(n(xfrm, "rot") / 6000) / 10 } : {})
+      };
+      const fill = colorIn(pr);
+      const ln = all(pr, "ln")[0], stroke = colorIn(ln), strokeWidth = ln && stroke ? Math.max(1, (n(ln, "w") || 9525) * k) : 0;
+      if (fill === null || stroke === null || [...pr.children].some((c) => /^(gradFill|pattFill|custGeom)$/.test(c.localName))) return null;
+      const geom = all(pr, "prstGeom")[0]?.getAttribute("prst") || "rect";
+      const paras = all(sp, "p").map((p) => ({ p, runs: all(p, "r"), text: all(p, "t").map((t) => t.textContent).join("") }));
+      if (paras.some((x) => x.text.trim())) {
+        if ((fill && geom !== "rect") || (stroke && geom !== "rect")) return null; // text inside a drawn shape
+        const first = paras.find((x) => x.text.trim());
+        const rPr = all(first.runs[0], "rPr")[0];
+        const pt = Number(rPr?.getAttribute("sz") || 1800) / 100;
+        const spacing = Number(all(all(first.p, "lnSpc")[0], "spcPts")[0]?.getAttribute("val") || 0) / 100;
+        const body = all(sp, "bodyPr")[0];
+        const align = all(first.p, "pPr")[0]?.getAttribute("algn"), anchor = body?.getAttribute("anchor");
+        return {
+          ...base, opacity: 1, type: "text", fontSize: Math.round(pt * 12700 * k * 10) / 10,
+          text: paras.map((x) => (x.text.trim() && (all(x.p, "buChar").length || all(x.p, "buAutoNum").length) ? "• " : "") + x.text).join("\n"),
+          lineHeight: spacing ? Math.round((spacing / pt) * 100) / 100 : 1.2, color: colorIn(rPr) || "#1f1f1f",
+          bold: /^(1|true)$/.test(rPr?.getAttribute("b") || ""), italic: /^(1|true)$/.test(rPr?.getAttribute("i") || ""),
+          align: align === "ctr" ? "center" : align === "r" ? "right" : "left", valign: anchor === "ctr" ? "middle" : anchor === "b" ? "bottom" : "top",
+          fontFamily: all(rPr, "latin")[0]?.getAttribute("typeface")?.replace(/^\+.*/, "") || "Arial", ...(fill ? { highlight: fill } : {})
+        };
+      }
+      const type = { rect: "rect", roundRect: "rect", ellipse: "ellipse", triangle: "triangle", line: "line" }[geom];
+      if (!type) return null;
+      if (type === "line") return stroke ? { ...base, type, stroke, strokeWidth, ...(xfrm.getAttribute("flipV") === "1" ? { flip: true } : {}), ...(all(ln, "tailEnd").length ? { arrow: true } : {}) } : null;
+      const adj = Number((all(pr, "gd")[0]?.getAttribute("fmla") || "val 16667").replace("val ", "")) / 100000;
+      return { ...base, type, fill: fill || "none", radius: geom === "roundRect" ? adj * Math.min(base.w, base.h) : 0, stroke: stroke || "#1f1f1f", strokeWidth };
+    };
     const slides = [];
     for (const node of all(pres, "sldId")) {
       const path = presRels.find((r) => r.id === rid(node, "id"))?.path;
       const doc = path && await xml(path);
       if (!doc) throw fail("invalid-pptx", "missing slide");
       const rels = await relsOf(path);
-      const editable = all(doc, "t").some((t) => t.textContent.trim()) || all(doc, "graphicFrame").length || all(doc, "grpSp").length || all(doc, "cxnSp").length
-        || all(doc, "sp").some((sp) => !all(sp, "ph").length && !all(sp, "blipFill").length);
+      const lost = all(doc, "graphicFrame").length || all(doc, "grpSp").length || all(doc, "cxnSp").length;
+      const drawn = all(doc, "sp").filter((sp) => !all(sp, "blipFill").length && (!all(sp, "ph").length || all(sp, "t").some((t) => t.textContent.trim())));
       const pictures = [];
       const add = (holder, box) => {
         const blip = all(holder, "blip")[0];
@@ -82,7 +135,7 @@ window.NTSlides = (() => {
         if (!file) return;
         const src = all(holder, "srcRect")[0];
         const crop = ["l", "t", "r", "b"].map((k) => Number(src?.getAttribute(k) || 0) / 100000);
-        pictures.push({ file, box, crop });
+        pictures.push({ node: holder, file, box, crop });
       };
       const bg = all(doc, "bg")[0];
       if (bg) add(bg, [0, 0, 1, 1]);
@@ -93,12 +146,26 @@ window.NTSlides = (() => {
       };
       [...all(doc, "pic"), ...all(doc, "sp").filter((sp) => all(sp, "blipFill").length)].forEach((node2) => add(node2, boxOf(node2)));
       // A flat slide is covered by its pictures; anything else needs PowerPoint.
-      if (editable || !pictures.some((p) => p.box[2] * p.box[3] > 0.6)) throw fail("pptx-editable", "not a picture deck");
+      const back = pictures.find((p) => p.box[2] * p.box[3] > 0.6);
+      if (lost || !back) throw fail("pptx-editable", lost ? "tables, charts or groups" : "not a picture deck");
+      let items = null; // what sits on top of the slide picture, in drawing order
+      if (drawn.length) {
+        items = [];
+        const order = [...all(doc, "pic"), ...all(doc, "sp")].sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1));
+        for (const node2 of order) {
+          const picture = pictures.find((p) => p.node === node2);
+          if (picture) { if (picture !== back) items.push({ picture }); continue; }
+          if (!drawn.includes(node2)) continue;
+          const el = shapeItem(node2);
+          if (!el) throw fail("pptx-editable", "a shape this editor doesn't have");
+          items.push({ el });
+        }
+      }
       const notesPath = rels.find((r) => /\/notesSlide$/.test(r.type))?.path;
       const notesDoc = notesPath && await xml(notesPath);
       const body = all(notesDoc, "sp").find((sp) => all(sp, "ph")[0]?.getAttribute("type") === "body");
       const notes = all(body, "p").map((p) => all(p, "t").map((t) => t.textContent).join("")).join("\n").trim();
-      slides.push({ pictures, notes });
+      slides.push({ pictures: items ? [back] : pictures, items, notes });
     }
     return {
       pageCount: slides.length,
@@ -109,7 +176,7 @@ window.NTSlides = (() => {
         const ctx = canvas.getContext("2d");
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        for (const { file, box, crop } of slides[i].pictures) {
+        const draw = async ({ file, box, crop }, target, tw, th) => {
           let img;
           const ext = file.split(".").pop().toLowerCase();
           try {
@@ -117,11 +184,21 @@ window.NTSlides = (() => {
             img = await createImageBitmap(new Blob([data], { type: `image/${ext === "jpg" ? "jpeg" : ext}` }));
           } catch (_e) { throw fail("invalid-pptx", `picture .${ext}`); }
           const [l, t, r, b] = crop;
-          ctx.drawImage(img, l * img.width, t * img.height, (1 - l - r) * img.width, (1 - t - b) * img.height,
-            box[0] * canvas.width, box[1] * canvas.height, box[2] * canvas.width, box[3] * canvas.height);
+          target.drawImage(img, l * img.width, t * img.height, (1 - l - r) * img.width, (1 - t - b) * img.height,
+            box[0] * tw, box[1] * th, box[2] * tw, box[3] * th);
           img.close?.();
+        };
+        for (const picture of slides[i].pictures) await draw(picture, ctx, canvas.width, canvas.height);
+        const elements = [];
+        for (const { el, picture } of slides[i].items || []) {
+          if (el) { elements.push(el); continue; }
+          const [x, y, w, h] = [picture.box[0] * canvas.width, picture.box[1] * canvas.height, picture.box[2] * canvas.width, picture.box[3] * canvas.height];
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+          await draw({ ...picture, box: [0, 0, 1, 1] }, c.getContext("2d"), c.width, c.height);
+          elements.push({ id: id(), type: "image", src: c.toDataURL("image/png"), x, y, w, h, opacity: 1 });
         }
-        return { canvas, notes: slides[i].notes };
+        return { canvas, notes: slides[i].notes, elements };
       }
     };
   }
@@ -4158,5 +4235,5 @@ window.NTSlides = (() => {
     return files.length;
   }
 
-  return { splitPicture, mergePictures, exportPictures, layoutLines, stylePieces, remapRuns, applyStyle, clearRunProp, _test: { glyphBoxes: (...a) => glyphBoxes(...a), segmentsOf: (...a) => segmentsOf(...a), strokeRatio: (...a) => strokeRatio(...a), sampleStyle: (...a) => sampleStyle(...a), serifScore: (...a) => serifScore(...a), contrastMap: (...a) => contrastMap(...a), slantOf: (...a) => slantOf(...a) }, lineRuns, shapePath, lineEnds, W, id, loadPdf, loadPptx, renderOriginal, newSlide, blankSlide, analyze, skipAnalysis, drawSlide, slideCanvas, cssFamily, exportPptx, exportPdf, exportPngs };
+  return { splitPicture, mergePictures, exportPictures, layoutLines, stylePieces, remapRuns, applyStyle, clearRunProp, _test: { glyphBoxes: (...a) => glyphBoxes(...a), segmentsOf: (...a) => segmentsOf(...a), strokeRatio: (...a) => strokeRatio(...a), sampleStyle: (...a) => sampleStyle(...a), serifScore: (...a) => serifScore(...a), contrastMap: (...a) => contrastMap(...a), slantOf: (...a) => slantOf(...a) }, lineRuns, shapePath, lineEnds, W, id, openZip, loadPdf, loadPptx, renderOriginal, newSlide, blankSlide, analyze, skipAnalysis, drawSlide, slideCanvas, cssFamily, exportPptx, exportPdf, exportPngs };
 })();

@@ -105,6 +105,8 @@ Also confirm you are signed in to the right account. If you use several Google a
 
 If you use the NotebookTools extension and something stops working after a NotebookLM update, visit our [support page](https://www.notebooktools.com/support). We track NotebookLM changes and ship fixes.
 
+NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
+
 ## FAQ
 
 ### Is NotebookLM down right now?

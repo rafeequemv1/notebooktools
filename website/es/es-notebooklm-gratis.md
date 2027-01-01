@@ -1,6 +1,6 @@
-# NotebookLM gratis: límites, estudiantes y cómo entrar (2026)
+# NotebookLM gratis: qué incluye, límites y cómo entrar (2027)
 
-> NotebookLM es gratis: 100 cuadernos y 50 fuentes en cada uno, sin tarjeta ni prueba. Cómo entrar, qué pasa al llegar al límite y qué estudiantes tienen un año gratis.
+> Sí, NotebookLM es gratis: 100 cuadernos y 50 fuentes en cada uno, sin tarjeta. Cómo entrar paso a paso, qué pasa al llegar al límite y qué hay para estudiantes.
 > Source: https://www.notebooktools.com/es/es-notebooklm-gratis
 
 ![¿NotebookLM es gratis? Plan gratuito frente a planes de pago](https://www.notebooktools.com/assets/blog/is-notebooklm-free.webp)
@@ -15,7 +15,7 @@ Saca más partido al plan gratuito
 
 NotebookTools importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez y muestra un medidor de fuentes en cada cuaderno, gratis. También encuentra fuentes duplicadas. Pro ($49, pago único) limpia cuadernos en bloque.
 
-[Añadir a Chrome, gratis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Gestiona fuentes en bloque →](https://www.notebooktools.com/features/manage-sources)
+[Añadir a Chrome, gratis](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [Gestiona fuentes en bloque →](https://www.notebooktools.com/es/features/manage-sources)
 
 /post-cta
 
@@ -53,28 +53,9 @@ Datos comprobados el 21 de diciembre de 2026 en la [tabla de planes](https://sup
 
 ## NotebookLM gratis para estudiantes
 
-Cualquier estudiante puede usar el plan gratuito con su cuenta personal de Google. Además, Google ofrece a universitarios que cumplan los requisitos **un año de Google AI Plus sin coste**, con 100 fuentes por cuaderno y el doble de uso que el plan gratuito.
+Cualquier estudiante puede usar el plan gratuito con su cuenta personal de Google: 100 cuadernos con 50 fuentes cada uno, sin correo universitario ni tarjeta.
 
-| País | Gratis durante un año | Precio después |
-|---|---|---|
-| [España](https://gemini.google/es/students/) | Google AI Plus | 4,99 € al mes |
-| [México](https://gemini.google/mx/students/) | Google AI Plus | 99 MXN al mes |
-| [Argentina](https://gemini.google/ar/students/) | Google AI Plus | 7.460,05 ARS al mes |
-| [Colombia](https://gemini.google/co/students/) | Google AI Plus | 19.900 COP al mes |
-| [Chile](https://gemini.google/cl/students/) | Google AI Plus | 4.690 CLP al mes |
-| [Perú](https://gemini.google/pe/students/) | Google AI Plus | 17,99 PEN al mes |
-| [Ecuador](https://gemini.google/ec/students/) | Google AI Plus | 4,99 USD al mes |
-| [Guatemala](https://gemini.google/gt/students/) | Google AI Plus | 4,99 USD al mes |
-| [República Dominicana](https://gemini.google/do/students/) | Google AI Plus | 4,99 USD al mes |
-| [Venezuela](https://gemini.google/ve/students/) | Google AI Plus | 4,99 USD al mes |
-| [Uruguay](https://gemini.google/uy/students/) | Google AI Plus | 4,99 USD al mes |
-| [Costa Rica](https://gemini.google/cr/students/) | Google AI Plus | 2.600 CRC al mes |
-| [Bolivia](https://gemini.google/bo/students/) | Google AI Plus | 34,99 BOB al mes |
-| [Estados Unidos](https://gemini.google/us/students/) | Google AI Pro | 19,99 USD al mes |
-
-- **Requisitos:** tener 18 años o más y demostrar que estudias en la universidad.
-- **Plazo:** en estos países se puede solicitar hasta el **31 de diciembre de 2026**. El enlace de cada país lleva a la página de Google con la oferta.
-- **Atención al cobro:** piden una forma de pago al registrarte. Al terminar el año cobran el precio de la tabla si no cancelas antes.
+Durante 2026, Google regaló además un año de Google AI Plus a universitarios de España y gran parte de América Latina. **El plazo para pedirlo terminó el 31 de diciembre de 2026.** Si lo activaste a tiempo, tu año sigue hasta su fecha de fin y después se cobra el precio normal si no cancelas. Si Google abre otra oferta, aparecerá en [su página para estudiantes](https://gemini.google/es/students/).
 
 Para organizar tus apuntes, consulta [NotebookLM para estudiantes](https://www.notebooktools.com/es/students).
 
@@ -116,17 +97,19 @@ Estudiantes, docentes y la mayoría de los investigadores que trabajan solos est
 3. **Junta fuentes pequeñas.** Diez artículos cortos pegados en un solo Documento de Google cuentan como una fuente.
 4. **Importa en bloque, no una a una.** Ahorras tiempo, aunque no espacios.
 
-La [extensión gratuita NotebookTools](https://www.notebooktools.com/es/features) te ayuda con cada uno de estos puntos. Muestra un medidor de fuentes en cada cuaderno, detecta fuentes duplicadas e importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez. Su [tabla de cuadernos](https://www.notebooktools.com/features/notebooks-hub) también mantiene ordenados tus 100 cuadernos con carpetas y etiquetas.
+La [extensión gratuita NotebookTools](https://www.notebooktools.com/es/features) te ayuda con cada uno de estos puntos. Muestra un medidor de fuentes en cada cuaderno, detecta fuentes duplicadas e importa enlaces, pestañas abiertas y listas de reproducción de YouTube de una sola vez. Su [tabla de cuadernos](https://www.notebooktools.com/es/features/notebooks-hub) también mantiene ordenados tus 100 cuadernos con carpetas y etiquetas.
 
 ## Cómo se compara con las herramientas de IA de pago
 
-ChatGPT Plus, Claude Pro y Perplexity Pro cuestan unos $20 al mes cada uno y son asistentes generales. NotebookLM es distinto: responde solo a partir del material que le das, con una cita para cada afirmación, y lo esencial es gratis. Mucha gente paga un asistente general y usa NotebookLM gratis a la vez. Consulta [NotebookLM vs ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) y [NotebookLM vs Gemini](https://www.notebooktools.com/es/blog/notebooklm-vs-gemini).
+ChatGPT Plus, Claude Pro y Perplexity Pro cuestan unos $20 al mes cada uno y son asistentes generales. NotebookLM es distinto: responde solo a partir del material que le das, con una cita para cada afirmación, y lo esencial es gratis. Mucha gente paga un asistente general y usa NotebookLM gratis a la vez. Consulta [NotebookLM vs ChatGPT](https://www.notebooktools.com/es/blog/notebooklm-vs-chatgpt) y [NotebookLM vs Gemini](https://www.notebooktools.com/es/blog/notebooklm-vs-gemini).
 
 ## Diferencia entre ChatGPT y NotebookLM
 
-ChatGPT es un asistente general que responde con lo que aprendió en su entrenamiento y, si lo activas, con búsquedas en la web. NotebookLM trabaja solo con las fuentes que tú subes y cita el pasaje exacto de cada respuesta, por eso es más fiable para estudiar o investigar con tus propios documentos. Lo comparamos a fondo en [NotebookLM vs ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt).
+ChatGPT es un asistente general que responde con lo que aprendió en su entrenamiento y, si lo activas, con búsquedas en la web. NotebookLM trabaja solo con las fuentes que tú subes y cita el pasaje exacto de cada respuesta, por eso es más fiable para estudiar o investigar con tus propios documentos. Lo comparamos a fondo en [NotebookLM vs ChatGPT](https://www.notebooktools.com/es/blog/notebooklm-vs-chatgpt).
 
 ¿Es tu primera vez? El [tutorial para principiantes](https://www.notebooktools.com/es/blog/notebooklm-tutorial-beginners) te guía por tu primer cuaderno.
+
+NotebookLM guarda las presentaciones como imágenes, incluso al descargarlas en PowerPoint. Para cambiar el texto, abre el archivo en nuestro [conversor de NotebookLM a PowerPoint](https://www.notebooktools.com/es/editar-diapositivas-notebooklm) gratuito y descarga diapositivas con texto real.
 
 ## Preguntas frecuentes
 
@@ -148,7 +131,7 @@ Más espacio y más uso. Google AI Plus da 100 fuentes por cuaderno y el doble d
 
 ### ¿NotebookLM es gratis para estudiantes?
 
-Sí. Cualquier estudiante puede usar el plan gratuito. Además, universitarios de España, México, Argentina, Colombia y otros países de Latinoamérica pueden pedir un año de Google AI Plus sin coste si cumplen los requisitos. El plazo termina el 31 de diciembre de 2026.
+Sí. Cualquier estudiante puede usar el plan gratuito. La oferta de Google de un año de Google AI Plus sin coste para universitarios terminó el 31 de diciembre de 2026.
 
 ### ¿La versión gratuita de NotebookLM caduca?
 

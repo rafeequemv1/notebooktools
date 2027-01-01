@@ -78,6 +78,8 @@ Open a NotebookLM slide deck PDF in our free editor, change any text, then downl
 
 You now have the core loop: create a notebook, add sources, wait, chat, and optionally listen. From here you can add more PDFs, stack several YouTube lectures in one place, or branch into study-specific workflows. The product stays the same; you just feed it richer material over time.
 
+NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
+
 ## FAQ
 
 ### How do I log in to NotebookLM?

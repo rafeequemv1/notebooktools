@@ -9,7 +9,7 @@ Questions? See [support](https://www.notebooktools.com/support) or our [privacy 
 
 [NotebookLM tips NotebookLM supported file types and sources: the full list (2026) Every file type and source NotebookLM can read in one table, from PDFs and Google Sheets to YouTube, audio, images, free textbooks and Play Books… December 17, 2026 · 16 min](https://www.notebooktools.com/blog/notebooklm-source-types)
 
-[NotebookLM tips The NotebookLM mobile app: what it does on Android and iOS (2026) What the NotebookLM (Gemini Notebook) app can and can't do on Android and iOS: share-sheet sources, offline Audio Overviews, lecture recording,… December 17, 2026 · 15 min](https://www.notebooktools.com/blog/notebooklm-mobile-app)
+[NotebookLM tips The NotebookLM mobile app: what it does on Android and iOS (2027) What the NotebookLM (Gemini Notebook) app can and can't do on Android and iOS: share-sheet sources, offline Audio Overviews, lecture recording,… December 17, 2026 · 15 min](https://www.notebooktools.com/blog/notebooklm-mobile-app)
 
 [NotebookLM tips NotebookLM usage limits explained (2026) Every NotebookLM limit beyond sources: the 5-hour and weekly usage limits, Audio and Video Overview caps, sharing and file size limits, and what… December 17, 2026 · 9 min](https://www.notebooktools.com/blog/notebooklm-usage-limits)
 

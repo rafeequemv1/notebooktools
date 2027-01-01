@@ -99,6 +99,8 @@ Only need one answer in Word? Paste it into [NotebookLM to Word](https://www.not
 
 Students can combine this with the workflow in [how to use NotebookLM to study](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study): generate a study guide or quiz in chat, then export it as a PDF to revise offline.
 
+NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
+
 ## FAQ
 
 ### Can you export a NotebookLM chat?

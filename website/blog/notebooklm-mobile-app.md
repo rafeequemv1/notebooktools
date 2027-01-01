@@ -1,9 +1,9 @@
-# NotebookLM App for Android and iOS: Features, Offline Audio, Limits (2026)
+# NotebookLM App: Free for Android and iPhone (2027 Guide)
 
-> The NotebookLM (Gemini Notebook) app for Android and iOS: how to install it, what works vs the web, share-sheet sources, offline Audio Overviews, recording and flashcards.
+> Get the free NotebookLM (Gemini Notebook) app on Android or iPhone. How to install it, what works offline, how to add sources, and what is still web-only.
 > Source: https://www.notebooktools.com/blog/notebooklm-mobile-app
 
-![The NotebookLM mobile app: what it does on Android and iOS (2026)](https://www.notebooktools.com/assets/blog/notebooklm-mobile-app.webp)
+![The NotebookLM mobile app: what it does on Android and iOS (2027)](https://www.notebooktools.com/assets/blog/notebooklm-mobile-app.webp)
 
 Short answer
 
@@ -421,6 +421,8 @@ Use in: Chat, after a share-sheet import.
 - **Build on the computer, consume on the phone.** Bulk-adding sources, mind maps and reports are faster on the web; listening, flashcards and quick questions suit the app.
 - **Select fewer sources.** On a small screen, a focused answer from one or two sources is easier to read.
 - **Keep the app updated.** Most new features, such as Comic in Studio (December 2026), reach Android and iOS through app updates. Our [NotebookLM updates](https://www.notebooktools.com/blog/notebooklm-updates) page tracks what changed and where.
+
+NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
 
 ## FAQ
 

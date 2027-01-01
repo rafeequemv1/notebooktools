@@ -112,11 +112,11 @@ PAGES = [
     dict(
         path="/compare/notebooklm-powerpoint-converters", crumb="NotebookLM PowerPoint converters",
         h1="NotebookLM PowerPoint Converters Compared",
-        title="Best NotebookLM to PowerPoint Converters Compared (2026)",
+        title="Best NotebookLM to PowerPoint Converters (2027), Compared",
         desc="Compare tools that turn NotebookLM slides into editable PowerPoint: NotebookTools, 2pptx, Codia NoteSlide, CopySlides and Adobe. Free limits, uploads and prices.",
         answer="For a free converter that keeps the deck on your computer, use NotebookTools (ours). 2pptx has a free standard mode on its server and charges per page for cleaner results. Codia NoteSlide and CopySlides are subscription products with more AI features. NotebookLM's own PowerPoint download is fine for presenting, but its slides are pictures.",
         body=NOTE + """<h2 id="table">Comparison table</h2>""" + table(["Tool", "Opens", "Free allowance", "Paid price", "Where files go"], [
-            ["<a href=\"/tools/notebooklm-to-powerpoint\">NotebookTools</a> (ours)", "PDF, PPTX, images", "Unlimited conversions, up to 150 slides a file", "None for the converter", "Stay in your browser"],
+            ["<a href=\"/tools/notebooklm-to-powerpoint\">NotebookTools</a> (ours)", "PDF, PPTX, images, ZIP", "Unlimited conversions, up to 150 slides a file", "None for the converter", "Stay in your browser"],
             ["2pptx", "PDF, image-based PPTX, images", "Standard mode free, with file-size and daily limits; 35 MB a file", "$0.08 a page (Premium clean) or $0.40 a page (Full-element)", "Uploaded; free files kept 24 hours, paid 7 days"],
             ["Codia NoteSlide", "PDF, PPTX, images", "5 pages a month, 50 MB a file", "From $20 a month, or $168 a year", "Uploaded through its website"],
             ["CopySlides", "NotebookLM decks, PDF, images, video", "Free start; amount not stated", "From $9 a month; lifetime shown at $149", "Desktop app works locally; not stated for the web version"],

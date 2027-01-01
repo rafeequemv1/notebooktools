@@ -1,6 +1,6 @@
-# What Is NotebookLM (“Notebook LLM”)? Google's AI Notebook Explained
+# What Is NotebookLM? Google's Free AI Notebook, Explained
 
-> NotebookLM, often searched as “Notebook LLM” and now called Gemini Notebook, is Google's free AI notebook: add PDFs, links and videos, then get cited answers, study guides and Audio Overviews.
+> NotebookLM (also searched as “Notebook LLM”, now Gemini Notebook) is Google's free AI notebook. Add PDFs, links and videos, and get answers that cite them.
 > Source: https://www.notebooktools.com/blog/what-is-notebooklm
 
 ![What Is NotebookLM? A Plain-English Guide](https://www.notebooktools.com/assets/blog/what-is-notebooklm.webp)
@@ -110,6 +110,8 @@ The one friction point most new users hit is getting sources into NotebookLM. Co
 [NotebookTools](https://www.notebooktools.com/blog/what-is-notebooktools) is a free Chrome extension that adds an "Import to NotebookLM" button on YouTube watch pages, web articles, and other pages you browse. Click the button, pick your notebook, and the source appears without leaving the page you are on.
 
 It works with your existing Google sign-in, so there is no extra account to create. If you plan to build notebooks regularly, it saves a surprising amount of time. For more import strategies, see our guide on the [best ways to import content into NotebookLM](https://www.notebooktools.com/blog/best-ways-import-content-notebooklm).
+
+NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
 
 ## FAQ
 

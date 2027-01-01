@@ -100,7 +100,7 @@ Rendez-vous sur notebooklm.google.com et cliquez pour vous connecter avec votre 
 
 ### NotebookLM est-il gratuit pour les étudiants?
 
-Oui. L'offre gratuite fonctionne avec n'importe quel compte Google, les étudiants peuvent donc l'utiliser sans rien payer. En France, Google offre actuellement aux étudiants éligibles de 18 ans et plus [un an de Google AI Plus](https://gemini.google/fr/students/) (100 sources par notebook), jusqu’au 31 décembre 2026. Un moyen de paiement est demandé, puis l’abonnement passe à 4,99 € par mois sauf résiliation.
+Oui. L'offre gratuite fonctionne avec n'importe quel compte Google, les étudiants peuvent donc l'utiliser sans rien payer. L’offre de Google d’un an gratuit de Google AI Plus pour les étudiants a pris fin le 31 décembre 2026. Une éventuelle nouvelle offre sera affichée sur [la page étudiante de Google](https://gemini.google/fr/students/).
 
 ### Combien de sources puis-je ajouter avec l'offre gratuite?
 

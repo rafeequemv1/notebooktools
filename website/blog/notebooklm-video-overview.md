@@ -151,6 +151,8 @@ Many people make both from the same sources: a video to understand the topic onc
 - **Check facts in chat.** Ask the chat about any claim you plan to repeat; the answer comes with citations.
 - **Pair with a mind map.** A [NotebookLM mind map](https://www.notebooktools.com/blog/notebooklm-mind-map) shows the structure; the video explains it.
 
+NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
+
 ## FAQ
 
 ### How do I make a video in NotebookLM?

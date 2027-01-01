@@ -1,6 +1,6 @@
-# Is NotebookLM Free? Yes: Limits and What Costs Extra (2026)
+# Is NotebookLM Free? Yes: What You Get and the Limits (2027)
 
-> NotebookLM is free: 100 notebooks, 50 sources each, no card or trial. See what happens at the limits, what paid plans add, and which students get a free year.
+> Yes, NotebookLM is free: 100 notebooks, 50 sources each, no card and no trial. What happens at the limits, what paid plans add, and what students get.
 > Source: https://www.notebooktools.com/blog/is-notebooklm-free
 
 ![Is NotebookLM free? Free vs paid plans](https://www.notebooktools.com/assets/blog/is-notebooklm-free.webp)
@@ -39,22 +39,11 @@ Checked on December 21, 2026 against Google's [plan table](https://support.googl
 
 Our [beginner tutorial](https://www.notebooktools.com/blog/notebooklm-tutorial-beginners) walks through a first notebook step by step.
 
-## Free for students, plus a free paid plan in some countries
+## Is NotebookLM free for students?
 
-The free plan works with any personal Google account, so students can use it like anyone else. Google also gives eligible college students **one year of a paid plan at no cost**:
+Yes. The free plan works with any personal Google account, so students can use it like anyone else, with no student plan or school email.
 
-| Country | Free for a year | Price after that |
-|---|---|---|
-| [United States](https://gemini.google/us/students/) | Google AI Pro | $19.99 a month |
-| [India](https://gemini.google/in/students/) | Google AI Plus | ₹399 a month |
-| [United Kingdom](https://gemini.google/gb/students/) | Google AI Plus | £4.49 a month |
-| [Canada](https://gemini.google/ca/students/) | Google AI Plus | CA$6.99 a month |
-| [Philippines](https://gemini.google/ph/students/) | Google AI Plus | ₱285 a month |
-
-- You must be 18 or older and prove that you are a student.
-- In these countries, claim it by **December 31, 2026**. Other countries have offers too: [Google's student page](https://gemini.google/students/) shows yours.
-- **It asks for a payment method.** When the free year ends you are charged the monthly price above unless you cancel first.
-- In NotebookLM, Plus raises you to 100 sources per notebook and Pro to 300.
+In 2026 Google also gave eligible college students one free year of a paid plan. **New sign-ups closed on December 31, 2026.** If you claimed it, your free year runs to its end date and then renews at the normal price unless you cancel. Google's [student page](https://gemini.google/students/) will show any new offer.
 
 For a revision setup that fits the free limits, see [NotebookLM for students](https://www.notebooktools.com/students).
 
@@ -98,6 +87,8 @@ The free [NotebookTools extension](https://www.notebooktools.com/features) helps
 
 ChatGPT Plus, Claude Pro and Perplexity Pro each cost about $20 a month and are general assistants. NotebookLM is different: it answers only from the material you give it, with a citation for every claim, and the core of that is free. Many people pay for one general assistant and use NotebookLM free beside it. See [NotebookLM vs ChatGPT](https://www.notebooktools.com/blog/notebooklm-vs-chatgpt) and [NotebookLM vs Gemini](https://www.notebooktools.com/blog/notebooklm-vs-gemini).
 
+NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
+
 ## FAQ
 
 ### Is NotebookLM free?
@@ -106,7 +97,7 @@ Yes. NotebookLM, now called Gemini Notebook, is free with any personal Google ac
 
 ### Is NotebookLM free for students?
 
-Yes. Any student can use the free plan. Eligible college students in some countries can also get a year of a paid Google AI plan at no cost: Pro in the US, and Plus in countries such as India, the UK and Canada, if claimed by December 31, 2026.
+Yes. Any student can use the free plan. Google's offer of a free year on a paid plan for college students closed on December 31, 2026.
 
 ### Is the free version of NotebookLM a trial?
 

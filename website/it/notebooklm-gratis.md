@@ -96,7 +96,7 @@ Sì. NotebookLM, che ora si chiama Gemini Notebook, è gratuito con qualsiasi ac
 
 ### NotebookLM è gratuito per gli studenti?
 
-Sì. Il piano gratuito funziona con qualsiasi account Google, quindi gli studenti possono usarlo senza pagare nulla. In Italia Google offre ora agli studenti universitari idonei dai 18 anni in su [un anno gratis di Google AI Plus](https://gemini.google/it/students/) (100 fonti per notebook), da richiedere entro il 31 dicembre 2026. Serve un metodo di pagamento e, senza disdetta, si rinnova a 4,99 € al mese.
+Sì. Il piano gratuito funziona con qualsiasi account Google, quindi gli studenti possono usarlo senza pagare nulla. L'offerta di Google di un anno gratis di Google AI Plus per gli universitari è terminata il 31 dicembre 2026. Se ne arriva una nuova, la trovi sulla [pagina di Google per gli studenti](https://gemini.google/students/).
 
 ### Quante fonti posso aggiungere con il piano gratuito?
 

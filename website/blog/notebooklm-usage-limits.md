@@ -81,7 +81,7 @@ A few practical rules follow from that:
 - **Flashcards, quizzes, reports and mind maps are cheaper.** On the old system you got many more of these than Audio Overviews on every plan.
 - **Slide decks and infographics never had a published number.** Google only ever described them as “limited” on the lowest tier and “highest limits” on the top one.
 
-Regenerating an output to fix one wrong line uses the allowance again. For slide decks, it is often cheaper to download the PDF and fix the text yourself in our free [NotebookLM slide editor](https://www.notebooktools.com/tools/edit-notebooklm-slides), which turns the deck into an editable PowerPoint in your browser. For more on video formats and styles, see [how to make a Video Overview](https://www.notebooktools.com/blog/notebooklm-video-overview).
+Regenerating an output to fix one wrong line uses the allowance again. For slide decks, it is often cheaper to download the PDF and fix the text yourself in our free [NotebookLM slide editor](https://www.notebooktools.com/tools/edit-notebooklm-slides), which turns the deck into an [editable PowerPoint](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) in your browser. For more on video formats and styles, see [how to make a Video Overview](https://www.notebooktools.com/blog/notebooklm-video-overview).
 
 ## The old daily caps (and where they still apply)
 

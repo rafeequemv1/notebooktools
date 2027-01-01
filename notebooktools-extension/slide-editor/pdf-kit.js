@@ -31,9 +31,9 @@ window.NTPdf = (() => {
     return pdfjsPromise;
   }
 
-  async function openPdfjs(bytes) {
+  async function openPdfjs(bytes, password) {
     const lib = await pdfjs();
-    return lib.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
+    return lib.getDocument({ data: bytes.slice(0), isEvalSupported: false, ...(password ? { password } : {}) }).promise;
   }
 
   async function openPdfLib(bytes) {
@@ -499,76 +499,82 @@ window.NTPdf = (() => {
   }
 
   /* ---------- OCR (Tesseract.js, English, self-hosted) ---------- */
-  let workerPromise = null;
-  let ocrProgress = () => {};
+  // On a computer with cores to spare two slides are read side by side, each with
+  // its own page reader and line reader. Elsewhere there is one of each.
+  const LANES = (navigator.hardwareConcurrency || 2) >= 6 && (navigator.deviceMemory || 8) >= 4 && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 2 : 1;
 
-  async function ocrWorker() {
-    workerPromise ||= (async () => {
-      await loadScript(`${VENDOR}/tesseract/tesseract.min.js`);
-      return window.Tesseract.createWorker("eng", 1, {
-        workerPath: `${VENDOR}/tesseract/worker.min.js`,
-        corePath: `${VENDOR}/tesseract/core`,
-        langPath: `${VENDOR}/tesseract/lang`,
-        workerBlobURL: false,
-        gzip: true,
-        logger: (m) => ocrProgress(m)
-      });
-    })();
-    return workerPromise;
+  async function startWorker(logger) {
+    await (tesseractScript ||= loadScript(`${VENDOR}/tesseract/tesseract.min.js`));
+    return window.Tesseract.createWorker("eng", 1, {
+      workerPath: `${VENDOR}/tesseract/worker.min.js`,
+      corePath: `${VENDOR}/tesseract/core`,
+      langPath: `${VENDOR}/tesseract/lang`,
+      workerBlobURL: false,
+      gzip: true,
+      ...(logger ? { logger } : {})
+    });
+  }
+  let tesseractScript = null;
+
+  // A reader does one job at a time; jobs wait in its queue. pick() takes the least busy.
+  const reader = () => ({ worker: null, mode: "", jobs: 0, queue: Promise.resolve(), progress: () => {} });
+  const pageReaders = Array.from({ length: LANES }, reader);
+  const lineReaders = Array.from({ length: LANES }, reader);
+  const pick = (pool) => pool.reduce((a, b) => (b.jobs < a.jobs ? b : a));
+  const workerOf = (r) => {
+    r.worker ||= startWorker((m) => r.progress(m));
+    r.worker.catch(() => { r.worker = null; }); // a failed start (offline) can be tried again
+    return r.worker;
+  };
+  function enqueue(pool, run) {
+    const r = pick(pool);
+    r.jobs += 1;
+    const job = r.queue.then(() => run(r));
+    r.queue = job.catch(() => {}).then(() => { r.jobs -= 1; });
+    return job;
+  }
+
+  /** Start the text readers while the deck is still opening. */
+  function warmOcr() {
+    workerOf(pageReaders[0]).catch(() => {});
+    workerOf(lineReaders[0]).catch(() => {});
+  }
+
+  function readPage(image, onProgress, output) {
+    return enqueue(pageReaders, async (r) => {
+      r.progress = onProgress;
+      const worker = await workerOf(r);
+      const { data } = await worker.recognize(image, {}, output);
+      r.progress = () => {};
+      return data;
+    });
   }
 
   // image: canvas, <img>, Blob or File. Returns plain text.
   async function ocr(image, onProgress = () => {}) {
-    ocrProgress = onProgress;
-    const worker = await ocrWorker();
-    const { data } = await worker.recognize(image);
+    const data = await readPage(image, onProgress, { text: true });
     return String(data.text || "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   }
 
   // OCR with positions: Tesseract blocks → paragraphs → lines → words (bbox in image px).
   async function ocrBlocks(image, onProgress = () => {}) {
-    ocrProgress = onProgress;
-    const worker = await ocrWorker();
-    const { data } = await worker.recognize(image, {}, { blocks: true, text: true });
-    return data.blocks || [];
+    return (await readPage(image, onProgress, { blocks: true, text: true })).blocks || [];
   }
 
-  // A second worker that reads one line at a time (page segmentation mode 7),
-  // for a closer look at lines the page pass wasn't sure about.
-  let lineWorkerPromise = null;
-  async function lineWorker() {
-    lineWorkerPromise ||= (async () => {
-      await loadScript(`${VENDOR}/tesseract/tesseract.min.js`);
-      const worker = await window.Tesseract.createWorker("eng", 1, {
-        workerPath: `${VENDOR}/tesseract/worker.min.js`,
-        corePath: `${VENDOR}/tesseract/core`,
-        langPath: `${VENDOR}/tesseract/lang`,
-        workerBlobURL: false,
-        gzip: true
-      });
-      return worker;
-    })();
-    return lineWorkerPromise;
-  }
-
-  // One line at a time (mode 7), or sparse text anywhere on the page (mode 11:
-  // labels scattered over figures). Calls are sequential, so one worker serves both.
-  // Jobs queue up, so a mode change never lands in the middle of another read.
-  let lineMode = "";
-  let lineQueue = Promise.resolve();
+  // A closer look at lines the page pass wasn't sure about: one line at a time
+  // (page segmentation mode 7), or sparse text anywhere on the page (mode 11:
+  // labels scattered over figures). The mode is set inside the reader's queue,
+  // so a change never lands in the middle of another read.
   function recognizeIn(mode, image) {
-    const run = async () => {
-      const worker = await lineWorker();
-      if (lineMode !== mode) {
+    return enqueue(lineReaders, async (r) => {
+      const worker = await workerOf(r);
+      if (r.mode !== mode) {
         await worker.setParameters({ tessedit_pageseg_mode: mode });
-        lineMode = mode;
+        r.mode = mode;
       }
       const { data } = await worker.recognize(image, {}, { blocks: true, text: true });
       return data.blocks || [];
-    };
-    const job = lineQueue.then(run, run);
-    lineQueue = job.catch(() => {});
-    return job;
+    });
   }
   const ocrLine = (image) => recognizeIn("7", image);
   const ocrSparse = (image) => recognizeIn("11", image);
@@ -580,6 +586,6 @@ window.NTPdf = (() => {
 
   return {
     pdfLib, pdfjs, openPdfjs, openPdfLib, bytesOf, fmtBytes, baseName, saveBlob, pdfBlob,
-    dropZone, parseRanges, copyPages, renderPage, canvasBlob, pageText, words, zip, status, progress, ocr, ocrBlocks, ocrLine, ocrSparse, ocrStack, sample, LIMITS
+    dropZone, parseRanges, copyPages, renderPage, canvasBlob, pageText, words, zip, status, progress, ocr, ocrBlocks, ocrLine, ocrSparse, ocrStack, warmOcr, LANES, sample, LIMITS
   };
 })();
