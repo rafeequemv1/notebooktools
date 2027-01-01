@@ -162,6 +162,7 @@
       ${p.dest === "slides" ? stylePicker() : ""}
       <div class="tool-actions">
         <button type="button" class="tool-btn is-primary" data-act="copy">Copy prompt</button>
+        <button type="button" class="tool-btn" data-act="copy-open" title="Copies the prompt and opens NotebookLM in a new tab">Copy &amp; open NotebookLM</button>
         <a class="tool-btn" href="${dir ? `/${dir}` : ""}/tools/notebooklm-prompts/${esc(p.id)}">Open prompt page</a>
       </div>
       <div class="pl-where">
@@ -201,6 +202,11 @@
     if (act === "examples") { p.blanks.forEach((b) => (state.values[b.key] = b.example)); return renderBench(); }
     if (act === "clear") { state.values = {}; return renderBench(); }
     if (act === "copy") copy(finalText(p), t.closest("[data-act]"));
+    if (act === "copy-open") {
+      copy(finalText(p), t.closest("[data-act]"));
+      try { window.piqo?.("Prompt copy and open", { prompt: p.id, dest: p.dest }); } catch (_e) { /* analytics optional */ }
+      window.open("https://notebooklm.google.com/", "_blank", "noopener");
+    }
   });
 
   root.addEventListener("input", (event) => {

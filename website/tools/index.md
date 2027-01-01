@@ -10,6 +10,8 @@ Updated: 2026-11-22
 - [Link List Cleaner](https://www.notebooktools.com/tools/link-list-cleaner): Paste notes, a reading list or HTML. Get a clean list of unique links, ready to add to NotebookLM.
 - [Text Splitter for NotebookLM](https://www.notebooktools.com/tools/text-splitter): Too long for one source? Split a transcript or book into parts that fit NotebookLM's 500,000-word limit.
 - [NotebookLM Answer Cleaner](https://www.notebooktools.com/tools/notebooklm-answer-cleaner): Copied an answer from NotebookLM? Strip the citation numbers and … markers. Get clean text or Markdown.
+- [Mind Map Maker for NotebookLM](https://www.notebooktools.com/tools/notebooklm-mind-map): Turn a NotebookLM outline into a mind map. Download PNG, PDF or SVG, or open it in XMind, MindNode or FreeMind.
+- [Audio to Text for NotebookLM](https://www.notebooktools.com/tools/notebooklm-audio-to-text): Transcribe a NotebookLM Audio Overview, lecture or podcast to text with timestamps. Runs in your browser.
 - [NotebookLM Slide Editor (PDF to PPTX)](https://www.notebooktools.com/tools/edit-notebooklm-slides): Make a NotebookLM slide deck editable: OCR turns the text into real text boxes. Edit, present, download PowerPoint.
 - [NotebookLM Infographic Editor](https://www.notebooktools.com/tools/edit-notebooklm-infographic): Make a NotebookLM infographic editable: fix typos, change any text, move cards and icons, then download PNG, PDF or PowerPoint.
 - [Split PDF for NotebookLM](https://www.notebooktools.com/tools/split-pdf-for-notebooklm): Book or PDF too big for one source? Split it into equal parts, every N pages, by ranges or under a size limit.

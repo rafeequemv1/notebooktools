@@ -230,7 +230,7 @@
       <section class="tools-hero">
         <p class="eyebrow">Free tool</p>
         <h1>Split PDF for NotebookLM</h1>
-        <div class="post-answer"><p class="post-answer-label">Short answer</p><p>NotebookLM accepts up to 200 MB or 500,000 words per source, so large textbooks and scanned books often fail to upload. Drop the PDF here and split it into equal parts, every N pages, by page ranges (one part per line) or into parts under a size you choose. Each part downloads as its own PDF, or all at once as a ZIP, ready to add as separate sources. The file never leaves your browser.</p></div>
+        
         <div class="tools-badges">
           <span class="tools-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no sign-up</span>
           <span class="tools-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Runs in your browser. Nothing is uploaded.</span>
@@ -244,13 +244,17 @@
         <div id="splitOptions" hidden>
           <div class="tool-field"><span class="tool-label">Split</span>
             <div class="pdf-seg" role="radiogroup" aria-label="How to split">
-              <label><input type="radio" name="splitMode" value="parts" checked>Into equal parts</label>
+              <label><input type="radio" name="splitMode" value="fit" checked>Fit NotebookLM's limits</label>
+              <label><input type="radio" name="splitMode" value="chapters">By chapter</label>
+              <label><input type="radio" name="splitMode" value="parts">Into equal parts</label>
               <label><input type="radio" name="splitMode" value="every">Every N pages</label>
               <label><input type="radio" name="splitMode" value="ranges">By page ranges</label>
               <label><input type="radio" name="splitMode" value="size">Under a size</label>
             </div></div>
           <div class="pdf-options">
-            <div class="tool-field" data-split-mode="parts"><label for="splitParts">Number of parts</label><input type="number" id="splitParts" min="2" max="200" value="2"></div>
+            <p class="tool-hint" data-split-mode="fit">Counts the words on every page and makes as few parts as possible, each under 450,000 words and 190 MB, so NotebookLM reads every page.</p>
+            <p class="tool-hint" data-split-mode="chapters" hidden>Uses the PDF's bookmarks: one part per chapter, named after it.</p>
+            <div class="tool-field" data-split-mode="parts" hidden><label for="splitParts">Number of parts</label><input type="number" id="splitParts" min="2" max="200" value="2"></div>
             <div class="tool-field" data-split-mode="every" hidden><label for="splitEvery">Pages per part</label><input type="number" id="splitEvery" min="1" value="50"></div>
             <div class="tool-field" data-split-mode="ranges" hidden><label for="splitRanges">One part per line</label><textarea id="splitRanges" rows="3" placeholder="1-120&#10;121-250&#10;251-"></textarea></div>
             <div class="tool-field" data-split-mode="size" hidden><label for="splitSize">Max size per part (MB)</label><input type="number" id="splitSize" min="1" value="190"></div>
@@ -261,6 +265,7 @@
         <p class="pdf-status" id="splitStatus" hidden></p>
         <div class="pdf-results" id="splitResults"></div>
       </section>
+      <div class="post-answer"><p class="post-answer-label">Short answer</p><p>NotebookLM accepts up to 200 MB or 500,000 words per source, so large textbooks and scanned books often fail to upload. Drop the PDF here and split it into equal parts, every N pages, by page ranges (one part per line) or into parts under a size you choose. Each part downloads as its own PDF, or all at once as a ZIP, ready to add as separate sources. The file never leaves your browser.</p></div>
 
       <aside class="tool-cta" aria-label="NotebookTools Chrome extension">
         <p><strong>Add all parts to one notebook in one go.</strong> With NotebookTools, bulk import adds every part, link or tab to the notebook you pick, and shows the source meter as you go.</p>

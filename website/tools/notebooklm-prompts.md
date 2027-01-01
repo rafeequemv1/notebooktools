@@ -59,6 +59,12 @@ NotebookTools is independent and not affiliated with Google.
 - [Argued essay outline](https://www.notebooktools.com/tools/notebooklm-prompts/essay-outline): A thesis and section-by-section outline with the evidence for each point.
 - [Lesson plan from sources](https://www.notebooktools.com/tools/notebooklm-prompts/lesson-plan): A timed lesson plan with objectives, activities and an exit question.
 - [Devil's advocate review](https://www.notebooktools.com/tools/notebooklm-prompts/devils-advocate): Finds the weakest claims in your draft and what the sources say against them.
+- [Compare my sources](https://www.notebooktools.com/tools/notebooklm-prompts/compare-sources): A side-by-side table of where your sources agree, disagree and leave gaps.
+- [Find quotes with page numbers](https://www.notebooktools.com/tools/notebooklm-prompts/find-quotes): Exact quotes on a theme, each with its source, for essays and reports.
+- [Build a timeline](https://www.notebooktools.com/tools/notebooklm-prompts/timeline): Every dated event in your sources, in order, as a table.
+- [Glossary of key terms](https://www.notebooktools.com/tools/notebooklm-prompts/glossary): Every technical term in your sources with a plain definition and an example.
+- [Practice questions with answers](https://www.notebooktools.com/tools/notebooklm-prompts/practice-questions): Questions at three levels of difficulty, with model answers after them.
+- [Email update from documents](https://www.notebooktools.com/tools/notebooklm-prompts/email-update): A short email that tells a team what changed, from long documents.
 
 ## Audio Overview
 
@@ -66,35 +72,44 @@ NotebookTools is independent and not affiliated with Google.
 - [Two-sided debate](https://www.notebooktools.com/tools/notebooklm-prompts/audio-debate): The two hosts take opposite sides on a question your sources disagree about.
 - [Executive briefing](https://www.notebooktools.com/tools/notebooklm-prompts/audio-executive-briefing): A short, decision-focused Audio Overview for someone with ten minutes.
 - [Beginner-friendly explainer](https://www.notebooktools.com/tools/notebooklm-prompts/audio-beginner): Explains a technical topic to someone hearing about it for the first time.
+- [Expert interview](https://www.notebooktools.com/tools/notebooklm-prompts/audio-interview): One host interviews the other as the expert on your sources.
+- [Quick recap for revision](https://www.notebooktools.com/tools/notebooklm-prompts/audio-recap): A short audio recap of the key points, made for listening on the go.
 
 ## Video Overview
 
 - [Visual explainer](https://www.notebooktools.com/tools/notebooklm-prompts/video-explainer): A Video Overview that explains one idea step by step with simple visuals.
 - [Case study walkthrough](https://www.notebooktools.com/tools/notebooklm-prompts/video-case-study): Walks through one case: the situation, what was done and what happened.
+- [Step-by-step tutorial](https://www.notebooktools.com/tools/notebooklm-prompts/video-step-by-step): A video that walks through a process one step at a time.
 
 ## Slide deck
 
 - [Lecture deck](https://www.notebooktools.com/tools/notebooklm-prompts/slides-lecture): A teaching deck with one idea per slide, examples and a check-in question.
 - [Pitch deck](https://www.notebooktools.com/tools/notebooklm-prompts/slides-pitch): Problem, solution, evidence and ask, built from your research.
 - [Research findings deck](https://www.notebooktools.com/tools/notebooklm-prompts/slides-research-summary): Presents what the sources found, how sure we are, and what to do next.
+- [Board update deck](https://www.notebooktools.com/tools/notebooklm-prompts/slides-board-update): A short decision-ready deck: results, risks and the asks.
+- [Revision deck](https://www.notebooktools.com/tools/notebooklm-prompts/slides-study-revision): One concept per slide with a recall question, for revising a whole topic.
 
 ## Report
 
 - [Study guide](https://www.notebooktools.com/tools/notebooklm-prompts/report-study-guide): A structured study guide with definitions, key ideas and practice questions.
 - [Decision briefing](https://www.notebooktools.com/tools/notebooklm-prompts/report-briefing-doc): A one-page briefing: situation, findings, risks and a recommendation.
 - [FAQ document](https://www.notebooktools.com/tools/notebooklm-prompts/report-faq): Turns long documentation into the questions people actually ask, answered.
+- [Literature review draft](https://www.notebooktools.com/tools/notebooklm-prompts/report-literature-review): A structured review of your papers: themes, methods, findings and gaps.
 
 ## Flashcards
 
 - [Definitions and terms](https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-definitions): Flashcards for the vocabulary of a course: term on the front, meaning on the back.
 - [Cause and effect cards](https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-cause-effect): Cards that test why things happen, not just what they are called.
+- [Formulas and when to use them](https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-formulas): Cards with the formula on one side and when and how to use it on the other.
 
 ## Quiz
 
 - [Exam-style quiz](https://www.notebooktools.com/tools/notebooklm-prompts/quiz-exam-style): A quiz that mirrors your exam format, from easy to hard.
 - [Misconception check](https://www.notebooktools.com/tools/notebooklm-prompts/quiz-misconceptions): Questions designed to expose the mistakes learners usually make.
+- [Scenario questions](https://www.notebooktools.com/tools/notebooklm-prompts/quiz-case-scenarios): Questions that put the ideas into realistic situations, not just recall.
 
 ## Infographic
 
 - [Process infographic](https://www.notebooktools.com/tools/notebooklm-prompts/infographic-process): A step-by-step visual of how something works.
 - [Key numbers at a glance](https://www.notebooktools.com/tools/notebooklm-prompts/infographic-key-stats): The most important figures from your sources in one shareable graphic.
+- [Compare two options](https://www.notebooktools.com/tools/notebooklm-prompts/infographic-compare): A side-by-side infographic of two options, approaches or theories.

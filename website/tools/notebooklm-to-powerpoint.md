@@ -1,23 +1,11 @@
-# NotebookLM to PowerPoint Converter: Free, Editable Text
-
-> Convert a NotebookLM slide deck to an editable PowerPoint. Open the PDF or PPTX you downloaded and get a .pptx with real text boxes. Free, no upload, no sign-up.
-> Source: https://www.notebooktools.com/tools/notebooklm-to-powerpoint
-
-Loading the converter…
-
-Free tool
-
 # NotebookLM to PowerPoint
 
-Short answer
+> NotebookLM can download a slide deck as PowerPoint, but every slide in that file is one picture, so you can't click a title and change it. Open the PDF or PowerPoint you downloaded above. The converter reads the words, rebuilds them as text boxes in the same places, and saves a .pptx you can edit in PowerPoint. It is free, has no page credits, and the deck stays on your computer.
 
-NotebookLM can download a slide deck as PowerPoint, but every slide in that file is one picture, so you can't click a title and change it. Open the PDF or PowerPoint you downloaded above. The converter reads the words, rebuilds them as text boxes in the same places, and saves a.pptx you can edit in PowerPoint. It is free, has no page credits, and the deck stays on your computer.
-
-Free, no sign-up Runs in your browser. Nothing is uploaded. Updated January 1, 2027
-
-**Convert without downloading first.** The free NotebookTools extension puts an Edit deck button on every slide deck in NotebookLM.
-
-[Add to Chrome, free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj)
+- Tool: https://www.notebooktools.com/tools/notebooklm-to-powerpoint
+- Price: free, no sign-up
+- Privacy: runs in your browser; nothing is uploaded
+- Updated: 2026-12-21
 
 ## How to use it
 
@@ -25,7 +13,7 @@ Free, no sign-up Runs in your browser. Nothing is uploaded. Updated January 1, 2
 2. Drop the file on this page and leave "Editable text (OCR)" ticked.
 3. Wait while each slide is read, usually a few seconds per slide.
 4. Compare names, numbers and dates with the original, and fix any misread word. Double-click text to edit it.
-5. Click Download PowerPoint and open the.pptx in PowerPoint.
+5. Click Download PowerPoint and open the .pptx in PowerPoint.
 
 ![A slide deck open in the NotebookTools slide editor, with a heading selected as an editable text box](https://www.notebooktools.com/assets/app/slide-editor.webp)Each heading and paragraph becomes its own text box. Check the wording here, or finish the edit in PowerPoint.
 
@@ -105,8 +93,8 @@ Yes. Select the PNG or JPG files together, or drop a ZIP that holds them. They o
 - [CopySlides alternative](https://www.notebooktools.com/compare/copyslides-alternative)
 - [NotebookLM slide deck guide](https://www.notebooktools.com/blog/notebooklm-slide-deck-guide)
 
-Also available as [Markdown](https://www.notebooktools.com/tools/notebooklm-to-powerpoint.md).
+## Do it inside NotebookLM
 
-## More free tools
+**Convert without downloading first.** The free NotebookTools extension puts an Edit deck button on every slide deck in NotebookLM. Install NotebookTools: https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj
 
-[NotebookLM to Google Slides Get a NotebookLM deck into Google Slides with text your whole team can edit.](https://www.notebooktools.com/tools/notebooklm-to-google-slides) [NotebookLM to Anki Converter Turn the flashcards CSV from NotebookLM into an Anki import file, with deck name and tags.](https://www.notebooktools.com/tools/notebooklm-to-anki) [NotebookLM to Quizlet Converter Turn the flashcards CSV from NotebookLM into text that pastes straight into Quizlet's Import box.](https://www.notebooktools.com/tools/notebooklm-to-quizlet) [NotebookLM to Word Converter Paste a NotebookLM answer and download a real Word file with headings, lists and tables, minus the citation numbers.](https://www.notebooktools.com/tools/notebooklm-to-word) [NotebookLM Prompt Library 27 fill-in-the-blank prompts for chat, Audio and Video Overviews, slide decks, reports, flashcards, quizzes and infographics.](https://www.notebooktools.com/tools/notebooklm-prompts) [Link List Cleaner Paste notes, a reading list or HTML. Get a clean list of unique links, ready to add to NotebookLM.](https://www.notebooktools.com/tools/link-list-cleaner)
+NotebookTools is independent and not affiliated with Google.

@@ -697,6 +697,325 @@
       ],
       "prompt": "Make an infographic with the {{count}} most important numbers about {{topic}} from the sources. Each number large, with a one-line explanation and the source name in small text. Group related numbers together and add a one-line headline that states the overall message.",
       "tip": "Check every number against its citation before you share the image."
+    },
+    {
+      "id": "compare-sources",
+      "title": "Compare my sources",
+      "dest": "chat",
+      "jobs": [
+        "Research"
+      ],
+      "summary": "A side-by-side table of where your sources agree, disagree and leave gaps.",
+      "when": "When you have several papers, reports or articles on the same question and need to see how they line up.",
+      "blanks": [
+        {
+          "key": "question",
+          "label": "The question they answer",
+          "example": "does remote work raise productivity?"
+        }
+      ],
+      "prompt": "Compare how my sources answer this question: {{question}}\n\n1. Make a table with one row per source: its main claim, the evidence it uses, and how strong that evidence is.\n2. List the points most sources agree on.\n3. List where they disagree and the likely reason (different data, methods, dates or definitions).\n4. Name the gaps: what none of the sources answers.\n\nCite every row. Do not add anything that is not in the sources.",
+      "tip": "Tick only the sources that address the question, so unrelated ones don't fill the table."
+    },
+    {
+      "id": "find-quotes",
+      "title": "Find quotes with page numbers",
+      "dest": "chat",
+      "jobs": [
+        "Research",
+        "Write"
+      ],
+      "summary": "Exact quotes on a theme, each with its source, for essays and reports.",
+      "when": "When you are writing and need quotes you can use, not paraphrases.",
+      "blanks": [
+        {
+          "key": "theme",
+          "label": "Theme",
+          "example": "the role of trust in leadership"
+        }
+      ],
+      "prompt": "Find the 10 strongest quotes in my sources about {{theme}}.\n\nFor each one give:\n- the exact words, in quotation marks, copied without changes\n- the source and the page or section it comes from\n- one line on what the quote shows\n\nOnly use words that appear in the sources. If there are fewer than 10 good quotes, give fewer.",
+      "tip": "Click the citation number on any quote to check it in the source before you use it."
+    },
+    {
+      "id": "timeline",
+      "title": "Build a timeline",
+      "dest": "chat",
+      "jobs": [
+        "Study",
+        "Research"
+      ],
+      "summary": "Every dated event in your sources, in order, as a table.",
+      "when": "History, case studies, project documents or anything where the order of events matters.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topic",
+          "example": "the 2008 financial crisis"
+        }
+      ],
+      "prompt": "Build a timeline of {{topic}} from my sources.\n\nMake a table with columns: date, event, why it matters, source. Put the rows in date order. If a date is approximate, say so. After the table, write three sentences on the turning points.\n\nUse only dates and events that are in the sources and cite each row.",
+      "tip": ""
+    },
+    {
+      "id": "glossary",
+      "title": "Glossary of key terms",
+      "dest": "chat",
+      "jobs": [
+        "Study",
+        "Teach"
+      ],
+      "summary": "Every technical term in your sources with a plain definition and an example.",
+      "when": "Starting a new subject, or preparing reading material for students.",
+      "blanks": [
+        {
+          "key": "level",
+          "label": "Reader",
+          "example": "a first-year student"
+        }
+      ],
+      "prompt": "Make a glossary of the technical terms in my sources, written for {{level}}.\n\nFor each term: the term in bold, a one-sentence definition in plain words, and a short example from the sources. Sort the terms alphabetically. Cite the source for each definition.",
+      "tip": ""
+    },
+    {
+      "id": "practice-questions",
+      "title": "Practice questions with answers",
+      "dest": "chat",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Questions at three levels of difficulty, with model answers after them.",
+      "when": "Testing yourself before an exam, once your notes and readings are in the notebook.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topic",
+          "example": "cell respiration"
+        },
+        {
+          "key": "count",
+          "label": "How many questions",
+          "example": "12"
+        }
+      ],
+      "prompt": "Write {{count}} practice questions on {{topic}} from my sources: a third easy recall questions, a third that ask me to explain or apply an idea, and a third that make me compare or evaluate.\n\nList all the questions first, numbered, with no answers. Then, under a heading \"Answers\", give a model answer for each, with citations.",
+      "tip": "Try the questions before you scroll to the answers."
+    },
+    {
+      "id": "email-update",
+      "title": "Email update from documents",
+      "dest": "chat",
+      "jobs": [
+        "Work",
+        "Write"
+      ],
+      "summary": "A short email that tells a team what changed, from long documents.",
+      "when": "After reading a report, contract or meeting notes that others need to hear about.",
+      "blanks": [
+        {
+          "key": "audience",
+          "label": "Who it's for",
+          "example": "the product team"
+        },
+        {
+          "key": "tone",
+          "label": "Tone",
+          "example": "friendly and direct"
+        }
+      ],
+      "prompt": "Write an email to {{audience}} that sums up my sources. Tone: {{tone}}.\n\nStart with a one-line summary. Then three to five bullet points on what changed or was decided, each with what it means for the reader. End with any actions and deadlines, with owners if the sources name them. Keep it under 200 words and do not add anything that is not in the sources.",
+      "tip": ""
+    },
+    {
+      "id": "audio-interview",
+      "title": "Expert interview",
+      "dest": "audio",
+      "jobs": [
+        "Research",
+        "Work"
+      ],
+      "summary": "One host interviews the other as the expert on your sources.",
+      "when": "When you want a podcast that feels like a real interview rather than two hosts agreeing.",
+      "blanks": [
+        {
+          "key": "expert",
+          "label": "Expert's role",
+          "example": "a climate scientist"
+        },
+        {
+          "key": "listener",
+          "label": "Listener",
+          "example": "a curious non-specialist"
+        }
+      ],
+      "prompt": "Make this an interview. One host is the interviewer; the other speaks as {{expert}} who knows these sources well. The interviewer asks the questions {{listener}} would ask, pushes back when an answer is vague, and asks for examples. Cover the three most important findings, one surprise, and what is still uncertain. End with the expert's one-sentence takeaway.",
+      "tip": ""
+    },
+    {
+      "id": "audio-recap",
+      "title": "Quick recap for revision",
+      "dest": "audio",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "A short audio recap of the key points, made for listening on the go.",
+      "when": "The night before an exam or a meeting, when you want to hear the essentials again.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topic",
+          "example": "the French Revolution"
+        }
+      ],
+      "prompt": "Keep this short. Recap {{topic}} from the sources as if helping a student revise: the five ideas that matter most, one memorable example for each, and a quick recap of all five at the end. No long introductions, no tangents.",
+      "tip": "Choose the Short length in the Audio Overview options."
+    },
+    {
+      "id": "video-step-by-step",
+      "title": "Step-by-step tutorial",
+      "dest": "video",
+      "jobs": [
+        "Teach",
+        "Work"
+      ],
+      "summary": "A video that walks through a process one step at a time.",
+      "when": "Turning a manual, procedure or method section into a how-to video.",
+      "blanks": [
+        {
+          "key": "process",
+          "label": "Process",
+          "example": "setting up a laboratory centrifuge"
+        }
+      ],
+      "prompt": "Make a step-by-step tutorial on {{process}}. Start with what the viewer needs before they begin. Then show each step in order, with one clear visual per step and the common mistake to avoid. End with how to check it worked. Use only steps described in the sources.",
+      "tip": ""
+    },
+    {
+      "id": "slides-board-update",
+      "title": "Board update deck",
+      "dest": "slides",
+      "jobs": [
+        "Work"
+      ],
+      "summary": "A short decision-ready deck: results, risks and the asks.",
+      "when": "Monthly or quarterly updates to leadership, built from reports and notes.",
+      "blanks": [
+        {
+          "key": "period",
+          "label": "Period",
+          "example": "Q3 2026"
+        },
+        {
+          "key": "team",
+          "label": "Team or company",
+          "example": "the sales team"
+        }
+      ],
+      "prompt": "Create a board update for {{team}} covering {{period}}. Slide 1: three headline results. Then one slide each for results against targets, what went well, what didn't and why, risks with their likely impact, and the decisions or help needed. Each slide headline should state the conclusion, not the topic. Keep text short and use charts for numbers.",
+      "tip": "Edit the deck afterwards with the free slide editor if you need to fix any text."
+    },
+    {
+      "id": "slides-study-revision",
+      "title": "Revision deck",
+      "dest": "slides",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "One concept per slide with a recall question, for revising a whole topic.",
+      "when": "Revising a course or textbook chapter when you learn best visually.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Topic",
+          "example": "organic chemistry reactions"
+        }
+      ],
+      "prompt": "Create a revision deck on {{topic}}. One concept per slide with a short definition, a diagram idea and one example. After every three concept slides, add a slide with a recall question about them. Finish with a one-slide summary of everything.",
+      "tip": ""
+    },
+    {
+      "id": "report-literature-review",
+      "title": "Literature review draft",
+      "dest": "report",
+      "jobs": [
+        "Research",
+        "Write"
+      ],
+      "summary": "A structured review of your papers: themes, methods, findings and gaps.",
+      "when": "When you have the papers for a thesis chapter or paper and need a first draft of the review.",
+      "blanks": [
+        {
+          "key": "topic",
+          "label": "Research topic",
+          "example": "machine learning for crop yield prediction"
+        }
+      ],
+      "prompt": "Write a literature review on {{topic}} from my sources. Structure: introduction to the field; three to five themes, each comparing what the sources found; a short section on the methods used and their limits; the open questions and gaps; and a conclusion. Cite every claim. Do not mention studies that are not in the sources.",
+      "tip": "Use the Create your own report option and paste this as the description."
+    },
+    {
+      "id": "flashcards-formulas",
+      "title": "Formulas and when to use them",
+      "dest": "flashcards",
+      "jobs": [
+        "Study"
+      ],
+      "summary": "Cards with the formula on one side and when and how to use it on the other.",
+      "when": "Maths, physics, chemistry, economics or finance courses.",
+      "blanks": [
+        {
+          "key": "course",
+          "label": "Course",
+          "example": "introductory physics"
+        }
+      ],
+      "prompt": "Make flashcards for every formula in my {{course}} sources. Front: the name of the formula and a question about when you would use it. Back: the formula, what each symbol means, and one worked example from the sources.",
+      "tip": ""
+    },
+    {
+      "id": "quiz-case-scenarios",
+      "title": "Scenario questions",
+      "dest": "quiz",
+      "jobs": [
+        "Study",
+        "Teach"
+      ],
+      "summary": "Questions that put the ideas into realistic situations, not just recall.",
+      "when": "When knowing the definitions isn't enough and you need to apply them.",
+      "blanks": [
+        {
+          "key": "field",
+          "label": "Field",
+          "example": "nursing"
+        }
+      ],
+      "prompt": "Write quiz questions that describe a realistic {{field}} situation and ask what to do or what is happening. Each question should test applying an idea from the sources, not remembering a fact. Make the wrong answers plausible mistakes, and explain in the feedback why the right answer is right.",
+      "tip": ""
+    },
+    {
+      "id": "infographic-compare",
+      "title": "Compare two options",
+      "dest": "infographic",
+      "jobs": [
+        "Work",
+        "Study"
+      ],
+      "summary": "A side-by-side infographic of two options, approaches or theories.",
+      "when": "When the sources discuss two choices and you want the differences on one page.",
+      "blanks": [
+        {
+          "key": "a",
+          "label": "First option",
+          "example": "nuclear power"
+        },
+        {
+          "key": "b",
+          "label": "Second option",
+          "example": "solar power"
+        }
+      ],
+      "prompt": "Create an infographic comparing {{a}} and {{b}} using my sources. Two columns, one per option, with matching rows for the five factors the sources discuss most (for example cost, speed, risk, scale). Use icons for each row, highlight where one option clearly wins, and end with a one-line verdict the sources support.",
+      "tip": ""
     }
   ]
 }

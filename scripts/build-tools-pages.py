@@ -48,6 +48,8 @@ ICONS = {
     "pages": '<rect x="3.5" y="5" width="7" height="9" rx="1"/><rect x="13.5" y="5" width="7" height="9" rx="1"/><path d="M7 17.5h10M7 20h6"/>',
     "ocr": '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 10h8M8 13h8M8 16h5"/>',
     "slides": '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M7 9h6M7 12h4"/><path d="m15.5 9.5 2 2-3 3h-2v-2z"/>',
+    "mindmap": '<circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="1.8"/><circle cx="19.5" cy="6" r="1.8"/><circle cx="4.5" cy="18" r="1.8"/><circle cx="19.5" cy="18" r="1.8"/><path d="M9.8 10.6 6 7.1M14.2 10.6 18 7.1M9.8 13.4 6 16.9M14.2 13.4 18 16.9"/>',
+    "audio": '<path d="M12 3.5a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3Z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
     "images": '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-5-5-8 8"/>',
 }
 
@@ -224,6 +226,102 @@ TOOLS = [
     },
     # ---------------- Slide editor ----------------
     {
+        "slug": "notebooklm-mind-map",
+        "group": "notebooklm",
+        "icon": "mindmap",
+        "name": "Mind Map Maker for NotebookLM",
+        "card": "Turn a NotebookLM outline into a mind map. Download PNG, PDF or SVG, or open it in XMind, MindNode or FreeMind.",
+        "title": "NotebookLM Mind Map Export: PNG, PDF, XMind & Markdown (Free)",
+        "description": "Free NotebookLM mind map maker: paste an outline from NotebookLM chat and get a clean mind map. Download it as PNG, PDF or SVG, or as OPML and FreeMind files for XMind, MindNode and MindMeister. Runs in your browser.",
+        "h1": "Mind Map Maker for NotebookLM",
+        "answer": "NotebookLM's mind maps can't be exported as an editable file. Ask NotebookLM chat for the same mind map as a nested list (copy our one-line prompt), paste it here, and you get a mind map you can fold and unfold, then download as a high-resolution PNG, PDF or SVG, or as OPML / FreeMind files that XMind, MindNode, MindMeister and Obsidian open.",
+        "script": "mind-map.js",
+        "extra_scripts": ["pdf-kit.js"],
+        "app": """
+      <div class="tool-pane">
+        <div class="tool-pane-head"><h2>Your outline</h2><button type="button" class="tool-btn" id="mmSample">Try a sample</button></div>
+        <textarea id="mmInput" placeholder="# Main topic&#10;- Branch one&#10;  - A point under it&#10;- Branch two" aria-label="Outline for the mind map"></textarea>
+        <div class="tool-row">
+          <div class="tool-field"><label for="mmFile">Or open a file</label><input type="file" id="mmFile" accept=".md,.markdown,.txt,.opml,text/plain"></div>
+        </div>
+        <div class="mm-tip"><strong>Get the outline from NotebookLM.</strong> In your notebook's chat, send our prompt and paste the answer here. <button type="button" class="tool-btn" id="mmPrompt">Copy the prompt</button></div>
+      </div>
+      <div class="tool-pane">
+        <div class="tool-pane-head"><h2>Mind map</h2><span class="tool-stats" id="mmStats"></span></div>
+        <div class="mm-stage" id="mmStage" aria-live="polite"></div>
+        <div class="mm-exports" id="mmExports" hidden>
+          <button type="button" class="tool-btn is-primary" data-mm="png">PNG</button>
+          <button type="button" class="tool-btn" data-mm="pdf">PDF</button>
+          <button type="button" class="tool-btn" data-mm="svg">SVG</button>
+          <button type="button" class="tool-btn" data-mm="opml" title="Opens in XMind, MindNode, MindMeister, OmniOutliner">OPML (XMind…)</button>
+          <button type="button" class="tool-btn" data-mm="mm" title="FreeMind and Freeplane">FreeMind</button>
+          <button type="button" class="tool-btn" data-mm="md">Markdown</button>
+        </div>
+      </div>""",
+        "steps": [
+            "In NotebookLM, open your notebook and send the prompt from this page in chat (Copy the prompt).",
+            "Copy NotebookLM's answer and paste it into the outline box. The mind map draws as you paste.",
+            "Click a branch's + or − to fold it; folded branches stay folded in the download.",
+            "Download a PNG, PDF or SVG picture, or OPML / FreeMind to keep editing in a mind map app.",
+        ],
+        "faq": [
+            ("Can I export a NotebookLM mind map?", "NotebookLM can download its mind map as a picture, but not as a file you can edit. Ask chat for the same map as a nested list, paste it here, and export it as OPML or FreeMind to keep editing it in XMind, MindNode, MindMeister or Freeplane."),
+            ("Which outline formats work?", "Markdown headings (#, ##), bullet lists (-, *, •), numbered lists and plain indented lines, or an OPML file. Citation numbers like [3] are removed."),
+            ("How do I open it in XMind?", "Download OPML, then in XMind choose File → Import → OPML. MindNode and MindMeister import OPML the same way."),
+            ("Is my text uploaded?", "No. The mind map is drawn and exported in your browser."),
+        ],
+        "links": [("/blog/notebooklm-mind-map", "NotebookLM mind maps: a full guide"), ("/tools/notebooklm-prompts", "NotebookLM prompt library"), ("/tools/notebooklm-answer-cleaner", "Clean copied NotebookLM answers"), ("/features", "NotebookTools features")],
+        "cta": "<strong>Export everything NotebookLM makes.</strong> NotebookTools adds one-click exports for chats, notes, flashcards and slide decks right inside NotebookLM. Free.",
+    },
+    {
+        "slug": "notebooklm-audio-to-text",
+        "group": "notebooklm",
+        "icon": "audio",
+        "name": "Audio to Text for NotebookLM",
+        "card": "Transcribe a NotebookLM Audio Overview, lecture or podcast to text with timestamps. Runs in your browser.",
+        "title": "NotebookLM Audio Overview to Text: Free Transcript Generator",
+        "description": "Free audio to text for NotebookLM: transcribe a downloaded Audio Overview, lecture recording or podcast into a transcript with timestamps. Download TXT, Markdown or SRT subtitles. Speech recognition runs in your browser; nothing is uploaded.",
+        "h1": "Audio to Text for NotebookLM",
+        "answer": "NotebookLM doesn't give you a transcript of its Audio Overviews. Download the overview (⋮ → Download in Studio), drop the file here, and it's transcribed in your browser with Whisper speech recognition, with timestamps every 30 seconds. Copy the text or download TXT, Markdown or SRT subtitles. It works for lectures, interviews and podcasts too.",
+        "script": "audio-transcript.js",
+        "extra_scripts": ["pdf-kit.js"],
+        "stack": True,
+        "app": """
+        <div id="atDrop"></div>
+        <div class="at-row">
+          <div class="tool-field"><label for="atModel">Speech model</label>
+            <select id="atModel"><option value="fast">Fast, English (45 MB, once)</option><option value="better">More accurate, English (80 MB, once)</option><option value="multi">Other languages (80 MB, once)</option></select></div>
+          <div class="tool-field" id="atLangField" hidden><label for="atLang">Language</label>
+            <select id="atLang"><option value="spanish">Spanish</option><option value="portuguese">Portuguese</option><option value="french">French</option><option value="german">German</option><option value="italian">Italian</option><option value="japanese">Japanese</option><option value="korean">Korean</option><option value="chinese">Chinese</option><option value="indonesian">Indonesian</option><option value="turkish">Turkish</option><option value="vietnamese">Vietnamese</option><option value="hindi">Hindi</option><option value="arabic">Arabic</option><option value="english">English</option></select></div>
+          <button type="button" class="pdf-sample-btn" id="atSample">Try with a sample recording</button>
+        </div>
+        <div class="pdf-file" id="atFile" hidden></div>
+        <div class="pdf-bar" id="atBar" hidden><span></span></div>
+        <p class="pdf-status" id="atStatus" hidden></p>
+        <div class="at-head"><label class="at-check"><input type="checkbox" id="atTimes" checked> Timestamps</label><span class="tool-stats" id="atStats"></span><button type="button" class="tool-btn" id="atStop" hidden>Stop</button></div>
+        <div class="at-output" id="atOutput" aria-live="polite"></div>
+        <div class="tool-actions" id="atActions" hidden>
+          <button type="button" class="tool-btn is-primary" data-at="copy">Copy</button>
+          <button type="button" class="tool-btn" data-at="txt">Download .txt</button>
+          <button type="button" class="tool-btn" data-at="md">Download .md</button>
+          <button type="button" class="tool-btn" data-at="srt">Subtitles (.srt)</button>
+        </div>""",
+        "steps": [
+            "In NotebookLM's Studio panel, open the ⋮ menu on your Audio Overview and choose Download.",
+            "Drop the audio file here (MP3, M4A, WAV, OGG or WebM). Pick the More accurate model for the best result.",
+            "The first time, the speech model downloads once (45–80 MB) and stays in your browser. Text appears as each 30-second part is done.",
+            "Copy the transcript or download TXT, Markdown or SRT subtitles, then add it back to NotebookLM as a source if you like.",
+        ],
+        "faq": [
+            ("Can NotebookLM make a transcript of an Audio Overview?", "Not directly. You can download the Audio Overview as an audio file and transcribe it here for free; the transcript comes with timestamps."),
+            ("How long does it take?", "On a recent laptop, the fast model transcribes a 10-minute overview in about 2 to 5 minutes. The more accurate model takes roughly twice as long."),
+            ("Does it tell the two hosts apart?", "Not yet: the transcript is one stream of text with timestamps. Each paragraph covers 30 seconds."),
+            ("Is my audio uploaded?", "No. Speech recognition runs on your device with Whisper. Only the speech model itself is downloaded, once, from Hugging Face."),
+        ],
+        "links": [("/blog/notebooklm-audio-overview", "NotebookLM Audio Overviews: full guide"), ("/tools/notebooklm-prompts", "Audio Overview prompts"), ("/tools/text-splitter", "Text splitter for long transcripts"), ("/features/add-youtube", "Add YouTube videos to NotebookLM")],
+        "cta": "<strong>Do more with your Audio Overviews.</strong> NotebookTools adds bulk download of Studio files, prompt presets for Audio Overviews and one-click exports inside NotebookLM. Free.",
+    },
+    {
         "slug": "edit-notebooklm-slides",
         "group": "pdf",
         "icon": "slides",
@@ -316,13 +414,17 @@ TOOLS = [
         <div id="splitOptions" hidden>
           <div class="tool-field"><span class="tool-label">Split</span>
             <div class="pdf-seg" role="radiogroup" aria-label="How to split">
-              <label><input type="radio" name="splitMode" value="parts" checked>Into equal parts</label>
+              <label><input type="radio" name="splitMode" value="fit" checked>Fit NotebookLM's limits</label>
+              <label><input type="radio" name="splitMode" value="chapters">By chapter</label>
+              <label><input type="radio" name="splitMode" value="parts">Into equal parts</label>
               <label><input type="radio" name="splitMode" value="every">Every N pages</label>
               <label><input type="radio" name="splitMode" value="ranges">By page ranges</label>
               <label><input type="radio" name="splitMode" value="size">Under a size</label>
             </div></div>
           <div class="pdf-options">
-            <div class="tool-field" data-split-mode="parts"><label for="splitParts">Number of parts</label><input type="number" id="splitParts" min="2" max="200" value="2"></div>
+            <p class="tool-hint" data-split-mode="fit">Counts the words on every page and makes as few parts as possible, each under 450,000 words and 190 MB, so NotebookLM reads every page.</p>
+            <p class="tool-hint" data-split-mode="chapters" hidden>Uses the PDF's bookmarks: one part per chapter, named after it.</p>
+            <div class="tool-field" data-split-mode="parts" hidden><label for="splitParts">Number of parts</label><input type="number" id="splitParts" min="2" max="200" value="2"></div>
             <div class="tool-field" data-split-mode="every" hidden><label for="splitEvery">Pages per part</label><input type="number" id="splitEvery" min="1" value="50"></div>
             <div class="tool-field" data-split-mode="ranges" hidden><label for="splitRanges">One part per line</label><textarea id="splitRanges" rows="3" placeholder="1-120&#10;121-250&#10;251-"></textarea></div>
             <div class="tool-field" data-split-mode="size" hidden><label for="splitSize">Max size per part (MB)</label><input type="number" id="splitSize" min="1" value="190"></div>
@@ -744,6 +846,11 @@ def other_tools(slug: str) -> str:
     return "\n          ".join(cards)
 
 
+def answer_box(t: dict) -> str:
+    """The short answer. On tool pages it sits under the tool, so the tool is the first thing people see."""
+    return f'<div class="post-answer"><p class="post-answer-label">Short answer</p><p>{E(t["answer"])}</p></div>'
+
+
 def tool_page(t: dict) -> str:
     path = f"/tools/{t['slug']}"
     schema = {"@context": "https://schema.org", "@graph": [
@@ -776,11 +883,12 @@ def tool_page(t: dict) -> str:
       <section class="tools-hero">
         <p class="eyebrow">Free tool</p>
         <h1>{E(t['h1'])}</h1>
-        <div class="post-answer"><p class="post-answer-label">Short answer</p><p>{E(t['answer'])}</p></div>
+        {answer_box(t) if wide else ""}
         {BADGES}{editor_languages("en") if t["slug"] == "edit-notebooklm-slides" else ""}
       </section>
 
       {"" if wide else app_html}
+      {"" if wide else answer_box(t)}
 
       {cta(t['cta'])}
 

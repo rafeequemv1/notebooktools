@@ -90,6 +90,7 @@
             <button type="button" class="se-btn is-primary is-caret" data-act="menu" aria-label="More formats" aria-haspopup="menu">${ico("caret")}</button>
             <div class="se-menu" id="seMenu" hidden role="menu">
               <button type="button" role="menuitem" data-act="pptx">PowerPoint (.pptx), editable</button>
+              <button type="button" role="menuitem" data-act="gslides">Google Slides (editable)</button>
               <button type="button" role="menuitem" data-act="pdf">PDF with real text</button>
               <button type="button" role="menuitem" data-act="png">PNG images (.zip)</button>
               <button type="button" role="menuitem" data-act="png-one">${IG ? "Edited image (.png)" : "This slide as PNG"}</button>
@@ -908,6 +909,22 @@
   // percent, time left, and how many slides are ready to edit. Also records
   // people who leave before reading finishes, so the wait can be measured.
   let activeReading = null;
+  // Offer a browser notification for when reading is done (asked only on click)
+  function notifyOffer() {
+    if (!onWeb || !("Notification" in window) || Notification.permission !== "default") return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "se-status-btn";
+    b.textContent = "Tell me when it's ready";
+    b.addEventListener("click", async () => {
+      let answer = "default";
+      try { answer = await Notification.requestPermission(); } catch (_e) { /* old browsers */ }
+      track("Editor ready alert", { action: answer });
+      b.remove();
+      if (answer === "granted") status("We'll let you know when every slide is ready. You can switch tabs.", "ok");
+    });
+    $("#seStatus").append(" ", b);
+  }
   function startReading(total) {
     activeReading?.finish(true);
     const bar = $("#seReadBar");
@@ -924,6 +941,7 @@
     const pageTitle = document.title;
     const back = () => { if (document.visibilityState === "visible") { document.title = pageTitle; document.removeEventListener("visibilitychange", back); } };
     bar.hidden = false;
+    if (total > 2) notifyOffer();
     const r = {
       update(slideRead, p) {
         if (slideRead) parts.set(slideRead, Math.max(parts.get(slideRead) || 0, Math.min(1, p)));
@@ -947,6 +965,12 @@
         if (onWeb && !silent && document.visibilityState === "hidden") {
           document.title = `✓ ${pageTitle}`; // seen from another tab
           document.addEventListener("visibilitychange", back);
+          if ("Notification" in window && Notification.permission === "granted") {
+            try {
+              const n = new Notification("Your slides are ready to edit", { body: `All ${total} slides are read. Click to change the text and download PowerPoint.`, icon: "/assets/favicon.png", tag: "nt-deck-ready" });
+              n.onclick = () => { window.focus(); n.close(); track("Editor ready alert", { action: "clicked" }); };
+            } catch (_e) { /* notifications blocked by the browser */ }
+          }
         } else if (onWeb) document.title = pageTitle;
         bar.hidden = true;
         bar.firstElementChild.style.width = "0";
@@ -2295,6 +2319,7 @@
     full: () => { app.classList.toggle("is-full"); setTimeout(renderStage, 30); },
     menu: () => { $("#seMenu").hidden = !$("#seMenu").hidden; },
     pptx: () => runExport("pptx"),
+    gslides: () => runExport("gslides"),
     pdf: () => runExport("pdf"),
     png: () => runExport("png"),
     "png-one": () => runExport("png-one"),
@@ -2918,7 +2943,7 @@
   // One export at a time. Clicked while slides are still being read: say so,
   // download as soon as they are, and offer to download right away instead
   // (slides not read yet go in as pictures, without text boxes).
-  const EXPORT_NAME = { pptx: "PowerPoint", pdf: "PDF", png: "images", "png-one": "slide", pictures: "pictures" };
+  const EXPORT_NAME = { pptx: "PowerPoint", gslides: "Google Slides file", pdf: "PDF", png: "images", "png-one": "slide", pictures: "pictures" };
   let exporting = null;
   const unreadCount = () => deck.slides.filter((x) => x.status === "pending" || x.status === "working").length;
   function exportBusy(on) {
@@ -2971,7 +2996,7 @@
       const prog = (i, n) => status(`Exporting slide ${Math.min(n, i + 1)} of ${n}…`);
       const started = Date.now();
       const done = () => track("Slide deck exported", { format: kind, slides: kind === "png-one" ? 1 : deck.slides.length, seconds: Math.round((Date.now() - started) / 1000), waited: Math.round((started - clicked) / 1000), unread: skipped });
-      if (kind === "pptx") await S.exportPptx(source, `${deck.title} (editable).pptx`, prog);
+      if (kind === "pptx" || kind === "gslides") await S.exportPptx(source, `${deck.title} (editable).pptx`, prog);
       else if (kind === "pdf") await S.exportPdf(source, `${deck.title} (edited).pdf`, prog);
       else if (kind === "png") await S.exportPngs(source, deck.title, prog);
       else if (kind === "png-one") await S.exportPngs({ slides: [source.slides[cur]] }, IG ? `${deck.title} (edited)` : `${deck.title} - slide ${cur + 1}`, prog);
@@ -2979,6 +3004,12 @@
       done();
       const motion = deck.slides.some((x) => (x.transition && x.transition.type !== "none") || animsOf(x).length);
       const note = skipped ? ` ${skipped} slide${skipped === 1 ? " was" : "s were"} still being read, so ${skipped === 1 ? "it has" : "they have"} no text boxes yet; download again when reading is done to get them.` : "";
+      if (kind === "gslides") {
+        // Google Slides opens the PowerPoint file as an editable deck
+        statusWithButton(`Downloaded “${deck.title} (editable).pptx”. To edit it in Google Slides: open Slides, choose File → Import slides (or upload it to Drive and pick Open with → Google Slides).${note}`, "Open Google Slides", () => { track("Google Slides opened", { slides: deck.slides.length }); window.open("https://docs.google.com/presentation/u/0/create", "_blank", "noopener"); });
+        setTimeout(() => installPrompt(kind), 1200);
+        return;
+      }
       status(kind === "pptx" ? `PowerPoint downloaded${motion ? ", with your transitions and animations" : ""}. Opens in PowerPoint, Keynote or Google Slides (File → Import).${note}` : `Downloaded.${note}`, "ok");
       setTimeout(() => afterDownload(kind), 1200);
     } catch (error) {

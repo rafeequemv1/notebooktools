@@ -736,6 +736,142 @@
   </url>
   <!-- Prompt pages -->
   <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-mind-map</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-mind-map"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-mind-map"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-audio-to-text</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-audio-to-text"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-audio-to-text"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/compare-sources</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/compare-sources"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/compare-sources"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/find-quotes</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/find-quotes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/find-quotes"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/timeline</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/timeline"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/timeline"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/glossary</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/glossary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/glossary"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/practice-questions</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/practice-questions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/practice-questions"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/email-update</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/email-update"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/email-update"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/audio-interview</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/audio-interview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/audio-interview"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/audio-recap</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/audio-recap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/audio-recap"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/video-step-by-step</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/video-step-by-step"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/video-step-by-step"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/slides-board-update</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/slides-board-update"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/slides-board-update"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/slides-study-revision</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/slides-study-revision"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/slides-study-revision"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/report-literature-review</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/report-literature-review"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/report-literature-review"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-formulas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-formulas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-formulas"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/quiz-case-scenarios</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/quiz-case-scenarios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/quiz-case-scenarios"/>
+  </url>
+  <url>
+    <loc>https://www.notebooktools.com/tools/notebooklm-prompts/infographic-compare</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.notebooktools.com/tools/notebooklm-prompts/infographic-compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.notebooktools.com/tools/notebooklm-prompts/infographic-compare"/>
+  </url>
+  <url>
     <loc>https://www.notebooktools.com/tools/notebooklm-prompts/exam-cram-sheet</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
