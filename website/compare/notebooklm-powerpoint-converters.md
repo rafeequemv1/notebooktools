@@ -26,7 +26,7 @@ Updated December 21, 2026
 | [NotebookTools](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) (ours) | PDF, PPTX, images, ZIP | Unlimited conversions, up to 150 slides a file | None for the converter | Stay in your browser |
 | 2pptx | PDF, image-based PPTX, images | Standard mode free, with file-size and daily limits; 35 MB a file | $0.08 a page (Premium clean) or $0.40 a page (Full-element) | Uploaded; free files kept 24 hours, paid 7 days |
 | Codia NoteSlide | PDF, PPTX, images | 5 pages a month, 50 MB a file | From $20 a month, or $168 a year | Uploaded through its website |
-| CopySlides | NotebookLM decks, PDF, images, video | Free start; amount not stated | From $9 a month; lifetime shown at $149 | Desktop app works locally; not stated for the web version |
+| CopySlides | NotebookLM decks, PDF, images, video | Free start; amount not stated | From $9 a month; lifetime shown at $149 | Website uploads them, deleted after 24 hours; the desktop app's Basic mode works locally |
 | Adobe Acrobat online | PDF | Not stated | Acrobat plans | Uploaded; deleted unless you sign in to save |
 | NotebookLM's own download | Not needed | Included | Included | Stays with Google |
 
@@ -88,6 +88,8 @@ That depends on the content and on the service's retention terms. For confidenti
 
 ## Related pages
 
+- [Codia NoteSlide alternative](https://www.notebooktools.com/compare/codia-noteslide-alternative)
+- [CopySlides alternative](https://www.notebooktools.com/compare/copyslides-alternative)
 - [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint)
 - [NotebookLM to Google Slides](https://www.notebooktools.com/tools/notebooklm-to-google-slides)
 - [NotebookLM slides vs Gamma](https://www.notebooktools.com/compare/notebooklm-vs-gamma)

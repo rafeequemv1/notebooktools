@@ -101,6 +101,8 @@ Yes. Select the PNG or JPG files together, or drop a ZIP that holds them. They o
 - [NotebookLM to Google Slides](https://www.notebooktools.com/tools/notebooklm-to-google-slides)
 - [Every feature of the slide editor](https://www.notebooktools.com/tools/edit-notebooklm-slides)
 - [NotebookLM PowerPoint converters compared](https://www.notebooktools.com/compare/notebooklm-powerpoint-converters)
+- [Codia NoteSlide alternative](https://www.notebooktools.com/compare/codia-noteslide-alternative)
+- [CopySlides alternative](https://www.notebooktools.com/compare/copyslides-alternative)
 - [NotebookLM slide deck guide](https://www.notebooktools.com/blog/notebooklm-slide-deck-guide)
 
 Also available as [Markdown](https://www.notebooktools.com/tools/notebooklm-to-powerpoint.md).

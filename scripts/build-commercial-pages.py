@@ -119,7 +119,7 @@ PAGES = [
             ["<a href=\"/tools/notebooklm-to-powerpoint\">NotebookTools</a> (ours)", "PDF, PPTX, images, ZIP", "Unlimited conversions, up to 150 slides a file", "None for the converter", "Stay in your browser"],
             ["2pptx", "PDF, image-based PPTX, images", "Standard mode free, with file-size and daily limits; 35 MB a file", "$0.08 a page (Premium clean) or $0.40 a page (Full-element)", "Uploaded; free files kept 24 hours, paid 7 days"],
             ["Codia NoteSlide", "PDF, PPTX, images", "5 pages a month, 50 MB a file", "From $20 a month, or $168 a year", "Uploaded through its website"],
-            ["CopySlides", "NotebookLM decks, PDF, images, video", "Free start; amount not stated", "From $9 a month; lifetime shown at $149", "Desktop app works locally; not stated for the web version"],
+            ["CopySlides", "NotebookLM decks, PDF, images, video", "Free start; amount not stated", "From $9 a month; lifetime shown at $149", "Website uploads them, deleted after 24 hours; the desktop app's Basic mode works locally"],
             ["Adobe Acrobat online", "PDF", "Not stated", "Acrobat plans", "Uploaded; deleted unless you sign in to save"],
             ["NotebookLM's own download", "Not needed", "Included", "Included", "Stays with Google"]]) + f"""
 <p>All figures are from each product's own page on {CHECKED}.</p>
@@ -151,7 +151,7 @@ PAGES = [
             ("Do I need the PDF or the PPTX from NotebookLM?", "NotebookTools, 2pptx and Codia NoteSlide open both. Adobe's converter page takes PDFs."),
             ("Is it safe to upload a NotebookLM deck?", "That depends on the content and on the service's retention terms. For confidential decks, use a converter that works on your own computer."),
         ],
-        links=[("/tools/notebooklm-to-powerpoint", "NotebookLM to PowerPoint converter"), ("/tools/notebooklm-to-google-slides", "NotebookLM to Google Slides"), ("/compare/notebooklm-vs-gamma", "NotebookLM slides vs Gamma"), ("/blog/notebooklm-slide-deck-guide", "NotebookLM slide deck guide")],
+        links=[("/compare/codia-noteslide-alternative", "Codia NoteSlide alternative"), ("/compare/copyslides-alternative", "CopySlides alternative"), ("/tools/notebooklm-to-powerpoint", "NotebookLM to PowerPoint converter"), ("/tools/notebooklm-to-google-slides", "NotebookLM to Google Slides"), ("/compare/notebooklm-vs-gamma", "NotebookLM slides vs Gamma"), ("/blog/notebooklm-slide-deck-guide", "NotebookLM slide deck guide")],
         cta="<strong>Convert decks without leaving NotebookLM.</strong> Free Edit deck button, with your edits saved.",
         card="Free limits, prices and where your files go, for five converters and NotebookLM's own download."),
     versus(
@@ -287,11 +287,141 @@ PAGES = [
 ]
 
 
+# ---------- "Alternative to" pages ----------
+ALT_CHECKED = "January 1, 2027"
+ALT_UPDATED = ("2027-01-01", "January 1, 2027")
+CONVERT = '<p style="margin-bottom:24px"><a class="button button-primary" href="/tools/notebooklm-to-powerpoint">Convert a deck free, no sign-up</a></p>'
+OURS_LIMITS = ("<li><strong>Layout:</strong> fonts are matched to the nearest common one, and a busy photo background can show faint marks where text was.</li>"
+               "<li><strong>Charts:</strong> they usually stay pictures.</li>"
+               "<li><strong>File size:</strong> up to 150 slides in one file.</li>"
+               "<li><strong>Checking:</strong> text is recognised from a picture, so read names and numbers before you share the deck.</li>")
+
+
+def alternative(slug, other, title, desc, answer, rows, us, them, body, faq, links, card, cta=None, lead=CONVERT, h1=None):
+    note = NOTE.replace(CHECKED, ALT_CHECKED)
+    return dict(path=f"/compare/{slug}", crumb=f"{other} alternative", h1=h1 or f"A free {other} alternative for NotebookLM slides", title=title, desc=desc, answer=answer,
+                body=lead + note + f"""
+<h2 id="table">{other} and NotebookTools at a glance</h2>""" + table(["", "NotebookTools", other], rows) + f"""
+<p>"Not listed" means we didn't find it on the product's own pages. It may still exist.</p>
+<h2 id="switch">Switch to NotebookTools if</h2><ul>{''.join(f'<li>{x}</li>' for x in us)}</ul>
+<h2 id="stay">Stay with {other} if</h2><ul>{''.join(f'<li>{x}</li>' for x in them)}</ul>
+{body}""", faq=faq, links=links, card=card, cta=cta, updated=ALT_UPDATED)
+
+
+PAGES += [
+    alternative(
+        "codia-noteslide-alternative", "Codia NoteSlide",
+        "Codia NoteSlide Alternative: Free, No Page Credits",
+        "A free Codia NoteSlide alternative for NotebookLM slides: editable PowerPoint with no page credits, no upload and no sign-up. Prices and limits compared.",
+        "If you only need to change the words on NotebookLM slides, NotebookTools does it free, with no page credits, and the deck stays in your browser. Codia NoteSlide is the better pick for AI redesign, new slides from a topic, or export to video. Its paid plans start at $20 a month, or $168 a year.",
+        [["Free use", "Unlimited decks, up to 150 slides a file", "5 credits; 1 credit is 1 page"],
+         ["Paid price", "None for converting. Pro is $49 once", "From $20 a month for 200 pages, or $168 a year"],
+         ["Opens", "PDF, PPTX, images, ZIP of images", "PDF, PPTX, images"],
+         ["Editable text boxes", "Yes", "Yes"],
+         ["Saves as", "PowerPoint, PDF, PNG", "PowerPoint, Word, HTML, video"],
+         ["Where files go", "Stay in your browser", "Uploaded"],
+         ["Account", "Not needed", "Start Free opens a sign-in page"],
+         ["AI redesign and new slides", "No", "Yes"],
+         ["Translate slides", "Yes, free in Chrome on a computer", "Yes, uses credits"],
+         ["Edit button inside NotebookLM", "Yes, with the free Chrome extension", "Not listed"],
+         ["Google Slides add-on", "No; import the .pptx", "Yes"],
+         ["Refunds", "Full refund within 14 days", "Purchases are final, with some exceptions and legal rights"]],
+        ["you convert more than a few pages a month and don't want to count credits;", "the deck is confidential and shouldn't be uploaded;", "you want to fix words, move pictures and download;", "you prefer one payment to a subscription."],
+        ["you want AI to redesign the deck or write new slides;", "you need the deck as a video, Word file or web page;", "you work mostly in Google Slides and want an add-on there;", "your company needs single sign-on or invoices by seat."],
+        f"""<h2 id="cost">What a year costs</h2>
+<p>Say you make one 15-slide deck a week. That is about 65 pages a month.</p>""" + table(["", "NotebookTools", "Codia NoteSlide"], [
+            ["Pages a month", "No limit", "65 credits"], ["Plan needed", "Free", "Starter"], ["Cost for a year", "$0", "$168 paid yearly, or $240 paid monthly"]]) + f"""
+<p>Codia's Starter plan also includes things we don't offer, so the price isn't only for conversion.</p>
+<h2 id="limits">What our converter doesn't do well</h2><ul>{OURS_LIMITS}</ul>
+<h2 id="pro">When is Pro worth it?</h2>
+<p>You don't need Pro to convert slides. It is for people who make decks often: save your logo, colors and fonts as a brand kit and apply it to any deck. It also removes the limits on folders, chat exports and prompts. <a href="/pricing">Pro is $49 once</a>, with a full refund within 14 days.</p>
+<h2 id="move">How to switch</h2>
+<ol><li>Download the deck from NotebookLM as PDF or PowerPoint.</li><li>Open it in the <a href="/tools/notebooklm-to-powerpoint">free converter</a> and check the wording against the original.</li><li>Download the PowerPoint. Decks you already converted with Codia stay as they are and open in PowerPoint.</li></ol>""",
+        [("Is there a free alternative to Codia NoteSlide?", "Yes. NotebookTools converts NotebookLM slides to PowerPoint with editable text, free and without page credits. It doesn't redesign slides with AI."),
+         ("How much does Codia NoteSlide cost?", "On January 1, 2027 its pricing page showed Starter at $20 a month or $168 a year for 200 credits a month, Pro at $49 a month and Ultra at $200 a month. One credit converts one page."),
+         ("Do I have to upload my deck?", "Not with NotebookTools: reading and saving happen in your browser. Codia NoteSlide uploads the file to its service."),
+         ("Which one is more accurate?", "We haven't tested them side by side. Try your hardest slide in both before you pay for anything.")],
+        [("/compare/notebooklm-powerpoint-converters", "All NotebookLM PowerPoint converters compared"), ("/compare/copyslides-alternative", "CopySlides alternative"), ("/tools/notebooklm-to-google-slides", "NotebookLM to Google Slides"), ("/pricing", "NotebookTools pricing")],
+        "Free conversion without page credits, and when Codia's AI redesign is worth paying for.",
+        "<strong>Edit decks without leaving NotebookLM.</strong> The free extension adds an Edit deck button to every slide deck."),
+    alternative(
+        "copyslides-alternative", "CopySlides",
+        "CopySlides Alternative: Free NotebookLM to PowerPoint",
+        "A free CopySlides alternative: turn NotebookLM slides into editable PowerPoint in your browser, with no monthly slide limit. Price, privacy and limits compared.",
+        "NotebookTools is a free alternative to CopySlides for turning NotebookLM slides into editable PowerPoint. There is no monthly slide limit and nothing is uploaded. Choose CopySlides if you need to turn videos into slides or recover formulas. Its plans start at $9 a month for 200 slides.",
+        [["Free use", "Unlimited decks, up to 150 slides a file", "Free start; the amount isn't stated"],
+         ["Monthly price", "None", "$9 for 200 slides, $19 for 600"],
+         ["One-time price", "$49 for Pro. Converting is free without it", "$149 shown for Lifetime"],
+         ["Opens", "PDF, PPTX, images, ZIP of images", "NotebookLM decks, PDF, images, video"],
+         ["Editable text boxes", "Yes", "Yes"],
+         ["Formulas", "Not rebuilt as formulas", "Listed"],
+         ["Where files go", "Stay in your browser", "Website uploads them; deleted 24 hours later. The desktop app's Basic mode works locally"],
+         ["Account", "Not needed", "Needed for some features"],
+         ["Saved brand kit", "Yes, with Pro", "Not listed"],
+         ["Chrome extension", "Yes, free", "Yes"],
+         ["Refunds", "Full refund within 14 days", "Generally final; requests reviewed"]],
+        ["you want to convert decks free, every month;", "you can't upload the deck to another service;", "you want to put your logo and colors on each deck;", "you also want tools for imports, folders and flashcards in the same extension."],
+        ["you turn recorded talks or videos into slides;", "your slides are full of formulas;", "you prefer a desktop app;", "you already have its Lifetime plan and it does the job."],
+        f"""<h2 id="privacy">Where your deck goes</h2>
+<p>This is the biggest difference. NotebookTools reads and rebuilds the deck on your own computer. CopySlides' privacy policy says conversion on its website is not purely local: files go to cloud storage and outside services for text recognition, and uploads are scheduled for deletion after 24 hours. Finished PowerPoint files stay in your history until you delete them. Only the Basic mode of its desktop app runs entirely on your computer.</p>
+<h2 id="cost">What you pay</h2>
+<p>CopySlides' Lifetime plan was shown at $149 on {ALT_CHECKED}. It covers unlimited slides in the desktop app, 10,000 slides on the web and extension, and up to 3 devices. With NotebookTools you can convert as many decks as you like without paying. <a href="/pricing">Pro is $49 once</a> and adds the brand kit and unlimited folders, chat exports and prompts.</p>
+<h2 id="limits">What our converter doesn't do well</h2><ul>{OURS_LIMITS}</ul>
+<h2 id="move">How to switch</h2>
+<ol><li>Open your NotebookLM PDF or PowerPoint in the <a href="/tools/notebooklm-to-powerpoint">free converter</a>.</li><li>Compare one hard slide with the CopySlides version you already have.</li><li>If ours is good enough, cancel the subscription before it renews. CopySlides says you keep access for the period you paid for.</li></ol>""",
+        [("Is there a free alternative to CopySlides?", "Yes. NotebookTools turns NotebookLM slides into PowerPoint with editable text, free, with no monthly slide limit and no sign-up."),
+         ("How much does CopySlides cost?", "On January 1, 2027 its website showed $9 a month for up to 200 slides, $19 a month for up to 600, and a one-time Lifetime plan at $149."),
+         ("Does CopySlides work offline?", "Its privacy policy says only the Basic mode of the desktop app runs entirely on your computer. Conversions on its website are uploaded."),
+         ("Can NotebookTools turn a video into slides?", "No. It opens PDF, PowerPoint and image files. CopySlides lists video to slides.")],
+        [("/compare/notebooklm-powerpoint-converters", "All NotebookLM PowerPoint converters compared"), ("/compare/codia-noteslide-alternative", "Codia NoteSlide alternative"), ("/tools/edit-notebooklm-slides", "Every feature of the slide editor"), ("/pricing", "NotebookTools pricing")],
+        "No monthly slide limit and no upload, and the jobs CopySlides does that we don't.",
+        "<strong>Edit decks without leaving NotebookLM.</strong> The free extension adds an Edit deck button to every slide deck."),
+    alternative(
+        "notebooklm-ultra-exporter-alternative", "NotebookLM Ultra Exporter",
+        "NotebookLM Ultra Exporter Alternative: Free Slide Editing",
+        "NotebookLM Ultra Exporter vs NotebookTools: free editable PowerPoint, flashcards, chat export, limits and one-time prices, with the cases where each one wins.",
+        "NotebookTools is the better choice if slides matter most: it turns NotebookLM decks into editable PowerPoint free, with no monthly limit. NotebookLM Ultra Exporter covers more file formats and costs less for lifetime access, $29.99 against our $49, but editable PowerPoint needs its Pro plan and stops at 500 slides a month.",
+        [["Editable PowerPoint from slides", "Free, unlimited", "Pro only, up to 500 slides a month"],
+         ["Where that conversion happens", "In your browser", "Slide images are sent to its service, then the file is built in Chrome"],
+         ["Change the slide before downloading", "Yes, full slide editor", "Not listed"],
+         ["One-time price", "$49", "$29.99"],
+         ["Yearly price", "None", "$19.99"],
+         ["Imports", "Unlimited, free", "20 sources a day free"],
+         ["Word and PDF exports, free", "5 chat exports a day", "5 a day"],
+         ["Markdown and text exports, free", "Counted in the 5 a day", "No daily limit"],
+         ["Flashcards to Anki and Quizlet", "Free", "Yes"],
+         ["Mind maps, transcripts, LaTeX, EPUB", "No", "Yes"],
+         ["Obsidian sync", "No; Markdown files only", "Yes, with Pro"],
+         ["Saved brand kit for slides", "Yes, with Pro", "Yes, with Pro"],
+         ["Chrome Web Store", "Newer; no ratings yet", "About 60,000 users, 4.1 from 67 ratings"],
+         ["Refunds", "Full refund within 14 days", "Terms shown before you pay; no extra guarantee promised"]],
+        ["you need to change the text in NotebookLM slides, often or in long decks;", "you don't want slide images sent to a server;", "you import a lot and don't want a daily cap;", "you want to merge notebooks and clean up sources in bulk (Pro)."],
+        ["you export mind maps, transcripts, LaTeX or EPUB;", "you keep your notes in Obsidian;", "you export Markdown many times a day without paying;", "you want the lowest one-time price."],
+        """<h2 id="difference">The practical difference</h2>
+<p>Ultra Exporter gets nearly everything out of a notebook in nearly every format. NotebookTools is built around finishing the work: fix the slides, put your brand on them, send the flashcards to your study app and keep your notebooks in order. If you can't name a format on its list that you need, start with the free slide editor.</p>
+<h2 id="slides">Slides: the main reason to switch</h2>
+<p>On Ultra Exporter's free plan, the PowerPoint file contains pictures of the slides. Its Pro plan rebuilds the words as text boxes over a locked background. NotebookTools rebuilds the text on the free plan too, and lets you edit it, move pictures, translate the deck and restyle it before you download.</p>
+<h2 id="cost">What you pay</h2>
+<p>Ultra Exporter's pricing page showed $19.99 a year or $29.99 once on """ + ALT_CHECKED + """. That is less than our <a href="/pricing">$49 Pro plan</a>. Compare what you would pay for: if it is only editable slides, flashcards or imports, NotebookTools gives you those free.</p>""" + PLAN + """
+<h2 id="both">Can you use both?</h2>
+<p>Yes. You can also leave Ultra Exporter installed and use our <a href="/tools/notebooklm-to-powerpoint">slide converter on the web</a>, with no second extension.</p>""",
+        [("Is there a free alternative to NotebookLM Ultra Exporter?", "For editable slides, imports and flashcards, yes: NotebookTools does those free. For Obsidian sync, mind maps or transcripts, Ultra Exporter covers formats we don't."),
+         ("How much is NotebookLM Ultra Exporter Pro?", "On January 1, 2027 its pricing page showed $19.99 a year or $29.99 as a one-time payment."),
+         ("Can Ultra Exporter make editable PowerPoint files?", "Yes, with Pro, for up to 500 slides a month. The free plan saves each slide as a picture."),
+         ("Which is cheaper?", "Ultra Exporter, if you need a paid plan: $29.99 once against $49. If you mainly need editable slides, NotebookTools costs nothing.")],
+        [("/blog/notebooklm-chrome-extensions", "Best NotebookLM extensions and add-ons"), ("/compare/notebooktools-vs-kortex", "NotebookTools vs Kortex"), ("/tools/notebooklm-to-anki", "NotebookLM to Anki"), ("/pricing", "NotebookTools pricing")],
+        "Free editable slides against more export formats and a lower lifetime price.",
+        "<strong>Edit decks without leaving NotebookLM.</strong> The free extension adds an Edit deck button to every slide deck.",
+        h1="A NotebookLM Ultra Exporter alternative with free slide editing"),
+]
+
+
 def page(p):
+    iso, label = p.get("updated", (B.UPDATED, B.UPDATED_LABEL))
     crumbs = [("Home", "/")] + ([("Compare", "/compare")] if p["path"].startswith("/compare/") else []) + [(p["crumb"], p["path"])]
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": p["h1"], "description": p["desc"], "url": B.BASE + p["path"], "mainEntityOfPage": B.BASE + p["path"],
-         "image": B.BASE + "/assets/og-image.png", "datePublished": "2026-12-21", "dateModified": B.UPDATED,
+         "image": B.BASE + "/assets/og-image.png", "datePublished": iso if "updated" in p else "2026-12-21", "dateModified": iso,
          "author": {"@type": "Organization", "name": "NotebookTools", "url": B.BASE},
          "publisher": {"@type": "Organization", "name": "NotebookTools", "url": B.BASE, "logo": {"@type": "ImageObject", "url": B.BASE + "/assets/favicon.png"}}},
         B.faq_schema(p["faq"]), B.breadcrumb(crumbs)]}
@@ -309,7 +439,7 @@ def page(p):
         <p class="eyebrow">{'Comparison' if p['path'].startswith('/compare/') else 'Guide'}</p>
         <h1>{B.E(p['h1'])}</h1>
         <div class="post-answer"><p class="post-answer-label">Short answer</p><p>{B.E(p['answer'])}</p></div>
-        <div class="tools-badges"><span class="tools-badge">Updated <time datetime="{B.UPDATED}">{B.UPDATED_LABEL}</time></span></div>
+        <div class="tools-badges"><span class="tools-badge">Updated <time datetime="{iso}">{label}</time></span></div>
       </section>
 
       {B.cta(cta)}
@@ -331,7 +461,7 @@ def page(p):
 
 def hub(pages):
     path = "/compare"
-    desc = "Honest comparisons for NotebookLM users: NotebookLM slides vs Gamma, PowerPoint converters, and NotebookTools vs Kortex, ExtendLM and Web Importer."
+    desc = "Honest comparisons for NotebookLM users: NotebookLM slides vs Gamma, PowerPoint converters, and alternatives to Codia NoteSlide, CopySlides and Ultra Exporter."
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "NotebookLM comparisons", "url": B.BASE + path, "description": desc, "dateModified": B.UPDATED},
         {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": B.BASE + p["path"], "name": p["h1"]} for i, p in enumerate(pages)]},

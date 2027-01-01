@@ -71,7 +71,7 @@ Collections, folders, tags, a duplicate finder, compare and merge sources, bulk 
 Exports notes, chats, quizzes, mind maps and data tables to PDF, Word, Markdown, PowerPoint or Anki, and backs up whole notebooks, including to Obsidian.
 
 - **Best for:** Exporting everything
-- **Price:** Basic text exports are unlimited; 10 document or media exports a day and one full-notebook ZIP a month. Pro is yearly or one-time; price not stated.
+- **Price:** Basic text exports are unlimited; Word and PDF exports have a daily limit, and one full-notebook backup a month is included. Pro is $19.99 a year or $29.99 once on its website.
 - [Store listing](https://chromewebstore.google.com/detail/afchokljnhhggkhedfbmkcmdagjmjchj)
 
 ### 5. Bookshelf
@@ -121,7 +121,7 @@ Nested colored folders, tags and a search by meaning that runs on your computer 
 
 Users and ratings are as shown in the Chrome Web Store on January 1, 2027. We did not test the other add-ons side by side, and listings change, so check the current page before you install.
 
-Only need to change the words on a slide deck? You don't have to install anything: open the file in the free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint). For more detail on three of these tools, see [NotebookTools vs Web Importer](https://www.notebooktools.com/compare/notebooktools-vs-notebooklm-web-importer), [vs ExtendLM](https://www.notebooktools.com/compare/notebooktools-vs-extendlm) and [vs Kortex](https://www.notebooktools.com/compare/notebooktools-vs-kortex).
+Only need to change the words on a slide deck? You don't have to install anything: open the file in the free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint). For closer comparisons, see [our Ultra Exporter comparison](https://www.notebooktools.com/compare/notebooklm-ultra-exporter-alternative), [NotebookTools vs Web Importer](https://www.notebooktools.com/compare/notebooktools-vs-notebooklm-web-importer), [vs ExtendLM](https://www.notebooktools.com/compare/notebooktools-vs-extendlm) and [vs Kortex](https://www.notebooktools.com/compare/notebooktools-vs-kortex).
 
 ## What to look for in a NotebookLM extension
 

@@ -98,7 +98,7 @@ CONVERTERS = [
             ("Can I open a PowerPoint I already converted or changed?", "Yes. If each slide is a picture with text boxes, pictures or simple shapes on top, they come in as items you can move and edit. Decks built from tables, charts or grouped objects should be edited in PowerPoint."),
             ("Can I convert several slide images at once?", "Yes. Select the PNG or JPG files together, or drop a ZIP that holds them. They open as one deck, in file-name order."),
         ],
-        "links": [("/tools/notebooklm-to-google-slides", "NotebookLM to Google Slides"), ("/tools/edit-notebooklm-slides", "Every feature of the slide editor"), ("/compare/notebooklm-powerpoint-converters", "NotebookLM PowerPoint converters compared"), ("/blog/notebooklm-slide-deck-guide", "NotebookLM slide deck guide")],
+        "links": [("/tools/notebooklm-to-google-slides", "NotebookLM to Google Slides"), ("/tools/edit-notebooklm-slides", "Every feature of the slide editor"), ("/compare/notebooklm-powerpoint-converters", "NotebookLM PowerPoint converters compared"), ("/compare/codia-noteslide-alternative", "Codia NoteSlide alternative"), ("/compare/copyslides-alternative", "CopySlides alternative"), ("/blog/notebooklm-slide-deck-guide", "NotebookLM slide deck guide")],
         "cta": "<strong>Convert without downloading first.</strong> The free NotebookTools extension puts an Edit deck button on every slide deck in NotebookLM.",
     },
     {
