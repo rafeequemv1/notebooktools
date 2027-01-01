@@ -33,7 +33,7 @@ function getNotebookLmTitle() {
     }
   }
 
-  return cleanNotebookLmText(document.title.replace(/\s*-\s*NotebookLM.*$/i, "")) || "NotebookLM Chat";
+  return cleanNotebookLmText(document.title.replace(/\s*[-–|]\s*(NotebookLM|Gemini Notebook).*$/i, "")) || "NotebookLM Chat";
 }
 
 function getNotebookLmUrl() {
