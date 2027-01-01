@@ -13,6 +13,8 @@ const NotebookToolsBlogContentClean = {
       normalized === "faqs" ||
       normalized === "faq" ||
       normalized === "frequently asked questions" ||
+      normalized === "tips" ||
+      normalized === "troubleshooting" ||
       normalized === "tips & troubleshooting" ||
       normalized === "tips and troubleshooting" ||
       normalized.startsWith("tips &") ||
@@ -21,6 +23,18 @@ const NotebookToolsBlogContentClean = {
       normalized === "before you begin" ||
       normalized === "getting started" ||
       normalized === "overview"
+    );
+  },
+
+  // A leftover note about a picture ("A circular diagram with …"), not a sentence of the article
+  isStrayImageNote(line) {
+    const text = String(line || "").trim();
+
+    return (
+      text.length <= 160 &&
+      /^(?:(?:an?|two)\s+)?(?:[\w-]+\s+){0,4}(?:diagrams?|wireframes?|schematics?|illustrations?|callouts?)\b/i.test(text) &&
+      /\b(?:showing|depicting|featuring|labell?ed|connected|points to|with|of)\b/i.test(text) &&
+      !/\b(?:is|are|was|were|shows?|helps?|has|have|can|will|makes?|you|we|your|our)\b/i.test(text)
     );
   },
 
@@ -70,6 +84,7 @@ const NotebookToolsBlogContentClean = {
       const close = source.indexOf("]", open + 1);
 
       if (close === -1) {
+        output += source.slice(open);
         break;
       }
 
@@ -101,6 +116,11 @@ const NotebookToolsBlogContentClean = {
 
     if (/^\[/.test(trimmed) || /\]\.?$/.test(trimmed)) {
       return true;
+    }
+
+    // Full sentences and longer text are the article itself
+    if (trimmed.length > 90 || /[.!?:]$/.test(trimmed)) {
+      return false;
     }
 
     if (/^['’]/.test(trimmed) && /(centre|center|ring|diagram|connected|outer)/i.test(trimmed)) {
@@ -180,7 +200,7 @@ const NotebookToolsBlogContentClean = {
       }
     }
 
-    if (text.length > 72) {
+    if (text.length > 160) {
       const words = text.split(/\s+/);
       const titleWords = words.slice(0, Math.min(10, words.length));
       const title = titleWords.join(" ");
@@ -296,11 +316,7 @@ const NotebookToolsBlogContentClean = {
       return true;
     }
 
-    if (this.IMAGE_DESCRIPTION_PATTERN.test(trimmed)) {
-      return true;
-    }
-
-    return false;
+    return this.isStrayImageNote(trimmed);
   },
 
   normalizeHeadingCase(text) {
@@ -438,6 +454,7 @@ const NotebookToolsBlogContentClean = {
     const blocks = [];
     let listItems = [];
     let listOrdered = false;
+    let inTable = false;
 
     const flushList = () => {
       if (!listItems.length) {
@@ -464,6 +481,27 @@ const NotebookToolsBlogContentClean = {
       if (this.isSkippableLine(trimmed)) {
         continue;
       }
+
+      if (/^\|.*\|$/.test(trimmed)) {
+        const cells = trimmed.slice(1, -1).split(/(?<!\\)\|/).map((cell) => cell.replace(/\\\|/g, "|").trim());
+
+        // A Markdown table: its header as a line, each row as a list item
+        if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) {
+          continue;
+        }
+
+        if (!inTable) {
+          flushList();
+          inTable = true;
+          blocks.push({ type: "paragraph", text: `**${cells.filter(Boolean).join(" / ")}**` });
+        } else {
+          listItems.push(`**${cells[0]}**: ${cells.slice(1).filter(Boolean).join("; ")}`);
+        }
+
+        continue;
+      }
+
+      inTable = false;
 
       const labelLine = this.parseLabelLine(trimmed);
 

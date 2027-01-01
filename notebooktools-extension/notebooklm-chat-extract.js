@@ -47,6 +47,35 @@ function isNotebookLmNotebookPage() {
   return /\/notebook\/[^/?#]+/i.test(location.pathname);
 }
 
+const messageCache = new WeakMap();
+
+/** One chat message as Markdown, plus clean HTML. Headings, lists and tables are kept. */
+function readMessage(node) {
+  const text = node.textContent || "";
+  const known = messageCache.get(node);
+
+  // The chat is read again and again while an answer is being written
+  if (known && known.text === text && Date.now() - known.at < 5000) {
+    return known.message;
+  }
+
+  const tools = window.NotebookToolsAnswerExport;
+  const html = tools ? tools.cleanHtml(node) : "";
+  const body = html ? tools.toMarkdown(html).trim() : "";
+  const message = tools ? { body, html } : { body: extractMessageBody(node), html: "" };
+
+  messageCache.set(node, { text, at: Date.now(), message });
+  return message;
+}
+
+/** Markdown without its marks, for plain text files. */
+function plainMessageText(markdown) {
+  return String(markdown || "")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\*\*([^*\n]+)\*\*/g, "$1")
+    .replace(/(^|[^*\w])\*([^*\s][^*\n]*)\*(?![*\w])/g, "$1$2");
+}
+
 function extractMessageBody(node) {
   const clone = node.cloneNode(true);
 
@@ -62,7 +91,7 @@ function extractNotebookLmMessages() {
   const bubbles = document.querySelectorAll(".from-user-container, .to-user-container");
 
   for (const bubble of bubbles) {
-    const body = extractMessageBody(bubble);
+    const { body, html } = readMessage(bubble);
 
     if (!body) {
       continue;
@@ -70,7 +99,8 @@ function extractNotebookLmMessages() {
 
     messages.push({
       role: bubble.classList.contains("from-user-container") ? "You" : "NotebookLM",
-      body
+      body,
+      html
     });
   }
 
@@ -92,7 +122,7 @@ function extractNotebookLmMessages() {
   );
 
   for (const block of blocks) {
-    const body = extractMessageBody(block);
+    const { body, html } = readMessage(block);
 
     if (!body) {
       continue;
@@ -103,7 +133,7 @@ function extractNotebookLmMessages() {
       ? "You"
       : "NotebookLM";
 
-    messages.push({ role, body });
+    messages.push({ role, body, html });
   }
 
   return messages;
@@ -118,7 +148,7 @@ function extractNotebookLmChat() {
 
   const title = getNotebookLmTitle();
   const url = getNotebookLmUrl();
-  const plainText = messages.map((message) => `${message.role}\n\n${message.body}`).join("\n\n---\n\n");
+  const plainText = messages.map((message) => `${message.role}\n\n${plainMessageText(message.body)}`).join("\n\n---\n\n");
 
   return {
     platform: "notebooklm",

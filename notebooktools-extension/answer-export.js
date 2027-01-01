@@ -11,7 +11,7 @@
   "use strict";
 
   const KEEP = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p", "br", "ul", "ol", "li", "strong", "b", "em", "i", "u", "s", "sub", "sup", "table", "thead", "tbody", "tfoot", "tr", "th", "td", "blockquote", "code", "pre", "hr"]);
-  const SKIP = new Set(["button", "svg", "mat-icon", "script", "style", "img", "input", "textarea", "select", "noscript", "template", "canvas", "video", "audio"]);
+  const SKIP = new Set(["button", "svg", "mat-icon", "script", "style", "img", "input", "textarea", "select", "noscript", "template", "canvas", "video", "audio", "thinking-chain-view"]);
   const BLOCK = /^(block|flex|grid|list-item|table|flow-root)/;
   const NOISE = /citation|action|copy|feedback|toolbar|thumb|chip|suggest|tooltip|menu/i;
 
@@ -45,6 +45,17 @@
     return CITE_TEXT.test(text) && text.length <= 12 ? text.replace(/\s+/g, "") : "";
   }
 
+  // Google marks headings as <div class="paragraph heading2" role="heading2">, not <h2>
+  function headingLevel(el, cls) {
+    const role = el.getAttribute("role") || "";
+    const level = Number(
+      role.match(/^heading\s*([1-6])$/i)?.[1] ||
+      (role === "heading" && el.getAttribute("aria-level")) ||
+      cls.match(/(?:^|\s)heading-?([1-6])(?:\s|$)/i)?.[1]
+    );
+    return level >= 1 && level <= 6 ? level : 0;
+  }
+
   /** The answer's DOM as small, safe HTML: only structural tags, no attributes.
       options.citations: keep citation chips as [n] and list them in options.chips */
   function cleanHtml(node, options = {}) {
@@ -52,7 +63,9 @@
       let out = "";
       for (const child of el.childNodes) {
         if (child.nodeType === Node.TEXT_NODE) {
-          out += esc(child.textContent);
+          const text = esc(child.textContent);
+          // Line breaks the page shows as such (a prompt typed on several lines)
+          out += text.trim().includes("\n") && el.tagName !== "PRE" && /^(pre-wrap|pre-line|break-spaces)$/.test(getComputedStyle(el).whiteSpace) ? text.replace(/\n/g, "<br>") : text;
           continue;
         }
         if (child.nodeType !== Node.ELEMENT_NODE) continue;
@@ -84,9 +97,15 @@
           }
           continue;
         }
+        const level = headingLevel(child, cls);
+        if (level && !/<(ul|ol|table|blockquote|pre|h[1-6])\b/.test(inner)) {
+          const text = inner.replace(/<\/?p>/g, "").trim();
+          if (text) out += `<h${level}>${text}</h${level}>`;
+          continue;
+        }
         // Unknown wrapper: a block with only inline content becomes a paragraph
         if (BLOCK.test(getComputedStyle(child).display) && inner.trim()) {
-          out += /<(p|h[1-6]|ul|ol|table|blockquote|pre|hr)\b/.test(inner) ? inner : `<p>${inner}</p>`;
+          out += /<(p|h[1-6]|ul|ol|li|table|blockquote|pre|hr)\b/.test(inner) ? inner : `<p>${inner}</p>`;
         } else {
           out += inner;
         }
@@ -168,12 +187,17 @@
         if (child.nodeType !== Node.ELEMENT_NODE) continue;
         const tag = child.tagName.toLowerCase();
         const inner = () => md(child, depth).trim();
+        // "word " in bold: the mark hugs the word, the space stays outside
+        const mark = (sign) => {
+          const text = md(child, depth);
+          return text.trim() ? `${text.match(/^\s*/)[0]}${sign}${text.trim()}${sign}${text.match(/\s*$/)[0]}` : text;
+        };
         if (/^h[1-6]$/.test(tag)) out += `\n\n${"#".repeat(Number(tag[1]))} ${inner()}\n\n`;
         else if (tag === "p") out += `\n\n${inner()}\n\n`;
         else if (tag === "br") out += "  \n";
         else if (tag === "hr") out += "\n\n---\n\n";
-        else if (tag === "strong" || tag === "b") out += `**${inner()}**`;
-        else if (tag === "em" || tag === "i") out += `*${inner()}*`;
+        else if (tag === "strong" || tag === "b") out += mark("**");
+        else if (tag === "em" || tag === "i") out += mark("*");
         else if (tag === "code") out += `\`${inner()}\``;
         else if (tag === "blockquote") out += `\n\n${inner().split("\n").map((l) => `> ${l}`).join("\n")}\n\n`;
         else if (tag === "ul" || tag === "ol") {

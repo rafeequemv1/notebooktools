@@ -18,15 +18,20 @@ const NotebookToolsBlogAssembler = {
       }
     }
 
-    const recent = assistantMessages.slice(-4);
+    // The newest answer that is laid out as an article wins over an older, longer one
+    for (let index = assistantMessages.length - 1; index >= 0; index -= 1) {
+      const body = String(assistantMessages[index]?.body || "").trim();
 
-    for (const message of recent) {
-      const body = String(message?.body || "").trim();
-
-      if (body.length > bestBody.length) {
+      if (body.length >= 1200 && (body.match(/^##\s+/gm) || []).length >= 2) {
         bestBody = body;
+        break;
       }
     }
+
+    // Google often ends with an offer to do more ("If you'd like, we can…"). Not part of the article.
+    bestBody = bestBody
+      .replace(/\n\n[^\p{L}\n]{0,8}(?:if you(?:'|’)d like|if you want|would you like|want me to|let me know|we could|shall we)\b[^\n]*$/iu, "")
+      .trim();
 
     if (bestBody.length >= 120) {
       return bestBody;
@@ -289,9 +294,23 @@ const NotebookToolsBlogAssembler = {
       : deckSlides.filter((slide) => slide.imageUrl || slide.text || slide.description);
     const usedSlideNumbers = new Set();
 
-    sections.forEach((section, index) => {
+    let position = 0;
+
+    sections.forEach((section) => {
       let body = section.lines.join("\n").trim();
-      const slideNumber = section.slideIndex || index + 1;
+
+      // Text before the first heading: an intro, which has no slide of its own
+      if (!section.heading && sections.length > 1) {
+        blocks.push(...this.clean.parseSectionBody(body, ""));
+        return;
+      }
+
+      // Conclusion, FAQs and the like don't use up a slide
+      if (!this.clean.isMetaSectionHeading(section.heading)) {
+        position += 1;
+      }
+
+      const slideNumber = section.slideIndex || position || 1;
       const deckSlide = this.getSlideByNumber(deckSlides, slideNumber);
       let heading =
         this.clean.normalizeHeadingCase(section.heading) ||
@@ -318,7 +337,7 @@ const NotebookToolsBlogAssembler = {
         return;
       }
 
-      const slideImage = this.getImageBySlideNumber(usableSlides, slideNumber) || usableSlides[index];
+      const slideImage = this.getImageBySlideNumber(usableSlides, slideNumber) || usableSlides[position - 1];
 
       if (slideImage?.dataUrl || slideImage?.imageUrl) {
         usedSlideNumbers.add(slideNumber);
@@ -358,6 +377,7 @@ const NotebookToolsBlogAssembler = {
     const lines = String(markdown || "").trim().split("\n");
     const cleaned = [];
     let skippedTitle = false;
+    let skippedMeta = false;
 
     for (const line of lines) {
       if (!skippedTitle && /^#\s+/.test(line)) {
@@ -365,8 +385,16 @@ const NotebookToolsBlogAssembler = {
         continue;
       }
 
-      if (skippedTitle && cleaned.length === 0 && line.trim() && !/^#{1,3}\s+/.test(line)) {
-        continue;
+      if (skippedTitle && cleaned.length === 0 && !/^#{1,3}\s+/.test(line)) {
+        if (!line.trim()) {
+          continue;
+        }
+
+        // The one-line summary under the title
+        if (!skippedMeta) {
+          skippedMeta = true;
+          continue;
+        }
       }
 
       cleaned.push(line);
