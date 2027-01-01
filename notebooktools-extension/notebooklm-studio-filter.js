@@ -187,6 +187,17 @@
   /* ---------- Rows in the page's Studio panel ---------- */
   const moreButtons = (el) => [...el.querySelectorAll("button, [role='button']")].filter((b) => MORE_TEXT.test(label(b)));
 
+  /** The fixed-height box round a row. Hiding only what's inside it would leave a blank gap in the list. */
+  function outerRow(node, column) {
+    const height = node.getBoundingClientRect().height;
+    let row = node;
+    for (let parent = node.parentElement; height > 0 && parent && parent !== column; parent = parent.parentElement) {
+      if (moreButtons(parent).length !== 1 || parent.getBoundingClientRect().height > height + 12) break;
+      row = parent;
+    }
+    return row;
+  }
+
   /** Each Studio row: the smallest element round a title that holds exactly one ⋮ button. */
   function findRows(column) {
     const typeByTitle = new Map(items.map((i) => [norm(i.title), i.type]));
@@ -205,7 +216,9 @@
       if (!node || node === column || rows.has(node)) continue;
       // An open item's header (title, ⋮, "View prompt") isn't a list row
       if ([...node.querySelectorAll("button, a, [role='button']")].some((b) => /^view prompt/i.test(label(b)))) continue;
-      rows.set(node, { title: value, type: typeByTitle.get(value) });
+      const row = outerRow(node, column);
+      if (rows.has(row)) continue;
+      rows.set(row, { title: value, type: typeByTitle.get(value) });
     }
     return rows;
   }
