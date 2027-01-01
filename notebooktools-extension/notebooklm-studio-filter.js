@@ -17,12 +17,12 @@
     ["type", "By file type"]
   ];
   // File types in the order of NotebookLM's Studio buttons
-  const TYPE_ORDER = ["Audio", "Slide deck", "Video", "Mind map", "Report", "Quiz", "Infographic", "Data table"];
+  const TYPE_ORDER = ["Audio", "Slide deck", "Video", "Mind map", "Report", "Flashcards", "Quiz", "Infographic", "Data table"];
   const typeRank = (t) => {
     const i = TYPE_ORDER.indexOf(t);
     return i === -1 ? TYPE_ORDER.length : i;
   };
-  const TYPE_LABEL = { Audio: "Audio Overview", Video: "Video Overview", Report: "Report", Quiz: "Quiz & flashcards", Infographic: "Infographic", "Slide deck": "Slide deck", "Data table": "Data table", "Mind map": "Mind map" };
+  const TYPE_LABEL = { Audio: "Audio Overview", Video: "Video Overview", Report: "Report", Flashcards: "Flashcards", Quiz: "Quiz", Infographic: "Infographic", "Slide deck": "Slide deck", "Data table": "Data table", "Mind map": "Mind map" };
 
   const ICON = {
     all: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
@@ -32,6 +32,7 @@
     "Mind map": '<circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4m0 0V7.5A1.5 1.5 0 0 1 12.5 6H17M11 12v4.5a1.5 1.5 0 0 0 1.5 1.5H17"/>',
     Report: '<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h4"/>',
     Quiz: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.5V14M12 17h.01"/>',
+    Flashcards: '<rect x="4" y="7" width="12" height="13" rx="2.5"/><path d="M8 4h9a3 3 0 0 1 3 3v10"/>',
     Infographic: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
     "Data table": '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/>',
     newest: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
@@ -43,7 +44,7 @@
   // Studio tile colours (dark page, light page)
   const TINT = {
     Audio: ["#a8c7fa", "#0b57d0"], "Slide deck": ["#f7a1c4", "#c2185b"], Video: ["#81c995", "#188038"],
-    "Mind map": ["#d7aefb", "#8430ce"], Report: ["#f6aea9", "#c5221f"], Quiz: ["#a8c7fa", "#1a73e8"],
+    "Mind map": ["#d7aefb", "#8430ce"], Report: ["#f6aea9", "#c5221f"], Flashcards: ["#fdd663", "#b06000"], Quiz: ["#a8c7fa", "#1a73e8"],
     Infographic: ["#fdd663", "#b06000"], "Data table": ["#78d9ec", "#007b83"]
   };
   const svg = (name, size = 16, color = "") =>
@@ -186,6 +187,17 @@
   /* ---------- Rows in the page's Studio panel ---------- */
   const moreButtons = (el) => [...el.querySelectorAll("button, [role='button']")].filter((b) => MORE_TEXT.test(label(b)));
 
+  /** The fixed-height box round a row. Hiding only what's inside it would leave a blank gap in the list. */
+  function outerRow(node, column) {
+    const height = node.getBoundingClientRect().height;
+    let row = node;
+    for (let parent = node.parentElement; height > 0 && parent && parent !== column; parent = parent.parentElement) {
+      if (moreButtons(parent).length !== 1 || parent.getBoundingClientRect().height > height + 12) break;
+      row = parent;
+    }
+    return row;
+  }
+
   /** Each Studio row: the smallest element round a title that holds exactly one ⋮ button. */
   function findRows(column) {
     const typeByTitle = new Map(items.map((i) => [norm(i.title), i.type]));
@@ -204,7 +216,9 @@
       if (!node || node === column || rows.has(node)) continue;
       // An open item's header (title, ⋮, "View prompt") isn't a list row
       if ([...node.querySelectorAll("button, a, [role='button']")].some((b) => /^view prompt/i.test(label(b)))) continue;
-      rows.set(node, { title: value, type: typeByTitle.get(value) });
+      const row = outerRow(node, column);
+      if (rows.has(row)) continue;
+      rows.set(row, { title: value, type: typeByTitle.get(value) });
     }
     return rows;
   }

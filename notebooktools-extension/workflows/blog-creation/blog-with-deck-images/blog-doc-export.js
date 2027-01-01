@@ -578,50 +578,89 @@ const NotebookToolsBlogDocExport = {
     return html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Word export -->");
   },
 
+  /** Text without the ** and * of bold and italic, for files that can't show them. */
+  stripInlineMarks(text) {
+    return String(text || "")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/\*([^*\s][^*]*)\*/g, "$1");
+  },
+
+  /** The PDF's built-in font knows Western European letters only; anything else would stop the export. */
+  toPdfText(text) {
+    const swaps = { "→": "->", "←": "<-", "↔": "<->", "⇒": "=>", "≥": ">=", "≤": "<=", "≠": "!=", "≈": "~", "−": "-", "‑": "-", "‒": "-", "―": "-", "✓": "-", "✔": "-", "●": "•", "▪": "•", "′": "'", "″": '"' };
+    const known = /[\x20-\x7e\xa0-\xff€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/;
+    let out = "";
+
+    for (const char of this.stripInlineMarks(text).replace(/\s+/g, " ").normalize("NFC")) {
+      if (known.test(char)) {
+        out += char;
+        continue;
+      }
+
+      const simple = swaps[char] ?? char.normalize("NFKD").replace(/\p{M}/gu, "");
+
+      if (simple && [...simple].every((c) => known.test(c))) {
+        out += simple;
+      } else if (/\p{L}/u.test(char)) {
+        throw new Error("PDF can't show this language's letters yet. Download as DOC or HTML instead.");
+      }
+    }
+
+    return out.trim();
+  },
+
   buildCsv({ title, blocks }) {
     const rows = [["title", "slide_index", "heading", "body", "caption", "has_image"]];
-    let currentHeading = "";
-    let currentBody = "";
+    const plain = (text) => this.stripInlineMarks(text);
+    let row = null;
+
+    // One row per section, with all of its text and its image
+    const flush = () => {
+      if (row && (row.heading || row.body.length || row.image)) {
+        rows.push([
+          title,
+          row.image?.slideIndex || "",
+          row.heading,
+          row.body.join("\n"),
+          row.image?.caption || row.image?.alt || "",
+          row.image?.dataUrl ? "yes" : "no"
+        ]);
+      }
+    };
+    const start = (heading = "") => {
+      flush();
+      row = { heading, body: [], image: null };
+    };
+
+    start();
 
     for (const block of blocks || []) {
       if (block.type === "heading" && block.level === 1) {
         continue;
       }
 
-      if (block.type === "heading") {
-        currentHeading = block.text || "";
-        currentBody = "";
-        continue;
-      }
+      if (block.type === "heading" && block.level !== 3) {
+        start(plain(block.text));
+      } else if (block.type === "heading" || block.type === "paragraph") {
+        row.body.push(plain(block.text));
+      } else if (block.type === "list") {
+        (block.items || []).forEach((item, index) => row.body.push(`${block.ordered ? `${index + 1}.` : "-"} ${plain(item)}`));
+      } else if (block.type === "image") {
+        if (row.image) {
+          start();
+        }
 
-      if (block.type === "paragraph") {
-        currentBody = block.text || "";
-        continue;
-      }
-
-      if (block.type === "image") {
-        rows.push([
-          title,
-          block.slideIndex || "",
-          currentHeading,
-          currentBody,
-          block.caption || block.alt || "",
-          block.dataUrl ? "yes" : "no"
-        ]);
-        currentHeading = "";
-        currentBody = "";
+        row.image = block;
       }
     }
 
-    if (currentHeading || currentBody) {
-      rows.push([title, "", currentHeading, currentBody, "", "no"]);
-    }
+    flush();
 
     return `${rows.map((row) => row.map((cell) => this.escapeCsv(cell)).join(",")).join("\n")}\n`;
   },
 
   wrapPdfText(text, font, fontSize, maxWidth) {
-    const words = String(text || "").replace(/\s+/g, " ").trim().split(" ");
+    const words = this.toPdfText(text).split(" ");
     const lines = [];
     let line = "";
 
@@ -683,7 +722,7 @@ const NotebookToolsBlogDocExport = {
       }
     };
 
-    drawLines([String(title || "Blog article")], bold, 22, 10);
+    drawLines(this.wrapPdfText(title || "Blog article", bold, 22, contentWidth), bold, 22, 10);
     cursorY -= 8;
 
     for (const block of blocks || []) {

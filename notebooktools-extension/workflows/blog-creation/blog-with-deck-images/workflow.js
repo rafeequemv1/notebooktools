@@ -295,7 +295,15 @@ const NotebookToolsBlogWorkflow = {
       }
     });
 
-    await NotebookToolsBlogChatAutomation.copyBlogToClipboard(reply);
+    // Chrome refuses the clipboard while another tab or window is in front.
+    // The copy is a bonus: never lose a finished blog over it.
+    let clipboardCopied = false;
+    try {
+      await NotebookToolsBlogChatAutomation.copyBlogToClipboard(reply);
+      clipboardCopied = true;
+    } catch (error) {
+      console.warn("NotebookTools blog copy:", error);
+    }
 
     this.emitProgress(onProgress, {
       phase: "blog-complete",
@@ -308,7 +316,7 @@ const NotebookToolsBlogWorkflow = {
       notebookId: targetNotebookId,
       artifactId,
       chatPayload,
-      clipboardCopied: true,
+      clipboardCopied,
       deckTitle: slideDeck?.title || "",
       onProgress
     });

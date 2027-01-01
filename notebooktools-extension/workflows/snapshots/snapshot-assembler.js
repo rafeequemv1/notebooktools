@@ -156,6 +156,16 @@ const NotebookToolsSnapshotAssembler = {
     const total = images.length;
     const usedSlideNumbers = new Set();
     const guideContext = String(options.guideContext || "").trim();
+    const pushMeta = (section) => {
+      const heading = this.clean.normalizeHeadingCase(section.heading);
+      blocks.push({ type: "heading", level: 2, text: heading });
+      blocks.push(...this.clean.parseSectionBody(section.lines.join("\n").trim(), heading));
+    };
+
+    // "Before you begin" and the like stay above the steps
+    const firstStep = sections.findIndex((section) => section.slideIndex);
+    const opening = sections.filter((section, index) => index < firstStep && this.clean.isMetaSectionHeading(section.heading));
+    opening.forEach(pushMeta);
 
     images.forEach((slideImage, index) => {
       const slideNumber = slideImage.index || index + 1;
@@ -215,12 +225,8 @@ const NotebookToolsSnapshotAssembler = {
         return;
       }
 
-      if (this.clean.isMetaSectionHeading(section.heading)) {
-        const heading = this.clean.normalizeHeadingCase(section.heading);
-        const body = section.lines.join("\n").trim();
-
-        blocks.push({ type: "heading", level: 2, text: heading });
-        blocks.push(...this.clean.parseSectionBody(body, heading));
+      if (!opening.includes(section) && this.clean.isMetaSectionHeading(section.heading)) {
+        pushMeta(section);
       }
     });
 

@@ -23,23 +23,22 @@ const NotebookToolsBlogChatAutomation = {
     return null;
   },
 
+  // The chat box's own send button. It has no type attribute in the page (buttons
+  // are "submit" by default), so read the property. Our own buttons can sit in the
+  // same box and must never be picked.
   findSendButton(input) {
-    const candidates = [
-      () => input?.closest("form")?.querySelector("button[type='submit']:not([disabled])"),
-      () => input?.closest(".query-box")?.querySelector("button:not([disabled])"),
-      () => document.querySelector("button[aria-label*='Send']:not([disabled])"),
-      () => document.querySelector("button.send-button:not([disabled])")
-    ];
+    const usable = (button) =>
+      !button.disabled &&
+      button.getAttribute("aria-disabled") !== "true" &&
+      !button.closest("[class*='notebooktools-'], .ntr, .ntq");
+    const buttons = Array.from(input?.closest("form")?.querySelectorAll("button") || []).filter(usable);
 
-    for (const getButton of candidates) {
-      const button = getButton();
-
-      if (button instanceof HTMLButtonElement) {
-        return button;
-      }
-    }
-
-    return null;
+    return (
+      buttons.find((button) => /^(submit|send)\b/i.test(button.getAttribute("aria-label") || "")) ||
+      buttons.filter((button) => button.type === "submit").pop() ||
+      Array.from(document.querySelectorAll("button[aria-label*='Send'], button.send-button")).find(usable) ||
+      null
+    );
   },
 
   setInputValue(input, value) {
@@ -76,9 +75,13 @@ const NotebookToolsBlogChatAutomation = {
 
     const messageCountBefore = NotebookToolsNotebookLmChatExtract.extractNotebookLmMessages().length;
     this.setInputValue(input, String(prompt || "").trim());
-    await this.sleep(120);
 
-    const sendButton = this.findSendButton(input);
+    // The button turns on a moment after the text goes in
+    let sendButton = null;
+    for (let attempt = 0; attempt < 15 && !sendButton; attempt += 1) {
+      await this.sleep(150);
+      sendButton = this.findSendButton(input);
+    }
 
     if (sendButton) {
       sendButton.click();

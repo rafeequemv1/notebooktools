@@ -5,7 +5,6 @@ const NotebookToolsStudio = (() => {
     { id: "flashcards", label: "Cards" },
     { id: "report", label: "Report" },
     { id: "slide_deck", label: "Slides" },
-    { id: "data_table", label: "Table" },
     { id: "mind_map", label: "Mind map" },
     { id: "video", label: "Video" },
     { id: "infographic", label: "Graphic" }

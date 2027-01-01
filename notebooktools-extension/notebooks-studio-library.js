@@ -33,7 +33,7 @@
   const duration = (value) => {
     const n = Number(value);
     if (!Number.isFinite(n) || n <= 0) return String(value);
-    const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), sec = Math.round(n % 60);
+    const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), sec = Math.floor(n % 60);
     return h ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${m}:${String(sec).padStart(2, "0")}`;
   };
 
@@ -274,7 +274,7 @@
               <td><button type="button" class="stl-nb" data-open-nb="${esc(a.notebookId)}" title="Open this notebook">${esc(a.notebookTitle)}</button></td>
               <td class="stl-meta">${esc(a.type)}${a.duration ? ` · ${esc(duration(a.duration))}` : ""}</td>
               <td class="stl-col-dl">
-                ${a.type === "Slide deck" ? `<button type="button" class="stl-dl stl-edit" data-edit="${esc(a.id)}" title="Edit in the NotebookTools slide editor: editable text and pictures, export PowerPoint">Edit</button><button type="button" class="stl-dl" data-dl="${esc(a.id)}" data-format="pdf">PDF</button><button type="button" class="stl-dl" data-dl="${esc(a.id)}" data-format="pptx">PPTX</button>` : `${a.type === "Infographic" && (!a.status || a.status === "ready") ? `<button type="button" class="stl-dl stl-edit" data-edit="${esc(a.id)}" title="Edit in the NotebookTools infographic editor: editable text, movable cards and icons, export PNG">Edit</button>` : ""}${a.typeCode === 4 ? `<button type="button" class="stl-dl stl-edit" data-study="${esc(a.id)}" title="Export to Anki, Quizlet, Kahoot, Wayground, Moodle, CSV or print"${a.status && a.status !== "ready" ? " disabled" : ""}>Export</button>` : ""}<button type="button" class="stl-dl" data-dl="${esc(a.id)}"${a.status && a.status !== "ready" ? " disabled" : ""}>Download</button>`}
+                ${a.type === "Slide deck" ? `<button type="button" class="stl-dl stl-edit" data-edit="${esc(a.id)}" title="Edit in the NotebookTools slide editor: editable text and pictures, export PowerPoint">Edit</button><button type="button" class="stl-dl" data-dl="${esc(a.id)}" data-format="pdf">PDF</button><button type="button" class="stl-dl" data-dl="${esc(a.id)}" data-format="pptx">PPTX</button>` : `${a.type === "Infographic" && (!a.status || a.status === "ready") ? `<button type="button" class="stl-dl stl-edit" data-edit="${esc(a.id)}" title="Edit in the NotebookTools infographic editor: editable text, movable cards and icons, export PNG">Edit</button>` : ""}${a.typeCode === 4 && a.type !== "Mind map" ? `<button type="button" class="stl-dl stl-edit" data-study="${esc(a.id)}" title="Export to Anki, Quizlet, Kahoot, Wayground, Moodle, CSV or print"${a.status && a.status !== "ready" ? " disabled" : ""}>Export</button>` : ""}<button type="button" class="stl-dl" data-dl="${esc(a.id)}"${a.status && a.status !== "ready" ? " disabled" : ""}>Download</button>`}
                 <a class="stl-open" href="${notebookUrl(a.notebookId)}" target="_blank" rel="noopener noreferrer" title="Open in NotebookLM" aria-label="Open in NotebookLM"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>
               </td>
             </tr>`).join("")}</tbody>

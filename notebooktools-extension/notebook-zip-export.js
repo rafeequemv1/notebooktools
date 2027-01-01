@@ -295,7 +295,9 @@
   async function openDialog(notebooks, options = {}) {
     const list = (notebooks || []).filter((n) => n && n.id);
     if (!list.length) return;
-    if (window.NotebookToolsPlan && !(await window.NotebookToolsPlan.use("notebook-export"))) return;
+    const plan = window.NotebookToolsPlan;
+    // Opening only checks; the free export is counted when a ZIP is made
+    if (plan && !(await plan.can("notebook-export"))) return void plan.showUpgrade("notebook-export");
     if (!document.getElementById(STYLE_ID)) {
       const style = document.createElement("style");
       style.id = STYLE_ID;
@@ -354,6 +356,7 @@
         });
         bar.style.width = "100%";
         download(result.blob, result.filename);
+        await plan?.use("notebook-export", { silent: true });
         status.textContent = `Downloaded ${result.sources} source${result.sources === 1 ? "" : "s"} and ${result.notes} note${result.notes === 1 ? "" : "s"}${result.failed ? ` (${result.failed} source${result.failed === 1 ? "" : "s"} had no readable text)` : ""}.`;
         go.textContent = "Done";
       } catch (error) {

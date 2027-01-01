@@ -919,7 +919,7 @@
         artifactId,
         onProgress: updateProgressUi
       });
-      setCompletedArticle({ ...result, clipboardCopied: true });
+      setCompletedArticle(result);
     } catch (error) {
       showProgressFailure(error);
       showToast(error.message || "Auto blog workflow failed.", true);

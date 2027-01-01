@@ -59,7 +59,7 @@ const NotebookToolsChatExport = (() => {
         url: payload.url,
         exportedAt: payload.exportedAt || new Date().toISOString(),
         messageCount: getMessages(payload).length,
-        messages: getMessages(payload)
+        messages: getMessages(payload).map(({ html, ...message }) => message)
       },
       null,
       2
@@ -88,12 +88,13 @@ const NotebookToolsChatExport = (() => {
     const messageHtml = messages
       .map((message) => {
         const role = escapeHtml(message.role || "Message");
-        const body = escapeHtml(message.body || "").replace(/\n/g, "<br>");
+        // html is the message's structure only (made by answer-export.js, no attributes)
+        const body = message.html || escapeHtml(message.body || "").replace(/\n/g, "<br>");
 
         return `
           <article class="message ${roleClass(message.role)}">
             <header class="message-role">${role}</header>
-            <div class="message-body">${body}</div>
+            <div class="message-body${message.html ? " is-rich" : ""}">${body}</div>
           </article>
         `;
       })
@@ -211,6 +212,18 @@ const NotebookToolsChatExport = (() => {
         padding: 14px 16px 16px;
         white-space: pre-wrap;
       }
+
+      .message-body.is-rich { white-space: normal; }
+      .is-rich h1 { font-size: 21px; margin: 18px 0 8px; }
+      .is-rich h2 { font-size: 18px; margin: 16px 0 6px; }
+      .is-rich h3, .is-rich h4, .is-rich h5, .is-rich h6 { font-size: 16px; margin: 14px 0 4px; }
+      .is-rich p { margin: 0 0 9px; }
+      .is-rich ul, .is-rich ol { margin: 0 0 10px; padding-left: 26px; }
+      .is-rich table { border-collapse: collapse; margin: 8px 0 12px; }
+      .is-rich th, .is-rich td { border: 1px solid #c4c7cc; padding: 5px 9px; text-align: left; vertical-align: top; }
+      .is-rich td p, .is-rich th p { margin: 0; }
+      .is-rich > :first-child { margin-top: 0; }
+      .is-rich > :last-child { margin-bottom: 0; }
 
       .footer {
         color: var(--muted);

@@ -25,6 +25,15 @@
     return t.value;
   }
 
+  /** Text of a card side or question: plain text, or Google's list of content blocks */
+  function plainText(value) {
+    if (value === null || value === undefined) return "";
+    if (Array.isArray(value)) return value.map(plainText).filter(Boolean).join("\n");
+    if (typeof value !== "object") return String(value).trim();
+    if (value.type && value.type !== "text" && typeof value.content === "string") return value.alt || value.altText || value.content;
+    return plainText(value.content ?? value.text ?? Object.values(value).find(Array.isArray));
+  }
+
   /** The app data in a flashcard/quiz page: { kind, items } or null */
   function parseAppData(html) {
     const m = String(html || "").match(/data-app-data="([^"]+)"/);
@@ -32,15 +41,15 @@
     let data;
     try { data = JSON.parse(decodeEntities(m[1])); } catch (_e) { return null; }
     if (Array.isArray(data.flashcards) && data.flashcards.length) {
-      return { kind: "flashcards", items: data.flashcards.map((c) => ({ front: String(c.f ?? c.front ?? "").trim(), back: String(c.b ?? c.back ?? "").trim() })).filter((c) => c.front || c.back) };
+      return { kind: "flashcards", items: data.flashcards.map((c) => ({ front: plainText(c.f ?? c.front), back: plainText(c.b ?? c.back) })).filter((c) => c.front || c.back) };
     }
     if (Array.isArray(data.quiz) && data.quiz.length) {
       return {
         kind: "quiz",
         items: data.quiz.map((q) => ({
-          question: String(q.question ?? "").trim(),
-          hint: String(q.hint ?? "").trim(),
-          options: (q.answerOptions || []).map((o) => ({ text: String(o.text ?? "").trim(), correct: !!o.isCorrect, why: String(o.rationale ?? "").trim() }))
+          question: plainText(q.question),
+          hint: plainText(q.hint),
+          options: (q.answerOptions || []).map((o) => ({ text: plainText(o.text), correct: !!o.isCorrect, why: plainText(o.rationale) }))
         })).filter((q) => q.question && q.options.length)
       };
     }
@@ -50,7 +59,7 @@
   /** Flashcard decks and quizzes in a notebook (Studio type 4), newest first */
   async function listSets(notebookId, authOptions) {
     const all = await client().listNotebookLmArtifacts(notebookId, authOptions);
-    return all.filter((a) => a.typeCode === 4 && !/generating|failed/i.test(String(a.status || "")))
+    return all.filter((a) => a.typeCode === 4 && a.type !== "Mind map" && !/generating|failed/i.test(String(a.status || "")))
       .map((a) => ({ id: a.id, title: a.title || "Untitled", notebookId, createdAt: a.createdAt || 0 }));
   }
 
