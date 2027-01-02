@@ -350,6 +350,8 @@ Already downloaded the CSV? Convert it in the browser with [NotebookLM to Anki](
 - **Time yourself near exams.** Turn on the stopwatch to see whether you recall answers fast enough.
 - **Mix outputs.** Read a [mind map](https://www.notebooktools.com/blog/notebooklm-mind-map) first for the big picture, then test the details with flashcards and a quiz.
 
+Ready to try it? Here are [eight copy-paste flashcard and quiz prompts](https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-quiz) with tips for each.
+
 ## FAQ
 
 ### How do I make flashcards in NotebookLM?

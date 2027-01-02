@@ -179,6 +179,8 @@ Open a NotebookLM slide deck PDF in our free editor, change any text, then downl
 - **Edit the words yourself.** Download the deck as PDF and open it in the [free NotebookLM slide editor](https://www.notebooktools.com/tools/edit-notebooklm-slides): change any text, move pictures, then save an [editable PowerPoint](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) or [move it to Google Slides](https://www.notebooktools.com/tools/notebooklm-to-google-slides). See also [the converters compared](https://www.notebooktools.com/compare/notebooklm-powerpoint-converters).
 - **Pair with study prompts.** Use our [research prompts](https://www.notebooktools.com/blog/best-notebooklm-prompts) to distill sources, then style the deck here.
 
+Want to see the looks first? The [slide deck style gallery](https://www.notebooktools.com/notebooklm-slide-styles) shows 24 styles with previews, including ten new ones such as blueprint, chalkboard and dark keynote.
+
 ## FAQ
 
 ### How do I generate slides in NotebookLM?

@@ -72,7 +72,7 @@ Because decks have no style picker, the style is whatever your description says.
 - **Match the format.** Text-heavy Detailed Decks need calm backgrounds. Busy art styles suit Presenter Slides with few words.
 - **Brand it from a source.** Add your brand guide or an old deck as a source and say “follow the colours and tone of the brand guide”.
 
-To see what different looks produce before you spend a generation, browse the [NotebookLM slide deck styles gallery](https://www.notebooktools.com/notebooklm-slide-styles): 14 style prompts with previews, from editorial and minimal to manga, watercolour and neon tech. Each one is ready to paste into the description box.
+To see what different looks produce before you spend a generation, browse the [NotebookLM slide deck styles gallery](https://www.notebooktools.com/notebooklm-slide-styles): 24 style prompts with previews, from editorial and minimal to manga, watercolour and neon tech. Each one is ready to paste into the description box.
 
 ## How to edit a NotebookLM slide deck
 

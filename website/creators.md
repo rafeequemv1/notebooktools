@@ -153,6 +153,8 @@ The workflow
 3. 3 **Create** Studio decks, podcasts, guides and posts.
 4. 4 **Publish** Export as Markdown, Word, HTML or PDF.
 
+Want more to paste? See [nine NotebookLM prompts for content creators](https://www.notebooktools.com/tools/notebooklm-prompts/for-creators).
+
 ## Questions
 
 ### Can Gemini Notebook write a blog post from my slides?
@@ -177,4 +179,4 @@ Free Chrome extension for Gemini Notebook. Free imports, Pro $49 lifetime.
 
 [Add to Chrome — free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj)
 
-[For students Turn your notes into exam-ready revision. →](https://www.notebooktools.com/students)[For teachers Exam papers and worksheets from your own material. →](https://www.notebooktools.com/teachers)[For researchers Do a week of reading in an afternoon. →](https://www.notebooktools.com/researchers)
+[For students Turn your notes into exam-ready revision. →](https://www.notebooktools.com/students)[For teachers Exam papers and worksheets from your own material. →](https://www.notebooktools.com/teachers)[For researchers Do a week of reading in an afternoon. →](https://www.notebooktools.com/researchers)[For lawyers Case files, contracts and research, with citations. →](https://www.notebooktools.com/lawyers)[For consultants From client research to the final deck. →](https://www.notebooktools.com/consultants)

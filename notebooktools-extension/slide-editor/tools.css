@@ -1019,13 +1019,12 @@
 .pl-styles .pl-preview--mockup::after {
   background: #111;
   border-radius: 6px;
-  bottom: 12px;
+  top: 16%;
   content: "";
-  height: 42%;
-  left: 50%;
+  height: 36%;
+  right: 8%;
   position: absolute;
-  transform: translateX(-50%);
-  width: 58%;
+  width: 36%;
 }
 
 .pl-styles .pl-preview--sports {
@@ -1743,3 +1742,42 @@
 /* One row of buttons on laptops: the plainest icons go without their words first */
 @media (max-width: 1365px) { .se-bar [data-act="original"] span, .se-bar [data-act="present"] span { display: none; } }
 @media (max-width: 1500px) { .se-bar:has(.se-doubt-btn:not([hidden])) :is([data-act="original"], [data-act="present"], [data-act="add-text"], [data-act="add-image"], [data-pop="shapes"]) span { display: none; } }
+
+/* ---------- Prompt collections (by output, by job) ---------- */
+.pc-list { margin: 8px 0 28px; }
+.pc-card { border: 1px solid rgba(31, 31, 31, 0.12); border-radius: 20px; margin: 0 0 16px; padding: 20px; scroll-margin-top: 90px; }
+.pc-head { align-items: center; display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; margin-bottom: 12px; }
+.pc-head h3 { font-size: 18px; margin: 0; }
+.pc-dest { border: 1px solid var(--c); border-radius: 999px; color: var(--c); font-size: 12px; font-weight: 500; padding: 3px 10px; }
+.pc-card .pp-prompt { margin: 0; }
+.pc-foot { align-items: center; display: flex; gap: 16px; justify-content: space-between; margin-top: 12px; }
+.pc-foot p { color: #5f6368; font-size: 14px; line-height: 1.5; margin: 0; }
+.pc-foot .tool-btn { flex: none; }
+@media (max-width: 600px) { .pc-foot { align-items: flex-start; flex-direction: column; gap: 10px; } .pc-card { padding: 16px; } }
+
+/* Slide styles added January 2027 */
+.pl-styles .pl-preview--consulting { background: #fff; color: #0b3d2e; }
+.pl-styles .pl-preview--consulting .pl-preview-accent { background: #17b26a; height: 2px; width: calc(100% - 28px); }
+.pl-styles .pl-preview--navy-gold { background: #0f1f3d; color: #fff; }
+.pl-styles .pl-preview--navy-gold .pl-preview-title { color: #e3c178; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.pl-styles .pl-preview--navy-gold .pl-preview-accent { background: #c9a14a; height: 1px; width: 56px; }
+.pl-styles .pl-preview--swiss { background: #f4f1ea; color: #111; }
+.pl-styles .pl-preview--swiss::before { background: #e2231a; content: ""; height: 58%; position: absolute; right: 0; top: 0; width: 42%; }
+.pl-styles .pl-preview--papercut { background: linear-gradient(160deg, #f6e7cf 0 42%, #f2a65a 42.5% 60%, #e76f51 60.5% 78%, #1f6f78 78.5%); color: #fff; }
+.pl-styles .pl-preview--papercut .pl-preview-inner { justify-content: flex-start; }
+.pl-styles .pl-preview--papercut .pl-preview-kicker, .pl-styles .pl-preview--papercut .pl-preview-title, .pl-styles .pl-preview--papercut .pl-preview-sub { color: #4a2a1a; }
+.pl-styles .pl-preview--pixel { background: #1d1033; color: #7dffb2; }
+.pl-styles .pl-preview--pixel .pl-preview-title { font-family: "Courier New", monospace; letter-spacing: 0; text-transform: uppercase; }
+.pl-styles .pl-preview--pixel .pl-preview-accent { background: repeating-linear-gradient(90deg, #ff4fa3 0 8px, transparent 8px 11px); border-radius: 0; height: 8px; width: 52px; }
+.pl-styles .pl-preview--chalkboard { background: #24483b; color: #f5f5ee; }
+.pl-styles .pl-preview--chalkboard .pl-preview-title { font-family: "Comic Sans MS", "Bradley Hand", cursive; font-weight: 400; letter-spacing: 0; }
+.pl-styles .pl-preview--chalkboard .pl-preview-accent { background: #f7d774; }
+.pl-styles .pl-preview--botanical { background: #f7f1e1; color: #33452f; }
+.pl-styles .pl-preview--botanical .pl-preview-title { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 500; }
+.pl-styles .pl-preview--botanical::before { background: #7c9a6a; border-radius: 0 90% 0 90%; content: ""; height: 46%; opacity: 0.75; position: absolute; right: 12%; top: 12%; transform: rotate(12deg); width: 20%; }
+.pl-styles .pl-preview--blueprint { background: linear-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.13) 1px, transparent 1px), #1c4e9b; background-size: 12px 12px; color: #fff; }
+.pl-styles .pl-preview--blueprint::before { border: 1.5px solid #fff; border-radius: 50%; content: ""; height: 34px; opacity: 0.9; position: absolute; right: 18px; top: 14px; width: 34px; }
+.pl-styles .pl-preview--dark-keynote { background: radial-gradient(circle at 72% 26%, #5b6cff 0, rgba(140, 70, 230, 0.5) 22%, #000 54%); color: #fff; }
+.pl-styles .pl-preview--gradient { background: linear-gradient(135deg, #ffd9c7, #e6d4ff); color: #2b2140; }
+.pl-styles .pl-preview--gradient::before { background: #fff; border-radius: 8px; content: ""; height: 34%; opacity: 0.85; position: absolute; right: 10%; top: 14%; width: 36%; }
+.pl-styles .pl-preview--gradient .pl-preview-accent { background: #ff6b57; }

@@ -178,6 +178,8 @@ One warning: if you delete an infographic, any share link to it stops working. D
 - **Change one thing at a time.** If the first try is close, keep the prompt and change only the orientation or style.
 - **Pair it with other outputs.** An infographic is a good one-page companion to a [mind map](https://www.notebooktools.com/blog/notebooklm-mind-map) or a [Video Overview](https://www.notebooktools.com/blog/notebooklm-video-overview) of the same notebook. For studying, see [how to use NotebookLM to study](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study).
 
+Ready to try it? Here are [eight copy-paste infographic prompts](https://www.notebooktools.com/tools/notebooklm-prompts/infographic) with tips for each.
+
 ## FAQ
 
 ### How do I make an infographic in NotebookLM?

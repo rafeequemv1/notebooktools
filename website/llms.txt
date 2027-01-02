@@ -84,7 +84,7 @@ NotebookTools is a free Chrome extension for Google NotebookLM: bulk import (You
 - For content creators (video research, slides to blog, carousels): https://www.notebooktools.com/creators
 - For lawyers (case files, contracts, legal research): https://www.notebooktools.com/lawyers
 - For consultants (client research, interviews, decks): https://www.notebooktools.com/consultants
-- NotebookLM slide deck styles (14 style prompts with previews): https://www.notebooktools.com/notebooklm-slide-styles
+- NotebookLM slide deck styles (24 style prompts with previews): https://www.notebooktools.com/notebooklm-slide-styles
 
 ### Category hubs
 - Prompt library: https://www.notebooktools.com/blog/category/prompts
@@ -142,7 +142,17 @@ NotebookTools is a free Chrome extension for Google NotebookLM: bulk import (You
 - NotebookLM to Anki (flashcards CSV to an Anki import file): https://www.notebooktools.com/tools/notebooklm-to-anki (Markdown: https://www.notebooktools.com/tools/notebooklm-to-anki.md)
 - NotebookLM to Quizlet (flashcards CSV to Quizlet import text): https://www.notebooktools.com/tools/notebooklm-to-quizlet (Markdown: https://www.notebooktools.com/tools/notebooklm-to-quizlet.md)
 - NotebookLM to Word (pasted answer to .docx with headings, lists and tables): https://www.notebooktools.com/tools/notebooklm-to-word (Markdown: https://www.notebooktools.com/tools/notebooklm-to-word.md)
-- NotebookLM Prompt Library (27 fill-in-the-blank prompts for chat, Audio/Video Overview, slide decks, reports, flashcards, quizzes, infographics): https://www.notebooktools.com/tools/notebooklm-prompts (Markdown with every prompt: https://www.notebooktools.com/tools/notebooklm-prompts.md)
+- NotebookLM Prompt Library (42 fill-in-the-blank prompts for chat, Audio/Video Overview, slide decks, reports, flashcards, quizzes, infographics): https://www.notebooktools.com/tools/notebooklm-prompts (Markdown with every prompt: https://www.notebooktools.com/tools/notebooklm-prompts.md)
+- NotebookLM Audio Overview prompts: https://www.notebooktools.com/tools/notebooklm-prompts/audio-overview
+- NotebookLM Video Overview prompts: https://www.notebooktools.com/tools/notebooklm-prompts/video-overview
+- NotebookLM infographic prompts: https://www.notebooktools.com/tools/notebooklm-prompts/infographic
+- NotebookLM flashcard and quiz prompts: https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-quiz
+- NotebookLM report prompts: https://www.notebooktools.com/tools/notebooklm-prompts/reports
+- NotebookLM prompts for teachers: https://www.notebooktools.com/tools/notebooklm-prompts/for-teachers
+- NotebookLM prompts for researchers: https://www.notebooktools.com/tools/notebooklm-prompts/for-researchers
+- NotebookLM prompts for lawyers: https://www.notebooktools.com/tools/notebooklm-prompts/for-lawyers
+- NotebookLM prompts for work: https://www.notebooktools.com/tools/notebooklm-prompts/for-work
+- NotebookLM prompts for content creators: https://www.notebooktools.com/tools/notebooklm-prompts/for-creators
 - Link List Cleaner (extract and de-duplicate URLs, count against the 50-source limit): https://www.notebooktools.com/tools/link-list-cleaner (Markdown: https://www.notebooktools.com/tools/link-list-cleaner.md)
 - Text Splitter for NotebookLM (500,000-word source limit): https://www.notebooktools.com/tools/text-splitter (Markdown: https://www.notebooktools.com/tools/text-splitter.md)
 - Mind Map Maker for NotebookLM (export a mind map as PNG, PDF, SVG, OPML for XMind, FreeMind): https://www.notebooktools.com/tools/notebooklm-mind-map (Markdown: https://www.notebooktools.com/tools/notebooklm-mind-map.md)

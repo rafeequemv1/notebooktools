@@ -1,6 +1,6 @@
 # NotebookLM Prompt Library
 
-> Pick where the prompt goes (chat, Audio Overview, Video Overview, slide deck, report, flashcards, quiz or infographic), choose a prompt, and type into the highlighted blanks right inside the text. Copy it and follow the "Paste it here" steps. Slide deck prompts can add one of 14 visual styles. All 27 prompts tell NotebookLM to stay within your sources.
+> Pick where the prompt goes (chat, Audio Overview, Video Overview, slide deck, report, flashcards, quiz or infographic), choose a prompt, and type into the highlighted blanks right inside the text. Copy it and follow the "Paste it here" steps. Slide deck prompts can add one of 24 visual styles. All 42 prompts tell NotebookLM to stay within your sources.
 
 - Tool: https://www.notebooktools.com/tools/notebooklm-prompts
 - Price: free, no sign-up
@@ -113,3 +113,16 @@ NotebookTools is independent and not affiliated with Google.
 - [Process infographic](https://www.notebooktools.com/tools/notebooklm-prompts/infographic-process): A step-by-step visual of how something works.
 - [Key numbers at a glance](https://www.notebooktools.com/tools/notebooklm-prompts/infographic-key-stats): The most important figures from your sources in one shareable graphic.
 - [Compare two options](https://www.notebooktools.com/tools/notebooklm-prompts/infographic-compare): A side-by-side infographic of two options, approaches or theories.
+
+## Prompts by output and by job
+
+- [Audio Overview prompts](https://www.notebooktools.com/tools/notebooklm-prompts/audio-overview)
+- [Video Overview prompts](https://www.notebooktools.com/tools/notebooklm-prompts/video-overview)
+- [Infographic prompts](https://www.notebooktools.com/tools/notebooklm-prompts/infographic)
+- [Flashcard and quiz prompts](https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-quiz)
+- [Report prompts](https://www.notebooktools.com/tools/notebooklm-prompts/reports)
+- [Prompts for teachers](https://www.notebooktools.com/tools/notebooklm-prompts/for-teachers)
+- [Prompts for researchers](https://www.notebooktools.com/tools/notebooklm-prompts/for-researchers)
+- [Prompts for lawyers](https://www.notebooktools.com/tools/notebooklm-prompts/for-lawyers)
+- [Prompts for work](https://www.notebooktools.com/tools/notebooklm-prompts/for-work)
+- [Prompts for creators](https://www.notebooktools.com/tools/notebooklm-prompts/for-creators)

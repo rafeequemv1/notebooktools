@@ -23,20 +23,10 @@ URL = f"{BASE}/notebooklm-slide-styles"
 CHROME = "https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj"
 
 PREVIEW_COPY = {
-    "editorial": ("Cover", "Ideas", "Why this matters now"),
-    "minimal": ("01. Intro", "Overview", "Clean structure"),
-    "yellow-black": ("Feature", "Signal", "Editorial point of view"),
-    "agency": ("Pitch", "Launch", "Creative direction"),
-    "seminar": ("Talk", "Focus", "One clear message"),
-    "manga": ("Scene 1", "Story", "Learn through panels"),
-    "magazine": ("No.1", "Edit", "Trend notes"),
-    "retro-dev": ("Build", "Agents", "System layers"),
-    "street-pop": ("Pop", "Vibes", "Street energy"),
-    "watercolor": ("Art", "Mood", "Painted narrative"),
-    "neon-tech": ("Fig.1", "Model", "Structural map"),
-    "mockup": ("Product", "Studio", "Device showcase"),
-    "sports": ("Live", "Drive", "High intensity"),
-    "calm-product": ("Flow", "Artifact", "Calm clarity"),
+    k: (v["kicker"], v["title"], v["sub"]) for k, v in json.loads(subprocess.run(
+        ["node", "-e", (EXT / "prompt-library-data.js").read_text(encoding="utf-8")
+         + "\nprocess.stdout.write(JSON.stringify(NotebookToolsPromptLibrary.previewCopy))"],
+        check=True, capture_output=True, text=True).stdout).items()
 }
 CATEGORIES = [("business", "Business"), ("pop", "Pop & bold"), ("artistic", "Artistic"), ("premium", "Premium")]
 
@@ -110,7 +100,7 @@ def build() -> str:
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "WebPage", "@id": URL, "url": URL, "name": "NotebookLM Slide Deck Styles: 14 Prompts with Previews",
+            {"@type": "WebPage", "@id": URL, "url": URL, "name": f"NotebookLM Slide Deck Styles: {len(styles)} Prompts with Previews",
              "isPartOf": {"@type": "WebSite", "name": "NotebookTools", "url": BASE}},
             {"@type": "ItemList", "name": "NotebookLM slide deck styles", "itemListElement": [
                 {"@type": "ListItem", "position": i, "name": s["title"], "url": f"{URL}#{s['id']}"} for i, s in enumerate(styles, 1)]},

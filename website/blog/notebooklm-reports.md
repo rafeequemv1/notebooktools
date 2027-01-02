@@ -367,6 +367,8 @@ Interactive reports work in the browser only, some content needs an account hold
 
 ![NotebookTools Studio files view listing Audio Overviews and quizzes from several NotebookLM notebooks](https://www.notebooktools.com/assets/app/studio-files.webp) Screenshot: the NotebookTools Studio files view scans every notebook and lists its Studio outputs (audio, quizzes, reports and more) in one place.
 
+Ready to try it? Here are [eight copy-paste report prompts](https://www.notebooktools.com/tools/notebooklm-prompts/reports) with tips for each.
+
 ## FAQ
 
 ### What are reports in NotebookLM?

@@ -178,6 +178,8 @@ The workflow
 3. 3 **Build** Studio decks you can edit, then download as PowerPoint.
 4. 4 **Report** Briefs, updates and leave-behinds as Word or PDF.
 
+Want more to paste? See [nine NotebookLM prompts for meetings, RFPs and decks](https://www.notebooktools.com/tools/notebooklm-prompts/for-work).
+
 Before you upload
 
 ## Client data and confidentiality

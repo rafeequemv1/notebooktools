@@ -1,4 +1,4 @@
-# Best NotebookLM Prompts for Studying & Research (2026)
+# Best NotebookLM Prompts for Studying & Research (2027)
 
 > The best NotebookLM prompts for studying and research: 12 copy-paste prompts plus subject prompts for nursing, medical, law and PhD students. Summaries, flashcards, practice exams and more.
 > Source: https://www.notebooktools.com/blog/best-notebooklm-prompts
@@ -14,7 +14,7 @@ Main guide **12 Best NotebookLM Prompts for Research & Study** You are on the st
 
 Short answer
 
-**The best NotebookLM prompts name the output, the format and the scope.** Ask for an 8–10 bullet summary, a 20-term glossary, a comparison table or 15 practice exam questions “based only on my sources,” then follow up on the weakest part. Below are 12 copy-paste prompts plus subject prompts for nursing, medical, law and PhD students, and all of them work in NotebookLM (now Gemini Notebook) at no cost.
+**The best NotebookLM prompts name the output, the format and the scope.** Ask for an 8–10 bullet summary, a 20-term glossary, a comparison table or 15 practice exam questions “based only on my sources,” then follow up on the weakest part. Below are 12 copy-paste chat prompts, six for Studio (audio, video, slides, infographic, quiz and report) and subject prompts for nursing, medical, law and PhD students. All of them work in NotebookLM (now Gemini Notebook) at no cost.
 
 NotebookLM works best when your notebook already contains strong sources: lecture PDFs, papers, articles, and videos. If you are still building your corpus, start with [importing YouTube videos](https://www.notebooktools.com/blog/youtube-to-notebooklm) and web pages — [NotebookTools](https://www.notebooktools.com/blog/what-is-notebooktools) makes that step much faster. Then return here and run these prompts in the notebook chat. For a wider set — quizzes, debates, briefs, and learning plans — see [20 NotebookLM prompts to learn faster](https://www.notebooktools.com/blog/20-notebooklm-prompts). For exam-focused prompts, read our guide to [NotebookLM prompts for studying](https://www.notebooktools.com/blog/notebooklm-prompts-for-studying). Every prompt here runs on the [NotebookLM free plan](https://www.notebooktools.com/blog/is-notebooklm-free) (100 notebooks, 50 sources each), and you can keep your favorites one keystroke away in the [NotebookTools prompt library for NotebookLM](https://www.notebooktools.com/features/prompts), which inserts a saved prompt when you type / in chat.
 
@@ -114,6 +114,57 @@ List the 10 concepts my lecturer stresses most across these sources, ranked by h
 
 Want prompts for slides instead? See [NotebookLM slide prompts](https://www.notebooktools.com/blog/notebooklm-slide-prompts) and the [slide deck style gallery](https://www.notebooktools.com/notebooklm-slide-styles); to change the words on a finished deck, open it in the [free slide editor](https://www.notebooktools.com/tools/edit-notebooklm-slides) and save an [editable PowerPoint](https://www.notebooktools.com/tools/notebooklm-to-powerpoint). For a full study workflow, read [how to use NotebookLM to study](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study).
 
+## Prompts for Studio: audio, video, slides, infographics and quizzes
+
+Studio outputs take prompts too. Click the pencil on an output, or choose Reports and then Create Your Own, and paste one of these in the box before you generate. Replace the [CAPITALS] first.
+
+### Audio Overview: go deep on one topic
+
+Cover only [CHAPTER OR TOPIC]. The listener is [WHO] and has already read a summary, so skip the introduction. Spend the time on how the argument works, what evidence supports it and where it is weakest. End with two questions the listener should be able to answer.
+
+[More Audio Overview prompts](https://www.notebooktools.com/tools/notebooklm-prompts/audio-overview)
+
+### Video Overview: one clear answer
+
+Make this about one question: [QUESTION]. Open with the answer, show the one fact that proves it, then say why it matters to [VIEWER]. One idea per scene and no more than eight words of text on screen at a time.
+
+[More Video Overview prompts](https://www.notebooktools.com/tools/notebooklm-prompts/video-overview)
+
+### Slide deck: headlines that say something
+
+Create a [NUMBER]-slide deck on [TOPIC] for [AUDIENCE]. Every headline is a full sentence that states the point. One idea per slide, under 25 words, with the source of each figure. First slide: the answer. Last slide: what to do next. Use plain text with no markdown symbols.
+
+[24 slide deck styles with previews](https://www.notebooktools.com/notebooklm-slide-styles)
+
+### Infographic: report on one page
+
+Summarise [REPORT] for [READER]. Top: the main finding in one sentence. Middle: three numbers, each large with a one-line explanation. Bottom: what the report recommends. Quote the numbers exactly as written in the source, with units.
+
+[More infographic prompts](https://www.notebooktools.com/tools/notebooklm-prompts/infographic)
+
+### Quiz: questions that test understanding
+
+Ask only questions that begin with why, how or what would happen if. Topic: [TOPIC]. No definitions and no dates. Each explanation should say why the best answer is right and why the most tempting wrong one is not.
+
+[More flashcard and quiz prompts](https://www.notebooktools.com/tools/notebooklm-prompts/flashcards-quiz)
+
+### Report: compare the options
+
+Compare [OPTION A] and [OPTION B] for [PURPOSE]. Start with a recommendation in two sentences. Then a table: cost, time, risk and evidence for each. Write “not in sources” in any cell you can't fill. Finish with what would change the recommendation.
+
+[More report prompts](https://www.notebooktools.com/tools/notebooklm-prompts/reports)
+
+## NotebookLM prompts by job
+
+Each page has nine prompts written for the documents and decisions of that job.
+
+- [Prompts for students](https://www.notebooktools.com/blog/notebooklm-prompts-for-studying)
+- [Prompts for teachers](https://www.notebooktools.com/tools/notebooklm-prompts/for-teachers)
+- [Prompts for researchers and PhD students](https://www.notebooktools.com/tools/notebooklm-prompts/for-researchers)
+- [Prompts for lawyers](https://www.notebooktools.com/tools/notebooklm-prompts/for-lawyers)
+- [Prompts for work, consulting and sales](https://www.notebooktools.com/tools/notebooklm-prompts/for-work)
+- [Prompts for content creators](https://www.notebooktools.com/tools/notebooklm-prompts/for-creators)
+
 ## Prompt patterns that always help
 
 Beyond specific wording, three patterns improve almost every NotebookLM session:
@@ -148,7 +199,7 @@ NotebookLM does not have a built-in prompt library. Bookmark our [prompt library
 
 ### Do prompts work in Audio Overviews?
 
-Not directly. Audio Overviews are generated from the sources in your notebook. You can usually add a short instruction about focus when you create one, but the prompts on this page are written for the chat.
+Yes. In Studio, click the pencil on Audio Overview and type your instructions before you generate: who is listening, what to cover, what to skip and the tone. Video Overviews, slide decks, infographics, flashcards, quizzes and reports take prompts the same way. The numbered prompts on this page are written for the chat; the Studio section has one for each output.
 
 ### Need help with imports?
 

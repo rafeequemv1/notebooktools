@@ -1,13 +1,13 @@
-# NotebookLM Slide Deck Styles: 14 Prompts with Previews | NotebookTools
+# NotebookLM Slide Deck Styles: 24 Prompts with Previews | NotebookTools
 
-> 14 ready-to-paste NotebookLM (Gemini Notebook) slide deck style prompts with previews: editorial, minimal, manga, watercolor, neon tech and more. Copy one into Studio or insert it with /.
+> 24 ready-to-paste NotebookLM (Gemini Notebook) slide deck style prompts with previews: editorial, minimal, blueprint, chalkboard, dark keynote, watercolor and more. Copy one into Studio or insert it with /.
 > Source: https://www.notebooktools.com/notebooklm-slide-styles
 
 Slide deck styles
 
 # NotebookLM slide deck styles, ready to paste
 
-14 style prompts for Gemini Notebook (formerly NotebookLM) slide decks, each with a preview. Copy one into Studio, or insert it with / using the free NotebookTools extension. Your slides still take every fact from your own sources.
+24 style prompts for Gemini Notebook (formerly NotebookLM) slide decks, each with a preview. Copy one into Studio, or insert it with / using the free NotebookTools extension. Your slides still take every fact from your own sources.
 
 [Add to Chrome — free](https://chromewebstore.google.com/detail/notebooktools-%E2%80%94-import-to/fhjgbniefbimnklnnomlhkkiekcjddmj) [How to use slide prompts](https://www.notebooktools.com/blog/notebooklm-slide-prompts)
 
@@ -82,6 +82,42 @@ Conference slides with very little on-screen text.
 Build a conference-style deck from my sources with very little on-slide text. White background, black sans-serif type, red accent only for emphasis. One headline and at most two short lines per slide. Use a single high-quality portrait or abstract photo per slide. Let me talk; the slides should support, not replace, the narrative. Plain text only. Ground content in my sources.
 ```
 
+Finding 1 Answer first Evidence on every slide
+
+### Consulting clean
+
+Strategy
+
+Full-sentence headlines, one chart idea per slide, source line at the bottom.
+
+```
+Create a strategy consulting style deck from my sources. Slide text must be plain text only with no markdown symbols. White background, dark green headlines, grey body text and one bright green accent. Every headline is a full sentence that states the finding. One message and one exhibit per slide: a simple chart, table or framework. Put a thin rule under the headline and a small source line at the bottom. First slide: the recommendation with three reasons. Last slide: next steps with owners. Use only figures that appear in my sources.
+```
+
+Report Year in review Results and outlook
+
+### Navy and gold report
+
+Annual report
+
+Deep navy, fine gold lines and serif headlines for formal reports.
+
+```
+Design a formal annual report deck from my sources. Slide text must be plain text only with no markdown symbols. Deep navy and white slides with thin gold lines. Serif headlines, clean sans-serif body text, wide margins. Show key figures large in gold on navy, with one line of explanation below each. Use section divider slides with a single word. No clip art, no gradients, no exclamation marks. Keep the tone measured and take every number from my sources.
+```
+
+1/8 Grid Order and contrast
+
+### Swiss red grid
+
+Typography
+
+Strict grid, huge type and a single block of red.
+
+```
+Build a deck in the Swiss International style from my sources. Slide text must be plain text only with no markdown symbols. Strict grid, left-aligned sans-serif type, off-white background, black text and one solid red block per slide. Use very large headlines of one to four words and small, neat body text. Align everything to the same columns. Use simple geometric shapes instead of illustrations. Leave at least half of each slide empty. All content must come from my sources.
+```
+
 ## Pop & bold
 
 Scene 1 Story Learn through panels
@@ -132,6 +168,30 @@ Playful pink street style with flat illustrations.
 Design slides from my notebook in a pink street-pop style. Pink backgrounds, white and black text, thick-outline flat illustrations, soft trimmed photo shapes. Loose, playful, slightly rebellious energy. Flat colors, no gradients. One bold idea per slide. Plain text on slides. Keep facts tied to my sources.
 ```
 
+Part 1 Layers A story in paper
+
+### Layered paper cut-out
+
+Storytelling
+
+Warm layered paper shapes with soft shadows, friendly and simple.
+
+```
+Create a slide deck that looks like layered cut paper, based on my sources. Slide text must be plain text only with no markdown symbols. Use warm coral, mustard, teal and cream. Every scene is made of simple paper shapes with soft shadows between the layers. Rounded, friendly headlines of up to six words and one short sentence below. One scene per slide, with the same characters and colours throughout. No photographs and no thin lines. Tell it as a story with a beginning, a problem and an ending, using facts from my sources.
+```
+
+Level 1 Start Press play to learn
+
+### Pixel arcade
+
+Game
+
+8-bit graphics, levels and score bars for lessons and workshops.
+
+```
+Turn my sources into a retro arcade game deck. Slide text must be plain text only with no markdown symbols. Dark purple background, neon green and pink pixel graphics, blocky pixel headlines with plain readable body text. Call each section a level, show progress with a score bar, and use pixel icons for key ideas. Put one challenge question at the end of each level. Keep body text large and high contrast. The facts, questions and answers must come from my sources.
+```
+
 ## Artistic
 
 Art Mood Painted narrative
@@ -156,6 +216,42 @@ Beige paper, neon yellow geometry, blueprint annotations.
 
 ```
 Turn my sources into a constructivist tech-art deck. Warm beige paper texture background, charcoal text, neon yellow geometric accents, ultra-thin draft lines. Monochrome cutout portraits masked inside circles and squares. Blueprint-style labels (Fig.1, Fig.2), radar charts with bold yellow plot lines. Intellectual, structural, future-facing. Plain slide text. Source-based content.
+```
+
+Lesson Today Worked step by step
+
+### Chalkboard lesson
+
+Classroom
+
+White chalk on a green board, with hand-drawn diagrams.
+
+```
+Create a lesson deck that looks like a chalkboard, based on my sources. Slide text must be plain text only with no markdown symbols. Dark green board background, white chalk lettering, and yellow and pink chalk for emphasis. Draw simple chalk diagrams with arrows and labels. One idea or one worked step per slide. Headlines look handwritten; body text stays clear and large. Underline key words and box each definition. Finish with a recap slide of five points. Use only examples and facts from my sources.
+```
+
+Plate 1 Field notes Drawn from life
+
+### Botanical sketchbook
+
+Nature
+
+Cream paper, ink drawings and soft green washes.
+
+```
+Design a deck like a botanist's sketchbook from my sources. Slide text must be plain text only with no markdown symbols. Cream paper background, fine ink drawings with soft green and ochre washes, and small handwritten-style labels with thin pointer lines. Classic serif headlines. Number the main picture on each slide as Plate 1, Plate 2 and so on. Plenty of empty space and one subject per slide. If the topic is not about nature, use the same style for its objects and ideas. Keep all facts and labels true to my sources.
+```
+
+Sheet 01 System Drawn to explain
+
+### Engineering blueprint
+
+Technical
+
+White line drawings on blueprint blue with a fine grid.
+
+```
+Create a technical deck in blueprint style from my sources. Slide text must be plain text only with no markdown symbols. Blueprint blue background with a fine lighter grid, white line drawings and white text. Show systems as plan views, cross sections or flow diagrams with numbered callouts. Small capital-letter labels, a title block with the sheet number in the bottom right corner, and dashed lines for optional parts. One diagram per slide with a short explanation beside it. Label only parts that are named in my sources.
 ```
 
 ## Premium
@@ -194,6 +290,30 @@ Airy white canvas with soft gradient accents.
 
 ```
 Build a calm, premium product narrative deck from my sources. Pure white canvas, wide margins, left-aligned type. Soft blue-to-violet gradient accents only at slide edges, never behind text. Thin-line icons, rounded capability cards, realistic UI screenshots where helpful. Tone: precise, confident, no hype words. Show messy thinking becoming clean structure. One idea per slide. Plain text. Source-grounded.
+```
+
+Introducing One thing Said simply
+
+### Dark keynote
+
+Launch
+
+Black stage, one glowing idea and very few words.
+
+```
+Build a launch keynote deck from my sources. Slide text must be plain text only with no markdown symbols. Pure black background and large white headlines of no more than five words, with a soft blue to violet glow behind the main object. One idea per slide. Show numbers at full height with a short label below. Alternate statement slides with single-image slides. No bullet lists, no borders, no logos. End on one sentence people will remember. Every claim must be supported by my sources.
+```
+
+Series A Momentum The story in ten slides
+
+### Soft gradient startup
+
+Pitch
+
+Peach to lilac gradients with white cards, for modern pitches.
+
+```
+Create a modern startup pitch deck from my sources. Slide text must be plain text only with no markdown symbols. Soft peach to lilac gradient background with white rounded cards on top. Dark ink text, medium-weight sans-serif headlines and one coral accent. Order: problem, who has it, solution, why now, traction, market, business model, team, ask. Headlines state the point in under eight words. Show each metric on its own card. Under 30 words per slide. Use only numbers from my sources and leave out anything that is missing.
 ```
 
 ## Questions

@@ -134,6 +134,8 @@ Heavy users end up with episodes spread across many notebooks, and NotebookLM ke
 
 If a topic needs pictures, try a [Video Overview](https://www.notebooktools.com/blog/notebooklm-video-overview) from the same sources. Students can find a full revision workflow, with audio, flashcards and quizzes, in [how to use NotebookLM to study](https://www.notebooktools.com/blog/how-to-use-notebooklm-to-study).
 
+Ready to try it? Here are [eight copy-paste Audio Overview prompts](https://www.notebooktools.com/tools/notebooklm-prompts/audio-overview) with tips for each.
+
 ## FAQ
 
 ### How long is a NotebookLM Audio Overview?

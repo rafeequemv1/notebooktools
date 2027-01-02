@@ -176,6 +176,8 @@ The workflow
 3. 3 **Check** Follow every citation to the page. You sign off, not the AI.
 4. 4 **Export** The last answer as a clean Word or PDF file.
 
+Want more to paste? See [nine NotebookLM prompts for lawyers](https://www.notebooktools.com/tools/notebooklm-prompts/for-lawyers).
+
 Before you upload
 
 ## Client confidentiality

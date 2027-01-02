@@ -14,7 +14,17 @@ const NotebookToolsPromptLibrary = {
     "neon-tech": { kicker: "Fig.1", title: "Model", sub: "Structural map" },
     mockup: { kicker: "Product", title: "Studio", sub: "Device showcase" },
     sports: { kicker: "Live", title: "Drive", sub: "High intensity" },
-    "calm-product": { kicker: "Flow", title: "Artifact", sub: "Calm clarity" }
+    "calm-product": { kicker: "Flow", title: "Artifact", sub: "Calm clarity" },
+    "consulting": { kicker: "Finding 1", title: "Answer first", sub: "Evidence on every slide" },
+    "navy-gold": { kicker: "Report", title: "Year in review", sub: "Results and outlook" },
+    "swiss": { kicker: "1/8", title: "Grid", sub: "Order and contrast" },
+    "papercut": { kicker: "Part 1", title: "Layers", sub: "A story in paper" },
+    "pixel": { kicker: "Level 1", title: "Start", sub: "Press play to learn" },
+    "chalkboard": { kicker: "Lesson", title: "Today", sub: "Worked step by step" },
+    "botanical": { kicker: "Plate 1", title: "Field notes", sub: "Drawn from life" },
+    "blueprint": { kicker: "Sheet 01", title: "System", sub: "Drawn to explain" },
+    "dark-keynote": { kicker: "Introducing", title: "One thing", sub: "Said simply" },
+    "gradient": { kicker: "Series A", title: "Momentum", sub: "The story in ten slides" }
   },
   slideDecks: [
     {
@@ -156,6 +166,106 @@ const NotebookToolsPromptLibrary = {
       description: "Airy white canvas with soft gradient accents.",
       prompt:
         "Build a calm, premium product narrative deck from my sources. Pure white canvas, wide margins, left-aligned type. Soft blue-to-violet gradient accents only at slide edges, never behind text. Thin-line icons, rounded capability cards, realistic UI screenshots where helpful. Tone: precise, confident, no hype words. Show messy thinking becoming clean structure. One idea per slide. Plain text. Source-grounded."
+    },
+    {
+      id: "consulting-clean",
+      title: "Consulting clean",
+      badge: "Strategy",
+      category: "business",
+      preview: "consulting",
+      description: "Full-sentence headlines, one chart idea per slide, source line at the bottom.",
+      prompt:
+        "Create a strategy consulting style deck from my sources. Slide text must be plain text only with no markdown symbols. White background, dark green headlines, grey body text and one bright green accent. Every headline is a full sentence that states the finding. One message and one exhibit per slide: a simple chart, table or framework. Put a thin rule under the headline and a small source line at the bottom. First slide: the recommendation with three reasons. Last slide: next steps with owners. Use only figures that appear in my sources."
+    },
+    {
+      id: "navy-gold",
+      title: "Navy and gold report",
+      badge: "Annual report",
+      category: "business",
+      preview: "navy-gold",
+      description: "Deep navy, fine gold lines and serif headlines for formal reports.",
+      prompt:
+        "Design a formal annual report deck from my sources. Slide text must be plain text only with no markdown symbols. Deep navy and white slides with thin gold lines. Serif headlines, clean sans-serif body text, wide margins. Show key figures large in gold on navy, with one line of explanation below each. Use section divider slides with a single word. No clip art, no gradients, no exclamation marks. Keep the tone measured and take every number from my sources."
+    },
+    {
+      id: "swiss-red",
+      title: "Swiss red grid",
+      badge: "Typography",
+      category: "business",
+      preview: "swiss",
+      description: "Strict grid, huge type and a single block of red.",
+      prompt:
+        "Build a deck in the Swiss International style from my sources. Slide text must be plain text only with no markdown symbols. Strict grid, left-aligned sans-serif type, off-white background, black text and one solid red block per slide. Use very large headlines of one to four words and small, neat body text. Align everything to the same columns. Use simple geometric shapes instead of illustrations. Leave at least half of each slide empty. All content must come from my sources."
+    },
+    {
+      id: "paper-cut",
+      title: "Layered paper cut-out",
+      badge: "Storytelling",
+      category: "pop",
+      preview: "papercut",
+      description: "Warm layered paper shapes with soft shadows, friendly and simple.",
+      prompt:
+        "Create a slide deck that looks like layered cut paper, based on my sources. Slide text must be plain text only with no markdown symbols. Use warm coral, mustard, teal and cream. Every scene is made of simple paper shapes with soft shadows between the layers. Rounded, friendly headlines of up to six words and one short sentence below. One scene per slide, with the same characters and colours throughout. No photographs and no thin lines. Tell it as a story with a beginning, a problem and an ending, using facts from my sources."
+    },
+    {
+      id: "pixel-arcade",
+      title: "Pixel arcade",
+      badge: "Game",
+      category: "pop",
+      preview: "pixel",
+      description: "8-bit graphics, levels and score bars for lessons and workshops.",
+      prompt:
+        "Turn my sources into a retro arcade game deck. Slide text must be plain text only with no markdown symbols. Dark purple background, neon green and pink pixel graphics, blocky pixel headlines with plain readable body text. Call each section a level, show progress with a score bar, and use pixel icons for key ideas. Put one challenge question at the end of each level. Keep body text large and high contrast. The facts, questions and answers must come from my sources."
+    },
+    {
+      id: "chalkboard",
+      title: "Chalkboard lesson",
+      badge: "Classroom",
+      category: "artistic",
+      preview: "chalkboard",
+      description: "White chalk on a green board, with hand-drawn diagrams.",
+      prompt:
+        "Create a lesson deck that looks like a chalkboard, based on my sources. Slide text must be plain text only with no markdown symbols. Dark green board background, white chalk lettering, and yellow and pink chalk for emphasis. Draw simple chalk diagrams with arrows and labels. One idea or one worked step per slide. Headlines look handwritten; body text stays clear and large. Underline key words and box each definition. Finish with a recap slide of five points. Use only examples and facts from my sources."
+    },
+    {
+      id: "botanical",
+      title: "Botanical sketchbook",
+      badge: "Nature",
+      category: "artistic",
+      preview: "botanical",
+      description: "Cream paper, ink drawings and soft green washes.",
+      prompt:
+        "Design a deck like a botanist's sketchbook from my sources. Slide text must be plain text only with no markdown symbols. Cream paper background, fine ink drawings with soft green and ochre washes, and small handwritten-style labels with thin pointer lines. Classic serif headlines. Number the main picture on each slide as Plate 1, Plate 2 and so on. Plenty of empty space and one subject per slide. If the topic is not about nature, use the same style for its objects and ideas. Keep all facts and labels true to my sources."
+    },
+    {
+      id: "blueprint",
+      title: "Engineering blueprint",
+      badge: "Technical",
+      category: "artistic",
+      preview: "blueprint",
+      description: "White line drawings on blueprint blue with a fine grid.",
+      prompt:
+        "Create a technical deck in blueprint style from my sources. Slide text must be plain text only with no markdown symbols. Blueprint blue background with a fine lighter grid, white line drawings and white text. Show systems as plan views, cross sections or flow diagrams with numbered callouts. Small capital-letter labels, a title block with the sheet number in the bottom right corner, and dashed lines for optional parts. One diagram per slide with a short explanation beside it. Label only parts that are named in my sources."
+    },
+    {
+      id: "dark-keynote",
+      title: "Dark keynote",
+      badge: "Launch",
+      category: "premium",
+      preview: "dark-keynote",
+      description: "Black stage, one glowing idea and very few words.",
+      prompt:
+        "Build a launch keynote deck from my sources. Slide text must be plain text only with no markdown symbols. Pure black background and large white headlines of no more than five words, with a soft blue to violet glow behind the main object. One idea per slide. Show numbers at full height with a short label below. Alternate statement slides with single-image slides. No bullet lists, no borders, no logos. End on one sentence people will remember. Every claim must be supported by my sources."
+    },
+    {
+      id: "soft-gradient",
+      title: "Soft gradient startup",
+      badge: "Pitch",
+      category: "premium",
+      preview: "gradient",
+      description: "Peach to lilac gradients with white cards, for modern pitches.",
+      prompt:
+        "Create a modern startup pitch deck from my sources. Slide text must be plain text only with no markdown symbols. Soft peach to lilac gradient background with white rounded cards on top. Dark ink text, medium-weight sans-serif headlines and one coral accent. Order: problem, who has it, solution, why now, traction, market, business model, team, ask. Headlines state the point in under eight words. Show each metric on its own card. Under 30 words per slide. Use only numbers from my sources and leave out anything that is missing."
     }
   ]
 };

@@ -216,6 +216,8 @@ The workflow
 3. 3 **Check** Every answer cites your own material. Read before you print.
 4. 4 **Export** The last answer as a clean PDF or Word file.
 
+Want more to paste? See [nine NotebookLM prompts for teachers](https://www.notebooktools.com/tools/notebooklm-prompts/for-teachers).
+
 ## Questions
 
 ### Can Gemini Notebook make an exam question paper as a PDF?

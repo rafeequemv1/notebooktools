@@ -153,6 +153,8 @@ Many people make both from the same sources: a video to understand the topic onc
 
 NotebookLM saves a slide deck as pictures, even in its PowerPoint download. To change the words, open the file in our free [NotebookLM to PowerPoint converter](https://www.notebooktools.com/tools/notebooklm-to-powerpoint) and download slides with real text boxes.
 
+Ready to try it? Here are [eight copy-paste Video Overview prompts](https://www.notebooktools.com/tools/notebooklm-prompts/video-overview) with tips for each.
+
 ## FAQ
 
 ### How do I make a video in NotebookLM?
