@@ -1779,6 +1779,25 @@ window.NTSlides = (() => {
      when edited, and the box width is chosen so the lines still break exactly where
      they did on the slide: wide enough for every line, too narrow for the next word.
      When no width does both, the box keeps its line breaks. */
+  // Words the reader wasn't sure of, with where they stand on the slide picture, so a
+  // person can check them: [{ w, b: [x0, y0, x1, y1] }]. Misread words score under about
+  // 85 (words with digits under 88, everyday lowercase words under 75); a plain word read surely elsewhere on the slide is fine.
+  const bareWord = (t) => String(t || "").trim().replace(/^[^\p{L}\p{N}$€£]+|[^\p{L}\p{N}%)]+$/gu, "").replace(/^([^(]*)\)$/, "$1");
+  function doubtsOf(group, sure) {
+    const out = [];
+    for (const g of group) {
+      const inLine = new Set(g.text.split(/\s+/).map(bareWord));
+      for (const w of g.words) {
+        const t = bareWord(w.text);
+        const digits = /\d/.test(t);
+        if (t.length < 2 || !inLine.has(t) || COMMON_SHORT.has(t.toLowerCase())) continue;
+        if ((w.confidence ?? 100) >= (digits ? 88 : /^\p{Ll}+$/u.test(t) ? 75 : 85) || (!digits && sure.has(t))) continue;
+        out.push({ w: t, b: [w.bbox.x0, w.bbox.y0, w.bbox.x1, w.bbox.y1].map(Math.round) });
+      }
+    }
+    return out.length ? { doubts: out } : {};
+  }
+
   function makeParagraphs(e, lines, measure) {
     if (lines.length < 2) return;
     // Where each line starts in the box's text now (styled words are measured in their own font)
@@ -1946,7 +1965,6 @@ window.NTSlides = (() => {
     const t0 = performance.now(), times = {};
     let tl = t0;
     const T = (k) => { const n = performance.now(); times[k] = Math.round(n - tl); tl = n; };
-    const added = slide.elements.slice(); // anything added by hand while the slide waited
     const pageJob = P.ocrBlocks(slide.original, (m) => {
       if (m.status === "recognizing text") onProgress(m.progress);
     });
@@ -2045,6 +2063,8 @@ window.NTSlides = (() => {
     if (options.debug) slide.debugSegs = segs.map((sg) => ({ box: [sg.x0, sg.y0, sg.x1, sg.y1], glyphs: glyphBoxes(img, { x0: sg.x0, y0: sg.y0 - (sg.y1 - sg.y0) * 0.3, x1: sg.x1, y1: sg.y1 + (sg.y1 - sg.y0) * 0.3 }, sg.bg), wb: sg.words.map((w) => [w.text, w.bbox.x0, w.bbox.y0, w.bbox.x1, w.bbox.y1]), text: sg.text, weight: sg.weight, base: baseWeight, words: sg.words.map((w, k) => [w.text, sg.wordLooks?.[k] && { c: sg.wordLooks[k].color, w: +sg.wordLooks[k].weight.toFixed(2), s: sg.wordLooks[k].slant && `${sg.wordLooks[k].slant.deg}/${sg.wordLooks[k].slant.gain.toFixed(2)}` }]) }));
 
 
+    if (options.debug) slide.__raw = segs.flatMap((sg) => sg.words.map((w) => [w.text, Math.round(w.confidence ?? -1)]));
+    const sureWords = new Set(segs.flatMap((sg) => sg.words.filter((w) => (w.confidence ?? 0) >= 92).map((w) => bareWord(w.text))));
     const converted = new Set(); // lines turned into text boxes (the rest stay in the picture)
     // 2. Paragraphs, style, boxes.
     const groupsFound = groupSegments(segs);
@@ -2176,6 +2196,8 @@ window.NTSlides = (() => {
         h: group.length * fontSize * lineHeight,
         text: lineTexts.join("\n"),
         ...(runs.length ? { runs } : {}),
+        ...doubtsOf(group, sureWords),
+        ocr: true,
         fontSize,
         lineHeight: Math.round(lineHeight * 100) / 100,
         color: style.color,
@@ -2264,18 +2286,21 @@ window.NTSlides = (() => {
     T("paint");
     slide._painted = boxes; // where text was removed (pictures stay see-through there)
     slide.clean = clean;
-    slide.elements = [...elements, ...added];
+    const added = () => slide.elements.filter((e) => !elements.includes(e)); // put on the slide by hand, before or during the reading
+    let byHand = added();
     if (options.objects !== false) {
       try {
         const found = detectObjects(slide, options);
         await Promise.all(found.objects.filter((o) => o.type === "image").map((o) => imageFor(o.src).decode().catch(() => {})));
-        slide.elements = [...found.objects, ...elements, ...added];
+        byHand = added();
+        slide.elements = [...found.objects, ...elements, ...byHand];
         slide.objectsNote = found.skipped || "";
         T("pictures");
       } catch (_error) {
         // Keep the flat background if detection fails.
       }
     }
+    if (!slide.elements.includes(elements[0])) slide.elements = [...elements, ...added()];
     if (options.shapes) {
       try {
         const panels = findPanels(slide);
@@ -3663,6 +3688,287 @@ window.NTSlides = (() => {
     return runs.map((r) => ({ ...r, start: move(r.start, false), end: move(r.end, true) })).filter((r) => r.end > r.start && r.start < newText.length).map((r) => ({ ...r, end: Math.min(r.end, newText.length) }));
   }
 
+  /* ---------- Tables and charts ----------
+     One element with a grid of cells (rows[0] holds the column names). As a chart, the
+     first column is the labels and each other column a series. Both are laid out here as
+     plain shapes and words, drawn the same on screen and in the PDF; in PowerPoint they
+     become a real table and a real chart with its own data sheet. */
+  const SERIES = ["#0b57d0", "#e69f00", "#009e73", "#cc79a7", "#56b4e9", "#d55e00", "#5f6368", "#8a7400"];
+  const isFigure = (el) => el.type === "table" || el.type === "chart";
+  const lumHex = (c) => { const n = parseInt(String(c || "#ffffff").slice(1, 7), 16); return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
+  const inkOn = (c) => (lumHex(c) > 0.6 ? "#1f1f1f" : "#ffffff");
+  const mix = (a, b, t) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("")}`;
+
+  // "1,234", "$3.2M", "14.8%", "−6", "3,5" (decimal comma) → number, or null
+  function numberIn(text) {
+    let t = String(text ?? "").trim().replace(/[−–]/g, "-").replace(/\u00a0|\s/g, "");
+    const neg = /^\(.*\)$/.test(t) || /^[^\d]*-/.test(t);
+    t = (t.match(/[\d.,]+/) || [""])[0];
+    if (!/\d/.test(t)) return null;
+    if (/^\d{1,3}([.,]\d{3})+$/.test(t) && !/^0[.,]/.test(t)) t = t.replace(/[.,]/g, "");
+    else if (t.lastIndexOf(",") > t.lastIndexOf(".")) t = t.replace(/\./g, "").replace(",", ".");
+    else t = t.replace(/,/g, "");
+    const n = Number(t);
+    return Number.isFinite(n) ? (neg ? -n : n) : null;
+  }
+  const isNumeric = (t) => /^[\s(]*[-−–+]?[\s]*[$€£¥₹]?\s*[-−]?[\d][\d.,\s]*\s*(%|[kKmMbB]n?|[xX×])?[\s)]*$/.test(String(t ?? ""));
+
+  function chartData(el) {
+    const rows = el.rows || [];
+    const head = rows[0] || [];
+    const body = rows.slice(1).filter((r) => r.some((c) => String(c ?? "").trim()));
+    const cols = Math.max(0, ...rows.map((r) => r.length));
+    const series = [];
+    for (let c = 1; c < cols; c += 1) {
+      const values = body.map((r) => numberIn(r[c]));
+      if (values.some((v) => v !== null)) series.push({ name: String(head[c] || "").trim() || `Series ${c}`, values });
+    }
+    const cells = body.flatMap((r) => r.slice(1)).map((c) => String(c ?? "").trim()).filter((c) => /\d/.test(c));
+    const all = (re) => cells.length > 0 && cells.every((c) => re.test(c));
+    const sign = (cells[0] || "").match(/^[-−(]?([$€£¥₹])/)?.[1];
+    const tailUnit = (cells[0] || "").match(/([%xkKmMbB])\)?$/)?.[1];
+    return {
+      labels: body.map((r) => String(r[0] ?? "").trim()), series,
+      prefix: sign && cells.every((c) => c.includes(sign)) ? sign : "",
+      suffix: tailUnit && all(new RegExp(`${tailUnit}\\)?$`)) ? tailUnit : ""
+    };
+  }
+  const showNumber = (v, d) => `${v < 0 ? "-" : ""}${d.prefix}${Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 2 })}${d.suffix}`;
+  const numberFormat = (d) => `${d.prefix ? `"${d.prefix}"` : ""}#,##0${d.series.some((s) => s.values.some((v) => v !== null && v % 1)) ? ".##" : ""}${d.suffix ? `"${d.suffix}"` : ""}`;
+
+  // Round steps for the value axis, always with zero on it
+  function axisOf(values) {
+    const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+    const span = hi - lo || 1;
+    const raw = span / 5, mag = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((v) => v >= raw * 0.999);
+    const min = Math.floor(lo / step + 1e-9) * step, max = Math.ceil(hi / step - 1e-9) * step;
+    const ticks = [];
+    for (let v = min; v <= max + step * 1e-6; v += step) ticks.push(Math.abs(v) < step * 1e-6 ? 0 : Number(v.toPrecision(12)));
+    return { min: ticks[0], max: ticks[ticks.length - 1], ticks, step };
+  }
+
+  // measure(text, size, bold) → width. Returns { ops, h } in the element's own frame.
+  function tableLayout(el, measure) {
+    const rows = el.rows || [[]];
+    const cols = Math.max(1, ...rows.map((r) => r.length));
+    const fs = el.fontSize, padX = fs * 0.5, padY = fs * 0.32, lh = fs * 1.2;
+    const cell = (r, c) => String(rows[r]?.[c] ?? "");
+    const headed = (r) => r === 0 && el.header !== false;
+    // Columns as wide as their words need, within reason
+    const natural = Array.from({ length: cols }, (_v, c) => Math.max(fs * 2, ...rows.map((_r, r) => Math.max(...cell(r, c).split("\n").map((t) => measure(t, fs, headed(r)))) + padX * 2 + 2)));
+    const total = natural.reduce((a, b) => a + b, 0);
+    let colW = natural;
+    if (total <= el.w) colW = natural.map((n) => n + (el.w - total) / cols);
+    else {
+      const avg = el.w / cols;
+      const capped = natural.map((n) => Math.max(Math.min(n, avg * 2), Math.min(n, avg * 0.6)));
+      const sum = capped.reduce((a, b) => a + b, 0);
+      colW = capped.map((n) => (n / sum) * el.w);
+    }
+    const right = Array.from({ length: cols }, (_v, c) => c > 0 && rows.slice(1).some((_r, i) => cell(i + 1, c).trim()) && rows.slice(1).every((_r, i) => !cell(i + 1, c).trim() || isNumeric(cell(i + 1, c))));
+    const laid = rows.map((_r, r) => colW.map((w, c) => layoutLines(cell(r, c), Math.max(fs, w - padX * 2), (t) => measure(t, fs, headed(r))).map((l) => l.text)));
+    const need = laid.map((r) => Math.max(...r.map((l) => l.length)) * lh + padY * 2);
+    const sumNeed = need.reduce((a, b) => a + b, 0);
+    const spare = Math.max(0, el.h - sumNeed) / rows.length;
+    const rowH = need.map((n) => n + spare);
+    return { rows, cols, colW, rowH, right, laid, headed, cell, padX, padY, lh, h: Math.max(el.h, sumNeed) };
+  }
+  function tableOps(el, measure) {
+    const t = tableLayout(el, measure);
+    const ops = [];
+    const accent = el.accent || SERIES[0], line = mix(el.color, el.color && lumHex(el.color) > 0.6 ? "#000000" : "#ffffff", 0.72);
+    let y = 0;
+    t.rowH.forEach((h, r) => {
+      if (t.headed(r)) ops.push({ t: "rect", x: 0, y, w: el.w, h, fill: accent });
+      else if (el.stripe && r % 2 === (el.header === false ? 1 : 0)) ops.push({ t: "rect", x: 0, y, w: el.w, h, fill: accent, op: 0.1 });
+      let x = 0;
+      t.colW.forEach((w, c) => {
+        const lines = t.laid[r][c], top = y + (h - lines.length * t.lh) / 2;
+        lines.forEach((text, i) => text && ops.push({ t: "text", x: t.right[c] ? x + w - t.padX : x + t.padX, y: top + t.lh * (i + 0.5), text, size: el.fontSize, bold: t.headed(r), color: t.headed(r) ? inkOn(accent) : el.color, align: t.right[c] ? "right" : "left" }));
+        x += w;
+      });
+      y += h;
+      ops.push({ t: "line", x1: 0, y1: y, x2: el.w, y2: y, color: line, width: 1.5 });
+    });
+    return { ops, h: t.h };
+  }
+
+  function chartOps(el, measure) {
+    const d = chartData(el), ops = [], fs = el.fontSize, W0 = el.w, H0 = el.h;
+    const text = (x, y, words, o = {}) => ops.push({ t: "text", x, y, text: words, size: fs, color: el.color, align: "left", ...o });
+    const fitText = (words, w, size = fs, bold = false) => {
+      let out = String(words);
+      if (measure(out, size, bold) <= w) return out;
+      while (out.length > 1 && measure(`${out}…`, size, bold) > w) out = out.slice(0, -1);
+      return `${out.trimEnd()}…`;
+    };
+    const grid = mix(el.color, lumHex(el.color) > 0.6 ? "#000000" : "#ffffff", 0.8);
+    const round = el.kind === "pie" || el.kind === "doughnut";
+    const colors = seriesColors(el);
+    let top = 0, bottom = H0;
+    if (String(el.title || "").trim()) { text(W0 / 2, fs * 0.9, fitText(el.title, W0, fs * 1.25, true), { size: fs * 1.25, bold: true, align: "center" }); top = fs * 2.1; }
+    if (!d.series.length || !d.labels.length) { text(W0 / 2, H0 / 2, "Add numbers to see the chart", { align: "center" }); return { ops, h: H0 }; }
+    // Legend under the chart, wrapped onto as many lines as it needs
+    const keys = round ? d.labels : d.series.map((s) => s.name);
+    if (el.legend !== false && (round || keys.length > 1)) {
+      const items = keys.map((k, i) => { const words = fitText(k || "–", W0 * 0.45); return { words, color: colors(i), w: fs * 1.1 + measure(words, fs, false) + fs * 1.2 }; });
+      const lines = [[]];
+      let used = 0;
+      for (const it of items) { if (used + it.w > W0 && lines[lines.length - 1].length) { lines.push([]); used = 0; } lines[lines.length - 1].push(it); used += it.w; }
+      bottom -= lines.length * fs * 1.5;
+      lines.forEach((ln, i) => {
+        let x = (W0 - ln.reduce((n, it) => n + it.w, 0) + fs * 1.2) / 2;
+        const y = bottom + fs * 1.5 * (i + 0.6);
+        for (const it of ln) { ops.push({ t: "rect", x, y: y - fs * 0.36, w: fs * 0.72, h: fs * 0.72, fill: it.color }); text(x + fs * 1.1, y, it.words); x += it.w; }
+      });
+      bottom -= fs * 0.3;
+    }
+    if (round) {
+      const vals = d.series[0].values.map((v) => Math.max(0, v || 0)), sum = vals.reduce((a, b) => a + b, 0);
+      const R = Math.max(4, Math.min(W0, bottom - top) / 2 - 2), cx = W0 / 2, cy = (top + bottom) / 2, r0 = el.kind === "doughnut" ? R * 0.55 : 0;
+      if (!sum) return { ops, h: H0 };
+      let a = -Math.PI / 2;
+      vals.forEach((v, i) => {
+        if (!v) return;
+        const b = a + Math.min((v / sum) * Math.PI * 2, Math.PI * 2 - 1e-4), big = b - a > Math.PI ? 1 : 0;
+        const at = (q, ang) => `${(cx + q * Math.cos(ang)).toFixed(2)} ${(cy + q * Math.sin(ang)).toFixed(2)}`;
+        ops.push({ t: "path", d: r0 ? `M ${at(R, a)} A ${R} ${R} 0 ${big} 1 ${at(R, b)} L ${at(r0, b)} A ${r0} ${r0} 0 ${big} 0 ${at(r0, a)} Z` : `M ${cx} ${cy} L ${at(R, a)} A ${R} ${R} 0 ${big} 1 ${at(R, b)} Z`, fill: colors(i), stroke: "#ffffff", width: 2 });
+        const share = `${Math.round((v / sum) * 100)}%`, mid = (a + b) / 2, q = r0 ? (R + r0) / 2 : R * 0.66;
+        if (el.values !== false && v / sum > 0.045) text(cx + q * Math.cos(mid), cy + q * Math.sin(mid), share, { align: "center", bold: true, color: inkOn(colors(i)) });
+        a = b;
+      });
+      return { ops, h: H0 };
+    }
+    const ax = axisOf(d.series.flatMap((s) => s.values).filter((v) => v !== null));
+    const n = d.labels.length, k = d.series.length, flat = el.kind === "bar";
+    const tickText = ax.ticks.map((v) => showNumber(v, d));
+    const values = el.values !== false;
+    if (flat) {
+      const labelW = Math.min(W0 * 0.35, Math.max(...d.labels.map((l) => measure(l, fs, false)))) + fs * 0.6;
+      const x0 = labelW, x1 = W0 - (values ? Math.max(...d.series.flatMap((s) => s.values).filter((v) => v !== null).map((v) => measure(showNumber(v, d), fs, false))) + fs * 0.5 : measure(tickText[tickText.length - 1], fs, false) / 2);
+      const y1 = bottom - fs * 1.5, X = (v) => x0 + ((v - ax.min) / (ax.max - ax.min)) * (x1 - x0);
+      ax.ticks.forEach((v, i) => { ops.push({ t: "line", x1: X(v), y1: top, x2: X(v), y2: y1, color: grid, width: 1.5 }); text(X(v), y1 + fs * 0.9, tickText[i], { align: "center" }); });
+      const band = (y1 - top) / n, bar = (band * 0.68) / k;
+      d.labels.forEach((l, i) => {
+        text(labelW - fs * 0.6, top + band * (i + 0.5), fitText(l, labelW - fs * 0.6), { align: "right" });
+        d.series.forEach((s, j) => {
+          const v = s.values[i];
+          if (v === null) return;
+          const y = top + band * i + band * 0.16 + bar * j;
+          ops.push({ t: "rect", x: Math.min(X(0), X(v)), y, w: Math.max(1, Math.abs(X(v) - X(0))), h: Math.max(1, bar - (k > 1 ? 2 : 0)), fill: colors(j) });
+          if (values && bar > fs * 0.75) text(Math.max(X(0), X(v)) + fs * 0.25, y + bar / 2, showNumber(v, d));
+        });
+      });
+      return { ops, h: H0 };
+    }
+    const x0 = Math.max(...tickText.map((t) => measure(t, fs, false))) + fs * 0.5;
+    const y0 = bottom - fs * 1.5, yTop = top + (values ? fs * 1.3 : fs * 0.6), Y = (v) => y0 - ((v - ax.min) / (ax.max - ax.min)) * (y0 - yTop);
+    ax.ticks.forEach((v, i) => { ops.push({ t: "line", x1: x0, y1: Y(v), x2: W0, y2: Y(v), color: v === 0 ? mix(grid, el.color, 0.35) : grid, width: 1.5 }); text(x0 - fs * 0.5, Y(v), tickText[i], { align: "right" }); });
+    const band = (W0 - x0) / n, mid = (i) => x0 + band * (i + 0.5);
+    const every = Math.max(1, Math.ceil((fs * 2.2) / band)); // very many labels: every few
+    d.labels.forEach((l, i) => { if (i % every === 0) text(mid(i), y0 + fs * 0.9, fitText(l, band * every - fs * 0.3), { align: "center" }); });
+    if (el.kind === "line") {
+      d.series.forEach((s, j) => {
+        let prev = null;
+        s.values.forEach((v, i) => {
+          if (v === null) { prev = null; return; }
+          const pt = [mid(i), Y(v)];
+          if (prev) ops.push({ t: "line", x1: prev[0], y1: prev[1], x2: pt[0], y2: pt[1], color: colors(j), width: Math.max(3, fs * 0.14), cap: true });
+          prev = pt;
+        });
+        s.values.forEach((v, i) => {
+          if (v === null) return;
+          const q = Math.max(4, fs * 0.2);
+          ops.push({ t: "path", d: `M ${mid(i) - q} ${Y(v)} A ${q} ${q} 0 1 1 ${mid(i) + q} ${Y(v)} A ${q} ${q} 0 1 1 ${mid(i) - q} ${Y(v)} Z`, fill: colors(j) });
+          if (values && measure(showNumber(v, d), fs, false) < band * 1.05) text(mid(i), Y(v) - fs * 0.85, showNumber(v, d), { align: "center" });
+        });
+      });
+      return { ops, h: H0 };
+    }
+    const bar = (band * 0.68) / k;
+    d.series.forEach((s, j) => s.values.forEach((v, i) => {
+      if (v === null) return;
+      const x = mid(i) - band * 0.34 + bar * j;
+      ops.push({ t: "rect", x, y: Math.min(Y(0), Y(v)), w: Math.max(1, bar - (k > 1 ? 2 : 0)), h: Math.max(1, Math.abs(Y(v) - Y(0))), fill: colors(j) });
+      const words = showNumber(v, d);
+      if (values && measure(words, fs, false) < bar * 1.15) text(x + bar / 2, v < 0 ? Y(v) + fs * 0.7 : Y(v) - fs * 0.7, words, { align: "center" });
+    }));
+    return { ops, h: H0 };
+  }
+  // The chosen colour first, then the fixed order without it
+  function seriesColors(el) {
+    const first = el.accent || SERIES[0];
+    const list = [first, ...SERIES.filter((c) => c !== first)];
+    return (i) => list[i % list.length];
+  }
+  const figureOps = (el, measure) => (el.type === "table" ? tableOps : chartOps)(el, measure);
+
+  const figCtx = document.createElement("canvas").getContext("2d");
+  const canvasMeasure = (el) => (t, size, bold) => { figCtx.font = `${bold ? 700 : 400} ${size}px ${cssFamily(el.fontFamily)}`; return figCtx.measureText(t).width; };
+  /** How tall a table or chart is once its words are in (a table grows with them). */
+  const figureHeight = (el) => figureOps(el, canvasMeasure(el)).h;
+  function drawFigure(ctx, el, x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    const alpha = ctx.globalAlpha;
+    for (const o of figureOps(el, canvasMeasure(el)).ops) {
+      ctx.globalAlpha = alpha * (o.op ?? 1);
+      if (o.t === "rect") { ctx.fillStyle = o.fill; ctx.fillRect(o.x, o.y, o.w, o.h); }
+      else if (o.t === "line") { ctx.strokeStyle = o.color; ctx.lineWidth = o.width; ctx.lineCap = o.cap ? "round" : "butt"; ctx.beginPath(); ctx.moveTo(o.x1, o.y1); ctx.lineTo(o.x2, o.y2); ctx.stroke(); }
+      else if (o.t === "path") { const path = new Path2D(o.d); ctx.fillStyle = o.fill; ctx.fill(path); if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = o.width; ctx.stroke(path); } }
+      else { ctx.font = `${o.bold ? 700 : 400} ${o.size}px ${cssFamily(el.fontFamily)}`; ctx.fillStyle = o.color; ctx.textAlign = o.align; ctx.textBaseline = "middle"; ctx.fillText(o.text, o.x, o.y); }
+    }
+    ctx.restore();
+  }
+
+  function addFigure(pptx, s, el, box, k, alt) {
+    const pt = (px) => Math.max(1, Math.round(px * k * 72 * 10) / 10);
+    const ink = (c) => noHash(c);
+    const accent = el.accent || SERIES[0];
+    if (el.type === "table") {
+      const t = tableLayout(el, canvasMeasure(el));
+      const line = { type: "solid", pt: 0.75, color: ink(mix(el.color, lumHex(el.color) > 0.6 ? "#000000" : "#ffffff", 0.72)) };
+      const none = { type: "none" };
+      s.addTable(t.rows.map((_r, r) => t.colW.map((_w, c) => ({
+        text: t.cell(r, c),
+        options: {
+          bold: t.headed(r), color: ink(t.headed(r) ? inkOn(accent) : el.color), align: t.right[c] ? "right" : "left", valign: "middle",
+          ...(t.headed(r) ? { fill: { color: ink(accent) } } : el.stripe && r % 2 === (el.header === false ? 1 : 0) ? { fill: { color: ink(accent), transparency: 90 } } : {}),
+          border: [none, none, line, none]
+        }
+      }))), {
+        ...box, h: t.h * k, colW: t.colW.map((w) => w * k), rowH: t.rowH.map((h) => h * k), fontFace: el.fontFamily, fontSize: pt(el.fontSize),
+        margin: [t.padY, t.padX, t.padY, t.padX].map((v) => v * k), autoPage: false
+      });
+      return;
+    }
+    const d = chartData(el), round = el.kind === "pie" || el.kind === "doughnut", colors = seriesColors(el);
+    if (!d.series.length || !d.labels.length) return;
+    const face = { color: ink(el.color), fontFace: el.fontFamily, fontSize: pt(el.fontSize) };
+    const series = round ? d.series.slice(0, 1) : d.series;
+    const title = String(el.title || "").trim();
+    const grid = ink(mix(el.color, lumHex(el.color) > 0.6 ? "#000000" : "#ffffff", 0.8));
+    const type = { column: pptx.ChartType.bar, bar: pptx.ChartType.bar, line: pptx.ChartType.line, pie: pptx.ChartType.pie, doughnut: pptx.ChartType.doughnut }[el.kind] || pptx.ChartType.bar;
+    s.addChart(type, series.map((x) => ({ name: x.name, labels: d.labels, values: x.values.map((v) => (v === null ? (round ? 0 : "") : v)) })), {
+      ...box, altText: alt,
+      chartColors: (round ? d.labels : series).map((_x, i) => ink(colors(i))),
+      showTitle: !!title, ...(title ? { title, titleColor: ink(el.color), titleFontFace: el.fontFamily, titleFontSize: pt(el.fontSize * 1.25), titleBold: true } : {}),
+      showLegend: el.legend !== false && (round || series.length > 1), legendPos: "b", legendColor: face.color, legendFontFace: face.fontFace, legendFontSize: face.fontSize,
+      dataLabelColor: round ? ink(inkOn(colors(0))) : face.color, dataLabelFontFace: face.fontFace, dataLabelFontSize: face.fontSize,
+      ...(round
+        ? { showPercent: el.values !== false, showValue: false, showLabel: false, showLeaderLines: false, holeSize: 55, dataBorder: { pt: 1, color: "FFFFFF" } }
+        : {
+          showValue: el.values !== false, dataLabelFormatCode: numberFormat(d),
+          catAxisLabelColor: face.color, catAxisLabelFontFace: face.fontFace, catAxisLabelFontSize: face.fontSize,
+          valAxisLabelColor: face.color, valAxisLabelFontFace: face.fontFace, valAxisLabelFontSize: face.fontSize, valAxisLabelFormatCode: numberFormat(d),
+          valGridLine: { color: grid, size: 0.75 }, catGridLine: { style: "none" }, valAxisLineShow: false,
+          ...(el.kind === "line" ? { lineSize: 2.5, lineDataSymbolSize: 7, dataLabelPosition: "t" } : { barDir: el.kind === "bar" ? "bar" : "col", barGapWidthPct: 47, dataLabelPosition: "outEnd", ...(el.kind === "bar" ? { catAxisOrientation: "maxMin", valAxisLabelPos: "high" } : {}) })
+        })
+    });
+  }
+
   /* ---------- Shapes as paths (shared by canvas drawing) ---------- */
   function shapePath(ctx, el, x, y, w, h) {
     ctx.beginPath();
@@ -3749,6 +4055,8 @@ window.NTSlides = (() => {
           ctx.closePath();
           ctx.fill();
         }
+      } else if (isFigure(el)) {
+        drawFigure(ctx, el, x, y, scale);
       } else if (el.type === "image") {
         const img = imageFor(el.src);
         if (img.complete && img.naturalWidth) ctx.drawImage(img, x, y, bw, bh);
@@ -3869,11 +4177,13 @@ window.NTSlides = (() => {
     const texts = slide.elements.filter((e) => e.type === "text").sort((a, b) => a.y - b.y || a.x - b.x);
     const biggest = Math.max(0, ...texts.map((e) => e.fontSize));
     const title = texts.find((e) => e.fontSize === biggest && e.y < slide.h * 0.35);
-    let t = 0, p = 0, sh = 0;
+    let t = 0, p = 0, sh = 0, tb = 0, ch = 0;
     for (const el of [...slide.elements].sort((a, b) => a.y - b.y || a.x - b.x)) {
       if (el === title) names.set(el.id, "Title");
       else if (el.type === "text") names.set(el.id, `Text ${(t += 1)}`);
       else if (el.type === "image") names.set(el.id, `Picture ${(p += 1)}`);
+      else if (el.type === "table") names.set(el.id, `Table ${(tb += 1)}`);
+      else if (el.type === "chart") names.set(el.id, `Chart ${(ch += 1)}`);
       else names.set(el.id, `Shape ${(sh += 1)}`);
     }
     return names;
@@ -3900,18 +4210,35 @@ window.NTSlides = (() => {
     });
   }
 
+  // The library can give a table the id of another shape on the slide; animations go by id
+  function ownIds(xml) {
+    const seen = new Set();
+    let next = 9000;
+    return xml.replace(/(<p:cNvPr id=")(\d+)(")/g, (_m, a, n, b) => { const v = seen.has(n) ? String((next += 1)) : n; seen.add(v); return a + v + b; });
+  }
+
+  // Charts: a missing number is left out (an empty one isn't valid) and leaves a gap in the
+  // line; the share on each slice of a pie is white or dark, whichever reads on its colour
+  function tidyChart(xml) {
+    const fills = new Map([...xml.matchAll(/<c:dPt>\s*<c:idx val="(\d+)"\/>[\s\S]*?<a:srgbClr val="([0-9A-Fa-f]{6})"/g)].map((m) => [m[1], `#${m[2]}`]));
+    let out = xml.replace(/<c:pt idx="\d+">\s*<c:v>\s*<\/c:v>\s*<\/c:pt>/g, "").replace(/<c:dispBlanksAs val="\w+"\/>/, '<c:dispBlanksAs val="gap"/>');
+    if (/<c:(pie|doughnut)Chart>/.test(out)) out = out.replace(/<c:dLbl>\s*<c:idx val="(\d+)"\/>[\s\S]*?<\/c:dLbl>/g, (m, i) => (fills.has(i) ? m.replace(/<a:srgbClr val="[0-9A-Fa-f]{6}"/, `<a:srgbClr val="${noHash(inkOn(fills.get(i)))}"`) : m));
+    return out;
+  }
+
   // Finish the file: paragraph settings tidied, transitions and animations added.
   async function addMotion(buffer, deck) {
     const JSZip = window.JSZip;
     if (!JSZip) return new Blob([buffer]);
     const zip = await JSZip.loadAsync(buffer);
+    for (const name of Object.keys(zip.files).filter((n) => /^ppt\/charts\/chart\d+\.xml$/.test(n))) zip.file(name, tidyChart(await zip.file(name).async("string")));
     for (let i = 0; i < deck.slides.length; i += 1) {
       const slide = deck.slides[i];
       const path = `ppt/slides/slide${i + 1}.xml`;
       const file = zip.file(path);
       if (!file) continue;
       const raw = await file.async("string");
-      let xml = oneParaProps(raw);
+      let xml = ownIds(oneParaProps(raw));
       let extra = "";
       const tr = slide.transition;
       if (tr && tr.type && tr.type !== "none" && TRANSITION_XML[tr.type]) {
@@ -4025,6 +4352,8 @@ window.NTSlides = (() => {
             ...(el.flip ? { flipV: true } : {}),
             line: { color: noHash(el.stroke || "#1f1f1f"), width: pt(el.strokeWidth || 4), transparency, ...(el.arrow ? { endArrowType: "triangle" } : {}) }
           });
+        } else if (isFigure(el)) {
+          addFigure(pptx, s, el, { x: box.x, y: box.y, w: box.w, h: box.h, objectName: box.objectName }, k, el.title || names.get(el.id));
         } else if (el.type === "image") {
           s.addImage({ ...box, data: bareData(el.src), transparency, altText: altTextFor(slide, el, names.get(el.id) || "Picture") });
         }
@@ -4082,6 +4411,21 @@ window.NTSlides = (() => {
           if (el.arrow) {
             const ang = Math.atan2(y2 - y1, x2 - x1), hd = Math.max((el.strokeWidth || 4) * k * 3.5, 8);
             page.drawSvgPath(`M ${x2} ${y2} L ${x2 - hd * Math.cos(ang - 0.45)} ${y2 - hd * Math.sin(ang - 0.45)} L ${x2 - hd * Math.cos(ang + 0.45)} ${y2 - hd * Math.sin(ang + 0.45)} Z`, { x: 0, y: ph, color: rgbOf(el.stroke || "#1f1f1f"), opacity: op });
+          }
+        }
+        else if (isFigure(el)) {
+          const plain = await pick({ ...el, bold: false, italic: false }), heavy = await pick({ ...el, bold: true, italic: false });
+          const size = (v) => v * k;
+          const X = (v) => (el.x + v) * k, Y = (v) => ph - (el.y + v) * k;
+          const { ops } = figureOps({ ...el, rows: el.rows.map((r) => r.map((c) => String(c ?? "").split("\n").map((t) => safe(plain, t)).join("\n"))), title: safe(plain, el.title || "") }, (t, sz, b) => { const f = b ? heavy : plain; return f.widthOfTextAtSize(safe(f, t), sz); });
+          for (const o of ops) {
+            if (o.t === "rect") page.drawRectangle({ x: X(o.x), y: Y(o.y + o.h), width: size(o.w), height: size(o.h), color: rgbOf(o.fill), opacity: (o.op ?? 1) * op });
+            else if (o.t === "line") page.drawLine({ start: { x: X(o.x1), y: Y(o.y1) }, end: { x: X(o.x2), y: Y(o.y2) }, thickness: size(o.width), color: rgbOf(o.color), opacity: op, ...(o.cap ? { lineCap: 1 } : {}) });
+            else if (o.t === "path") page.drawSvgPath(o.d, { x: X(0), y: Y(0), scale: k, color: rgbOf(o.fill), opacity: op, ...(o.stroke ? { borderColor: rgbOf(o.stroke), borderWidth: o.width } : {}) });
+            else {
+              const f = o.bold ? heavy : plain, words = safe(f, o.text), w = f.widthOfTextAtSize(words, size(o.size));
+              page.drawText(words, { x: X(o.x) - (o.align === "center" ? w / 2 : o.align === "right" ? w : 0), y: Y(o.y) - size(o.size) * 0.35, size: size(o.size), font: f, color: rgbOf(o.color), opacity: op });
+            }
           }
         }
         else if (el.type === "image") {
@@ -4235,5 +4579,5 @@ window.NTSlides = (() => {
     return files.length;
   }
 
-  return { splitPicture, mergePictures, exportPictures, layoutLines, stylePieces, remapRuns, applyStyle, clearRunProp, _test: { glyphBoxes: (...a) => glyphBoxes(...a), segmentsOf: (...a) => segmentsOf(...a), strokeRatio: (...a) => strokeRatio(...a), sampleStyle: (...a) => sampleStyle(...a), serifScore: (...a) => serifScore(...a), contrastMap: (...a) => contrastMap(...a), slantOf: (...a) => slantOf(...a) }, lineRuns, shapePath, lineEnds, W, id, openZip, loadPdf, loadPptx, renderOriginal, newSlide, blankSlide, analyze, skipAnalysis, drawSlide, slideCanvas, cssFamily, exportPptx, exportPdf, exportPngs };
+  return { isFigure, drawFigure, figureHeight, chartData, numberIn, splitPicture, mergePictures, exportPictures, layoutLines, stylePieces, remapRuns, applyStyle, clearRunProp, _test: { glyphBoxes: (...a) => glyphBoxes(...a), segmentsOf: (...a) => segmentsOf(...a), strokeRatio: (...a) => strokeRatio(...a), sampleStyle: (...a) => sampleStyle(...a), serifScore: (...a) => serifScore(...a), contrastMap: (...a) => contrastMap(...a), slantOf: (...a) => slantOf(...a) }, lineRuns, shapePath, lineEnds, W, id, openZip, loadPdf, loadPptx, renderOriginal, newSlide, blankSlide, analyze, skipAnalysis, drawSlide, slideCanvas, cssFamily, exportPptx, exportPdf, exportPngs };
 })();

@@ -5,7 +5,7 @@
 - Tool: https://www.notebooktools.com/tools/edit-notebooklm-slides
 - Price: free, no sign-up
 - Privacy: runs in your browser; nothing is uploaded
-- Updated: 2026-12-21
+- Updated: 2027-01-02
 
 ## How to use it
 
@@ -13,7 +13,7 @@
 2. Drop the file here (or click Try with a sample set). Keep "Editable text (OCR)" on.
 3. Wait a few seconds per slide while the text is read. Slides that are ready can be edited straight away.
 4. Double-click any text to change it. Drag to move, use the handles to resize, and use the panel on the right for font, size, colour and alignment.
-5. Add text, shapes or images from the toolbar, compare with the original, or press Present.
+5. Add text, shapes, images, tables or charts from the toolbar, compare with the original, or press Present.
 6. Click Download PowerPoint for an editable .pptx (or choose PDF or PNG from the arrow menu).
 
 ## FAQ
@@ -65,6 +65,18 @@ Yes, with the free NotebookTools Chrome extension: it adds an Edit deck button t
 ### Is the NotebookLM slide editor free?
 
 Yes. Editing, presenting and downloading PowerPoint, PDF and PNG are free, with no sign-up and no watermark.
+
+### Can I add tables and charts that stay editable in PowerPoint?
+
+Yes. Click Table or Chart in the toolbar, type the numbers or paste cells from Excel or Google Sheets, and pick columns, bars, lines, a pie or a ring. They download as real PowerPoint tables and charts, and each chart has its own data sheet to change later. Charts already inside a NotebookLM slide are part of its picture and aren't converted.
+
+### Can I combine several NotebookLM slide decks into one?
+
+Yes. Open the first deck, click Add from a deck under the slide list, choose another PDF, PowerPoint or images, and pick the slides you want. They go in after the slide you're on, fitted to the same size, and their text is read so you can edit it. A presentation can hold up to 200 slides here.
+
+### How do I find words the text reader got wrong?
+
+Click Check words at the top when it appears. It goes through the words the reader wasn't sure of, mostly names, codes and numbers, and shows each one next to the slide's own picture. Say it looks right or type the correction. A misread word can occasionally go unmarked, so look over important figures yourself.
 
 ## Related guides
 

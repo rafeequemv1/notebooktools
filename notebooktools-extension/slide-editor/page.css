@@ -22,3 +22,7 @@ body { background: #f0f4f9; color: #1f1f1f; display: flex; flex-direction: colum
 /* Loader card actions: download through NotebookLM, or choose a PDF */
 .se-loader-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 4px; }
 .se-loader-hint { color: var(--se-muted, #5f6368); flex-basis: 100%; font-size: 12.5px; line-height: 1.5; margin: 2px auto 0; max-width: 420px; }
+
+/* One row in the top bar: the brand keeps its icon and the tools drop their words as the window narrows */
+@media (max-width: 1680px) { .se-bar:has(.sep-bar-brand) :is([data-act="original"], [data-act="present"], [data-act="add-text"], [data-act="add-image"], [data-pop="shapes"]) > span { display: none; } }
+@media (max-width: 1439px) { .sep-bar-brand { font-size: 0; gap: 0; } .se-bar:has(.sep-bar-brand) :is([data-act="add-table"], [data-pop="charts"]) > span { display: none; } }

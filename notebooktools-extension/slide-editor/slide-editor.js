@@ -69,6 +69,7 @@
           <button type="button" class="se-btn" data-act="new" title="Open another deck">${ico("upload")}<span>Open</span></button>
           <span class="se-count" id="seCount"></span>
           <span class="se-chip" id="seProgress" hidden></span>
+          <button type="button" class="se-btn se-doubt-btn" id="seDoubtBtn" data-act="check-words" title="Words the reader wasn't sure of" hidden></button>
         </div>
         <div class="se-bar-group">
           <button type="button" class="se-btn is-icon" data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)">${ico("undo")}</button>
@@ -77,6 +78,8 @@
           <button type="button" class="se-btn" data-act="add-text" title="Add a text box">${ico("text")}<span>Text</span></button>
           <button type="button" class="se-btn" data-pop="shapes" title="Add a shape">${ico("shapes")}<span>Shape</span>${ico("caret", 12)}</button>
           <button type="button" class="se-btn" data-act="add-image" title="Add a picture">${ico("image")}<span>Picture</span></button>
+          <button type="button" class="se-btn" data-act="add-table" title="Add a table">${ico("table")}<span>Table</span></button>
+          <button type="button" class="se-btn" data-pop="charts" title="Add a chart">${ico("chart")}<span>Chart</span>${ico("caret", 12)}</button>
           <span class="se-sep"></span>
           <button type="button" class="se-btn" data-act="original" title="Compare with the original slide">${ico("eye")}<span>Original</span></button>
           <button type="button" class="se-btn" data-pop="translate" title="Translate the slides into another language">${ico("globe")}<span>Translate</span></button>
@@ -101,11 +104,13 @@
       </header>
       <div class="se-readbar" id="seReadBar" hidden role="progressbar" aria-label="Reading the slides" aria-valuemin="0" aria-valuemax="100"><i></i></div>
       <div class="se-fmt" id="seFmt" role="toolbar" aria-label="Format"></div>
+      <div class="se-fixbar" id="seFixBar" role="group" aria-label="Check words" hidden></div>
       <div class="se-body">
         <aside class="se-pages" aria-label="Slides">
           <p class="se-label">Slides</p>
           <div class="se-thumbs" id="seThumbs"></div>
           <button type="button" class="se-add-slide" data-act="add-slide">${ico("plus")} New slide</button>
+          ${IG ? "" : `<button type="button" class="se-add-slide" data-act="add-deck" title="Add slides from another deck">${ico("layers")} Add from a deck</button>`}
         </aside>
         <div class="se-stage-wrap" id="seWrap"><div class="se-stage" id="seStage"></div></div>
         <aside class="se-props" id="seProps" aria-label="Inspector"></aside>
@@ -193,6 +198,12 @@
       line: '<path d="M5 19 19 5"/>',
       arrow: '<path d="M5 19 19 5M10 5h9v9"/>',
       image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-5-5-8 8"/>',
+      table: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14"/>',
+      chart: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
+      bars: '<path d="M4 4v16M8 7h9M8 12h12M8 17h6"/>',
+      trend: '<path d="M4 20h16M4 15l5-5 4 3 7-8"/>',
+      pie: '<circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l7 5"/>',
+      ring: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
       eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
       play: '<path d="M7 5v14l11-7z"/>',
       expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
@@ -253,7 +264,7 @@
     if (!onWeb) return;
     const browser = document.documentElement.getAttribute("data-browser") || "chrome";
     if (browser === "mobile" || browser === "other") return;
-    const after = document.querySelector('#seEditor .se-pages [data-act="add-slide"]');
+    const after = document.querySelector('#seEditor .se-pages .se-add-slide:last-of-type');
     if (!after) return;
     const a = document.createElement("a");
     a.className = "se-side-install";
@@ -352,14 +363,15 @@
     (document.querySelector(".se-app") || document.body).append(card);
     track("Editor install prompt", { action: "shown", format: kind });
   }
-  const elName = (el) => el.type === "text" ? `“${String(el.text).replace(/\s+/g, " ").slice(0, 28)}${el.text.length > 28 ? "…" : ""}”` : { rect: "Rectangle", ellipse: "Ellipse", triangle: "Triangle", line: el.arrow ? "Arrow" : "Line", image: "Picture" }[el.type] || "Item";
+  const elName = (el) => el.type === "text" ? `“${String(el.text).replace(/\s+/g, " ").slice(0, 28)}${el.text.length > 28 ? "…" : ""}”` : { rect: "Rectangle", ellipse: "Ellipse", triangle: "Triangle", line: el.arrow ? "Arrow" : "Line", image: "Picture", table: "Table", chart: "Chart" }[el.type] || "Item";
   const animsOf = (s) => s.elements.filter((e) => e.anim && e.anim.type && e.anim.type !== "none").sort((a, b) => (a.anim.order || 0) - (b.anim.order || 0));
 
   /* ---------- History ---------- */
   function snapshot() {
-    return JSON.stringify({ cur, lang: deck.lang || null, order: deck.slides.map((s) => s.id), slides: deck.slides.map((s) => ({ id: s.id, status: s.status, bgMode: s.bgMode, bgColor: s.bgColor, notes: s.notes, transition: s.transition || null, elements: s.elements })) });
+    return JSON.stringify({ cur, lang: deck.lang || null, got: arrived.length, order: deck.slides.map((s) => s.id), slides: deck.slides.map((s) => ({ id: s.id, status: s.status, bgMode: s.bgMode, bgColor: s.bgColor, notes: s.notes, transition: s.transition || null, elements: s.elements })) });
   }
   const canvases = new Map(); // slide id → slide (keeps its canvases across undo)
+  let arrived = []; // ids of the opened deck's slides, as they came in
   function commit() {
     deck.slides.forEach((x) => canvases.set(x.id, x));
     history.push(snapshot());
@@ -370,13 +382,17 @@
   function restore(json) {
     const data = JSON.parse(json);
     deck.slides.forEach((s) => canvases.set(s.id, s));
-    deck.slides = data.order.map((idv) => {
+    // (slides that came in after this was noted stay, at the end)
+    const order = [...data.order, ...arrived.slice(data.got ?? arrived.length).filter((idv) => !data.order.includes(idv))];
+    deck.slides = order.filter((idv) => canvases.has(idv)).map((idv) => {
       const base = canvases.get(idv);
       const saved = data.slides.find((s) => s.id === idv);
+      if (!saved) return base;
       // Saved before this slide's text was read: keep the text found since
       // (restoring the empty list would leave a cleaned slide with no text)
       const readSince = saved.status !== "done" && base.status === "done";
-      const elements = readSince ? base.elements : JSON.parse(JSON.stringify(saved.elements));
+      const kept = new Set(saved.elements.map((e) => e.id));
+      const elements = readSince ? base.elements.filter((e) => e.ocr || e.detected || kept.has(e.id)) : JSON.parse(JSON.stringify(saved.elements));
       return Object.assign(base, { bgMode: saved.bgMode, bgColor: saved.bgColor, notes: saved.notes, transition: saved.transition, elements });
     });
     cur = Math.min(data.cur, deck.slides.length - 1);
@@ -405,29 +421,32 @@
     blobs.set(canvas, p);
     return p;
   }
+  let arriving = null; // while a deck's pages are still coming in: { total, done, next }
+  let opening = 0; // counts the decks opened, so an older one stops coming in
   let saveTimer = 0, saving = null, saveAgain = false;
   function scheduleSave(delay = 1200) {
-    if (!store || !deck.id || !deck.slides.length) return;
+    if (!store || !deck.id || !deck.slides.length || arriving) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => void saveNow(), delay);
   }
   async function saveNow() {
-    if (!store || !deck.id || !deck.slides.length) return;
+    if (!store || !deck.id || !deck.slides.length || arriving) return; // (a deck still opening is saved once it's all in)
     if (saving) { saveAgain = true; return saving; }
     saving = (async () => {
       try {
         const slides = [];
         let bytes = 0;
-        for (const sl of deck.slides) {
+        const { id, title, slides: list, createdAt, source, lang } = deck; // another deck may open meanwhile
+        for (const sl of list) {
           const original = await canvasBlob(sl.original);
           const clean = sl.clean && sl.clean !== sl.original ? await canvasBlob(sl.clean, "image/jpeg", 0.92) : null;
           const elements = JSON.parse(JSON.stringify(sl.elements));
           bytes += (original?.size || 0) + (clean?.size || 0) + JSON.stringify(elements).length;
           slides.push({ id: sl.id, w: sl.w, h: sl.h, status: sl.status === "working" ? "pending" : sl.status, bgMode: sl.bgMode, bgColor: sl.bgColor, notes: sl.notes || "", transition: sl.transition || null, elements, original, clean, cleanIsOriginal: sl.clean === sl.original });
         }
-        const first = deck.slides[0];
+        const first = list[0];
         const thumb = S.slideCanvas(first, 320 / first.w, { original: !first.clean }).toDataURL("image/webp", 0.8);
-        await store.save({ id: deck.id, title: deck.title, slideCount: deck.slides.length, createdAt: deck.createdAt, updatedAt: Date.now(), thumb, bytes, source: deck.source || null, lang: deck.lang || null }, { id: deck.id, slides });
+        await store.save({ id, title, slideCount: list.length, createdAt, updatedAt: Date.now(), thumb, bytes, source: source || null, lang: lang || null }, { id, slides });
       } catch (_error) {
         /* storage full or unavailable: editing goes on, the deck just isn't kept */
       }
@@ -492,6 +511,25 @@
 
   void renderRecent();
 
+  // A slide as it was saved
+  async function savedSlide(d) {
+    const toCanvas = async (blob) => {
+      const c = document.createElement("canvas");
+      c.width = d.w; c.height = d.h;
+      if (blob) { const img = await createImageBitmap(blob); c.getContext("2d").drawImage(img, 0, 0, d.w, d.h); }
+      return c;
+    };
+    const original = await toCanvas(d.original);
+    blobs.set(original, Promise.resolve(d.original));
+    const sl = S.newSlide(original);
+    let clean = null;
+    if (d.cleanIsOriginal) clean = original;
+    else if (d.clean) { clean = await toCanvas(d.clean); blobs.set(clean, Promise.resolve(d.clean)); }
+    Object.assign(sl, { id: d.id, w: d.w, h: d.h, clean, status: d.status === "done" || d.status === "error" ? d.status : "pending", bgMode: d.bgMode, bgColor: d.bgColor, notes: d.notes, transition: d.transition || undefined, elements: d.elements || [] });
+    if (!sl.transition) delete sl.transition;
+    return sl;
+  }
+
   // Reopen a saved presentation with its edits; slides whose text wasn't read yet are read now
   async function openSaved(deckId, notice) {
     if (!store) return false;
@@ -500,32 +538,21 @@
     $("#seStart").hidden = true;
     $("#seEditor").hidden = false;
     if (!loader.isOpen()) loader.show(`Opening “${meta.title}”`);
-    const toCanvas = async (blob, w, h) => {
-      const c = document.createElement("canvas");
-      c.width = w; c.height = h;
-      if (blob) { const img = await createImageBitmap(blob); c.getContext("2d").drawImage(img, 0, 0, w, h); }
-      return c;
-    };
+    const mine = stopArriving();
     const slides = [];
     for (let i = 0; i < data.slides.length; i += 1) {
-      const d = data.slides[i];
-      const original = await toCanvas(d.original, d.w, d.h);
-      blobs.set(original, Promise.resolve(d.original));
-      const sl = S.newSlide(original);
-      let clean = null;
-      if (d.cleanIsOriginal) clean = original;
-      else if (d.clean) { clean = await toCanvas(d.clean, d.w, d.h); blobs.set(clean, Promise.resolve(d.clean)); }
-      Object.assign(sl, { id: d.id, w: d.w, h: d.h, clean, status: d.status === "done" || d.status === "error" ? d.status : "pending", bgMode: d.bgMode, bgColor: d.bgColor, notes: d.notes, transition: d.transition || undefined, elements: d.elements || [] });
-      if (!sl.transition) delete sl.transition;
+      const sl = await savedSlide(data.slides[i]);
       slides.push(sl);
-      loader.frame(i, data.slides.length, original);
+      loader.frame(i, data.slides.length, sl.original);
     }
+    if (mine !== opening) return false; // another deck was opened meanwhile
     deck.id = meta.id;
     deck.title = meta.title;
     deck.source = meta.source || null;
     deck.lang = meta.lang || null;
     deck.createdAt = meta.createdAt || Date.now();
     deck.slides = slides;
+    arrived = [];
     history = [];
     future = [];
     cur = 0;
@@ -540,10 +567,12 @@
 
   // Run read(slide) for every slide: two at a time where the computer has the cores,
   // and the slide being looked at before the others.
-  function readInLanes(list, read) {
-    const left = list.slice();
+  // more: pages still coming in (they join `left`; more.next is done when one has)
+  function readInLanes(list, read, more = null) {
+    const left = more ? list : list.slice();
     const lane = async () => {
-      while (left.length) {
+      while (left.length || (more && !more.done)) {
+        if (!left.length) { await more.next; continue; }
         const on = left.indexOf(deck.slides[cur]);
         const [s] = left.splice(Math.max(0, on), 1);
         if (deck.slides.includes(s)) await read(s, left.length);
@@ -551,6 +580,19 @@
     };
     queue = queue.then(() => Promise.all(Array.from({ length: P.LANES || 1 }, lane)));
     return queue;
+  }
+
+  // Show a slide's text once it's read, without losing what's being typed on it
+  function refreshRead(s) {
+    countDoubts();
+    if (deck.slides[cur] !== s) return;
+    const typing = editing;
+    const txt = typing && nodeOf(typing)?.querySelector(".se-txt");
+    const sel = getSelection();
+    const caret = txt && sel.focusNode && txt.contains(sel.focusNode) ? offsetIn(txt, sel.focusNode, sel.focusOffset) : null;
+    renderStage();
+    if (typing && find(typing)) startEditing(typing, caret ?? find(typing).text.length);
+    if (!selected) renderPanels();
   }
 
   // Read the text of these slides
@@ -569,7 +611,7 @@
         }
         renderThumb(deck.slides.indexOf(s));
         markScanning();
-        if (deck.slides[cur] === s) { renderStage(); if (!selected) renderPanels(); }
+        refreshRead(s);
         open -= 1;
         if (!open) showProgress("");
         scheduleSave(400);
@@ -757,15 +799,83 @@
     track("Slide deck open failed", { label: kind, kind, type: f ? ((f.name.includes(".") ? f.name.split(".").pop() : f.type) || "").toLowerCase().slice(0, 20) : "", mb: f ? Math.round(f.size / 1048576) : 0, error: String(error?.message || "").slice(0, 80) });
   }
 
+  const isPdfFile = (f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name);
+  const isDeckFile = (f) => /presentationml\.presentation/i.test(f.type) || /\.pptx$/i.test(f.name);
+  const isImageFile = (f) => /^image\/(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.type) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name);
+  const MAX_SLIDES = 150;
+
+  // The slides in these files, one at a time, as soon as each is drawn:
+  // { slide, i, n, total }. A file that can't be opened goes to onFail and the
+  // others still come; pages that can't be drawn are counted in `skipped`.
+  async function* slidesIn(files, { onFail = () => {}, onSkip = () => {} } = {}) {
+    const list = [...files.filter(isPdfFile), ...files.filter((f) => !isPdfFile(f) && isDeckFile(f)), ...files.filter((f) => !isPdfFile(f) && !isDeckFile(f) && isImageFile(f))];
+    const fail = (kind, more) => Object.assign(new Error(kind), { kind, ...more });
+    let before = 0;
+    for (const [at, f] of list.entries()) {
+      const after = list.length - at - 1; // files still to open: at least a slide each
+      try {
+        if (!isImageFile(f) && f.size > 300 * 1024 * 1024) throw fail("too-large");
+        if (isPdfFile(f)) {
+          const { pdf, pageCount } = await openPdf(f);
+          if (pageCount > MAX_SLIDES) throw fail("too-many-pages", { pages: pageCount });
+          let good = 0, lastError = null;
+          for (let i = 1; i <= pageCount; i += 1) {
+            let page;
+            // One damaged page shouldn't cost the whole deck
+            try { page = await S.renderOriginal(pdf, i); } catch (error) { lastError = error; onSkip(); continue; }
+            good += 1;
+            yield { slide: S.newSlide(page), i: i - 1, n: pageCount, total: before + pageCount + after };
+          }
+          if (!good && lastError) throw Object.assign(lastError, { kind: pdfErrorKind(lastError) });
+          before += pageCount;
+        } else if (isDeckFile(f)) {
+          const pptx = await S.loadPptx(await P.bytesOf(f));
+          if (pptx.pageCount > MAX_SLIDES) throw fail("too-many-pages", { pages: pptx.pageCount });
+          for (let i = 0; i < pptx.pageCount; i += 1) {
+            const { canvas, notes, elements } = await pptx.render(i);
+            yield { slide: Object.assign(S.newSlide(canvas), { notes, elements }), i, n: pptx.pageCount, total: before + pptx.pageCount + after };
+          }
+          before += pptx.pageCount;
+        } else {
+          let img;
+          try { img = await createImageBitmap(f); } catch (_e) { throw fail("bad-image", { file: f.name }); }
+          const canvas = document.createElement("canvas");
+          canvas.width = S.W;
+          canvas.height = Math.round((S.W * img.height) / img.width);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          yield { slide: S.newSlide(canvas), i: at, n: list.length, total: before + 1 + after };
+          before += 1;
+        }
+      } catch (error) {
+        onFail(f, error);
+      }
+    }
+  }
+
+  // Pages of the deck opened before stop coming in. Returns this opening's number.
+  function stopArriving() {
+    if (arriving) { arriving.done = true; arriving.wake(); arriving = null; deck.id = null; } // (half a deck isn't saved)
+    canvases.clear();
+    opening += 1;
+    return opening;
+  }
+
+  /* The first slide opens as soon as it's drawn; the others join while it's being
+     read, and each can be edited once its own text is in. */
   async function openFiles(dropped, options = {}) {
     let files = dropped;
     const ocr = $("#seOcr").checked;
     const objectsOn = $("#seObjects").checked;
+    const mine = stopArriving();
+    deck.id = null; // (nothing to save until the new deck is in)
     deck.slides = [];
+    arrived = [];
     history = [];
     future = [];
     cur = 0;
     selected = null;
+    closeCheck();
+    countDoubts();
     $("#seStart").hidden = true;
     $("#seEditor").hidden = false;
     status("Opening…");
@@ -773,104 +883,85 @@
     if (!loader.isOpen()) loader.show("Opening your deck");
     if (ocr) P.warmOcr?.();
     try { files = await realFiles(dropped); } catch (error) { loader.hide(); return openFailed(openErrorReason(error), error?.kind || "unknown", dropped, error); }
+    const main = files.find(isPdfFile) || files.find(isDeckFile) || files.find(isImageFile);
+    if (!main) { loader.hide(); return openFailed(unsupportedReason(files), "unsupported", files); }
     let unopened = 0; // pages that couldn't be drawn
-    const isPptx = (f) => /presentationml\.presentation/i.test(f.type) || /\.pptx$/i.test(f.name);
-    const pdfs = files.filter((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name));
-    const decks = files.filter(isPptx);
-    const images = files.filter((f) => /^image\/(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.type) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name));
-    if (!pdfs.length && !decks.length && !images.length) { loader.hide(); return openFailed(unsupportedReason(files), "unsupported", files); }
-    try {
-      newDeck(options.title || P.baseName((pdfs[0] || decks[0] || images[0] || { name: "slides" }).name), options.source);
-      for (const f of pdfs) {
-        if (f.size > 300 * 1024 * 1024) throw Object.assign(new Error("big"), { kind: "too-large" });
-        const { pdf, pageCount } = await openPdf(f);
-        if (pageCount > 150) throw Object.assign(new Error("pages"), { kind: "too-many-pages", pages: pageCount });
-        for (let i = 1; i <= pageCount; i += 1) {
-          status(`Opening slide ${i} of ${pageCount}…`);
-          let page;
-          // One damaged page shouldn't cost the whole deck
-          try { page = await S.renderOriginal(pdf, i); } catch (error) {
-            unopened += 1;
-            if (i === pageCount && !deck.slides.length) throw Object.assign(error, { kind: pdfErrorKind(error) });
-            continue;
-          }
-          deck.slides.push(S.newSlide(page));
-          loader.frame(i - 1, pageCount, page);
-          if (deck.slides.length === 1) renderAll();
-        }
-      }
-      for (const f of decks) {
-        if (f.size > 300 * 1024 * 1024) throw Object.assign(new Error("big"), { kind: "too-large" });
-        const pptx = await S.loadPptx(await P.bytesOf(f));
-        if (pptx.pageCount > 150) throw Object.assign(new Error("pages"), { kind: "too-many-pages", pages: pptx.pageCount });
-        for (let i = 0; i < pptx.pageCount; i += 1) {
-          status(`Opening slide ${i + 1} of ${pptx.pageCount}…`);
-          const { canvas, notes, elements } = await pptx.render(i);
-          const slide = S.newSlide(canvas);
-          slide.notes = notes;
-          slide.elements = elements;
-          deck.slides.push(slide);
-          loader.frame(i, pptx.pageCount, canvas);
-          if (deck.slides.length === 1) renderAll();
-        }
-      }
-      for (const f of images) {
-        let img;
-        try { img = await createImageBitmap(f); } catch (_e) { throw Object.assign(new Error("image"), { kind: "bad-image", file: f.name }); }
-        const canvas = document.createElement("canvas");
-        canvas.width = S.W;
-        canvas.height = Math.round((S.W * img.height) / img.width);
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        deck.slides.push(S.newSlide(canvas));
-        loader.frame(images.indexOf(f), images.length, canvas);
-      }
-      if (!deck.slides.length) throw Object.assign(new Error("empty"), { kind: "empty" });
-    } catch (error) {
-      loader.hide();
-      return openFailed(openErrorReason(error), error?.kind || "unknown", files, error);
-    }
-    loader.hide();
+    const failures = []; // files that couldn't be opened
+    newDeck(options.title || P.baseName(main.name), options.source);
+    const coming = { total: 1, done: false, next: null, wake: () => {} };
+    const tick = () => { const wake = coming.wake; coming.next = new Promise((resolve) => { coming.wake = resolve; }); wake(); };
+    tick();
+    const waiting = []; // slides in, not read yet
     const readStart = Date.now();
-    track("Slide deck opened", { slides: deck.slides.length, from: files.some((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) ? "pdf" : decks.length ? "pptx" : "images", ocr: ocr ? "on" : "off" });
-    renderAll();
-    scheduleSave(200);
-    status(ocr ? "Reading the text on each slide. A slide is ready to edit as soon as its spinner goes; the rest follow in order." : "Opened. Text stays part of the slide image.");
-    const reading = ocr ? startReading(deck.slides.length) : null;
-    const all = deck.slides.slice();
-    let open = all.length;
-    readInLanes(all, async (s) => {
-      if (!ocr) {
-        S.skipAnalysis(s);
-      } else {
-        reading?.update(s, 0);
-        s.status = "working";
-        markScanning();
-        try {
-          await S.analyze(s, (p) => reading?.update(s, p), readOpts(objectsOn));
-        } catch (_error) {
-          S.skipAnalysis(s);
-          s.status = "error";
+    let reading = null, readAll = null;
+    const begin = () => {
+      loader.hide();
+      track("Slide deck opened", { slides: coming.total, from: isPdfFile(main) ? "pdf" : isDeckFile(main) ? "pptx" : "images", ocr: ocr ? "on" : "off" });
+      renderAll();
+      status(ocr ? "Reading the text on each slide. A slide is ready to edit as soon as its spinner goes; the rest follow in order." : "Opened. Text stays part of the slide image.");
+      reading = ocr ? startReading(coming.total) : null;
+      readAll = readInLanes(waiting, async (s) => {
+        if (!ocr) S.skipAnalysis(s);
+        else {
+          reading?.update(s, 0);
+          s.status = "working";
+          markScanning();
+          try {
+            await S.analyze(s, (p) => reading?.update(s, p), readOpts(objectsOn));
+          } catch (_error) {
+            S.skipAnalysis(s);
+            s.status = "error";
+          }
+          reading?.update(s, 1);
         }
-        reading?.update(s, 1);
+        renderThumb(deck.slides.indexOf(s));
+        markScanning();
+        scheduleSave(400);
+        refreshRead(s);
+      }, coming);
+    };
+    for await (const got of slidesIn(files, { onFail: (f, error) => failures.push({ f, error }), onSkip: () => { unopened += 1; } })) {
+      if (mine !== opening) return; // another deck was opened meanwhile
+      coming.total = Math.max(got.total - unopened, deck.slides.length + 1);
+      deck.slides.push(got.slide);
+      arrived.push(got.slide.id);
+      canvases.set(got.slide.id, got.slide);
+      waiting.push(got.slide);
+      if (!readAll) {
+        arriving = coming;
+        loader.frame(got.i, got.n, got.slide.original);
+        begin();
+      } else {
+        addThumb(deck.slides.length - 1);
+        showCount();
+        reading?.total(coming.total);
       }
-      open -= 1;
-      renderThumb(deck.slides.indexOf(s));
-      markScanning();
-      scheduleSave(400);
-      if (deck.slides[cur] === s) {
-        renderStage();
-        if (!selected) renderPanels();
-      }
-      if (open) return;
+      tick();
+    }
+    if (mine !== opening) return;
+    coming.done = true;
+    tick();
+    arriving = null;
+    if (!readAll) {
+      loader.hide();
+      const { f, error } = failures[0] || { f: files[0], error: Object.assign(new Error("empty"), { kind: "empty" }) };
+      return openFailed(openErrorReason(error), error?.kind || "unknown", [f, ...files.filter((x) => x !== f)], error);
+    }
+    for (const { f, error } of failures) track("Slide deck open failed", { label: error?.kind || "unknown", kind: error?.kind || "unknown", type: (f.name.split(".").pop() || "").toLowerCase().slice(0, 20), mb: Math.round(f.size / 1048576), error: String(error?.message || "").slice(0, 80) });
+    reading?.total(arrived.length);
+    scheduleSave(200);
+    void readAll.then(() => {
+      if (mine !== opening) return;
       showProgress("");
       reading?.finish();
       const failed = deck.slides.filter((x) => x.status === "error").length;
-      if (ocr) track("Slide deck read", { slides: deck.slides.length, failed, seconds: Math.round((Date.now() - readStart) / 1000) });
+      if (ocr) track("Slide deck read", { slides: deck.slides.length, failed, doubts: eachWord().length, seconds: Math.round((Date.now() - readStart) / 1000) });
       const textCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.type === "text").length, 0);
       const objCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected && e.type === "image").length, 0);
       const shapeCount = deck.slides.reduce((n, x) => n + x.elements.filter((e) => e.detected && e.type !== "image").length, 0);
       const found = [`${textCount} text boxes`, objCount && `${objCount} picture${objCount === 1 ? "" : "s"}`, shapeCount && `${shapeCount} shape${shapeCount === 1 ? "" : "s"}`].filter(Boolean);
-      const missing = unopened ? ` ${unopened} damaged page${unopened === 1 ? " was" : "s were"} left out.` : "";
+      const missing = `${unopened ? ` ${unopened} damaged page${unopened === 1 ? " was" : "s were"} left out.` : ""}${failures.length ? ` ${failures.map(({ f }) => `“${f.name}”`).join(", ")} couldn't be opened and ${failures.length === 1 ? "was" : "were"} left out.` : ""}`;
+      if (exporting) return; // the download's own message stays
       status(ocr ? `Ready. ${found.length > 1 ? `${found.slice(0, -1).join(", ")} and ${found[found.length - 1]}` : found[0]} found${failed ? `; ${failed} slide${failed === 1 ? "" : "s"} couldn't be read` : ""}. Double-click any text to edit it; drag pictures to move them.${missing}` : `Ready.${missing}`, "ok");
     });
   }
@@ -925,7 +1016,8 @@
     });
     $("#seStatus").append(" ", b);
   }
-  function startReading(total) {
+  function startReading(slides) {
+    let total = slides;
     activeReading?.finish(true);
     const bar = $("#seReadBar");
     const started = Date.now();
@@ -943,7 +1035,9 @@
     bar.hidden = false;
     if (total > 2) notifyOffer();
     const r = {
+      total(n) { total = Math.max(1, n); r.update(null, 0); },
       update(slideRead, p) {
+        if (finished) return;
         if (slideRead) parts.set(slideRead, Math.max(parts.get(slideRead) || 0, Math.min(1, p)));
         const overall = Math.min(1, [...parts.values()].reduce((a, b) => a + b, 0) / total);
         last = overall;
@@ -994,6 +1088,10 @@
     renderThumbs();
     renderStage();
     renderPanels();
+    showCount();
+    countDoubts();
+  }
+  function showCount() {
     $("#seCount").textContent = !deck.slides.length ? "" : IG && deck.slides.length === 1 ? "Infographic" : `Slide ${cur + 1} of ${deck.slides.length}`;
   }
 
@@ -1004,13 +1102,18 @@
 
   function renderThumbs() {
     const box = $("#seThumbs");
-    box.innerHTML = deck.slides.map((s, i) => `
+    box.innerHTML = deck.slides.map(thumbHtml).join("");
+    deck.slides.forEach((_s, i) => renderThumb(i));
+  }
+  function addThumb(i) {
+    $("#seThumbs").insertAdjacentHTML("beforeend", thumbHtml(deck.slides[i], i));
+    renderThumb(i);
+  }
+  const thumbHtml = (s, i) => `
       <button type="button" class="se-thumb${i === cur ? " is-on" : ""}${s.status === "working" ? " is-scanning" : ""}" data-slide="${i}" aria-label="Slide ${i + 1}">
         <span class="se-thumb-n">${i + 1}<span class="se-thumb-fx" title="Has motion"></span></span><span class="se-thumb-img"></span>
         ${s.status === "pending" || s.status === "working" ? '<span class="se-thumb-busy" title="Reading text…"></span>' : ""}
-      </button>`).join("");
-    deck.slides.forEach((_s, i) => renderThumb(i));
-  }
+      </button>`;
 
   function renderThumb(i) {
     const s = deck.slides[i];
@@ -1066,6 +1169,7 @@
     }
     if (showOriginal) return;
     for (const el of s.elements) stage.append(elementNode(el));
+    markDoubtsSoon();
   }
 
   function addHandles(node, el) {
@@ -1083,7 +1187,7 @@
       h.dataset.handle = d;
       node.append(h);
     });
-    if (el.type !== "line") {
+    if (el.type !== "line" && !S.isFigure(el)) {
       const r = document.createElement("span");
       r.className = "se-handle is-rot";
       r.dataset.handle = "rot";
@@ -1120,6 +1224,7 @@
 
   // Draw an element's look into its node (no handles).
   function paint(node, el) {
+    if (el.type === "table") el.h = Math.max(el.h, Math.ceil(S.figureHeight(el))); // its words always fit
     applyBox(node, el);
     node.style.opacity = el.opacity ?? 1;
     node.style.background = "";
@@ -1137,6 +1242,12 @@
       if (el.stroke && el.strokeWidth) node.style.border = `${Math.max(1, el.strokeWidth * zoom)}px solid ${el.stroke}`;
     } else if (el.type === "triangle" || el.type === "line") {
       node.innerHTML = svgShape(el);
+    } else if (S.isFigure(el)) {
+      const c = document.createElement("canvas"), z = zoom * devicePixelRatio;
+      c.width = Math.max(1, Math.round(el.w * z));
+      c.height = Math.max(1, Math.round(el.h * z));
+      S.drawFigure(c.getContext("2d"), el, 0, 0, z);
+      node.replaceChildren(c);
     } else if (el.type === "image") {
       const img = document.createElement("img");
       img.src = el.src;
@@ -1425,6 +1536,13 @@
         showProgress(`Translating into ${toName}: slide ${i + 1} of ${targets.length}`);
         const fitted = [];
         for (const el of s.elements) {
+          if (S.isFigure(el)) {
+            const before = JSON.stringify([el.rows, el.title]);
+            for (const row of el.rows) for (let c = 0; c < row.length; c += 1) row[c] = await translateText(translator, row[c], cache);
+            if (el.title) el.title = await translateText(translator, el.title, cache);
+            if (JSON.stringify([el.rows, el.title]) !== before) boxes += 1;
+            continue;
+          }
           if (el.type !== "text" || !String(el.text).trim()) continue;
           const text = await translateText(translator, el.text, cache);
           if (text === el.text) continue;
@@ -1522,6 +1640,11 @@
         if (e.w * e.h < s.w * s.h * 0.02) continue; // small marks and chart bars keep their colour
         e.fill = lumOf(e.fill) > 0.82 ? o.card : o.accent;
       }
+    }
+    for (const e of s.elements.filter(S.isFigure)) {
+      e.fontFamily = o.body;
+      if (hexOk(o.accent)) e.accent = o.accent;
+      e.color = readable(o.text, behindLum(s, e), "#3c4043", "#e8eaed") || e.color;
     }
     for (const e of texts) {
       const head = e.fontSize >= headCut;
@@ -1630,20 +1753,27 @@
     const changes = [];
     for (const s of deck.slides) {
       for (const el of s.elements) {
-        if (el.type !== "text" || !re.test(el.text)) continue;
-        re.lastIndex = 0;
-        hits += (el.text.match(re) || []).length;
         // (without Match case, "Sleep" → "Rest" and "SLEEP" → "REST": the found word's case is kept)
-        changes.push([el, el.text.replace(re, (m) => matchCase || !repl ? repl : m === m.toUpperCase() && m.length > 1 ? repl.toUpperCase() : m[0] === m[0].toUpperCase() ? repl[0].toUpperCase() + repl.slice(1) : repl)]);
+        const swap = (t) => String(t ?? "").replace(re, (m) => { hits += 1; return matchCase || !repl ? repl : m === m.toUpperCase() && m.length > 1 ? repl.toUpperCase() : m[0] === m[0].toUpperCase() ? repl[0].toUpperCase() + repl.slice(1) : repl; });
+        const was = hits;
+        if (S.isFigure(el)) {
+          const rows = el.rows.map((row) => row.map(swap)), title = swap(el.title);
+          if (hits > was) changes.push([el, { rows, title }]);
+          continue;
+        }
+        if (el.type !== "text") continue;
+        const text = swap(el.text);
+        if (hits > was) changes.push([el, text]);
       }
     }
     if (!changes.length) return status(`“${find}” isn't on any slide.`);
     commit();
     for (const [el, text] of changes) {
+      boxes += 1;
+      if (S.isFigure(el)) { Object.assign(el, text); continue; }
       if (el.runs) el.runs = S.remapRuns(el.text, text, el.runs);
       el.text = text;
       delete el._lines;
-      boxes += 1;
     }
     renderAll();
     scheduleSave();
@@ -1748,6 +1878,9 @@
         ["add-rect", "rect", "Rectangle"], ["add-rounded", "rounded", "Rounded"], ["add-ellipse", "ellipse", "Ellipse"],
         ["add-triangle", "triangle", "Triangle"], ["add-line", "line", "Line"], ["add-arrow", "arrow", "Arrow"]
       ].map(([act, ic, label]) => `<button type="button" class="se-tile" data-act="${act}">${ico(ic, 22)}<span>${label}</span></button>`).join("")}</div>`;
+      popFor = { kind, btn };
+    } else if (kind === "charts") {
+      html = `<p class="se-pop-title">Insert chart</p><div class="se-shape-grid">${CHARTS.map(([k, ic, label]) => `<button type="button" class="se-tile" data-act="add-chart" data-kind="${k}">${ico(ic, 22)}<span>${label}</span></button>`).join("")}</div><p class="se-pop-note">Stays a real chart in PowerPoint, with its own data sheet.</p>`;
       popFor = { kind, btn };
     } else if (kind === "arrange") {
       const item = (act, ic, label, key = "") => `<button type="button" class="se-pop-item" data-act="${act}">${ico(ic)}<span>${label}</span>${key ? `<kbd>${key}</kbd>` : ""}</button>`;
@@ -1896,6 +2029,26 @@
         ${tog("toggle", "arrow", el.arrow, "Arrow head", ico("arrow"))}
         ${tog("toggle", "flip", el.flip, "Flip direction", ico("flip"))}
         ${tail(el)}`;
+    } else if (S.isFigure(el)) {
+      const table = el.type === "table";
+      fmt.innerHTML = `
+        <span class="se-fmt-title">${elName(el)}</span>
+        <button type="button" class="se-btn" data-act="edit-data" title="Change the words and numbers">${ico("table")}<span>Edit data</span></button>
+        ${table ? "" : `<label class="se-mini is-wide" title="Chart type">${ico("chart")}<select data-prop="kind" aria-label="Chart type">${CHARTS.map(([k, , label]) => `<option value="${k}"${k === el.kind ? " selected" : ""}>${label}</option>`).join("")}</select></label>`}
+        <span class="se-sep"></span>
+        <select class="se-font" data-prop="fontFamily" aria-label="Font" style="font-family:${S.cssFamily(el.fontFamily)}">${FONTS.map((f) => `<option${f === el.fontFamily ? " selected" : ""} style="font-family:${S.cssFamily(f)}">${f}</option>`).join("")}</select>
+        <span class="se-num">
+          <button type="button" class="se-btn is-icon" data-act="size-down" title="Smaller (Ctrl+Shift+<)" aria-label="Smaller (Ctrl+Shift+<)">${ico("minus", 14)}</button>
+          <input type="number" min="6" max="200" value="${Math.round(el.fontSize)}" data-prop="fontSize" aria-label="Font size">
+          <button type="button" class="se-btn is-icon" data-act="size-up" title="Bigger (Ctrl+Shift+>)" aria-label="Bigger (Ctrl+Shift+>)">${ico("plus", 14)}</button>
+        </span>
+        ${colorBtn("color", "Text colour", el.color, '<span class="se-glyph">A</span>')}
+        ${colorBtn("accent", "Main colour", el.accent, ico("palette"))}
+        <span class="se-sep"></span>
+        ${table
+          ? `${tog("toggle", "header", el.header !== false, "First row is a heading", "<b>H</b>")}${tog("toggle", "stripe", el.stripe, "Shade every other row", ico("bullets"))}`
+          : `${tog("toggle", "values", el.values !== false, "Show the numbers", "<b>12</b>")}${tog("toggle", "legend", el.legend !== false, "Show the legend", ico("bullets"))}`}
+        ${tail(el)}`;
     } else {
       fmt.innerHTML = `
         <span class="se-fmt-title">${el.detected ? "Picture from the slide" : "Picture"}</span>
@@ -1977,6 +2130,7 @@
     box.innerHTML = `${tabs()}
       <p class="se-label">${esc(elName(el))}</p>
       ${el.type === "text" ? `<div class="se-field"><span>Text</span><textarea data-prop="text" rows="4">${esc(el.text)}</textarea></div>` : ""}
+      ${S.isFigure(el) ? `<div class="se-row"><button type="button" class="se-btn is-small" data-act="edit-data">${ico("table", 14)} Edit data</button></div><p class="se-hint">Stays a real ${el.type} in PowerPoint and Google Slides. Double-click it to change the data.</p>` : ""}
       ${el.detected && el.type === "image" ? '<p class="se-hint">Cut out of the slide picture. Drag to move, use the handles to resize (Shift keeps its shape), Delete removes it.</p>' : ""}
       <div class="se-field"><span>Position (cm)</span>
         <div class="se-grid2"><label class="se-unit"><b>X</b><input type="number" step="0.1" value="${cm(el.x)}" data-geom="x"></label><label class="se-unit"><b>Y</b><input type="number" step="0.1" value="${cm(el.y)}" data-geom="y"></label></div>
@@ -1985,7 +2139,7 @@
         <div class="se-grid2"><label class="se-unit"><b>W</b><input type="number" step="0.1" min="0" value="${cm(el.w)}" data-geom="w"></label><label class="se-unit"><b>H</b><input type="number" step="0.1" min="0" value="${cm(el.h)}" data-geom="h"></label></div>
         ${el.type === "image" || isShape(el) ? `<label class="se-check"><input type="checkbox" id="seKeepRatio"${el.keepRatio ? " checked" : ""}> Keep proportions</label>` : ""}
       </div>
-      ${el.type !== "line" ? `<div class="se-field"><span>Rotation</span>
+      ${el.type !== "line" && !S.isFigure(el) ? `<div class="se-field"><span>Rotation</span>
         <div class="se-row se-rot"><input type="number" step="1" value="${Math.round(el.rotate || 0)}" data-prop="rotate" aria-label="Rotation in degrees"><b>°</b>
           <button type="button" class="se-btn is-small" data-act="rot-left" title="Rotate 90° left">${ico("rotate", 14)}<span>−90°</span></button>
           <button type="button" class="se-btn is-small" data-act="rot-right" title="Rotate 90° right"><span>+90°</span></button>
@@ -2007,6 +2161,7 @@
     if (props.text !== undefined && el.runs) el.runs = S.remapRuns(el.text, props.text, el.runs);
     for (const k of ["bold", "italic", "color"]) if (props[k] !== undefined) S.clearRunProp(el, k);
     Object.assign(el, props);
+    if (props.text !== undefined || props.doubts !== undefined) countDoubts();
     repaint(el);
     refreshThumbSoon();
   }
@@ -2022,6 +2177,7 @@
     }
     const fresh = elementNode(el);
     node.replaceWith(fresh);
+    markDoubtsSoon();
     if (el.type === "text") fitTextHeight(el, fresh);
   }
 
@@ -2055,7 +2211,7 @@
 
   function stepSize(dir) {
     const el = find(selected);
-    if (!el || el.type !== "text") return;
+    if (!el || !(el.type === "text" || S.isFigure(el))) return;
     const v = Math.round(el.fontSize);
     const next = dir > 0 ? SIZES.find((x) => x > v) || v + 20 : [...SIZES].reverse().find((x) => x < v) || Math.max(6, v - 2);
     update({ fontSize: next });
@@ -2133,7 +2289,8 @@
     if (t.dataset.pickEl) { tab = "motion"; return select(t.dataset.pickEl); }
     if (t.dataset.toggle && el) {
       if (["bold", "italic"].includes(t.dataset.toggle) && el.type === "text" && styleSelection(el, t.dataset.toggle)) return;
-      update({ [t.dataset.toggle]: !el[t.dataset.toggle] });
+      const on = ["header", "values", "legend"].includes(t.dataset.toggle) ? el[t.dataset.toggle] !== false : !!el[t.dataset.toggle];
+      update({ [t.dataset.toggle]: !on });
       return renderPanels();
     }
     if (t.dataset.align) { update({ align: t.dataset.align }); return renderPanels(); }
@@ -2167,6 +2324,396 @@
 
   function renumber(s) {
     animsOf(s).forEach((e, i) => { e.anim.order = i + 1; });
+  }
+
+  /* ---------- Words that may be misread ---------- */
+  // Each text box keeps the words the reader wasn't sure of (el.doubts). One is settled
+  // when it's changed, or marked as right. They show on the stage only, never in a download.
+  const wordChar = /[\p{L}\p{N}]/u;
+  function doubtsIn(el) {
+    const out = [], text = String(el.text || "");
+    for (const d of el.doubts || []) {
+      let at = -1;
+      do {
+        at = text.indexOf(d.w, at + 1);
+      } while (at >= 0 && (wordChar.test(text[at - 1] || "") || wordChar.test(text[at + d.w.length] || "") || out.some((o) => at < o.end && at + d.w.length > o.start)));
+      if (at >= 0) out.push({ d, start: at, end: at + d.w.length });
+    }
+    return out.sort((a, b) => a.start - b.start);
+  }
+  const allDoubts = () => deck.slides.flatMap((s) => (s.status === "done" ? s.elements.filter((e) => e.type === "text" && e.doubts).flatMap((el) => doubtsIn(el).map((x) => ({ s, el, ...x }))) : []));
+  // One of each: the same word on several slides is asked about once
+  const eachWord = () => { const seen = new Set(); return allDoubts().filter((x) => !seen.has(x.d.w) && seen.add(x.d.w)); };
+  function countDoubts() {
+    const n = eachWord().length, b = $("#seDoubtBtn");
+    b.hidden = !n;
+    b.textContent = `Check ${n} word${n === 1 ? "" : "s"}`;
+    if (!n && !$("#seFixBar").hidden) closeCheck();
+  }
+  // Marked with the browser's own text highlights, so the text itself isn't touched
+  let doubtTimer = 0, fix = null; // fix: the word being checked
+  function markDoubtsSoon() {
+    cancelAnimationFrame(doubtTimer);
+    doubtTimer = requestAnimationFrame(() => {
+      if (!window.Highlight || !CSS.highlights) return;
+      const marks = [], now = [];
+      for (const el of slide()?.elements || []) {
+        if (el.type !== "text" || !el.doubts) continue;
+        const txt = nodeOf(el.id)?.querySelector(".se-txt");
+        if (!txt) continue;
+        for (const x of doubtsIn(el)) {
+          const range = document.createRange();
+          range.setStart(...pointAt(txt, x.start));
+          range.setEnd(...pointAt(txt, x.end));
+          (fix && fix.d === x.d ? now : marks).push(range);
+        }
+      }
+      CSS.highlights.set("se-doubt", new Highlight(...marks));
+      CSS.highlights.set("se-doubt-now", new Highlight(...now));
+    });
+  }
+  function closeCheck() {
+    fix = null;
+    const bar = $("#seFixBar");
+    if (bar.hidden) return;
+    bar.hidden = true;
+    bar.replaceChildren();
+    if (slide()) renderStage();
+  }
+  // Go to the next word (step 0: the first one from this slide on)
+  function nextDoubt(step, from = null) {
+    stopEditing();
+    const list = eachWord();
+    if (!list.length) { closeCheck(); return; }
+    let at;
+    if (from !== null) at = from < list.length ? from : 0;
+    else if (step && fix) at = (list.findIndex((x) => x.d.w === fix.d.w) + step + list.length) % list.length;
+    else at = Math.max(0, list.findIndex((x) => deck.slides.indexOf(x.s) >= cur));
+    fix = list[at];
+    const bar = $("#seFixBar"), opened = bar.hidden;
+    bar.hidden = false;
+    bar.innerHTML = `
+      <span class="se-fix-pic" title="How it looks on the slide"></span>
+      <label class="se-fix-word"><span>Read as</span><input type="text" id="seFixWord" autocomplete="off" spellcheck="false"></label>
+      <button type="button" class="se-btn is-primary" data-act="fix-go">Looks right</button>
+      <button type="button" class="se-btn" data-act="fix-skip"${list.length < 2 ? " disabled" : ""}>Skip</button>
+      <span class="se-fix-count">${at + 1} of ${list.length}</span>
+      <span class="se-fmt-fill"></span>
+      <button type="button" class="se-btn" data-act="fix-all">All are right</button>
+      <button type="button" class="se-btn" data-act="fix-close">Close</button>`;
+    bar.querySelector(".se-fix-pic").append(wordPicture(fix.s, fix.d.b));
+    const input = $("#seFixWord");
+    input.value = fix.d.w;
+    input.size = Math.max(8, Math.min(28, fix.d.w.length + 2));
+    input.addEventListener("input", () => { bar.querySelector('[data-act="fix-go"]').textContent = input.value.trim() === fix.d.w ? "Looks right" : "Change"; });
+    const i = deck.slides.indexOf(fix.s);
+    if (i !== cur) { cur = i; selected = fix.el.id; renderAll(); $(`.se-thumb[data-slide="${i}"]`)?.scrollIntoView?.({ block: "nearest" }); }
+    else { if (opened) renderStage(); select(fix.el.id); }
+    markDoubtsSoon();
+    if (!matchMedia("(pointer: coarse)").matches) { input.focus({ preventScroll: true }); input.select(); }
+  }
+  $("#seFixBar").addEventListener("keydown", (event) => {
+    event.stopPropagation(); // not the editor's own shortcuts
+    if (event.key === "Enter" && event.target.id === "seFixWord") { event.preventDefault(); applyCheck(); }
+    if (event.key === "Escape") closeCheck();
+  });
+  // The word as it stands on the slide picture, with a little around it
+  function wordPicture(s, [x0, y0, x1, y1]) {
+    const h = Math.max(8, y1 - y0), px = h * 1.6, py = h * 0.4;
+    const sx = Math.max(0, x0 - px), sy = Math.max(0, y0 - py), sw = Math.min(s.w, x1 + px) - sx, sh = Math.min(s.h, y1 + py) - sy;
+    const c = document.createElement("canvas"), k = 88 / sh;
+    c.height = 88;
+    c.width = Math.max(1, Math.round(sw * k));
+    const ctx = c.getContext("2d");
+    ctx.drawImage(s.original, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    ctx.fillStyle = "rgba(11,87,208,0.9)";
+    ctx.fillRect((x0 - sx) * k, Math.min(c.height - 4, (y1 - sy) * k + 6), (x1 - x0) * k, 4);
+    return c;
+  }
+  function applyCheck() {
+    if (!fix) return;
+    const w = fix.d.w, typed = $("#seFixWord").value.trim();
+    const at = eachWord().findIndex((x) => x.d.w === w);
+    const same = allDoubts().filter((x) => x.d.w === w); // the same word elsewhere gets the same answer
+    if (!same.length) return nextDoubt(0);
+    commit();
+    const change = typed && typed !== w;
+    for (const x of same.reverse()) { // (last in a box first, so the others stay where they are)
+      const text = change ? x.el.text.slice(0, x.start) + typed + x.el.text.slice(x.end) : x.el.text;
+      if (change && x.el.runs) x.el.runs = S.remapRuns(x.el.text, text, x.el.runs);
+      x.el.text = text;
+      x.el.doubts = x.el.doubts.filter((d) => d !== x.d);
+      delete x.el._lines;
+    }
+    renderStage();
+    new Set(same.map((x) => x.s)).forEach((x) => renderThumb(deck.slides.indexOf(x)));
+    countDoubts();
+    if (change) {
+      track("Editor word fixed", { places: same.length });
+      status(`Changed “${w}” to “${typed}”${same.length > 1 ? ` in ${same.length} places` : ""}. Ctrl+Z undoes it.`, "ok");
+    }
+    if (!allDoubts().length) { closeCheck(); renderPanels(); if (!change) status("Every word is checked.", "ok"); return; }
+    nextDoubt(0, Math.max(0, at));
+  }
+
+  /* ---------- Tables and charts ---------- */
+  const CHARTS = [["column", "chart", "Columns"], ["bar", "bars", "Bars"], ["line", "trend", "Lines"], ["pie", "pie", "Pie"], ["doughnut", "ring", "Ring"]];
+  function addFigure(base, wide, high) {
+    const s = slide();
+    const box = centerBox(Math.round(s.w * wide), Math.round(Math.min(s.h, s.w * 0.75) * high));
+    // In the slide's own typeface, and a colour that reads on what's behind it
+    const fonts = s.elements.filter((e) => e.type === "text").map((e) => e.fontFamily);
+    const font = fonts.sort((a, b) => fonts.filter((f) => f === b).length - fonts.filter((f) => f === a).length)[0] || "Arial";
+    const el = { id: S.id(), ...base, ...box, fontSize: Math.round(s.w * 0.0165), fontFamily: font, color: "#1f1f1f", accent: hexOk(brand.accent) && brand.theme ? brand.accent : "#0b57d0", opacity: 1 };
+    el.color = behindLum({ ...s, elements: [] }, el) < 0.5 ? "#ffffff" : "#1f1f1f";
+    addElement(el);
+    track("Editor figure added", { label: el.kind || el.type });
+    editData(find(el.id), true);
+  }
+
+  const MAX_ROWS = 40, MAX_COLS = 12;
+  // The words and numbers of a table or chart, in a small sheet (cells can be pasted from a spreadsheet)
+  function editData(el, fresh = false) {
+    const chart = el.type === "chart";
+    let rows = el.rows.map((r) => r.map((c) => String(c ?? "")));
+    const square = () => { const n = Math.max(2, ...rows.map((r) => r.length)); rows.forEach((r) => { while (r.length < n) r.push(""); }); };
+    square();
+    const d = document.createElement("dialog");
+    d.className = "se-ask se-data";
+    d.innerHTML = `<form method="dialog"><h2>${chart ? "Chart data" : "Table data"}</h2>
+      <p>${chart ? "The first column holds the labels, the first row the names." : "Type in the cells."} You can paste cells from Excel or Google Sheets.</p>
+      ${chart ? '<label for="seDataTitle">Title (optional)</label><input type="text" id="seDataTitle" class="se-data-title" autocomplete="off"><div class="se-data-view"><canvas></canvas></div>' : ""}
+      <div class="se-data-scroll"><table class="se-data-grid"></table></div>
+      <div class="se-data-more"><button type="button" class="se-btn is-small" data-more="row">${ico("plus", 14)} Row</button><button type="button" class="se-btn is-small" data-more="col">${ico("plus", 14)} Column</button></div>
+      <div><button type="button" class="se-btn" data-no>Cancel</button><button type="submit" class="se-btn is-primary">Done</button></div></form>`;
+    const grid = d.querySelector("table"), view = d.querySelector(".se-data-view canvas"), title = d.querySelector("#seDataTitle");
+    if (title) title.value = el.title || "";
+    const preview = () => {
+      if (!view) return;
+      const w = Math.min(600, view.parentElement.clientWidth || 600), k = Math.min(w / el.w, 200 / el.h);
+      view.width = Math.round(el.w * k * 2); view.height = Math.round(el.h * k * 2);
+      view.style.width = `${Math.round(el.w * k)}px`;
+      const ctx = view.getContext("2d");
+      S.drawFigure(ctx, { ...el, color: "#1f1f1f", rows, title: title.value }, 0, 0, k * 2);
+    };
+    const draw = () => {
+      grid.innerHTML = rows.map((r, i) => `<tr>${r.map((c, j) => `<td><input type="text" data-r="${i}" data-c="${j}" aria-label="Row ${i + 1}, column ${j + 1}" value="${esc(c)}"${i === 0 || (chart && j === 0) ? ' class="is-head"' : ""}></td>`).join("")}<td class="se-data-x">${rows.length > 2 ? `<button type="button" data-cut-row="${i}" title="Delete row" aria-label="Delete row">${ico("trash", 14)}</button>` : ""}</td></tr>`).join("")
+        + (rows[0].length > 2 ? `<tr>${rows[0].map((_c, j) => `<td class="se-data-x"><button type="button" data-cut-col="${j}" title="Delete column" aria-label="Delete column">${ico("trash", 14)}</button></td>`).join("")}<td></td></tr>` : "");
+      d.querySelector('[data-more="row"]').disabled = rows.length >= MAX_ROWS;
+      d.querySelector('[data-more="col"]').disabled = rows[0].length >= MAX_COLS;
+      preview();
+    };
+    const cell = (i, j) => grid.querySelector(`input[data-r="${i}"][data-c="${j}"]`);
+    grid.addEventListener("input", (event) => { const t = event.target; rows[t.dataset.r][t.dataset.c] = t.value; preview(); });
+    title?.addEventListener("input", preview);
+    grid.addEventListener("paste", (event) => {
+      const text = event.clipboardData?.getData("text/plain") || "";
+      const t = event.target;
+      if (!t.dataset?.r || !/[\t\n]/.test(text.replace(/\r?\n$/, ""))) return;
+      event.preventDefault();
+      const r0 = Number(t.dataset.r), c0 = Number(t.dataset.c);
+      // (a cell with line breaks comes in quotes)
+      const lines = text.replace(/\r/g, "").replace(/\n$/, "").replace(/(^|\t|\n)"((?:[^"]|"")*)"(?=\t|\n|$)/g, (_m, a, b) => a + b.replace(/""/g, '"').replace(/\n/g, " ")).split("\n").map((l) => l.split("\t"));
+      lines.slice(0, MAX_ROWS - r0).forEach((l, i) => l.slice(0, MAX_COLS - c0).forEach((v, j) => { (rows[r0 + i] = rows[r0 + i] || [])[c0 + j] = v.trim(); }));
+      rows = Array.from(rows, (r) => Array.from(r || [], (v) => v ?? ""));
+      square();
+      draw();
+      cell(r0, c0)?.focus();
+    });
+    d.addEventListener("click", (event) => {
+      const b = event.target.closest("button");
+      if (!b) return;
+      if (b.dataset.more === "row") { rows.push(rows[0].map(() => "")); draw(); cell(rows.length - 1, 0)?.focus(); }
+      if (b.dataset.more === "col") { rows.forEach((r) => r.push("")); draw(); cell(0, rows[0].length - 1)?.focus(); }
+      if (b.dataset.cutRow) { rows.splice(Number(b.dataset.cutRow), 1); draw(); }
+      if (b.dataset.cutCol) { rows.forEach((r) => r.splice(Number(b.dataset.cutCol), 1)); draw(); }
+      if (b.hasAttribute("data-no")) d.close();
+    });
+    d.addEventListener("keydown", (event) => {
+      event.stopPropagation(); // not the editor's own shortcuts
+      const t = event.target;
+      const step = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (t.dataset?.r && step) { event.preventDefault(); cell(Number(t.dataset.r) + step, t.dataset.c)?.select(); }
+      else if (event.key === "Enter" && t === title) event.preventDefault();
+    });
+    let ok = false;
+    d.querySelector("form").addEventListener("submit", () => { ok = true; });
+    d.addEventListener("close", () => {
+      d.remove();
+      const now = find(el.id);
+      if (!now) return;
+      if (ok) {
+        update({ rows, ...(chart ? { title: title.value.trim() } : {}) }, { noCommit: fresh });
+        renderPanels();
+      } else if (fresh) undo(); // changed their mind
+    });
+    app.append(d);
+    d.showModal();
+    draw();
+    cell(chart ? 1 : 0, 0)?.select();
+  }
+
+  /* ---------- Slides from another deck ---------- */
+  const MAX_DECK = 200;
+  // The whole slide scaled to fit this deck's shape, with its own edge colour around it
+  function fitSlide(s, w, h) {
+    if (Math.abs(s.w / s.h - w / h) < 0.012 && s.w === w) return s;
+    const k = Math.min(w / s.w, h / s.h), dx = (w - s.w * k) / 2, dy = (h - s.h * k) / 2;
+    const onto = (canvas) => {
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      const [r, g, b] = canvas.getContext("2d").getImageData(2, 2, 1, 1).data;
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(canvas, dx, dy, s.w * k, s.h * k);
+      return c;
+    };
+    const original = onto(s.original);
+    const clean = !s.clean ? null : s.clean === s.original ? original : onto(s.clean);
+    for (const e of s.elements) {
+      Object.assign(e, { x: e.x * k + dx, y: e.y * k + dy, w: e.w * k, h: e.h * k });
+      for (const p of ["fontSize", "strokeWidth", "radius"]) if (e[p]) e[p] *= k;
+      if (e.doubts) e.doubts = e.doubts.map((x) => ({ ...x, b: x.b.map((v, i) => v * k + (i % 2 ? dy : dx)) }));
+      delete e._lines;
+    }
+    return Object.assign(s, { w, h, original, clean });
+  }
+
+  async function addDeckDialog() {
+    const room = MAX_DECK - deck.slides.length;
+    if (room < 1) return status(`A presentation can hold up to ${MAX_DECK} slides here.`);
+    const into = opening;
+    const d = document.createElement("dialog");
+    d.className = "se-ask se-add";
+    d.innerHTML = `<form method="dialog"><h2>Add slides from another deck</h2>
+      <div class="se-add-from">
+        <p>Pick the slides to add. They go in after the slide you're on.</p>
+        <button type="button" class="se-btn is-primary" data-files>${ico("upload")}<span>Choose files</span></button>
+        <small>PDF, PowerPoint or images</small>
+        <div class="se-add-saved"></div>
+      </div>
+      <p class="se-ask-wrong" role="alert" hidden></p>
+      <div class="se-add-pick" hidden>
+        <div class="se-add-bar"><span class="se-add-note"></span><button type="button" class="se-btn is-small" data-all></button></div>
+        <div class="se-add-grid"></div>
+      </div>
+      <div><button type="button" class="se-btn" data-no>Cancel</button><button type="submit" class="se-btn is-primary" disabled>Add slides</button></div></form>
+      <input type="file" multiple hidden accept=".pdf,application/pdf,.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation,.zip,application/zip,image/*">`;
+    const q = (sel) => d.querySelector(sel);
+    const input = q('input[type="file"]'), grid = q(".se-add-grid"), go = q('button[type="submit"]');
+    const found = []; // { slide, on }
+    let closed = false, run = 0, loading = false;
+    const wrong = (text) => { const p = q(".se-ask-wrong"); p.hidden = !text; p.textContent = text || ""; };
+    const count = () => {
+      const n = found.filter((x) => x.on).length;
+      go.disabled = !n || loading;
+      go.textContent = n ? `Add ${n} slide${n === 1 ? "" : "s"}` : "Add slides";
+      q("[data-all]").textContent = n && n === found.length ? "Clear all" : "Select all";
+      q(".se-add-note").textContent = loading ? "Opening…" : n > room ? `Only ${room} more fit: a presentation can hold up to ${MAX_DECK} slides.` : `${n} of ${found.length} selected`;
+      if (n > room) go.disabled = true;
+    };
+    const show = (sl) => {
+      found.push({ slide: sl, on: false });
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "se-add-item";
+      b.dataset.at = String(found.length - 1);
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", `Slide ${found.length}`);
+      const n = document.createElement("span");
+      n.textContent = String(found.length);
+      b.append(S.slideCanvas(sl, 240 / sl.w, { original: !sl.clean }), n);
+      grid.append(b);
+      count();
+    };
+    const start = () => { run += 1; found.length = 0; grid.replaceChildren(); wrong(""); loading = true; q(".se-add-from").hidden = true; q(".se-add-pick").hidden = false; count(); return run; };
+    const end = (message) => {
+      loading = false;
+      count();
+      wrong(message);
+      if (!found.length) { q(".se-add-from").hidden = false; q(".se-add-pick").hidden = true; }
+    };
+    const fromFiles = async (picked) => {
+      const mine = start();
+      let message = "";
+      try {
+        const files = await realFiles(picked);
+        if (!files.some((f) => isPdfFile(f) || isDeckFile(f) || isImageFile(f))) message = unsupportedReason(files).text;
+        for await (const got of slidesIn(files, { onFail: (_f, error) => { message = openErrorReason(error).text; } })) {
+          if (closed || mine !== run) return;
+          show(got.slide);
+        }
+      } catch (error) { message = openErrorReason(error).text; }
+      if (!closed && mine === run) end(message || (found.length ? "" : openErrorReason({ kind: "empty" }).text));
+    };
+    const fromSaved = async (deckId) => {
+      const mine = start();
+      let message = "";
+      try {
+        const { data } = await store.get(deckId);
+        for (const saved of data.slides) {
+          const sl = await savedSlide(saved);
+          if (closed || mine !== run) return;
+          sl.id = S.id(); // (the same deck can be added twice)
+          sl.elements.forEach((e) => { e.id = S.id(); });
+          show(sl);
+        }
+      } catch (_error) { message = "That presentation isn't on this computer any more."; }
+      if (!closed && mine === run) end(message);
+    };
+    input.addEventListener("change", () => { if (input.files.length) void fromFiles([...input.files]); });
+    d.addEventListener("dragover", (event) => event.preventDefault());
+    d.addEventListener("drop", (event) => { event.preventDefault(); if (event.dataTransfer?.files.length) void fromFiles([...event.dataTransfer.files]); });
+    d.addEventListener("keydown", (event) => event.stopPropagation());
+    let last = null;
+    d.addEventListener("click", (event) => {
+      const b = event.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-no")) d.close();
+      if (b.hasAttribute("data-files")) input.click();
+      if (b.dataset.saved) void fromSaved(b.dataset.saved);
+      const set = (i, on) => { found[i].on = on; grid.children[i].setAttribute("aria-pressed", String(on)); };
+      if (b.hasAttribute("data-all")) { const on = !found.every((x) => x.on); found.forEach((_x, i) => set(i, on)); count(); }
+      if (b.dataset.at) {
+        const i = Number(b.dataset.at), on = !found[i].on;
+        // Shift: everything from the last one clicked
+        if (event.shiftKey && last !== null) for (let j = Math.min(last, i); j <= Math.max(last, i); j += 1) set(j, on);
+        else set(i, on);
+        last = i;
+        count();
+      }
+    });
+    let ok = false;
+    d.querySelector("form").addEventListener("submit", () => { ok = true; });
+    d.addEventListener("close", () => {
+      closed = true;
+      d.remove();
+      const picked = found.filter((x) => x.on).map((x) => x.slide);
+      if (!ok || !picked.length || into !== opening || !deck.slides.length) return;
+      const { w, h } = deck.slides[0];
+      const slides = picked.map((x) => fitSlide(x, w, h));
+      stopEditing();
+      commit();
+      slides.forEach((x) => canvases.set(x.id, x));
+      deck.slides.splice(cur + 1, 0, ...slides);
+      cur += 1;
+      selected = null;
+      renderAll();
+      $(`.se-thumb[data-slide="${cur}"]`)?.scrollIntoView?.({ block: "nearest" });
+      status(`Added ${slides.length} slide${slides.length === 1 ? "" : "s"}. Ctrl+Z undoes it.`, "ok");
+      track("Editor slides added", { slides: slides.length });
+      const waiting = slides.filter((x) => x.status === "pending");
+      if (waiting.length && $("#seOcr").checked) readSlides(waiting, $("#seObjects").checked);
+      else waiting.forEach((x) => { S.skipAnalysis(x); renderThumb(deck.slides.indexOf(x)); });
+    });
+    app.append(d);
+    count();
+    d.showModal();
+    if (store) {
+      const list = (await store.list().catch(() => [])).filter((m) => m.id !== deck.id).slice(0, 8);
+      if (list.length) q(".se-add-saved").innerHTML = `<p>Or one of your presentations</p>${list.map((m) => `<button type="button" data-saved="${esc(m.id)}">${m.thumb ? `<img src="${m.thumb}" alt="">` : ""}<span data-no-i18n>${esc(m.title)}</span><small>${m.slideCount} slide${m.slideCount === 1 ? "" : "s"}</small></button>`).join("")}`;
+    }
   }
 
   /* ---------- Actions ---------- */
@@ -2240,6 +2787,26 @@
     "add-triangle": () => addElement({ id: S.id(), type: "triangle", ...centerBox(320, 280), fill: "#188038", ...shapeBase }),
     "add-line": () => addElement({ id: S.id(), type: "line", ...centerBox(520, 0), stroke: "#1f1f1f", strokeWidth: 4, opacity: 1 }),
     "add-arrow": () => addElement({ id: S.id(), type: "line", ...centerBox(520, 0), stroke: "#0b57d0", strokeWidth: 5, arrow: true, opacity: 1 }),
+    "add-table": () => addFigure({ type: "table", rows: [["Topic", "2025", "2026"], ["First", "", ""], ["Second", "", ""], ["Third", "", ""]], header: true, stripe: false }, 0.62, 0.36),
+    "add-chart": (btn) => {
+      const kind = btn.dataset.kind || "column";
+      const round = kind === "pie" || kind === "doughnut";
+      addFigure({ type: "chart", kind, title: "", rows: round ? [["", "Share"], ["First", "45"], ["Second", "30"], ["Third", "25"]] : [["", "2025", "2026"], ["First", "12", "18"], ["Second", "20", "26"], ["Third", "15", "31"]], values: true, legend: true }, round ? 0.4 : 0.55, 0.55);
+    },
+    "edit-data": () => { const el = find(selected); if (el && S.isFigure(el)) editData(el); },
+    "add-deck": () => addDeckDialog(),
+    "check-words": () => ($("#seFixBar").hidden ? nextDoubt(0) : closeCheck()),
+    "fix-go": () => applyCheck(),
+    "fix-skip": () => nextDoubt(1),
+    "fix-all": () => {
+      commit();
+      deck.slides.forEach((x) => x.elements.forEach((e) => { delete e.doubts; }));
+      closeCheck();
+      countDoubts();
+      markDoubtsSoon();
+      status("All words marked as right. Ctrl+Z undoes it.", "ok");
+    },
+    "fix-close": () => closeCheck(),
     "add-image": () => { replacing = false; $("#seImageInput").click(); },
     "replace-image": () => { replacing = true; $("#seImageInput").click(); },
     "split-image": async () => {
@@ -2359,7 +2926,7 @@
         showProgress("Reading text on this slide…");
         try { await S.analyze(s, (p) => showProgress(`Reading text… ${Math.round(p * 100)}%`), readOpts($("#seObjects").checked)); } catch (_e) { S.skipAnalysis(s); s.status = "error"; }
         showProgress("");
-        if (deck.slides.includes(s)) { renderThumb(deck.slides.indexOf(s)); if (slide() === s) { renderStage(); renderPanels(); } }
+        if (deck.slides.includes(s)) { renderThumb(deck.slides.indexOf(s)); refreshRead(s); if (slide() === s) renderPanels(); }
         scheduleSave(400);
       });
     },
@@ -2397,7 +2964,7 @@
     const btn = event.target.closest("[data-act]");
     if (btn && actions[btn.dataset.act]) {
       if (btn.disabled) return;
-      if (/^add-/.test(btn.dataset.act) && !deck?.slides?.[cur]) return; // the deck is still opening
+      if (/^(add-|check-)/.test(btn.dataset.act) && !deck?.slides?.[cur]) return; // the deck is still opening
       if (btn.dataset.act !== "menu") $("#seMenu").hidden = true;
       if (!btn.closest("#sePop") || btn.closest(".se-shape-grid") || /^(front|back|forward|backward)$/.test(btn.dataset.act)) closePop();
       return actions[btn.dataset.act](btn);
@@ -2621,6 +3188,7 @@
     const hit = hitAt(event.clientX, event.clientY);
     const node = hit && hit.classList.contains("se-text") ? hit : null;
     if (!node) {
+      if (hit && S.isFigure(find(hit.dataset.id) || {})) { selected = hit.dataset.id; actions["edit-data"](); return; }
       if (hit && isShape(find(hit.dataset.id))) { selected = hit.dataset.id; actions["shape-text"](); return; }
       if (!hit && slide()?.status === "done" && !showOriginal) {
         // Double-click empty space: new text box there.
@@ -2635,13 +3203,13 @@
     startEditing(node.dataset.id);
   });
 
-  function startEditing(idv) {
+  function startEditing(idv, caret) {
     const node = nodeOf(idv);
     const el = find(idv);
     const txt = node?.querySelector(".se-txt");
     if (!node || !el || !txt) return;
     editing = idv;
-    commit();
+    if (caret === undefined) commit(); // (else: back to typing after the slide was drawn again)
     node.querySelectorAll(".se-handle, .se-locktag").forEach((h) => h.remove());
     txt.contentEditable = "plaintext-only";
     if (txt.contentEditable !== "plaintext-only") txt.contentEditable = "true";
@@ -2649,6 +3217,7 @@
     txt.focus();
     const range = document.createRange();
     range.selectNodeContents(txt);
+    if (caret !== undefined) { const [n, o] = pointAt(txt, caret); range.setStart(n, o); range.collapse(true); }
     const sel = getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
@@ -2660,6 +3229,8 @@
       const ta = $('#seProps textarea[data-prop="text"]');
       if (ta) ta.value = el.text;
       refreshThumbSoon();
+      countDoubts();
+      markDoubtsSoon();
     };
   }
 
@@ -2945,7 +3516,7 @@
   // (slides not read yet go in as pictures, without text boxes).
   const EXPORT_NAME = { pptx: "PowerPoint", gslides: "Google Slides file", pdf: "PDF", png: "images", "png-one": "slide", pictures: "pictures" };
   let exporting = null;
-  const unreadCount = () => deck.slides.filter((x) => x.status === "pending" || x.status === "working").length;
+  const unreadCount = () => deck.slides.filter((x) => x.status === "pending" || x.status === "working").length + (arriving ? Math.max(0, arriving.total - arrived.length) : 0);
   function exportBusy(on) {
     const label = $("#seEditor .se-split .se-btn.is-primary:first-child span");
     if (label) label.textContent = on ? "Preparing…" : PRIMARY.label;
@@ -2979,7 +3550,9 @@
         const skip = new Promise((resolve) => { skipWait = resolve; });
         const say = () => {
           const n = unreadCount();
-          if (n) statusWithButton(`Your ${EXPORT_NAME[kind]} will download as soon as the text on every slide is read: ${n} slide${n === 1 ? "" : "s"} to go.`, "Download now", () => skipWait("now"));
+          // (while pages are still opening there's nothing complete to download yet)
+          if (n && arriving) status(`Your ${EXPORT_NAME[kind]} will download as soon as the text on every slide is read: ${n} slide${n === 1 ? "" : "s"} to go.`);
+          else if (n) statusWithButton(`Your ${EXPORT_NAME[kind]} will download as soon as the text on every slide is read: ${n} slide${n === 1 ? "" : "s"} to go.`, "Download now", () => skipWait("now"));
         };
         say();
         const timer = setInterval(say, 1500);
